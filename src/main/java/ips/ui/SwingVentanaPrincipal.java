@@ -53,6 +53,15 @@ public class SwingVentanaPrincipal {
 		frmIpspleq.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 		frmIpspleq.getContentPane().setLayout(new BoxLayout(frmIpspleq.getContentPane(), BoxLayout.Y_AXIS));
 		frmIpspleq.getContentPane().add(getBtAniadirEmpleados());
+		
+		JButton btnAnadirEquipos = new JButton("Añadir Equipos");
+		btnAnadirEquipos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				SwingAnadirEquipos sw = new SwingAnadirEquipos(serviceManager);
+				sw.setVisible(true);
+			}
+		});
+		frmIpspleq.getContentPane().add(btnAnadirEquipos);
 	}
 
 	public JFrame getFrame() {
