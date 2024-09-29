@@ -1,6 +1,5 @@
 package ips.ui;
 
-
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
@@ -10,7 +9,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import java.awt.Font;
-import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JButton;
 import java.awt.CardLayout;
@@ -18,6 +16,7 @@ import javax.swing.JComboBox;
 import java.awt.event.ActionListener;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
@@ -51,7 +50,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel lbPosicion;
 	private JLabel lbSalario;
 	private JTextField txSalario;
-	private JButton btContinuar2;
+	private JButton btAniadir;
 	private JButton btAtras1;
 	private CardLayout layout;
 	private JRadioButton rbSiEsDeportivo;
@@ -61,30 +60,31 @@ public class SwingAniadirEmpleados extends JDialog {
 
 	/**
 	 * Create the frame.
-	 * @param serviceManager 
+	 * 
+	 * @param serviceManager
 	 */
 	public SwingAniadirEmpleados(IPSPL3EQ2 serviceManager) {
-		this.serviceManager=serviceManager;
+		this.serviceManager = serviceManager;
 		setBounds(100, 100, 725, 331);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		
+
 		setContentPane(contentPane);
 		this.setModal(true);
-		
-		this.layout=new CardLayout(0, 0);
+
+		this.layout = new CardLayout(0, 0);
 		contentPane.setLayout(layout);
 		contentPane.add(getPanel1(), "Panel1");
 		contentPane.add(getPanel2(), "Panel2");
 	}
-	
-	
+
 	private JLabel getLbNombre() {
 		if (lbNombre == null) {
 			lbNombre = new JLabel("Nombre: ");
 		}
 		return lbNombre;
 	}
+
 	private JTextField getTxNombre() {
 		if (txNombre == null) {
 			txNombre = new JTextField();
@@ -92,12 +92,14 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return txNombre;
 	}
+
 	private JLabel getLbApellidos() {
 		if (lbApellidos == null) {
 			lbApellidos = new JLabel("Apellidos:");
 		}
 		return lbApellidos;
 	}
+
 	private JTextField getTxApellidos() {
 		if (txApellidos == null) {
 			txApellidos = new JTextField();
@@ -105,12 +107,14 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return txApellidos;
 	}
+
 	private JLabel getLbDni() {
 		if (lbDni == null) {
 			lbDni = new JLabel("DNI:");
 		}
 		return lbDni;
 	}
+
 	private JTextField getTxDni() {
 		if (txDni == null) {
 			txDni = new JTextField();
@@ -118,12 +122,14 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return txDni;
 	}
+
 	private JLabel getLbTlf() {
 		if (lbTlf == null) {
 			lbTlf = new JLabel("Teléfono");
 		}
 		return lbTlf;
 	}
+
 	private JTextField getTxTlf() {
 		if (txTlf == null) {
 			txTlf = new JTextField();
@@ -131,6 +137,7 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return txTlf;
 	}
+
 	private JLabel getLbDatosPersonales() {
 		if (lbDatosPersonales == null) {
 			lbDatosPersonales = new JLabel("Datos Personales");
@@ -138,6 +145,7 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return lbDatosPersonales;
 	}
+
 	private JLabel getLbDatosProfesionales() {
 		if (lbDatosProfesionales == null) {
 			lbDatosProfesionales = new JLabel("Datos Profesionales");
@@ -145,12 +153,14 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return lbDatosProfesionales;
 	}
+
 	private JLabel getLbFecha() {
 		if (lbFecha == null) {
 			lbFecha = new JLabel("Fecha Nacimiento");
 		}
 		return lbFecha;
 	}
+
 	private JTextField getTxFechaNacimiento() {
 		if (txFechaNacimiento == null) {
 			txFechaNacimiento = new JTextField();
@@ -159,18 +169,20 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return txFechaNacimiento;
 	}
+
 	private JLabel getLbEmpleadoDeportivo() {
 		if (lbEmpleadoDeportivo == null) {
 			lbEmpleadoDeportivo = new JLabel("Es empleado deportivo");
 		}
 		return lbEmpleadoDeportivo;
 	}
+
 	private JButton getBtContinuar() {
 		if (btContinuar == null) {
 			btContinuar = new JButton("Continuar");
 			btContinuar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					if(comprobarCampos()) {
+					if (comprobarCampos()) {
 						layout.show(contentPane, "Panel2");
 					}
 				}
@@ -178,10 +190,12 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return btContinuar;
 	}
+
 	private JPanel getPanel1() {
 		if (panel1 == null) {
 			panel1 = new JPanel();
-			panel1.setLayout(new MigLayout("", "[grow][][][grow]", "[][][grow][][][][][][][][][][][][][][][][][][][][][]"));
+			panel1.setLayout(
+					new MigLayout("", "[grow][][][grow]", "[][][grow][][][][][][][][][][][][][][][][][][][][][]"));
 			panel1.add(getLbDatosPersonales(), "cell 1 1,alignx center");
 			panel1.add(getLbNombre(), "cell 0 3,alignx trailing");
 			panel1.add(getTxNombre(), "cell 1 3");
@@ -201,20 +215,23 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return panel1;
 	}
+
 	private JPanel getPanel2() {
 		if (panel2 == null) {
 			panel2 = new JPanel();
-			panel2.setLayout(new MigLayout("", "[][][][][][][grow][][][][][][][grow]", "[][][][][][][][][][][][][][][]"));
+			panel2.setLayout(
+					new MigLayout("", "[][][][][][][grow][][][][][][][grow]", "[][][][][][][][][][][][][][][]"));
 			panel2.add(getLbDatosProfesionales_1(), "cell 6 1,alignx center");
 			panel2.add(getLbPosicion(), "cell 5 3,alignx trailing");
 			panel2.add(getCbPosicion(), "cell 6 3,growx");
 			panel2.add(getLbSalario(), "cell 5 4,alignx trailing");
 			panel2.add(getTxSalario(), "cell 6 4,growx");
 			panel2.add(getBtAtras1(), "cell 0 14,aligny bottom");
-			panel2.add(getBtContinuar2(), "cell 13 14,alignx right");
+			panel2.add(getBtAniadir(), "cell 13 14,alignx right");
 		}
 		return panel2;
 	}
+
 	private JLabel getLbDatosProfesionales_1() {
 		if (lbDatosProfesionales_1 == null) {
 			lbDatosProfesionales_1 = new JLabel("Datos Profesionales");
@@ -222,24 +239,28 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return lbDatosProfesionales_1;
 	}
+
 	private JComboBox<?> getCbPosicion() {
 		if (cbPosicion == null) {
 			cbPosicion = new JComboBox<Object>();
 		}
 		return cbPosicion;
 	}
+
 	private JLabel getLbPosicion() {
 		if (lbPosicion == null) {
 			lbPosicion = new JLabel("Posicion");
 		}
 		return lbPosicion;
 	}
+
 	private JLabel getLbSalario() {
 		if (lbSalario == null) {
 			lbSalario = new JLabel("Salario bruto anual (€)");
 		}
 		return lbSalario;
 	}
+
 	private JTextField getTxSalario() {
 		if (txSalario == null) {
 			txSalario = new JTextField();
@@ -247,31 +268,37 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return txSalario;
 	}
-	private JButton getBtContinuar2() {
-		if (btContinuar2 == null) {
-			btContinuar2 = new JButton("Continuar");
+
+	private JButton getBtAniadir() {
+		if (btAniadir == null) {
+			btAniadir = new JButton("Añadir");
 		}
-		return btContinuar2;
+		return btAniadir;
 	}
+
 	private JButton getBtAtras1() {
 		if (btAtras1 == null) {
 			btAtras1 = new JButton("Atrás");
 		}
 		return btAtras1;
 	}
-	
+
 	/**
-	 * Comprueba que todos los campos de la seccion de datos personales están rellenados, comprueba la que fecha es correcta y comprueba que esta selecciondo si es deportivo o no.
+	 * Comprueba que todos los campos de la seccion de datos personales están
+	 * rellenados, comprueba la que fecha es correcta y comprueba que esta
+	 * selecciondo si es deportivo o no.
+	 * 
 	 * @return true si lo cumple todo o false en caso contrario
 	 */
 	private boolean comprobarCampos() {
-		if(getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
-			if(!(vacioOBlanco(getTxNombre().getText()) && vacioOBlanco(getTxApellidos().getText()) && vacioOBlanco(getTxDni().getText()) && vacioOBlanco(getTxTlf().getText()) && vacioOBlanco(getTxFechaNacimiento().getText()))){
-				if(fechaCorrecta()){
+		if (getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
+			if (!(vacioOBlanco(getTxNombre().getText()) && vacioOBlanco(getTxApellidos().getText())
+					&& vacioOBlanco(getTxDni().getText()) && vacioOBlanco(getTxTlf().getText())
+					&& vacioOBlanco(getTxFechaNacimiento().getText()))) {
+				if (fechaCorrecta()) {
 					return true;
-				}
-				else {
-					JOptionPane.showMessageDialog(getPanel1(), "ERROR\nFormato de fecha incorrecto");
+				} else {
+					JOptionPane.showMessageDialog(getPanel1(), "ERROR\nCompruebe el formato de fecha y que el año no supere al actual");
 					return false;
 				}
 			}
@@ -280,30 +307,62 @@ public class SwingAniadirEmpleados extends JDialog {
 		return false;
 	}
 
-
 	/**
 	 * Retorna true si esta vacio o blanco el string pasado como parámetro
+	 * 
 	 * @param value String a comprobar
 	 * @return true si lo cumple
 	 */
 	private boolean vacioOBlanco(String value) {
 		return value.isBlank() || value.isEmpty();
 	}
+
 	/**
-	 * Analiza la fecha del campo txFechaNacimiento y devuelve true si es correcta y false si no lo es.
+	 * Pasa la fecha introducida por el usuario a objeto Date
+	 * @param fecha
+	 * @return
+	 */
+	private Date deStringAFecha() {
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+		try {
+			return formato.parse(getTxFechaNacimiento().getText());
+		} catch (ParseException e) {
+			e.printStackTrace(); //Nunca saltara una excepcion ya que comprobamos que el formato sea correcto antes de crear la fecha (en el metodo fechaCorrecta())
+			return null;
+		}
+	}
+	
+	/**
+	 * Analiza la fecha del campo txFechaNacimiento y devuelve true si es correcta y
+	 * false si no lo es.
+	 * 
 	 * @return true si es correcta o false en caso contrario
 	 */
 	private boolean fechaCorrecta() {
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-        formato.setLenient(false);
+        formato.setLenient(false); // Importante para hacer una validación estricta
+
         try {
-            formato.parse(getTxFechaNacimiento().getText());
+            Date fechaParseada = formato.parse(getTxFechaNacimiento().getText());
+
+            Calendar calendario = Calendar.getInstance();
+            int anioActual = calendario.get(Calendar.YEAR);
+
+            calendario.setTime(fechaParseada);
+            int anioFecha = calendario.get(Calendar.YEAR);
+
+            if (anioFecha > anioActual) {
+                return false;  
+            }
+
             return true;
+
         } catch (ParseException e) {
-            return false; 
+            return false;
         }
-	}
-	
+    }
+
+
 	private JRadioButton getRbSiEsDeportivo() {
 		if (rbSiEsDeportivo == null) {
 			rbSiEsDeportivo = new JRadioButton("Si");
@@ -311,6 +370,7 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		return rbSiEsDeportivo;
 	}
+
 	private JRadioButton getRbNoEsDeportivo() {
 		if (rbNoEsDeportivo == null) {
 			rbNoEsDeportivo = new JRadioButton("No");

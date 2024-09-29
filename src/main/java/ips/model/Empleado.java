@@ -1,16 +1,19 @@
 package ips.model;
 
+import java.util.Date;
+
 public class Empleado {
 	private String nombre;
 	private String apellido;
 	private String dni;
-	private String fecha_nacimiento;
+	private String telefono;
+	private Date fecha_nacimiento;
 	private String posicion;
 	private int salario;
 	private boolean esDeportivo;
-	
-	public Empleado(String nombre, String apellido, String dni, String fecha_nacimiento, String posicion, int salario,
-			boolean esDeportivo) {
+
+	public Empleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
+			String posicion, int salario, boolean esDeportivo) {
 		setNombre(nombre);
 		setApellido(apellido);
 		setDni(dni);
@@ -18,49 +21,71 @@ public class Empleado {
 		setPosicion(posicion);
 		setSalario(salario);
 		setEsDeportivo(esDeportivo);
+		setTelefono(telefono);
 	}
+
 	public String getNombre() {
 		return nombre;
 	}
+
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
+
 	public String getApellido() {
 		return apellido;
 	}
+
 	public void setApellido(String apellido) {
 		this.apellido = apellido;
 	}
+
 	public String getDni() {
 		return dni;
 	}
+
 	public void setDni(String dni) {
 		this.dni = dni;
 	}
-	public String getFechaNacimiento() {
+
+	public Date getFechaNacimiento() {
 		return fecha_nacimiento;
 	}
-	public void setFechaNacimiento(String fecha_nacimiento) {
+
+	public void setFechaNacimiento(Date fecha_nacimiento) {
 		this.fecha_nacimiento = fecha_nacimiento;
 	}
+
 	public String getPosicion() {
 		return posicion;
 	}
+
 	public void setPosicion(String posicion) {
 		this.posicion = posicion;
 	}
+
 	public int getSalario() {
 		return salario;
 	}
+
 	public void setSalario(int salario) {
 		this.salario = salario;
 	}
-	public boolean isEsDeportivo() {
+
+	public boolean isDeportivo() {
 		return esDeportivo;
 	}
+
 	public void setEsDeportivo(boolean esDeportivo) {
 		this.esDeportivo = esDeportivo;
 	}
-	
-	
+
+	public String getTelefono() {
+		return telefono;
+	}
+
+	public void setTelefono(String telefono) {
+		this.telefono = telefono;
+	}
+
 }

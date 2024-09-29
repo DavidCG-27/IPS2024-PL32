@@ -11,28 +11,27 @@ import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 
 /**
- * Punto de entrada principal que incluye botones para la ejecucion de las pantallas 
- * de las aplicaciones de ejemplo
- * y acciones de inicializacion de la base de datos.
- * No sigue MVC pues es solamente temporal para que durante el desarrollo se tenga posibilidad
- * de realizar acciones de inicializacion
+ * Punto de entrada principal que incluye botones para la ejecucion de las
+ * pantallas de las aplicaciones de ejemplo y acciones de inicializacion de la
+ * base de datos. No sigue MVC pues es solamente temporal para que durante el
+ * desarrollo se tenga posibilidad de realizar acciones de inicializacion
  */
 public class SwingVentanaPrincipal {
 
 	private JFrame frmIpspleq;
 	private JButton btAniadirEmpleados;
 	private IPSPL3EQ2 serviceManager; // Objeto que une la lógica con la UI
-	
+
 	/**
 	 * Create the application.
 	 */
 	public SwingVentanaPrincipal() {
-		this.serviceManager=new IPSPL3EQ2();
+		this.serviceManager = new IPSPL3EQ2();
 		initialize();
 	}
 
 	public void run() {
-		EventQueue.invokeLater(new Runnable() { 
+		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
 					SwingVentanaPrincipal window = new SwingVentanaPrincipal();
@@ -43,7 +42,7 @@ public class SwingVentanaPrincipal {
 			}
 		});
 	}
-	
+
 	/**
 	 * Initialize the contents of the frame.
 	 */
@@ -56,8 +55,10 @@ public class SwingVentanaPrincipal {
 		frmIpspleq.getContentPane().add(getBtAniadirEmpleados());
 	}
 
-	public JFrame getFrame() { return this.frmIpspleq; }
-	
+	public JFrame getFrame() {
+		return this.frmIpspleq;
+	}
+
 	private JButton getBtAniadirEmpleados() {
 		if (btAniadirEmpleados == null) {
 			btAniadirEmpleados = new JButton("Añadir empleados");
