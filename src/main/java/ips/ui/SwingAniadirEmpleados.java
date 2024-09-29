@@ -3,6 +3,8 @@ package ips.ui;
 
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import ips.service.IPSPL3EQ2;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -55,11 +57,14 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JRadioButton rbSiEsDeportivo;
 	private JRadioButton rbNoEsDeportivo;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private IPSPL3EQ2 serviceManager;
 
 	/**
 	 * Create the frame.
+	 * @param serviceManager 
 	 */
-	public SwingAniadirEmpleados() {
+	public SwingAniadirEmpleados(IPSPL3EQ2 serviceManager) {
+		this.serviceManager=serviceManager;
 		setBounds(100, 100, 725, 331);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

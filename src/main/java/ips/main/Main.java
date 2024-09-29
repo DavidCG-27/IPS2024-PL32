@@ -3,9 +3,7 @@
  */
 package ips.main;
 
-import java.awt.EventQueue;
-
-import ips.ui.SwingMain;
+import ips.ui.SwingVentanaPrincipal;
 
 /**
  * @author IPS Eq2
@@ -14,17 +12,8 @@ import ips.ui.SwingMain;
 public class Main {
 
 	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() { 
-			public void run() {
-				try {
-					SwingMain window = new SwingMain();
-					window.getFrame().setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-
+		SwingVentanaPrincipal sw = new SwingVentanaPrincipal();
+		sw.run();
 	}
 
 }

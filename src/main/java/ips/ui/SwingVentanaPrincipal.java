@@ -1,10 +1,13 @@
 package ips.ui;
 
-import java.awt.EventQueue;
 import javax.swing.JFrame;
+
+import ips.service.IPSPL3EQ2;
+
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 
 /**
@@ -14,18 +17,33 @@ import java.awt.event.ActionEvent;
  * No sigue MVC pues es solamente temporal para que durante el desarrollo se tenga posibilidad
  * de realizar acciones de inicializacion
  */
-public class SwingMain {
+public class SwingVentanaPrincipal {
 
 	private JFrame frmIpspleq;
 	private JButton btAniadirEmpleados;
-
+	private IPSPL3EQ2 serviceManager; // Objeto que une la lógica con la UI
+	
 	/**
 	 * Create the application.
 	 */
-	public SwingMain() {
+	public SwingVentanaPrincipal() {
+		this.serviceManager=new IPSPL3EQ2();
 		initialize();
 	}
 
+	public void run() {
+		EventQueue.invokeLater(new Runnable() { 
+			public void run() {
+				try {
+					SwingVentanaPrincipal window = new SwingVentanaPrincipal();
+					window.getFrame().setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+	
 	/**
 	 * Initialize the contents of the frame.
 	 */
@@ -45,7 +63,7 @@ public class SwingMain {
 			btAniadirEmpleados = new JButton("Añadir empleados");
 			btAniadirEmpleados.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					SwingAniadirEmpleados sw = new SwingAniadirEmpleados();
+					SwingAniadirEmpleados sw = new SwingAniadirEmpleados(serviceManager);
 					sw.setVisible(true);
 				}
 			});

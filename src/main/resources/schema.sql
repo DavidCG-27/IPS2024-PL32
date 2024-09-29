@@ -20,7 +20,6 @@ CREATE TABLE Empleados (
     posicion VARCHAR(50),
     salario DECIMAL(10, 2) NOT NULL,
     es_deportivo BOOLEAN DEFAULT FALSE,
-    puesto_trabajo VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Horarios (
