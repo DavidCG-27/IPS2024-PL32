@@ -1,6 +1,7 @@
 package ips.service;
 
 import java.util.Date;
+import java.util.List;
 
 import ips.model.Empleado;
 import ips.repository.GestionEmpleados;
@@ -13,6 +14,12 @@ import ips.repository.GestionEmpleados;
  */
 public class IPSPL3EQ2 {
 
+	private GestionEmpleados gestEmpl;
+	
+	public IPSPL3EQ2() {
+		this.gestEmpl=new GestionEmpleados();
+	}
+	
 	/**
 	 * Crea un empleado y lo añade a la base de datos directamente.
 	 * @param dni
@@ -27,7 +34,7 @@ public class IPSPL3EQ2 {
 	 */
 	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
-		return GestionEmpleados.aniadirEmpleados(crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento,
+		return this.gestEmpl.aniadirEmpleados(crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento,
 				posicion, salario, esDeportivo));
 	}
 	
@@ -54,7 +61,11 @@ public class IPSPL3EQ2 {
 	 * @return true si lo añadio y false en caso contrario
 	 */
 	public boolean aniadirEmpleado(Empleado emp) {
-		return GestionEmpleados.aniadirEmpleados(emp);
+		return this.gestEmpl.aniadirEmpleados(emp);
+	}
+	
+	public String[] getPuestosTrabajo(boolean esDeportivo){
+		return this.gestEmpl.puestosDisponibles(esDeportivo);
 	}
 
 }

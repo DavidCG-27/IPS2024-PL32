@@ -21,6 +21,8 @@ import java.util.Date;
 import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
+import javax.swing.ComboBoxModel;
+import javax.swing.DefaultComboBoxModel;
 
 public class SwingAniadirEmpleados extends JDialog {
 
@@ -46,7 +48,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JPanel panel1;
 	private JPanel panel2;
 	private JLabel lbDatosProfesionales_1;
-	private JComboBox<?> cbPosicion;
+	private JComboBox<String> cbPosicion;
 	private JLabel lbPosicion;
 	private JLabel lbSalario;
 	private JTextField txSalario;
@@ -183,12 +185,22 @@ public class SwingAniadirEmpleados extends JDialog {
 			btContinuar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					if (comprobarCampos()) {
+						activarPuestosTrabajo(getRbSiEsDeportivo().isSelected());
 						layout.show(contentPane, "Panel2");
 					}
 				}
 			});
 		}
 		return btContinuar;
+	}
+	
+
+	/**
+	 * Después de que el usuario haya rellenado el primer formulario, añade al combo box de puestos de trabajo los puestos disponibles, dependiendo de si el usuario haya selecciona la opcion deportivo o no.
+	 */
+	private void activarPuestosTrabajo(boolean esDeportivo) {
+		getCbPosicion().removeAllItems();
+		getCbPosicion().setModel(new DefaultComboBoxModel<>(serviceManager.getPuestosTrabajo(esDeportivo)));		
 	}
 
 	private JPanel getPanel1() {
@@ -240,9 +252,9 @@ public class SwingAniadirEmpleados extends JDialog {
 		return lbDatosProfesionales_1;
 	}
 
-	private JComboBox<?> getCbPosicion() {
+	private JComboBox<String> getCbPosicion() {
 		if (cbPosicion == null) {
-			cbPosicion = new JComboBox<Object>();
+			cbPosicion = new JComboBox<String>();
 		}
 		return cbPosicion;
 	}
@@ -272,13 +284,43 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JButton getBtAniadir() {
 		if (btAniadir == null) {
 			btAniadir = new JButton("Añadir");
+			btAniadir.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					if(salarioCorrecto()) {
+						serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), deStringAFecha(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected());
+						JOptionPane.showMessageDialog(contentPane, "AÑADIDO CON EXITO");
+						dispose();
+					}
+					else {
+						JOptionPane.showMessageDialog(contentPane, "ERROR\nSalario incorrecto. Introduzca un número en formato correcto (si contiene decimales, usar el punto)");
+					}
+				}
+			});
 		}
 		return btAniadir;
+	}
+	
+	/**
+	 * Comprueba que el salario es correcto (es un numero)
+	 * @return
+	 */
+	private boolean salarioCorrecto() {
+		try {
+			Double.parseDouble(getTxSalario().getText());
+			return true;
+		} catch(NumberFormatException e) {
+			return false;
+		}
 	}
 
 	private JButton getBtAtras1() {
 		if (btAtras1 == null) {
 			btAtras1 = new JButton("Atrás");
+			btAtras1.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					layout.show(contentPane, "Panel1");
+				}
+			});
 		}
 		return btAtras1;
 	}
@@ -296,7 +338,13 @@ public class SwingAniadirEmpleados extends JDialog {
 					&& vacioOBlanco(getTxDni().getText()) && vacioOBlanco(getTxTlf().getText())
 					&& vacioOBlanco(getTxFechaNacimiento().getText()))) {
 				if (fechaCorrecta()) {
-					return true;
+					if(getRbNoEsDeportivo().isSelected() && !esMayorDeEdad()) {
+						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado no deportivo debe ser mayor de edad");
+						return false;
+					}
+					else {
+						return true;
+					}
 				} else {
 					JOptionPane.showMessageDialog(getPanel1(), "ERROR\nCompruebe el formato de fecha y que el año no supere al actual");
 					return false;
@@ -305,6 +353,24 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		JOptionPane.showMessageDialog(getPanel1(), "ERROR\nRellene todos los datos correctamente");
 		return false;
+	}
+
+	/**
+	 * Devuelve true si es mayor de edad
+	 * @return
+	 */
+	private boolean esMayorDeEdad() {
+		Calendar calendarioActual = Calendar.getInstance();
+        
+        // Resto 18 años a la fecha actual
+        calendarioActual.add(Calendar.YEAR, -18);
+        Date fechaMayorDeEdad = calendarioActual.getTime();
+        
+        //Obtengo la fecha de nacimiento del TextField y la paso a Date
+        Date fechaDeNacimiento = deStringAFecha();
+        
+        // Comparo la fecha de nacimiento con la fecha mayor de edad
+        return fechaDeNacimiento.before(fechaMayorDeEdad); // Si nació antes, es mayor de edad
 	}
 
 	/**

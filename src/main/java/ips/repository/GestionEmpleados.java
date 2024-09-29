@@ -11,8 +11,8 @@ import ips.model.Empleado;
 
 public class GestionEmpleados {
 
-	private static final List<String> puestosDeportivos = new ArrayList<String>(Arrays.asList("Jugador", "Entrenador"));
-	private static final List<String> puestosNoDeportivos = new ArrayList<String>(Arrays.asList("Gerente", "Vendedor de entradas/abonos", "Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina", "Director de comunicaciones"));
+	private static final String[] puestosDeportivos = {"Jugador", "Entrenador"};
+	private static final String[] puestosNoDeportivos = {"Gerente", "Vendedor de entradas/abonos", "Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina", "Director de comunicaciones"};
 
 	/**
 	 * Añade empleados a la base de datos
@@ -20,7 +20,7 @@ public class GestionEmpleados {
 	 * @param empleado Empleado a añadir
 	 * @return true si se añadio correctamente o false en caso contrario
 	 */
-	public static boolean aniadirEmpleados(Empleado empleado) {
+	public boolean aniadirEmpleados(Empleado empleado) {
 		String query = "INSERT INTO Empleado (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
 				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 		Connection con = null;
@@ -64,7 +64,7 @@ public class GestionEmpleados {
 	 * @param esDeportivo true si es deportivo y false si no
 	 * @return lista de puestos disponibles
 	 */
-	public List<String> puestosDisponibles(boolean esDeportivo) {
+	public String[] puestosDisponibles(boolean esDeportivo) {
 		if(esDeportivo) {
 			return puestosDeportivos;
 		}
