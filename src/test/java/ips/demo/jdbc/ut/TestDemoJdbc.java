@@ -1,6 +1,6 @@
 package ips.demo.jdbc.ut;
 
-import ips.demo.jdbc.DemoJdbc;
+import ips.model.DemoJdbc;
 import junit.framework.TestCase;
 /**
  * Ejecuta las demo de acceso a base de datos con JDBC

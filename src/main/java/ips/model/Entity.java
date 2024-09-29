@@ -1,4 +1,4 @@
-package ips.demo.jdbc;
+package ips.model;
 
 public class Entity {
 	private Integer id;

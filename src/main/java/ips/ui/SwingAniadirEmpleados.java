@@ -1,0 +1,316 @@
+package ips.ui;
+
+
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import net.miginfocom.swing.MigLayout;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import java.awt.Font;
+import javax.swing.JCheckBox;
+import javax.swing.JDialog;
+import javax.swing.JButton;
+import java.awt.CardLayout;
+import javax.swing.JComboBox;
+import java.awt.event.ActionListener;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.awt.event.ActionEvent;
+import javax.swing.JRadioButton;
+import javax.swing.ButtonGroup;
+
+public class SwingAniadirEmpleados extends JDialog {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JLabel lbNombre;
+	private JTextField txNombre;
+	private JLabel lbApellidos;
+	private JTextField txApellidos;
+	private JLabel lbDni;
+	private JTextField txDni;
+	private JLabel lbTlf;
+	private JTextField txTlf;
+	private JLabel lbDatosPersonales;
+	private JLabel lbDatosProfesionales;
+	private JLabel lbFecha;
+	private JTextField txFechaNacimiento;
+	private JLabel lbEmpleadoDeportivo;
+	private JButton btContinuar;
+	private JPanel panel1;
+	private JPanel panel2;
+	private JLabel lbDatosProfesionales_1;
+	private JComboBox<?> cbPosicion;
+	private JLabel lbPosicion;
+	private JLabel lbSalario;
+	private JTextField txSalario;
+	private JButton btContinuar2;
+	private JButton btAtras1;
+	private CardLayout layout;
+	private JRadioButton rbSiEsDeportivo;
+	private JRadioButton rbNoEsDeportivo;
+	private final ButtonGroup buttonGroup = new ButtonGroup();
+
+	/**
+	 * Create the frame.
+	 */
+	public SwingAniadirEmpleados() {
+		setBounds(100, 100, 725, 331);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		
+		setContentPane(contentPane);
+		this.setModal(true);
+		
+		this.layout=new CardLayout(0, 0);
+		contentPane.setLayout(layout);
+		contentPane.add(getPanel1(), "Panel1");
+		contentPane.add(getPanel2(), "Panel2");
+	}
+	
+	
+	private JLabel getLbNombre() {
+		if (lbNombre == null) {
+			lbNombre = new JLabel("Nombre: ");
+		}
+		return lbNombre;
+	}
+	private JTextField getTxNombre() {
+		if (txNombre == null) {
+			txNombre = new JTextField();
+			txNombre.setColumns(10);
+		}
+		return txNombre;
+	}
+	private JLabel getLbApellidos() {
+		if (lbApellidos == null) {
+			lbApellidos = new JLabel("Apellidos:");
+		}
+		return lbApellidos;
+	}
+	private JTextField getTxApellidos() {
+		if (txApellidos == null) {
+			txApellidos = new JTextField();
+			txApellidos.setColumns(10);
+		}
+		return txApellidos;
+	}
+	private JLabel getLbDni() {
+		if (lbDni == null) {
+			lbDni = new JLabel("DNI:");
+		}
+		return lbDni;
+	}
+	private JTextField getTxDni() {
+		if (txDni == null) {
+			txDni = new JTextField();
+			txDni.setColumns(10);
+		}
+		return txDni;
+	}
+	private JLabel getLbTlf() {
+		if (lbTlf == null) {
+			lbTlf = new JLabel("Teléfono");
+		}
+		return lbTlf;
+	}
+	private JTextField getTxTlf() {
+		if (txTlf == null) {
+			txTlf = new JTextField();
+			txTlf.setColumns(10);
+		}
+		return txTlf;
+	}
+	private JLabel getLbDatosPersonales() {
+		if (lbDatosPersonales == null) {
+			lbDatosPersonales = new JLabel("Datos Personales");
+			lbDatosPersonales.setFont(new Font("Arial Black", Font.BOLD, 10));
+		}
+		return lbDatosPersonales;
+	}
+	private JLabel getLbDatosProfesionales() {
+		if (lbDatosProfesionales == null) {
+			lbDatosProfesionales = new JLabel("Datos Profesionales");
+			lbDatosProfesionales.setFont(new Font("Arial Black", Font.BOLD, 10));
+		}
+		return lbDatosProfesionales;
+	}
+	private JLabel getLbFecha() {
+		if (lbFecha == null) {
+			lbFecha = new JLabel("Fecha Nacimiento");
+		}
+		return lbFecha;
+	}
+	private JTextField getTxFechaNacimiento() {
+		if (txFechaNacimiento == null) {
+			txFechaNacimiento = new JTextField();
+			txFechaNacimiento.setToolTipText("dd/MM/yyyy");
+			txFechaNacimiento.setColumns(10);
+		}
+		return txFechaNacimiento;
+	}
+	private JLabel getLbEmpleadoDeportivo() {
+		if (lbEmpleadoDeportivo == null) {
+			lbEmpleadoDeportivo = new JLabel("Es empleado deportivo");
+		}
+		return lbEmpleadoDeportivo;
+	}
+	private JButton getBtContinuar() {
+		if (btContinuar == null) {
+			btContinuar = new JButton("Continuar");
+			btContinuar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					if(comprobarCampos()) {
+						layout.show(contentPane, "Panel2");
+					}
+				}
+			});
+		}
+		return btContinuar;
+	}
+	private JPanel getPanel1() {
+		if (panel1 == null) {
+			panel1 = new JPanel();
+			panel1.setLayout(new MigLayout("", "[grow][][][grow]", "[][][grow][][][][][][][][][][][][][][][][][][][][][]"));
+			panel1.add(getLbDatosPersonales(), "cell 1 1,alignx center");
+			panel1.add(getLbNombre(), "cell 0 3,alignx trailing");
+			panel1.add(getTxNombre(), "cell 1 3");
+			panel1.add(getLbApellidos(), "cell 0 4,alignx trailing");
+			panel1.add(getTxApellidos(), "cell 1 4");
+			panel1.add(getLbDni(), "cell 0 5,alignx trailing");
+			panel1.add(getTxDni(), "cell 1 5");
+			panel1.add(getLbTlf(), "cell 0 6,alignx trailing");
+			panel1.add(getTxTlf(), "cell 1 6");
+			panel1.add(getLbFecha(), "cell 0 7,alignx trailing");
+			panel1.add(getTxFechaNacimiento(), "cell 1 7,alignx left");
+			panel1.add(getLbDatosProfesionales(), "cell 1 9,alignx center");
+			panel1.add(getLbEmpleadoDeportivo(), "cell 0 11,alignx right");
+			panel1.add(getRbSiEsDeportivo(), "flowx,cell 1 11");
+			panel1.add(getBtContinuar(), "cell 3 22,alignx right");
+			panel1.add(getRbNoEsDeportivo(), "cell 1 11");
+		}
+		return panel1;
+	}
+	private JPanel getPanel2() {
+		if (panel2 == null) {
+			panel2 = new JPanel();
+			panel2.setLayout(new MigLayout("", "[][][][][][][grow][][][][][][][grow]", "[][][][][][][][][][][][][][][]"));
+			panel2.add(getLbDatosProfesionales_1(), "cell 6 1,alignx center");
+			panel2.add(getLbPosicion(), "cell 5 3,alignx trailing");
+			panel2.add(getCbPosicion(), "cell 6 3,growx");
+			panel2.add(getLbSalario(), "cell 5 4,alignx trailing");
+			panel2.add(getTxSalario(), "cell 6 4,growx");
+			panel2.add(getBtAtras1(), "cell 0 14,aligny bottom");
+			panel2.add(getBtContinuar2(), "cell 13 14,alignx right");
+		}
+		return panel2;
+	}
+	private JLabel getLbDatosProfesionales_1() {
+		if (lbDatosProfesionales_1 == null) {
+			lbDatosProfesionales_1 = new JLabel("Datos Profesionales");
+			lbDatosProfesionales_1.setFont(new Font("Arial Black", Font.BOLD, 10));
+		}
+		return lbDatosProfesionales_1;
+	}
+	private JComboBox<?> getCbPosicion() {
+		if (cbPosicion == null) {
+			cbPosicion = new JComboBox<Object>();
+		}
+		return cbPosicion;
+	}
+	private JLabel getLbPosicion() {
+		if (lbPosicion == null) {
+			lbPosicion = new JLabel("Posicion");
+		}
+		return lbPosicion;
+	}
+	private JLabel getLbSalario() {
+		if (lbSalario == null) {
+			lbSalario = new JLabel("Salario bruto anual (€)");
+		}
+		return lbSalario;
+	}
+	private JTextField getTxSalario() {
+		if (txSalario == null) {
+			txSalario = new JTextField();
+			txSalario.setColumns(10);
+		}
+		return txSalario;
+	}
+	private JButton getBtContinuar2() {
+		if (btContinuar2 == null) {
+			btContinuar2 = new JButton("Continuar");
+		}
+		return btContinuar2;
+	}
+	private JButton getBtAtras1() {
+		if (btAtras1 == null) {
+			btAtras1 = new JButton("Atrás");
+		}
+		return btAtras1;
+	}
+	
+	/**
+	 * Comprueba que todos los campos de la seccion de datos personales están rellenados, comprueba la que fecha es correcta y comprueba que esta selecciondo si es deportivo o no.
+	 * @return true si lo cumple todo o false en caso contrario
+	 */
+	private boolean comprobarCampos() {
+		if(getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
+			if(!(vacioOBlanco(getTxNombre().getText()) && vacioOBlanco(getTxApellidos().getText()) && vacioOBlanco(getTxDni().getText()) && vacioOBlanco(getTxTlf().getText()) && vacioOBlanco(getTxFechaNacimiento().getText()))){
+				if(fechaCorrecta()){
+					return true;
+				}
+				else {
+					JOptionPane.showMessageDialog(getPanel1(), "ERROR\nFormato de fecha incorrecto");
+					return false;
+				}
+			}
+		}
+		JOptionPane.showMessageDialog(getPanel1(), "ERROR\nRellene todos los datos correctamente");
+		return false;
+	}
+
+
+	/**
+	 * Retorna true si esta vacio o blanco el string pasado como parámetro
+	 * @param value String a comprobar
+	 * @return true si lo cumple
+	 */
+	private boolean vacioOBlanco(String value) {
+		return value.isBlank() || value.isEmpty();
+	}
+	/**
+	 * Analiza la fecha del campo txFechaNacimiento y devuelve true si es correcta y false si no lo es.
+	 * @return true si es correcta o false en caso contrario
+	 */
+	private boolean fechaCorrecta() {
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+        formato.setLenient(false);
+        try {
+            formato.parse(getTxFechaNacimiento().getText());
+            return true;
+        } catch (ParseException e) {
+            return false; 
+        }
+	}
+	
+	private JRadioButton getRbSiEsDeportivo() {
+		if (rbSiEsDeportivo == null) {
+			rbSiEsDeportivo = new JRadioButton("Si");
+			buttonGroup.add(rbSiEsDeportivo);
+		}
+		return rbSiEsDeportivo;
+	}
+	private JRadioButton getRbNoEsDeportivo() {
+		if (rbNoEsDeportivo == null) {
+			rbNoEsDeportivo = new JRadioButton("No");
+			buttonGroup.add(rbNoEsDeportivo);
+		}
+		return rbNoEsDeportivo;
+	}
+}

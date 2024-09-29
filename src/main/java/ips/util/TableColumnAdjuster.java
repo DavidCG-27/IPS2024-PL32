@@ -1,4 +1,4 @@
-package ips.demo.util;
+package ips.util;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;

@@ -1,4 +1,4 @@
-package ips.demo.util;
+package ips.util;
 
 /**
  * Excepcion producida por la aplicacion antes situaciones que no deberian ocurrir pero que son controladas

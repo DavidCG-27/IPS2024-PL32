@@ -10,7 +10,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 
 import giis.visualassert.VisualAssert;
 import ips.demo.tkrun.*;
-import ips.demo.util.*;
+import ips.util.*;
 
 import java.util.Date;
 import java.util.List;
