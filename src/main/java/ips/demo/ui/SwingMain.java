@@ -1,9 +1,11 @@
-package ips.demo.util;
+package ips.demo.ui;
 
 import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 /**
  * Punto de entrada principal que incluye botones para la ejecucion de las pantallas 
@@ -41,6 +43,12 @@ public class SwingMain {
 	private JButton getBtAniadirEmpleados() {
 		if (btAniadirEmpleados == null) {
 			btAniadirEmpleados = new JButton("Añadir empleados");
+			btAniadirEmpleados.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingAniadirEmpleados sw = new SwingAniadirEmpleados();
+					sw.setVisible(true);
+				}
+			});
 		}
 		return btAniadirEmpleados;
 	}

@@ -1,4 +1,4 @@
-package ips.demo.util;
+package ips.demo.ui;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
@@ -11,6 +11,10 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 import org.apache.commons.beanutils.PropertyUtils;
+
+import ips.demo.util.ApplicationException;
+import ips.demo.util.TableColumnAdjuster;
+import ips.demo.util.UnexpectedException;
 
 /**
  * Metodos de utilidad para interfaces de usuario con swing (poblar tablas a partir de un objeto POJO

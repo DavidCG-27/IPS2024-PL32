@@ -5,7 +5,7 @@ package ips.main;
 
 import java.awt.EventQueue;
 
-import ips.demo.util.SwingMain;
+import ips.demo.ui.SwingMain;
 
 /**
  * @author IPS Eq2
