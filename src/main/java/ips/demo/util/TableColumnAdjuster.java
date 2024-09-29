@@ -1,4 +1,4 @@
-package giis.demo.util;
+package ips.demo.util;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;

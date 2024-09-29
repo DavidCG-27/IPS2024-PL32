@@ -1,4 +1,4 @@
-package giis.demo.util;
+package ips.demo.util;
 
 import java.io.IOException;
 import java.nio.file.Files;

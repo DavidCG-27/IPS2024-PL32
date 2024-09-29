@@ -1,4 +1,4 @@
-package giis.demo.util;
+package ips.demo.util;
 
 /**
  * Excepcion producida por la aplicacion antes situaciones incontroladas

@@ -1,4 +1,4 @@
-package giis.demo.util;
+package ips.demo.util;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;

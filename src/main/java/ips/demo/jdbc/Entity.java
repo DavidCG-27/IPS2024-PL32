@@ -1,4 +1,4 @@
-package giis.demo.jdbc;
+package ips.demo.jdbc;
 
 public class Entity {
 	private Integer id;

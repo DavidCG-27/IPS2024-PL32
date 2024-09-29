@@ -1,4 +1,4 @@
-package giis.demo.jdbc;
+package ips.demo.jdbc;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -16,7 +16,7 @@ import org.apache.commons.dbutils.handlers.ScalarHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import giis.demo.util.UnexpectedException;
+import ips.demo.util.UnexpectedException;
 
 /**
  * Ejemplos de acceso a una base de datos con conexion JDBC y base de datos Sqlite
