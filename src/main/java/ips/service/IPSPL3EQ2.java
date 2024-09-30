@@ -38,6 +38,7 @@ public class IPSPL3EQ2 {
 	 */
 	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
+		
 		return this.gestEmpl.aniadirEmpleados(crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento,
 				posicion, salario, esDeportivo));
 	}
