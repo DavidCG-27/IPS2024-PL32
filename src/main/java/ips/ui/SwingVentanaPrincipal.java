@@ -87,7 +87,7 @@ public class SwingVentanaPrincipal {
 		JButton btCompraEntradas = new JButton("Compra Entradas");
 		btCompraEntradas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				SwingCompraEntradas nce = new SwingCompraEntradas();
+				SwingCompraEntradas nce = new SwingCompraEntradas(serviceManager);
 				nce.setVisible(true);
 			}
 		});

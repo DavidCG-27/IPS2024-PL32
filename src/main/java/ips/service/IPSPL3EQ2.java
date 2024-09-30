@@ -5,6 +5,7 @@ import java.util.List;
 
 import ips.model.Empleado;
 import ips.repository.GestionEmpleados;
+import ips.repository.GestionEntradas;
 import ips.util.Database;
 
 /**
@@ -17,12 +18,14 @@ public class IPSPL3EQ2 {
 
 	private GestionEmpleados gestEmpl;
 	private Database db;
+	private GestionEntradas gestEntr;
 	
 	
 	public IPSPL3EQ2() {
 		this.gestEmpl=new GestionEmpleados();
 		this.db=new Database();
 		this.db.createDatabase(true);
+		this.gestEntr = new GestionEntradas();
 	}
 	
 	/**
@@ -57,7 +60,7 @@ public class IPSPL3EQ2 {
 	 * @return Empleado creado
 	 */
 	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
-			String posicion, int salario, boolean esDeportivo6) {
+			String posicion, int salario, boolean esDeportivo) {
 		return new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo);
 	}
 	
@@ -80,6 +83,14 @@ public class IPSPL3EQ2 {
 	 */
 	public List<String> getEmpleados() {
 		return gestEmpl.getEmpleadosListaString();
+	}
+	
+	public String[] getSecciones() {
+		return gestEntr.getSecciones();
+	}
+	
+	public String[] getTribunas(){
+		return gestEntr.getTribunas();
 	}
 
 }
