@@ -87,6 +87,7 @@ public class IPSPL3EQ2 {
 	 * 
 	 * @return
 	 */
+<<<<<<< Upstream, based on origin/rama_david
 	public List<String[]> getEmpleados() {
 		return gestEmpl.getEmpleadosListaString();
 	}
@@ -97,6 +98,11 @@ public class IPSPL3EQ2 {
 
 	public String[] getTribunas() {
 		return gestEntr.getTribunas();
+=======
+	public List<String> getEmpleados() {
+		// TODO Auto-generated method stub
+		return null;
+>>>>>>> fca27ba Avances en historia de usuario número 25532
 	}
 	
 	public List<String> getEntrenadores(){

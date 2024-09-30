@@ -121,4 +121,23 @@ public class Empleado {
 		return sb.toString();
 	}
 
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append("DNI: "+getDni());
+		sb.append("\n");
+		sb.append("Nombre: "+getNombre());
+		sb.append("\n");
+		sb.append("Apellido: "+getApellido());
+		sb.append("\n");
+		sb.append("Fecha de nacimiento: "+getFechaNacimiento());
+		sb.append("\n");
+		sb.append("Telefono: "+getTelefono());
+		sb.append("\n");
+		sb.append("Posicion: "+getPosicion());
+		sb.append("\n");
+		sb.append("Salario: "+getSalario());
+	
+		return sb.toString();
+	}
+
 }
