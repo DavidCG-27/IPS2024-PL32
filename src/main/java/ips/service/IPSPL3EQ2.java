@@ -22,7 +22,6 @@ public class IPSPL3EQ2 {
 	private GestionEmpleados gestEmpl;
 	private Database db;
 	private GestionEntradas gestEntr;
-
 	public IPSPL3EQ2() {
 		this.gestEquipos = new GestionEquipos();
 		this.gestEmpl = new GestionEmpleados();
