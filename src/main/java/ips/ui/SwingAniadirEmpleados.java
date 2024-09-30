@@ -21,7 +21,6 @@ import java.util.Date;
 import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
-import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
 
 public class SwingAniadirEmpleados extends JDialog {
