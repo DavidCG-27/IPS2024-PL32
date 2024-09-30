@@ -47,7 +47,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JButton btContinuar;
 	private JPanel panel1;
 	private JPanel panel2;
-	private JLabel lbDatosProfesionales_1;
+	private JLabel lbDatosProfesionales2;
 	private JComboBox<String> cbPosicion;
 	private JLabel lbPosicion;
 	private JLabel lbSalario;
@@ -233,7 +233,7 @@ public class SwingAniadirEmpleados extends JDialog {
 			panel2 = new JPanel();
 			panel2.setLayout(
 					new MigLayout("", "[][][][][][][grow][][][][][][][grow]", "[][][][][][][][][][][][][][][]"));
-			panel2.add(getLbDatosProfesionales_1(), "cell 6 1,alignx center");
+			panel2.add(getLbDatosProfesionales2(), "cell 6 1,alignx center");
 			panel2.add(getLbPosicion(), "cell 5 3,alignx trailing");
 			panel2.add(getCbPosicion(), "cell 6 3,growx");
 			panel2.add(getLbSalario(), "cell 5 4,alignx trailing");
@@ -244,12 +244,12 @@ public class SwingAniadirEmpleados extends JDialog {
 		return panel2;
 	}
 
-	private JLabel getLbDatosProfesionales_1() {
-		if (lbDatosProfesionales_1 == null) {
-			lbDatosProfesionales_1 = new JLabel("Datos Profesionales");
-			lbDatosProfesionales_1.setFont(new Font("Arial Black", Font.BOLD, 10));
+	private JLabel getLbDatosProfesionales2() {
+		if (lbDatosProfesionales2 == null) {
+			lbDatosProfesionales2 = new JLabel("Datos Profesionales");
+			lbDatosProfesionales2.setFont(new Font("Arial Black", Font.BOLD, 10));
 		}
-		return lbDatosProfesionales_1;
+		return lbDatosProfesionales2;
 	}
 
 	private JComboBox<String> getCbPosicion() {
