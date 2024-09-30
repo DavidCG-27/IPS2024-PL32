@@ -74,4 +74,13 @@ public class IPSPL3EQ2 {
 		return this.gestEmpl.puestosDisponibles(esDeportivo);
 	}
 
+	/**
+	 * Devuelve una lista con el toString de todos los empleados disponibles
+	 * @return
+	 */
+	public List<String> getEmpleados() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }
