@@ -89,6 +89,7 @@ public class GestionEmpleados {
 	 * Devuelve los empleados en forma de lista de String
 	 * @return
 	 */
+<<<<<<< Upstream, based on origin/rama_david
 	public List<String[]> getEmpleadosListaString() {
 		try(Connection con = db.getConnection();
 			Statement st = con.createStatement();)
@@ -106,6 +107,25 @@ public class GestionEmpleados {
 		    	int salario = rs.getInt(7);
 		    	boolean esDeportivo = rs.getBoolean(8);
 		    	result.add(new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo).formateaEmpleado());
+=======
+	public List<String> getEmpleadosListaString() {
+		try(Connection con = db.getConnection();
+			Statement st = con.createStatement();)
+		{
+			ResultSet rs = st.executeQuery(SELECT);
+			List<String> result = new ArrayList<>();
+			
+	        while (rs.next()) {
+		        String nombre = rs.getString(1);
+		    	String apellido = rs.getString(2);
+		    	String dni = rs.getString(3);
+		    	String telefono = rs.getString(4);
+		    	Date fecha_nacimiento = rs.getDate(5);
+		    	String posicion = rs.getString(6);
+		    	int salario = rs.getInt(7);
+		    	boolean esDeportivo = rs.getBoolean(8);
+		    	result.add(new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo).toString());
+>>>>>>> 66bbb34 Nuevos avances en historia de usuario Creado metodo toString en clase Empleado
 	        }
 	        return result;
 		}

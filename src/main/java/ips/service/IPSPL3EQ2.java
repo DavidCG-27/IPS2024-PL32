@@ -100,9 +100,13 @@ public class IPSPL3EQ2 {
 		return gestEntr.getTribunas();
 =======
 	public List<String> getEmpleados() {
+<<<<<<< Upstream, based on origin/rama_david
 		// TODO Auto-generated method stub
 		return null;
 >>>>>>> fca27ba Avances en historia de usuario número 25532
+=======
+		return gestEmpl.getEmpleadosListaString();
+>>>>>>> 66bbb34 Nuevos avances en historia de usuario Creado metodo toString en clase Empleado
 	}
 	
 	public List<String> getEntrenadores(){
