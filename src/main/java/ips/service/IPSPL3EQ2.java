@@ -22,7 +22,7 @@ public class IPSPL3EQ2 {
 	private GestionEmpleados gestEmpl;
 	private Database db;
 	private GestionEntradas gestEntr;
-	public IPSPL3EQ2() {
+	public IPSPL3EQ2() { 
 		this.gestEquipos = new GestionEquipos();
 		this.gestEmpl = new GestionEmpleados();
 		this.db = new Database();
@@ -64,7 +64,7 @@ public class IPSPL3EQ2 {
 	 * @return Empleado creado
 	 */
 	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
-			String posicion, int salario, boolean esDeportivo6) {
+			String posicion, int salario, boolean esDeportivo) {
 		return new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo);
 	}
 
@@ -87,7 +87,6 @@ public class IPSPL3EQ2 {
 	 * 
 	 * @return
 	 */
-<<<<<<< Upstream, based on origin/rama_david
 	public List<String[]> getEmpleados() {
 		return gestEmpl.getEmpleadosListaString();
 	}
@@ -98,15 +97,6 @@ public class IPSPL3EQ2 {
 
 	public String[] getTribunas() {
 		return gestEntr.getTribunas();
-=======
-	public List<String> getEmpleados() {
-<<<<<<< Upstream, based on origin/rama_david
-		// TODO Auto-generated method stub
-		return null;
->>>>>>> fca27ba Avances en historia de usuario número 25532
-=======
-		return gestEmpl.getEmpleadosListaString();
->>>>>>> 66bbb34 Nuevos avances en historia de usuario Creado metodo toString en clase Empleado
 	}
 	
 	public List<String> getEntrenadores(){

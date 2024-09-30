@@ -152,7 +152,7 @@ public class SwingVentanaPrincipal {
 		btCompraEntradas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				SwingCompraEntradas nce = new SwingCompraEntradas();
->>>>>>> ade4781 Interfaz grafica miguel
+				SwingCompraEntradas nce = new SwingCompraEntradas(serviceManager);
 				nce.setVisible(true);
 			}
 		});
@@ -166,9 +166,6 @@ public class SwingVentanaPrincipal {
 				sw.setVisible(true);
 			}
 		});
-<<<<<<< Upstream, based on origin/rama_david
-<<<<<<< Upstream, based on origin/rama_david
-=======
 		frmIpspleq.getContentPane().add(getBtAniadirEmpleados(), "cell 0 3,alignx center,aligny center");
 		frmIpspleq.getContentPane().add(btnAnadirEquipos, "cell 1 3,alignx center,aligny center");
 		
@@ -180,9 +177,6 @@ public class SwingVentanaPrincipal {
 			}
 		});
 		frmIpspleq.getContentPane().add(btModificarEmpleados, "cell 2 3");
->>>>>>> fca27ba Avances en historia de usuario número 25532
-=======
->>>>>>> ade4781 Interfaz grafica miguel
 	}
 
 	public JFrame getFrame() {
