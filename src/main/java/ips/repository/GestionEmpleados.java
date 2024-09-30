@@ -116,11 +116,11 @@ public class GestionEmpleados {
 			List<String> result = new ArrayList<>();
 			
 	        while (rs.next()) {
-		        String nombre = rs.getString(1);
-		    	String apellido = rs.getString(2);
-		    	String dni = rs.getString(3);
+		        String dni = rs.getString(1);
+		    	String nombre = rs.getString(2);
+		    	String apellido = rs.getString(3);
 		    	String telefono = rs.getString(4);
-		    	Date fecha_nacimiento = rs.getDate(5);
+		    	Date fecha_nacimiento = rs.getObject(5);
 		    	String posicion = rs.getString(6);
 		    	int salario = rs.getInt(7);
 		    	boolean esDeportivo = rs.getBoolean(8);
