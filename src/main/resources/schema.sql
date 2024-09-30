@@ -2,6 +2,7 @@ DROP TABLE IF EXISTS Empleados;
 DROP TABLE IF EXISTS Horarios;
 DROP TABLE IF EXISTS Instalaciones;
 DROP TABLE IF EXISTS Asignacion_Empleados;
+DROP TABLE IF EXISTS Asignacion_Instalacion;
 DROP TABLE IF EXISTS Equipos;
 DROP TABLE IF EXISTS Es_Jugador;
 DROP TABLE IF EXISTS Facturas;
