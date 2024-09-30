@@ -3,14 +3,18 @@ package ips.repository;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.*;
 
 import ips.model.DemoJdbc;
 import ips.model.Empleado;
 
 public class GestionEmpleados {
-
+	private static String INSERT = "INSERT INTO Empleado (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
+			+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+	private static String SELECT = "SELECT * FROM Empleado";
 	private static final String[] puestosDeportivos = {"Jugador", "Entrenador"};
 	private static final String[] puestosNoDeportivos = {"Gerente", "Vendedor de entradas/abonos", "Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina", "Director de comunicaciones"};
 
@@ -21,14 +25,8 @@ public class GestionEmpleados {
 	 * @return true si se añadio correctamente o false en caso contrario
 	 */
 	public boolean aniadirEmpleados(Empleado empleado) {
-		String query = "INSERT INTO Empleado (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
-				+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-		Connection con = null;
-		PreparedStatement pst = null;
-		try {
-			con = DriverManager.getConnection(DemoJdbc.URL);
-			pst = con.prepareStatement(query);
-
+		try(Connection con = DriverManager.getConnection(DemoJdbc.URL);
+				PreparedStatement pst = con.prepareStatement(INSERT);){
 			pst.setString(1, empleado.getDni());
 			pst.setString(2, empleado.getNombre());
 			pst.setString(3, empleado.getApellido());
@@ -38,26 +36,43 @@ public class GestionEmpleados {
 			pst.setInt(7, empleado.getSalario());
 			pst.setBoolean(8, empleado.isDeportivo());
 
-			pst.execute();
-
+			pst.executeQuery();
 			con.commit();
-
+			
+			Statement st = con.createStatement();
+			
+			ResultSet rs = st.executeQuery(SELECT);
+			
+			printResultSet(rs);
+			
 		} catch (SQLException e) {
+			e.printStackTrace();
 			return false;
-		} finally {
-			// Cerramos las conexiones
-			try {
-				if (pst != null)
-					pst.close();
-				if (con != null)
-					con.close();
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
 		}
 		return true;
 
 	}
+	
+	
+	public static void printResultSet(ResultSet resultSet) throws SQLException {
+        // Obtiene los metadatos del ResultSet para obtener el número de columnas
+        ResultSetMetaData metaData = resultSet.getMetaData();
+        int columnCount = metaData.getColumnCount();
+
+        // Imprime los nombres de las columnas
+        for (int i = 1; i <= columnCount; i++) {
+            System.out.print(metaData.getColumnName(i) + "\t");
+        }
+        System.out.println();
+
+        // Recorre el ResultSet e imprime cada fila
+        while (resultSet.next()) {
+            for (int i = 1; i <= columnCount; i++) {
+                System.out.print(resultSet.getString(i) + "\t");
+            }
+            System.out.println();
+        }
+    }
 	
 	/**
 	 * Devuelve una lista con los puestos disponibles según si es deportivo o no
