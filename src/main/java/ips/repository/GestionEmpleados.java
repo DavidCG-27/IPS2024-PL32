@@ -1,7 +1,6 @@
 package ips.repository;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
@@ -9,7 +8,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.*;
 
-import ips.model.DemoJdbc;
 import ips.model.Empleado;
 import ips.util.Database;
 
@@ -99,11 +97,11 @@ public class GestionEmpleados {
 			List<String> result = new ArrayList<>();
 			
 	        while (rs.next()) {
-		        String nombre = rs.getString(1);
-		    	String apellido = rs.getString(2);
-		    	String dni = rs.getString(3);
+		        String dni = rs.getString(1);
+		    	String nombre = rs.getString(2);
+		    	String apellido = rs.getString(3);
 		    	String telefono = rs.getString(4);
-		    	Date fecha_nacimiento = rs.getDate(5);
+		    	Date fecha_nacimiento = rs.getObject(5);
 		    	String posicion = rs.getString(6);
 		    	int salario = rs.getInt(7);
 		    	boolean esDeportivo = rs.getBoolean(8);
