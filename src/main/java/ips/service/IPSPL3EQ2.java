@@ -5,6 +5,7 @@ import java.util.List;
 
 import ips.model.Empleado;
 import ips.repository.GestionEmpleados;
+import ips.util.Database;
 
 /**
  * Clase servicio de la aplicación.
@@ -15,9 +16,12 @@ import ips.repository.GestionEmpleados;
 public class IPSPL3EQ2 {
 
 	private GestionEmpleados gestEmpl;
+	private Database db;
 	
 	public IPSPL3EQ2() {
 		this.gestEmpl=new GestionEmpleados();
+		this.db=new Database();
+		this.db.createDatabase(true);
 	}
 	
 	/**

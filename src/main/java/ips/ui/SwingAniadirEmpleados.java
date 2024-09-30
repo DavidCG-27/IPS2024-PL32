@@ -287,9 +287,13 @@ public class SwingAniadirEmpleados extends JDialog {
 			btAniadir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					if(salarioCorrecto()) {
-						serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), deStringAFecha(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected());
-						JOptionPane.showMessageDialog(contentPane, "AÑADIDO CON EXITO");
-						dispose();
+						if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), deStringAFecha(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
+							JOptionPane.showMessageDialog(contentPane, "AÑADIDO CON EXITO");
+							dispose();
+						}
+						else {
+							JOptionPane.showMessageDialog(contentPane, "ERROR\n");
+						}
 					}
 					else {
 						JOptionPane.showMessageDialog(contentPane, "ERROR\nSalario incorrecto. Introduzca un número en formato correcto (si contiene decimales, usar el punto)");
