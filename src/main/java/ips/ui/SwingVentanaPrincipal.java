@@ -13,6 +13,11 @@ import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import java.awt.Font;
+import java.awt.BorderLayout;
+import javax.swing.JPanel;
+import java.awt.GridLayout;
+import javax.swing.UIManager;
+import java.awt.Color;
 
 /**
  * Punto de entrada principal que incluye botones para la ejecucion de las
@@ -24,6 +29,8 @@ public class SwingVentanaPrincipal {
 
 	private JFrame frmIpspleq;
 	private JButton btAniadirEmpleados;
+	private JButton btnCompraEntradas;
+	JPanel panel;
 	private IPSPL3EQ2 serviceManager; // Objeto que une la lógica con la UI
 
 	/**
@@ -53,33 +60,47 @@ public class SwingVentanaPrincipal {
 	private void initialize() {
 		frmIpspleq = new JFrame();
 		frmIpspleq.setTitle("IPS-PL3-EQ2");
-		frmIpspleq.setBounds(0, 0, 456, 258);
+		frmIpspleq.setBounds(0, 0, 466, 389);
 		frmIpspleq.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-		frmIpspleq.getContentPane().setLayout(new MigLayout("", "[115px][][][][][][][][][][]", "[21px][21px][][]"));
+		frmIpspleq.getContentPane().setLayout(new BorderLayout(0, 0));
 		
 		JLabel lbTitulo = new JLabel("IPS PL3 Equipo 2");
-		lbTitulo.setFont(new Font("Arial", Font.BOLD | Font.ITALIC, 19));
+		lbTitulo.setFont(new Font("Arial", Font.BOLD | Font.ITALIC, 35));
 		lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		frmIpspleq.getContentPane().add(lbTitulo, "cell 1 1,alignx center");
+		frmIpspleq.getContentPane().add(lbTitulo, BorderLayout.NORTH);
 		
-		JButton btnAnadirEquipos = new JButton("Añadir Equipos");
+		panel = new JPanel();
+		frmIpspleq.getContentPane().add(panel, BorderLayout.CENTER);
+		panel.setLayout(new GridLayout(0, 3, 10, 4));
+		panel.add(getBtAniadirEmpleados());
+		
+		JButton btnAnadirEquipos = new JButton("Añadir equipos");
+		btnAnadirEquipos.setBackground(Color.LIGHT_GRAY);
+		btnAnadirEquipos.setForeground(Color.BLACK);
+		panel.add(btnAnadirEquipos);
+		
+		JButton btModificarEmpleados = new JButton("Modificar empleados");
+		btModificarEmpleados.setBackground(Color.LIGHT_GRAY);
+		btModificarEmpleados.setForeground(Color.BLACK);
+		panel.add(btModificarEmpleados);
+		
+		JButton btCompraEntradas = new JButton("Compra Entradas");
+		btCompraEntradas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				SwingCompraEntradas nce = new SwingCompraEntradas();
+				nce.setVisible(true);
+			}
+		});
+		btCompraEntradas.setForeground(Color.BLACK);
+		btCompraEntradas.setBackground(Color.LIGHT_GRAY);
+		panel.add(btCompraEntradas);
+	
 		btnAnadirEquipos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				SwingAnadirEquipos sw = new SwingAnadirEquipos(serviceManager);
 				sw.setVisible(true);
 			}
 		});
-		frmIpspleq.getContentPane().add(getBtAniadirEmpleados(), "cell 0 3,alignx center,aligny center");
-		frmIpspleq.getContentPane().add(btnAnadirEquipos, "cell 1 3,alignx center,aligny center");
-		
-		JButton btModificarEmpleados = new JButton("Modificar empleados");
-		btModificarEmpleados.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				SwingEditarEmpleados sw = new SwingEditarEmpleados(serviceManager);
-				sw.setVisible(true);
-			}
-		});
-		frmIpspleq.getContentPane().add(btModificarEmpleados, "cell 2 3");
 	}
 
 	public JFrame getFrame() {
@@ -89,6 +110,8 @@ public class SwingVentanaPrincipal {
 	private JButton getBtAniadirEmpleados() {
 		if (btAniadirEmpleados == null) {
 			btAniadirEmpleados = new JButton("Añadir empleados");
+			btAniadirEmpleados.setBackground(Color.LIGHT_GRAY);
+			btAniadirEmpleados.setForeground(Color.BLACK);
 			btAniadirEmpleados.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					SwingAniadirEmpleados sw = new SwingAniadirEmpleados(serviceManager);
@@ -98,4 +121,9 @@ public class SwingVentanaPrincipal {
 		}
 		return btAniadirEmpleados;
 	}
+	
+	
+	
+	
+	
 }
