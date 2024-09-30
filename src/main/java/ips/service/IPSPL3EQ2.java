@@ -78,8 +78,7 @@ public class IPSPL3EQ2 {
 	 * @return
 	 */
 	public List<String> getEmpleados() {
-		// TODO Auto-generated method stub
-		return null;
+		return gestEmpl.getEmpleadosListaString();
 	}
 
 }

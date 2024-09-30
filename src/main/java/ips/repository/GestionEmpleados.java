@@ -28,8 +28,7 @@ public class GestionEmpleados {
 	 * @return true si se añadio correctamente o false en caso contrario
 	 */
 	public boolean aniadirEmpleados(Empleado empleado) {
-		try(//Connection con = DriverManager.getConnection(DemoJdbc.URL);
-				Connection con = db.getConnection();
+		try(Connection con = db.getConnection();
 				PreparedStatement pst = con.prepareStatement(INSERT);){
 			pst.setString(1, empleado.getDni());
 			pst.setString(2, empleado.getNombre());
@@ -86,6 +85,37 @@ public class GestionEmpleados {
 		else {
 			return puestosNoDeportivos;
 		}
+	}
+
+	/**
+	 * Devuelve los empleados en forma de lista de String
+	 * @return
+	 */
+	public List<String> getEmpleadosListaString() {
+		try(Connection con = db.getConnection();
+			Statement st = con.createStatement();)
+		{
+			ResultSet rs = st.executeQuery(SELECT);
+			List<String> result = new ArrayList<>();
+			
+	        while (rs.next()) {
+		        String nombre = rs.getString(1);
+		    	String apellido = rs.getString(2);
+		    	String dni = rs.getString(3);
+		    	String telefono = rs.getString(4);
+		    	Date fecha_nacimiento = rs.getDate(5);
+		    	String posicion = rs.getString(6);
+		    	int salario = rs.getInt(7);
+		    	boolean esDeportivo = rs.getBoolean(8);
+		    	result.add(new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo).toString());
+	        }
+	        return result;
+		}
+		catch(SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+		}
+		return null;
 	}
 
 }
