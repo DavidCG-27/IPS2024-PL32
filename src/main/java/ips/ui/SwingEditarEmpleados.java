@@ -64,6 +64,8 @@ public class SwingEditarEmpleados extends JDialog {
 		setContentPane(contentPane);
 		contentPane.setLayout(new CardLayout());
 		contentPane.add(getPanelPrincipal(), "Panel1");
+		
+		mostrarEmpleadosDisponibles();
 	}
 	
 	private JPanel getPanelPrincipal() {
@@ -79,6 +81,12 @@ public class SwingEditarEmpleados extends JDialog {
 	
 	private void mostrarEmpleadosDisponibles() {
 		List<String> empleados = service.getEmpleados();
+		String listado = "";
+		for(String e : empleados) {
+			listado+=e;
+			listado+="---------------";
+		}
+		getTextArea().setText(listado);
 	}
 
 	private JPanel getPanelEmpleados() {
