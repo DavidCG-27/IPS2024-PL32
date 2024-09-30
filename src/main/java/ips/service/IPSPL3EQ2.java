@@ -57,7 +57,7 @@ public class IPSPL3EQ2 {
 	 * @return Empleado creado
 	 */
 	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
-			String posicion, int salario, boolean esDeportivo) {
+			String posicion, int salario, boolean esDeportivo6) {
 		return new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo);
 	}
 	
