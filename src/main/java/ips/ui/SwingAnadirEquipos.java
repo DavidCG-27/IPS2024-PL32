@@ -346,5 +346,5 @@ public class SwingAnadirEquipos extends JDialog {
 			list = new JList();
 		}
 		return list;
-	} 
+	}  
 }
