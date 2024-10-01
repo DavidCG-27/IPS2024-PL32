@@ -2,6 +2,7 @@ package ips.service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 import ips.model.Empleado;
 import ips.repository.GestionEmpleados;
@@ -102,6 +103,10 @@ public class IPSPL3EQ2 {
 	
 	public String[] getEntrenadores(){ 
 		return gestEquipos.getEntrenadores();
+	}
+	
+	public String generarIDEquipo() {
+		return UUID.randomUUID().toString();
 	}
 
 }
