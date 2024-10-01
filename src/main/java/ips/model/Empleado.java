@@ -2,6 +2,8 @@ package ips.model;
 
 import java.util.Date;
 
+import ips.util.Util;
+
 public class Empleado {
 	
 	private String nombre;
@@ -87,6 +89,17 @@ public class Empleado {
 
 	public void setTelefono(String telefono) {
 		this.telefono = telefono;
+	}
+	
+	public String[] formateaEmpleado() {
+		String[] result  = new String[6];
+		result[0]=dni;
+		result[1]=nombre;
+		result[2]=apellido;
+		result[3]=telefono;
+		result[4]=Util.dateToIsoString(fecha_nacimiento);
+		result[5]=salario+"";
+		return result;
 	}
 
 	public String toString() {

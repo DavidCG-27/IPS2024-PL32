@@ -88,7 +88,7 @@ public class IPSPL3EQ2 {
 	 * 
 	 * @return
 	 */
-	public List<String> getEmpleados() {
+	public List<String[]> getEmpleados() {
 		return gestEmpl.getEmpleadosListaString();
 	}
 

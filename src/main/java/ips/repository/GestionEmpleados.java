@@ -89,12 +89,12 @@ public class GestionEmpleados {
 	 * Devuelve los empleados en forma de lista de String
 	 * @return
 	 */
-	public List<String> getEmpleadosListaString() {
+	public List<String[]> getEmpleadosListaString() {
 		try(Connection con = db.getConnection();
 			Statement st = con.createStatement();)
 		{
 			ResultSet rs = st.executeQuery(SELECT);
-			List<String> result = new ArrayList<>();
+			List<String[]> result = new ArrayList<>();
 			
 	        while (rs.next()) {
 		        String dni = rs.getString(1);
@@ -105,7 +105,7 @@ public class GestionEmpleados {
 		    	String posicion = rs.getString(6);
 		    	int salario = rs.getInt(7);
 		    	boolean esDeportivo = rs.getBoolean(8);
-		    	result.add(new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo).toString());
+		    	result.add(new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo).formateaEmpleado());
 	        }
 	        return result;
 		}
