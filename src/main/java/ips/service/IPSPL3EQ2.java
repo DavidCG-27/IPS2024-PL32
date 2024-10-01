@@ -100,7 +100,7 @@ public class IPSPL3EQ2 {
 		return gestEntr.getTribunas();
 	}
 	
-	public List<String> getEntrenadores(){
+	public String[] getEntrenadores(){ 
 		return gestEquipos.getEntrenadores();
 	}
 

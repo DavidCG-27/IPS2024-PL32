@@ -2,6 +2,7 @@ package ips.ui;
 
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 import ips.service.IPSPL3EQ2;
 import net.miginfocom.swing.MigLayout;
@@ -18,6 +19,9 @@ import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JList;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.AbstractListModel;
 
 public class SwingAnadirEquipos extends JDialog {
 
@@ -44,7 +48,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JButton btAtras1;
 	private CardLayout layout;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
-	private JPanel panel;
+	private JPanel panelBotonesSINO;
 	private JRadioButton rbEsProfesionalSi;
 	private JRadioButton rbEsProfesionalNo;
 	private JComboBox<String> cbCategoria;
@@ -53,8 +57,9 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel lblSegundoEntrenador;
 	private JComboBox<String> cbPrimerEntrenador;
 	private JComboBox<String> cbSegundoEntrenador;
-	private JList list;
 	IPSPL3EQ2 serviceManager;
+	private JScrollPane scrollPaneListaEntrenadores;
+	private JList<String> listEntrenadores;
 	/**
 	 * Create the frame.
 	 * 
@@ -92,8 +97,16 @@ public class SwingAnadirEquipos extends JDialog {
 	}
 	
 	private void cargarEntrenadores() {
-		//getCbPrimerEntrenador().setModel(new DefaultComboBoxModel<String>(serviceManager.getEntrenadores()));
-		//getCbSegundoEntrenador().setModel(new DefaultComboBoxModel<String>(serviceManager.getEntrenadores()));
+		getListEntrenadores().setModel(new AbstractListModel<String>() {
+			private static final long serialVersionUID = 1L;
+			String[] values = serviceManager.getEntrenadores();
+			public int getSize() {
+				return values.length;
+			}
+			public String getElementAt(int index) {
+				return values[index];
+			}
+		});
 	}
 
 	private JLabel getLblIDEquipo() {
@@ -163,11 +176,11 @@ public class SwingAnadirEquipos extends JDialog {
 			panel1.add(getLblDatosEquipo(), "cell 1 1,alignx center");
 			panel1.add(getLblIDEquipo(), "cell 0 3,alignx trailing");
 			panel1.add(getTxtIDEquipo(), "cell 1 3,growx");
-			panel1.add(getList(), "cell 2 3 1 6,grow");
+			panel1.add(getScrollPaneListaEntrenadores(), "cell 2 3 1 6,grow");
 			panel1.add(getLblNombreEquipo(), "cell 0 4,alignx trailing");
 			panel1.add(getTxApellidos(), "cell 1 4,growx");
 			panel1.add(getLblEsProfesional(), "cell 0 5,alignx trailing");
-			panel1.add(getPanel(), "flowx,cell 1 5,alignx left");
+			panel1.add(getPanelBotonesSINO(), "flowx,cell 1 5,alignx left");
 			panel1.add(getLblTipoDeEquipo(), "cell 0 6,alignx trailing");
 			panel1.add(getCbCategoria(), "cell 1 6,growx");
 			panel1.add(getLblPrimerEntrenador(), "cell 0 7,alignx trailing");
@@ -282,13 +295,13 @@ public class SwingAnadirEquipos extends JDialog {
 		return value.isBlank() || value.isEmpty();
 	}
 	
-	private JPanel getPanel() {
-		if (panel == null) {
-			panel = new JPanel();
-			panel.add(getRbEsProfesionalSi());
-			panel.add(getRbEsProfesionalNo());
+	private JPanel getPanelBotonesSINO() {
+		if (panelBotonesSINO == null) {
+			panelBotonesSINO = new JPanel();
+			panelBotonesSINO.add(getRbEsProfesionalSi());
+			panelBotonesSINO.add(getRbEsProfesionalNo());
 		}
-		return panel;
+		return panelBotonesSINO;
 	}
 	private JRadioButton getRbEsProfesionalSi() {
 		if (rbEsProfesionalSi == null) {
@@ -340,10 +353,18 @@ public class SwingAnadirEquipos extends JDialog {
 		}
 		return cbSegundoEntrenador;
 	}
-	private JList getList() {
-		if (list == null) {
-			list = new JList();
+	private JScrollPane getScrollPaneListaEntrenadores() {
+		if (scrollPaneListaEntrenadores == null) {
+			scrollPaneListaEntrenadores = new JScrollPane();
+			scrollPaneListaEntrenadores.setViewportView(getListEntrenadores());
 		}
-		return list;
+		return scrollPaneListaEntrenadores;
+	}
+	private JList<String> getListEntrenadores() {
+		if (listEntrenadores == null) {
+			listEntrenadores = new JList<String> ();
+			
+		}
+		return listEntrenadores;
 	}
 }
