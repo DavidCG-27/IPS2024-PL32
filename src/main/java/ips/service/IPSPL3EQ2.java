@@ -7,6 +7,8 @@ import ips.model.Empleado;
 import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionMerchandising;
+import ips.repository.GestionEntradas;
+import ips.util.Database;
 
 /**
  * Clase servicio de la aplicación.
@@ -18,9 +20,14 @@ public class IPSPL3EQ2 {
 
 	private GestionEmpleados gestEmpl;
 	private GestionMerchandising gestMerch;
+	private Database db;
+	private GestionEntradas gestEntr;
 	
 	public IPSPL3EQ2() {
 		this.gestEmpl=new GestionEmpleados();
+		this.db=new Database();
+		this.db.createDatabase(true);
+		this.gestEntr = new GestionEntradas();
 	}
 	
 	/**
@@ -37,6 +44,7 @@ public class IPSPL3EQ2 {
 	 */
 	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
+		
 		return this.gestEmpl.aniadirEmpleados(crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento,
 				posicion, salario, esDeportivo));
 	}
@@ -74,4 +82,23 @@ public class IPSPL3EQ2 {
 	public List<Merchandising> getMerchandising(){
 		return gestMerch.getMerchandising();
 	}
+	
+
+	/**
+	 * Devuelve una lista con el toString de todos los empleados disponibles
+	 * @return
+	 */
+	public List<String> getEmpleados() {
+		return gestEmpl.getEmpleadosListaString();
+	}
+	
+	public String[] getSecciones() {
+		return gestEntr.getSecciones();
+	}
+	
+	public String[] getTribunas(){
+		return gestEntr.getTribunas();
+	}
+
+	
 }
