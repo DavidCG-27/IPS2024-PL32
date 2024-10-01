@@ -15,11 +15,6 @@ import java.awt.BorderLayout;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
 import java.awt.Color;
-import java.awt.BorderLayout;
-import javax.swing.JPanel;
-import java.awt.GridLayout;
-import javax.swing.UIManager;
-import java.awt.Color;
 /**
  * Punto de entrada principal que incluye botones para la ejecucion de las
  * pantallas de las aplicaciones de ejemplo y acciones de inicializacion de la

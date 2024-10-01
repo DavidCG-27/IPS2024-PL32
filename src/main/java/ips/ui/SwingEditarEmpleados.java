@@ -5,27 +5,14 @@ import javax.swing.border.EmptyBorder;
 
 import ips.service.IPSPL3EQ2;
 import net.miginfocom.swing.MigLayout;
-import java.awt.BorderLayout;
 import java.awt.CardLayout;
 
-import javax.swing.JTextArea;
-import javax.swing.JScrollBar;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.util.List;
 
-import javax.swing.JTextField;
-import javax.swing.JButton;
 import javax.swing.JDialog;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.JList;
-import javax.swing.AbstractListModel;
-import javax.swing.ListSelectionModel;
-import javax.swing.event.ListSelectionListener;
-import javax.swing.event.ListSelectionEvent;
 import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
@@ -129,7 +116,6 @@ public class SwingEditarEmpleados extends JDialog {
 		List<String[]> empleados = service.getEmpleados();
 		for(String[] empleado : empleados)
 			model.addRow(empleado);
-		getTable().setModel(model);
-			
+		getTable().setModel(model);	
 	}
 }
