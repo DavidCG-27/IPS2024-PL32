@@ -18,7 +18,6 @@ public class PedidoEntradas {
 		tribuna = tribuna2;
 		seccion = seccion2;
 		this.fila = fila;
-		
 	}
 
 
