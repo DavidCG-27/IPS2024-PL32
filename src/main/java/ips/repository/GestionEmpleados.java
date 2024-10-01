@@ -10,6 +10,7 @@ import java.util.*;
 
 import ips.model.Empleado;
 import ips.util.Database;
+import ips.util.Util;
 
 public class GestionEmpleados {
 	private static Database db = new Database();
@@ -32,7 +33,7 @@ public class GestionEmpleados {
 			pst.setString(2, empleado.getNombre());
 			pst.setString(3, empleado.getApellido());
 			pst.setString(4, empleado.getTelefono());
-			pst.setDate(5, new java.sql.Date(empleado.getFechaNacimiento().getTime()));
+			pst.setString(5, empleado.getFechaNacimiento());
 			pst.setString(6, empleado.getPosicion());
 			pst.setInt(7, empleado.getSalario());
 			pst.setBoolean(8, empleado.isDeportivo());
@@ -101,7 +102,7 @@ public class GestionEmpleados {
 		    	String nombre = rs.getString(2);
 		    	String apellido = rs.getString(3);
 		    	String telefono = rs.getString(4);
-		    	Date fecha_nacimiento = (Date) rs.getObject(5);
+		    	String fecha_nacimiento = (rs.getString(5));
 		    	String posicion = rs.getString(6);
 		    	int salario = rs.getInt(7);
 		    	boolean esDeportivo = rs.getBoolean(8);

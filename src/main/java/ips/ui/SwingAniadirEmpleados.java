@@ -286,7 +286,7 @@ public class SwingAniadirEmpleados extends JDialog {
 			btAniadir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					if(salarioCorrecto()) {
-						if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), deStringAFecha(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
+						if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), getTxFechaNacimiento().getText(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
 							JOptionPane.showMessageDialog(contentPane, "AÑADIDO CON EXITO");
 							dispose();
 						}

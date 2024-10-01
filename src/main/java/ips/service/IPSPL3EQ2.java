@@ -22,11 +22,13 @@ public class IPSPL3EQ2 {
 	private GestionEmpleados gestEmpl;
 	private Database db;
 	private GestionEntradas gestEntr;
+	
 	public IPSPL3EQ2() { 
 		this.gestEquipos = new GestionEquipos();
 		this.gestEmpl = new GestionEmpleados();
 		this.db = new Database();
 		this.db.createDatabase(true);
+		this.db.loadDatabase();
 		this.gestEntr = new GestionEntradas();
 	}
 
@@ -44,7 +46,7 @@ public class IPSPL3EQ2 {
 	 * @return
 	 */
 	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono,
-			Date fecha_nacimiento, String posicion, int salario, boolean esDeportivo) {
+			String fecha_nacimiento, String posicion, int salario, boolean esDeportivo) {
 
 		return this.gestEmpl.aniadirEmpleados(
 				crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo));
@@ -63,7 +65,7 @@ public class IPSPL3EQ2 {
 	 * @param esDeportivo
 	 * @return Empleado creado
 	 */
-	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
+	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, String fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
 		return new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo);
 	}

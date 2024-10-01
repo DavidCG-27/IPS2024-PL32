@@ -10,12 +10,12 @@ public class Empleado {
 	private String apellido;
 	private String dni;
 	private String telefono;
-	private Date fecha_nacimiento;
+	private String fecha_nacimiento;
 	private String posicion;
 	private int salario;
 	private boolean esDeportivo;
 
-	public Empleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
+	public Empleado(String dni, String nombre, String apellido, String telefono, String fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
 		setNombre(nombre);
 		setApellido(apellido);
@@ -51,11 +51,11 @@ public class Empleado {
 		this.dni = dni;
 	}
 
-	public Date getFechaNacimiento() {
+	public String getFechaNacimiento() {
 		return fecha_nacimiento;
 	}
 
-	public void setFechaNacimiento(Date fecha_nacimiento) {
+	public void setFechaNacimiento(String fecha_nacimiento) {
 		this.fecha_nacimiento = fecha_nacimiento;
 	}
 
@@ -97,7 +97,7 @@ public class Empleado {
 		result[1]=nombre;
 		result[2]=apellido;
 		result[3]=telefono;
-		result[4]=Util.dateToIsoString(fecha_nacimiento);
+		result[4]=(fecha_nacimiento);
 		result[5]=salario+"";
 		return result;
 	}
