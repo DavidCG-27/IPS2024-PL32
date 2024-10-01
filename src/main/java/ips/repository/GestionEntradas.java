@@ -59,6 +59,7 @@ public class GestionEntradas {
 		if (pedido.isFull()) {
 			try(Connection con = db.getConnection();
 					PreparedStatement pst = con.prepareStatement(GUARDAR_ASIENTOS);){ //INSERT INTO Entradas (id,tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio) values (?,?,?,?,?,?,?,?)
+					pst.setInt(1, generateID(pedido));
 					pst.setString(2, pedido.getTribuna());
 					pst.setString(3, pedido.getSeccion());
 					pst.setInt(4, pedido.getFila());
@@ -75,6 +76,11 @@ public class GestionEntradas {
 		}
 		return false;
 		
+	}
+
+	private int generateID(PedidoEntradas pedido) {
+		System.out.println(pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial());
+		return Integer.parseInt(pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial());
 	}
 
 	private PedidoEntradas getFila(String tribuna, String seccion, int asientos) {

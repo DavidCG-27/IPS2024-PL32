@@ -84,6 +84,9 @@ CREATE TABLE Entradas (
     tribuna TEXT NOT NULL,
     seccion TEXT NOT NULL,
     fila INTEGER NOT NULL,
-    asiento INTEGER NOT NULL,
-    UNIQUE (tribuna, seccion, fila, asiento)
+    asientos INTEGER NOT NULL,
+    asientoInicial INTEGER,
+    asientoFinal INTEGER,
+    precio INTEGER,
+    UNIQUE (id,tribuna, seccion, fila, asiento)
 );
