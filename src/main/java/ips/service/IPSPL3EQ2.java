@@ -104,5 +104,27 @@ public class IPSPL3EQ2 {
 	public List<String> getEntrenadores(){
 		return gestEquipos.getEntrenadores();
 	}
+	
+	/**
+	 * Retorna los datos basicos de un empleado en un array de String
+	 * @param dni DNI del empleado
+	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento y salario.
+	 */
+	public String[] obtenerDatosEmpleado(String dni) {
+		return gestEmpl.obtenerDatosEmpleado(dni);
+	}
+
+	public void actualizarEmpleado(String[] datos, String dni_empleado) {
+		gestEmpl.actualizarEmpleado(datos, dni_empleado);
+		
+	}
+	
+	/**
+	 * Elimina al empleado con dni pasado como parametro
+	 * @param dni_empleado dni del empleado a eliminar
+	 */
+	public boolean eliminarEmpleado(String dni_empleado) {
+		return gestEmpl.eliminarEmpleado(dni_empleado);
+	}
 
 }

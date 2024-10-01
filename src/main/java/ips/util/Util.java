@@ -4,6 +4,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.text.Format;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,95 @@ public class Util {
 		throw new IllegalStateException("Utility class");
 	}
 
+	/**
+	 * Retorna true si esta vacio o blanco el string pasado como parámetro
+	 * 
+	 * @param value String a comprobar
+	 * @return true si lo cumple
+	 */
+	public static boolean vacioOBlanco(String value) {
+		return value.isBlank() || value.isEmpty();
+	}
+	
+	/**
+	 * Comprueba si un String se puede convertir en un numero
+	 * @param numero
+	 * @return true si es numero o false si no
+	 */
+	public static boolean esNumero(String numero) {
+		try {
+			Integer.parseInt(numero);
+			return true;
+		}
+		catch(NumberFormatException e) {
+			return false;
+		}
+	}
+	
+	
+	/**
+	 * Analiza la fecha pasada como parametro en forma de String y devuelve true si es correcta y
+	 * false si no lo es. Ser correcta significa ser del año actual o inferior y que este en el formato dd/MM/yyyy
+	 * @param fecha Fecha a comprobar
+	 * @return true si es correcta o false en caso contrario
+	 */
+	public static boolean fechaCorrecta(String fecha) {
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+        formato.setLenient(false); // Importante para hacer una validación estricta
+        try {
+            Date fechaParseada = formato.parse(fecha);
+
+            Calendar calendario = Calendar.getInstance();
+            int anioActual = calendario.get(Calendar.YEAR);
+
+            calendario.setTime(fechaParseada);
+            int anioFecha = calendario.get(Calendar.YEAR);
+
+            if (anioFecha > anioActual) {
+                return false;  
+            }
+
+            return true;
+
+        } catch (ParseException e) {
+            return false;
+        }
+    }
+	
+	/**
+	 * Devuelve true si es mayor de edad
+	 * @return
+	 */
+	public static boolean esMayorDeEdad(Date date) {
+		Calendar calendarioActual = Calendar.getInstance();
+        
+        // Resto 18 años a la fecha actual
+        calendarioActual.add(Calendar.YEAR, -18);
+        Date fechaMayorDeEdad = calendarioActual.getTime();
+        
+        //Obtengo la fecha de nacimiento del TextField y la paso a Date
+        Date fechaDeNacimiento = date;
+        
+        // Comparo la fecha de nacimiento con la fecha mayor de edad
+        return fechaDeNacimiento.before(fechaMayorDeEdad); // Si nació antes, es mayor de edad
+	}
+	
+	/**
+	 * Pasa la fecha pasada como parametro a objeto Date
+	 * @param fecha
+	 * @return objeto date
+	 */
+	public static Date deStringAFecha(String date) {
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+		try {
+			return formato.parse(date);
+		} catch (ParseException e) {
+			System.out.println("ERROR - Formato de fecha incorrecto");
+			e.printStackTrace(); 
+		}
+		return null;
+	}
+	
 	/**
 	 * Serializa una lista de objetos a formato json insertando saltos de linea
 	 * entre cada elemento para facilitar la comparacion de resultados en las
