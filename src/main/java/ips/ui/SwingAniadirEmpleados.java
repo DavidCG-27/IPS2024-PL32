@@ -1,10 +1,12 @@
 
+
 package ips.ui;
 
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import ips.service.IPSPL3EQ2;
+import ips.util.Util;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -287,7 +289,7 @@ public class SwingAniadirEmpleados extends JDialog {
 			btAniadir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					if(salarioCorrecto()) {
-						if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), deStringAFecha(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
+						if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), getTxFechaNacimiento().getText(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
 							JOptionPane.showMessageDialog(contentPane, "AÑADIDO CON EXITO");
 							dispose();
 						}
@@ -338,11 +340,11 @@ public class SwingAniadirEmpleados extends JDialog {
 	 */
 	private boolean comprobarCampos() {
 		if (getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
-			if (!(vacioOBlanco(getTxNombre().getText()) && vacioOBlanco(getTxApellidos().getText())
-					&& vacioOBlanco(getTxDni().getText()) && vacioOBlanco(getTxTlf().getText())
-					&& vacioOBlanco(getTxFechaNacimiento().getText()))) {
-				if (fechaCorrecta()) {
-					if(getRbNoEsDeportivo().isSelected() && !esMayorDeEdad()) {
+			if (!(Util.vacioOBlanco(getTxNombre().getText()) && Util.vacioOBlanco(getTxApellidos().getText())
+					&& Util.vacioOBlanco(getTxDni().getText()) && Util.vacioOBlanco(getTxTlf().getText())
+					&& Util.vacioOBlanco(getTxFechaNacimiento().getText()))) {
+				if (Util.fechaCorrecta(getTxFechaNacimiento().getText())) {
+					if(getRbNoEsDeportivo().isSelected() && !Util.esMayorDeEdad(Util.deStringAFecha(getTxFechaNacimiento().getText()))) {
 						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado no deportivo debe ser mayor de edad");
 						return false;
 					}
@@ -358,79 +360,7 @@ public class SwingAniadirEmpleados extends JDialog {
 		JOptionPane.showMessageDialog(getPanel1(), "ERROR\nRellene todos los datos correctamente");
 		return false;
 	}
-
-	/**
-	 * Devuelve true si es mayor de edad
-	 * @return
-	 */
-	private boolean esMayorDeEdad() {
-		Calendar calendarioActual = Calendar.getInstance();
-        
-        // Resto 18 años a la fecha actual
-        calendarioActual.add(Calendar.YEAR, -18);
-        Date fechaMayorDeEdad = calendarioActual.getTime();
-        
-        //Obtengo la fecha de nacimiento del TextField y la paso a Date
-        Date fechaDeNacimiento = deStringAFecha();
-        
-        // Comparo la fecha de nacimiento con la fecha mayor de edad
-        return fechaDeNacimiento.before(fechaMayorDeEdad); // Si nació antes, es mayor de edad
-	}
-
-	/**
-	 * Retorna true si esta vacio o blanco el string pasado como parámetro
-	 * 
-	 * @param value String a comprobar
-	 * @return true si lo cumple
-	 */
-	private boolean vacioOBlanco(String value) {
-		return value.isBlank() || value.isEmpty();
-	}
-
-	/**
-	 * Pasa la fecha introducida por el usuario a objeto Date
-	 * @param fecha
-	 * @return
-	 */
-	private Date deStringAFecha() {
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-		try {
-			return formato.parse(getTxFechaNacimiento().getText());
-		} catch (ParseException e) {
-			e.printStackTrace(); //Nunca saltara una excepcion ya que comprobamos que el formato sea correcto antes de crear la fecha (en el metodo fechaCorrecta())
-			return null;
-		}
-	}
 	
-	/**
-	 * Analiza la fecha del campo txFechaNacimiento y devuelve true si es correcta y
-	 * false si no lo es.
-	 * 
-	 * @return true si es correcta o false en caso contrario
-	 */
-	private boolean fechaCorrecta() {
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-        formato.setLenient(false); // Importante para hacer una validación estricta
-
-        try {
-            Date fechaParseada = formato.parse(getTxFechaNacimiento().getText());
-
-            Calendar calendario = Calendar.getInstance();
-            int anioActual = calendario.get(Calendar.YEAR);
-
-            calendario.setTime(fechaParseada);
-            int anioFecha = calendario.get(Calendar.YEAR);
-
-            if (anioFecha > anioActual) {
-                return false;  
-            }
-
-            return true;
-
-        } catch (ParseException e) {
-            return false;
-        }
-    }
 
 
 	private JRadioButton getRbSiEsDeportivo() {
