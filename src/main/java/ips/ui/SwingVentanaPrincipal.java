@@ -4,19 +4,16 @@ import javax.swing.JFrame;
 
 import ips.service.IPSPL3EQ2;
 
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
-import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.BorderLayout;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
-import javax.swing.UIManager;
 import java.awt.Color;
 
 /**
@@ -80,6 +77,12 @@ public class SwingVentanaPrincipal {
 		panel.add(btnAnadirEquipos);
 		
 		JButton btModificarEmpleados = new JButton("Modificar empleados");
+		btModificarEmpleados.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				SwingEditarEmpleados sw = new SwingEditarEmpleados(serviceManager);
+				sw.setVisible(true);
+			}
+		});
 		btModificarEmpleados.setBackground(Color.LIGHT_GRAY);
 		btModificarEmpleados.setForeground(Color.BLACK);
 		panel.add(btModificarEmpleados);

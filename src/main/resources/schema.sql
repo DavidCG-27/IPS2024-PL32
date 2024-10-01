@@ -13,7 +13,7 @@ CREATE TABLE Empleados (
     nombre TEXT NOT NULL,
     apellido TEXT NOT NULL,
     telefono TEXT,
-    fecha_nacimiento TEXT NOT NULL,
+    fecha_nacimiento DATE NOT NULL,
     posicion TEXT,
     salario REAL NOT NULL,
     es_deportivo INTEGER DEFAULT 0

@@ -81,7 +81,7 @@ public class IPSPL3EQ2 {
 	 * Devuelve una lista con el toString de todos los empleados disponibles
 	 * @return
 	 */
-	public List<String> getEmpleados() {
+	public List<String[]> getEmpleados() {
 		return gestEmpl.getEmpleadosListaString();
 	}
 	
