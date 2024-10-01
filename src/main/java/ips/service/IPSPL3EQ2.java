@@ -127,7 +127,7 @@ public class IPSPL3EQ2 {
 	public boolean eliminarEmpleado(String dni_empleado) {
 		return gestEmpl.eliminarEmpleado(dni_empleado);
 	}
-	
+	 
 	public String generarIDEquipo() {
 		return UUID.randomUUID().toString();
 

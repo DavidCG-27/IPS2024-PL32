@@ -62,7 +62,7 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('CAD005', 'Lily', 'Ramírez', '123456790', '2007-02-25', 'Delantero', 1200, 1),
 ('CAD006', 'James', 'Vásquez', '123456791', '2007-01-30', 'Centrocampista', 1200, 1),
 ('CAD007', 'Zoe', 'Soto', '123456792', '2007-07-18', 'Defensa', 1200, 1);
-
+ 
 -- Jugadores de categoría Infantil
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES 
 ('INF001', 'Alexander', 'Díaz', '123456793', '2009-06-15', 'Delantero', 1000, 1),
@@ -92,7 +92,7 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('BEN005', 'Samuel', 'Ayala', '123456811', '2013-02-25', 'Delantero', 600, 1),
 ('BEN006', 'Mila', 'Sierra', '123456812', '2013-01-30', 'Centrocampista', 600, 1),
 ('BEN007', 'Carter', 'Rondón', '123456813', '2013-07-18', 'Defensa', 600, 1);
-
+ 
 -- Jugadores de categoría Pre-Benjamín
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES 
 ('PRE001', 'Owen', 'Salas', '123456814', '2015-06-15', 'Delantero', 500, 1),
@@ -114,5 +114,5 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('ENT008', 'Patricia', 'Ramírez', '123456828', '1986-08-20', 'Entrenador', 3600, 1),
 ('ENT009', 'Diego', 'Vásquez', '123456829', '1975-09-25', 'Entrenador', 3700, 1),
 ('ENT010', 'Claudia', 'Salazar', '123456830', '1992-10-30', 'Entrenador', 3000, 1);
->>>>>>> d52f1d5 Primer panel Completado
+>>>>>>> branch 'rama_diego' of https://github.com/UO295168/IPS2024-PL32.git
 
