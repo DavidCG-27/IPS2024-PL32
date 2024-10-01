@@ -4,7 +4,9 @@ import java.util.Date;
 import java.util.List;
 
 import ips.model.Empleado;
+import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
+import ips.repository.GestionMerchandising;
 
 /**
  * Clase servicio de la aplicación.
@@ -15,6 +17,7 @@ import ips.repository.GestionEmpleados;
 public class IPSPL3EQ2 {
 
 	private GestionEmpleados gestEmpl;
+	private GestionMerchandising gestMerch;
 	
 	public IPSPL3EQ2() {
 		this.gestEmpl=new GestionEmpleados();
@@ -67,5 +70,8 @@ public class IPSPL3EQ2 {
 	public String[] getPuestosTrabajo(boolean esDeportivo){
 		return this.gestEmpl.puestosDisponibles(esDeportivo);
 	}
-
+	
+	public List<Merchandising> getMerchandising(){
+		return gestMerch.getMerchandising();
+	}
 }

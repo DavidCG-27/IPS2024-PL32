@@ -91,3 +91,10 @@ CREATE TABLE Entradas (
     UNIQUE (tribuna, seccion, fila, asiento)
 );
 
+CREATE TABLE Merchandising (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(50),
+    precio DECIMAL(6, 2),
+    tipo VARCHAR(50),
+);
+
