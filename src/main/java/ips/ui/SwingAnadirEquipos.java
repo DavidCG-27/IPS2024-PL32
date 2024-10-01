@@ -69,7 +69,7 @@ public class SwingAnadirEquipos extends JDialog {
 
 		setContentPane(contentPane);
 		this.setModal(true);
-
+ 
 		this.layout = new CardLayout(0, 0);
 		contentPane.setLayout(layout);
 		contentPane.add(getPanel1(), "Panel1");

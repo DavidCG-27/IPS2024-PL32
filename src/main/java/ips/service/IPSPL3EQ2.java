@@ -71,7 +71,7 @@ public class IPSPL3EQ2 {
 
 	/**
 	 * Añade un empleado a la base de datos
-	 * 
+	 *  
 	 * @param emp Empleado a añadir
 	 * @return true si lo añadio y false en caso contrario
 	 */
