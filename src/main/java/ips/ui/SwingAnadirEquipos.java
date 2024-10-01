@@ -18,6 +18,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.JList;
 
 public class SwingAnadirEquipos extends JDialog {
 
@@ -33,9 +34,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel lblEsProfesional;
 	private JLabel lblTipoDeEquipo;
 	private JLabel lblDatosEquipo;
-	private JLabel lbDatosProfesionales;
 	private JLabel lblPrimerEntrenador;
-	private JLabel lbEmpleadoDeportivo;
 	private JPanel panel1;
 	private JPanel panel2;
 	private JLabel lbDatosProfesionales_1;
@@ -55,6 +54,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel lblSegundoEntrenador;
 	private JComboBox<String> cbPrimerEntrenador;
 	private JComboBox<String> cbSegundoEntrenador;
+	private JList list;
 	/**
 	 * Create the frame.
 	 * 
@@ -143,17 +143,9 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel getLblDatosEquipo() {
 		if (lblDatosEquipo == null) {
 			lblDatosEquipo = new JLabel("Datos del Equipo");
-			lblDatosEquipo.setFont(new Font("Arial Black", Font.BOLD, 10));
+			lblDatosEquipo.setFont(new Font("Arial Black", Font.BOLD, 12));
 		}
 		return lblDatosEquipo;
-	}
-
-	private JLabel getLbDatosProfesionales() {
-		if (lbDatosProfesionales == null) {
-			lbDatosProfesionales = new JLabel("Datos Profesionales");
-			lbDatosProfesionales.setFont(new Font("Arial Black", Font.BOLD, 10));
-		}
-		return lbDatosProfesionales;
 	}
 
 	private JLabel getLblPrimerEntrenador() {
@@ -163,33 +155,25 @@ public class SwingAnadirEquipos extends JDialog {
 		return lblPrimerEntrenador;
 	}
 
-	private JLabel getLbEmpleadoDeportivo() {
-		if (lbEmpleadoDeportivo == null) {
-			lbEmpleadoDeportivo = new JLabel("Es empleado deportivo");
-		}
-		return lbEmpleadoDeportivo;
-	}
-
 	private JPanel getPanel1() {
 		if (panel1 == null) {
 			panel1 = new JPanel();
 			panel1.setLayout(
-					new MigLayout("", "[grow][grow][][grow]", "[][][grow][][][][][][][][][][][][][][][][][][][][][][]"));
+					new MigLayout("", "[80,grow][80,grow][100,grow][grow]", "[][][grow][grow][][][][][][][][][][][][][][][][][][][][][]"));
 			panel1.add(getLblDatosEquipo(), "cell 1 1,alignx center");
 			panel1.add(getLblIDEquipo(), "cell 0 3,alignx trailing");
-			panel1.add(getTxtIDEquipo(), "cell 1 3");
+			panel1.add(getTxtIDEquipo(), "cell 1 3,growx");
+			panel1.add(getList(), "cell 2 3 1 6,grow");
 			panel1.add(getLblNombreEquipo(), "cell 0 4,alignx trailing");
-			panel1.add(getTxApellidos(), "cell 1 4");
+			panel1.add(getTxApellidos(), "cell 1 4,growx");
 			panel1.add(getLblEsProfesional(), "cell 0 5,alignx trailing");
-			panel1.add(getPanel(), "flowx,cell 1 5");
+			panel1.add(getPanel(), "flowx,cell 1 5,alignx left");
 			panel1.add(getLblTipoDeEquipo(), "cell 0 6,alignx trailing");
 			panel1.add(getCbCategoria(), "cell 1 6,growx");
 			panel1.add(getLblPrimerEntrenador(), "cell 0 7,alignx trailing");
 			panel1.add(getCbPrimerEntrenador(), "cell 1 7,growx");
 			panel1.add(getLblSegundoEntrenador(), "cell 0 8,alignx trailing");
 			panel1.add(getCbSegundoEntrenador(), "cell 1 8,growx");
-			panel1.add(getLbDatosProfesionales(), "cell 1 10,alignx center");
-			panel1.add(getLbEmpleadoDeportivo(), "cell 0 12,alignx right");
 		}
 		return panel1;
 	}
@@ -355,5 +339,11 @@ public class SwingAnadirEquipos extends JDialog {
 			cbSegundoEntrenador = new JComboBox<String>();
 		}
 		return cbSegundoEntrenador;
+	}
+	private JList getList() {
+		if (list == null) {
+			list = new JList();
+		}
+		return list;
 	}
 }
