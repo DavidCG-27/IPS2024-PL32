@@ -13,7 +13,6 @@ import javax.swing.JButton;
 import java.awt.CardLayout;
 import javax.swing.JComboBox;
 import java.awt.event.ActionListener;
-import java.util.List;
 import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
@@ -55,13 +54,14 @@ public class SwingAnadirEquipos extends JDialog {
 	private JComboBox<String> cbPrimerEntrenador;
 	private JComboBox<String> cbSegundoEntrenador;
 	private JList list;
+	IPSPL3EQ2 serviceManager;
 	/**
 	 * Create the frame.
 	 * 
 	 * @param serviceManager
 	 */
 	public SwingAnadirEquipos(IPSPL3EQ2 serviceManager) {
-		
+		this.serviceManager = serviceManager;
 		crearCategorias();
 		setBounds(100, 100, 725, 331);
 		contentPane = new JPanel();
@@ -92,8 +92,8 @@ public class SwingAnadirEquipos extends JDialog {
 	}
 	
 	private void cargarEntrenadores() {
-		//getCbPrimerEntrenador().setModel(new DefaultComboBoxModel<String>(getEntrenadores()));
-		//getCbSegundoEntrenador().setModel(new DefaultComboBoxModel<String>(getEntrenadores()));
+		//getCbPrimerEntrenador().setModel(new DefaultComboBoxModel<String>(serviceManager.getEntrenadores()));
+		//getCbSegundoEntrenador().setModel(new DefaultComboBoxModel<String>(serviceManager.getEntrenadores()));
 	}
 
 	private JLabel getLblIDEquipo() {

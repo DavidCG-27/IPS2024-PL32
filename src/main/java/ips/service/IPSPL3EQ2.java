@@ -6,7 +6,9 @@ import java.util.List;
 import ips.model.Empleado;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntradas;
+import ips.repository.GestionEquipos;
 import ips.util.Database;
+
 
 /**
  * Clase servicio de la aplicación.
@@ -16,20 +18,22 @@ import ips.util.Database;
  */
 public class IPSPL3EQ2 {
 
+	private GestionEquipos gestEquipos;
 	private GestionEmpleados gestEmpl;
 	private Database db;
 	private GestionEntradas gestEntr;
-	
-	
+
 	public IPSPL3EQ2() {
-		this.gestEmpl=new GestionEmpleados();
-		this.db=new Database();
+		this.gestEquipos = new GestionEquipos();
+		this.gestEmpl = new GestionEmpleados();
+		this.db = new Database();
 		this.db.createDatabase(true);
 		this.gestEntr = new GestionEntradas();
 	}
-	
+
 	/**
 	 * Crea un empleado y lo añade a la base de datos directamente.
+	 * 
 	 * @param dni
 	 * @param nombre
 	 * @param apellido
@@ -40,15 +44,16 @@ public class IPSPL3EQ2 {
 	 * @param esDeportivo
 	 * @return
 	 */
-	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
-			String posicion, int salario, boolean esDeportivo) {
-		
-		return this.gestEmpl.aniadirEmpleados(crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento,
-				posicion, salario, esDeportivo));
+	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono,
+			Date fecha_nacimiento, String posicion, int salario, boolean esDeportivo) {
+
+		return this.gestEmpl.aniadirEmpleados(
+				crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo));
 	}
-	
+
 	/**
 	 * Dados unos parametros, crea un empleado y lo devuelve
+	 * 
 	 * @param dni
 	 * @param nombre
 	 * @param apellido
@@ -63,34 +68,40 @@ public class IPSPL3EQ2 {
 			String posicion, int salario, boolean esDeportivo) {
 		return new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo);
 	}
-	
+
 	/**
 	 * Añade un empleado a la base de datos
+	 * 
 	 * @param emp Empleado a añadir
 	 * @return true si lo añadio y false en caso contrario
 	 */
 	public boolean aniadirEmpleado(Empleado emp) {
 		return this.gestEmpl.aniadirEmpleados(emp);
 	}
-	
-	public String[] getPuestosTrabajo(boolean esDeportivo){
+
+	public String[] getPuestosTrabajo(boolean esDeportivo) {
 		return this.gestEmpl.puestosDisponibles(esDeportivo);
 	}
 
 	/**
 	 * Devuelve una lista con el toString de todos los empleados disponibles
+	 * 
 	 * @return
 	 */
 	public List<String> getEmpleados() {
 		return gestEmpl.getEmpleadosListaString();
 	}
-	
+
 	public String[] getSecciones() {
 		return gestEntr.getSecciones();
 	}
-	
-	public String[] getTribunas(){
+
+	public String[] getTribunas() {
 		return gestEntr.getTribunas();
+	}
+	
+	public List<String> getEntrenadores(){
+		return gestEquipos.getEntrenadores();
 	}
 
 }
