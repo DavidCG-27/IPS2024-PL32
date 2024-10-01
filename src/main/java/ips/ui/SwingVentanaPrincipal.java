@@ -26,7 +26,7 @@ import java.awt.Color;
  * base de datos. No sigue MVC pues es solamente temporal para que durante el
  * desarrollo se tenga posibilidad de realizar acciones de inicializacion
  */
-public class SwingVentanaPrincipal {
+public class SwingVentanaPrincipal { 
 
 	private JFrame frmIpspleq;
 	private JButton btAniadirEmpleados;
