@@ -3,7 +3,6 @@ package ips.service;
 
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 
 import ips.model.Empleado;
 import ips.repository.GestionEmpleados;
@@ -24,13 +23,12 @@ public class IPSPL3EQ2 {
 	private GestionEmpleados gestEmpl;
 	private Database db;
 	private GestionEntradas gestEntr;
-	
-	public IPSPL3EQ2() { 
+
+	public IPSPL3EQ2() {
 		this.gestEquipos = new GestionEquipos();
 		this.gestEmpl = new GestionEmpleados();
 		this.db = new Database();
 		this.db.createDatabase(true);
-		this.db.loadDatabase();
 		this.gestEntr = new GestionEntradas();
 	}
 
@@ -48,7 +46,7 @@ public class IPSPL3EQ2 {
 	 * @return
 	 */
 	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono,
-			String fecha_nacimiento, String posicion, int salario, boolean esDeportivo) {
+			Date fecha_nacimiento, String posicion, int salario, boolean esDeportivo) {
 
 		return this.gestEmpl.aniadirEmpleados(
 				crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo));
@@ -67,7 +65,7 @@ public class IPSPL3EQ2 {
 	 * @param esDeportivo
 	 * @return Empleado creado
 	 */
-	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, String fecha_nacimiento,
+	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
 		return new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo);
 	}
@@ -91,7 +89,7 @@ public class IPSPL3EQ2 {
 	 * 
 	 * @return
 	 */
-	public List<String[]> getEmpleados() {
+	public List<String> getEmpleados() {
 		return gestEmpl.getEmpleadosListaString();
 	}
 
@@ -103,35 +101,8 @@ public class IPSPL3EQ2 {
 		return gestEntr.getTribunas();
 	}
 	
-	public String[] getEntrenadores(){ 
+	public List<String> getEntrenadores(){
 		return gestEquipos.getEntrenadores();
-	}
-	
-	/**
-	 * Retorna los datos basicos de un empleado en un array de String
-	 * @param dni DNI del empleado
-	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento y salario.
-	 */
-	public String[] obtenerDatosEmpleado(String dni) {
-		return gestEmpl.obtenerDatosEmpleado(dni);
-	}
-
-	public void actualizarEmpleado(String[] datos, String dni_empleado) {
-		gestEmpl.actualizarEmpleado(datos, dni_empleado);
-		
-	}
-	
-	/**
-	 * Elimina al empleado con dni pasado como parametro
-	 * @param dni_empleado dni del empleado a eliminar
-	 */
-	public boolean eliminarEmpleado(String dni_empleado) {
-		return gestEmpl.eliminarEmpleado(dni_empleado);
-	}
-	 
-	public String generarIDEquipo() {
-		return UUID.randomUUID().toString();
-
 	}
 
 }

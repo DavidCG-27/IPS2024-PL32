@@ -1,5 +1,6 @@
 --Datos para carga inicial de la base de datos
 
+<<<<<<< Upstream, based on origin/main
 -- Insertar empleados en la tabla Empleados
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES
 ('12345678A', 'Juan', 'García', '555-1234', '15/07/1985', 'Gerente', 45000.00, 0),
@@ -41,6 +42,7 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('34567894Y', 'Natalia', 'Fuentes', '666258963', '12/05/1993', 'Jugador', 2900.00, 1);
 
 
+=======
 -- Jugadores de categoría Juvenil
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES 
 ('JUV001', 'Lucas', 'Martínez', '123456789', '2005-06-15', 'Delantero', 1500, 1),
@@ -112,4 +114,5 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('ENT008', 'Patricia', 'Ramírez', '123456828', '1986-08-20', 'Entrenador', 3600, 1),
 ('ENT009', 'Diego', 'Vásquez', '123456829', '1975-09-25', 'Entrenador', 3700, 1),
 ('ENT010', 'Claudia', 'Salazar', '123456830', '1992-10-30', 'Entrenador', 3000, 1);
+>>>>>>> branch 'rama_diego' of https://github.com/UO295168/IPS2024-PL32.git
 

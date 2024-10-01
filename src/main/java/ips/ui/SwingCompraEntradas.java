@@ -113,4 +113,5 @@ public class SwingCompraEntradas extends JFrame {
 			spinner.setModel(new SpinnerNumberModel(1, 0, 15, 1));
 		}
 		return spinner;
-}}
+	}
+}

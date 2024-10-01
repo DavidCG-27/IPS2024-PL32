@@ -2,20 +2,18 @@ package ips.model;
 
 import java.util.Date;
 
-import ips.util.Util;
-
 public class Empleado {
 	
 	private String nombre;
 	private String apellido;
 	private String dni;
 	private String telefono;
-	private String fecha_nacimiento;
+	private Date fecha_nacimiento;
 	private String posicion;
 	private int salario;
 	private boolean esDeportivo;
 
-	public Empleado(String dni, String nombre, String apellido, String telefono, String fecha_nacimiento,
+	public Empleado(String dni, String nombre, String apellido, String telefono, Date fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
 		setNombre(nombre);
 		setApellido(apellido);
@@ -51,11 +49,11 @@ public class Empleado {
 		this.dni = dni;
 	}
 
-	public String getFechaNacimiento() {
+	public Date getFechaNacimiento() {
 		return fecha_nacimiento;
 	}
 
-	public void setFechaNacimiento(String fecha_nacimiento) {
+	public void setFechaNacimiento(Date fecha_nacimiento) {
 		this.fecha_nacimiento = fecha_nacimiento;
 	}
 
@@ -90,17 +88,6 @@ public class Empleado {
 	public void setTelefono(String telefono) {
 		this.telefono = telefono;
 	}
-	
-	public String[] formateaEmpleado() {
-		String[] result  = new String[6];
-		result[0]=dni;
-		result[1]=nombre;
-		result[2]=apellido;
-		result[3]=telefono;
-		result[4]=(fecha_nacimiento);
-		result[5]=salario+"";
-		return result;
-	}
 
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
@@ -120,4 +107,5 @@ public class Empleado {
 	
 		return sb.toString();
 	}
+	
 }
