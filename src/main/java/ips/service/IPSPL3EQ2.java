@@ -2,6 +2,7 @@ package ips.service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 import ips.model.Empleado;
 import ips.repository.GestionEmpleados;
@@ -105,6 +106,7 @@ public class IPSPL3EQ2 {
 		return gestEquipos.getEntrenadores();
 	}
 	
+<<<<<<< Upstream, based on origin/main
 	/**
 	 * Retorna los datos basicos de un empleado en un array de String
 	 * @param dni DNI del empleado
@@ -125,6 +127,10 @@ public class IPSPL3EQ2 {
 	 */
 	public boolean eliminarEmpleado(String dni_empleado) {
 		return gestEmpl.eliminarEmpleado(dni_empleado);
+=======
+	public String generarIDEquipo() {
+		return UUID.randomUUID().toString();
+>>>>>>> d52f1d5 Primer panel Completado
 	}
 
 }
