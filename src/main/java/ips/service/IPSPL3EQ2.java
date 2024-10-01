@@ -16,6 +16,7 @@ public class IPSPL3EQ2 {
 
 	private GestionEmpleados gestEmpl;
 	
+	
 	public IPSPL3EQ2() {
 		this.gestEmpl=new GestionEmpleados();
 	}
