@@ -92,4 +92,21 @@ public class IPSPL3EQ2 {
 		return gestEntr.getTribunas();
 	}
 
+	public int getMaxFila() {
+		return gestEntr.getMaxFilas();
+	}
+	public int getMaxAsientos() {
+		return gestEntr.getMaxAsientosFila();
+	}
+
+	public boolean compraEntradas(String tribuna, String seccion,int asientos) {
+		return gestEntr.compra(tribuna, seccion, asientos);
+		
+	}
+
+	public void mostrarEntradas() {
+		gestEntr.mostrarTabla();
+		
+	}
+
 }
