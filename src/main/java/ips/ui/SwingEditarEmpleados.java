@@ -71,6 +71,8 @@ public class SwingEditarEmpleados extends JDialog {
 	private JButton btEliminar;
 	private JButton btnActualizar;
 	private String dni_empleado;
+	private JPanel panel;
+	private JButton btSalir;
 	
 	
 	/**
@@ -100,6 +102,7 @@ public class SwingEditarEmpleados extends JDialog {
 			panelPrincipal.add(getScrollPane(), BorderLayout.WEST);
 			panelPrincipal.add(getPanelEscoger(), BorderLayout.CENTER);
 			panelPrincipal.add(getPnTitulos(), BorderLayout.NORTH);
+			panelPrincipal.add(getPanel(), BorderLayout.SOUTH);
 		}
 		return panelPrincipal;
 	}
@@ -174,25 +177,25 @@ public class SwingEditarEmpleados extends JDialog {
 		String[] datos = service.obtenerDatosEmpleado(dni);
 		
 		getTxDni().setText(dni);
-		getTxDni().setEnabled(true);
+		getTxDni().setEditable(true);
 		
 		getTxNombre().setText(datos[0]);
-		getTxNombre().setEnabled(true);
+		getTxNombre().setEditable(true);
 		
 		getTxApellido().setText(datos[1]);
-		getTxApellido().setEnabled(true);
+		getTxApellido().setEditable(true);
 		
 		getTxTelefono().setText(datos[2]);
-		getTxTelefono().setEnabled(true);
+		getTxTelefono().setEditable(true);
 		
 		getTxFecha().setText(datos[3]);
-		getTxFecha().setEnabled(true);
+		getTxFecha().setEditable(true);
 		
 		getTxFecha().setText(datos[3]);
-		getTxFecha().setEnabled(true);
+		getTxFecha().setEditable(true);
 		
 		getTxSalario().setText(datos[4]);
-		getTxSalario().setEnabled(true);
+		getTxSalario().setEditable(true);
 	}
 
 	/**
@@ -400,7 +403,7 @@ public class SwingEditarEmpleados extends JDialog {
 			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de fecha incorrecta. Por favor, compruebe que la fecha es correcta y esta en el formato correcto (dd/MM/yyyy)");
 			return false;
 		}
-		else if(Util.esNumero(getTxSalario().getText())) {
+		else if(!Util.esNumero(getTxSalario().getText())) {
 			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de salario incorrecto. Por favor, compruebe que el salario se corresponde a un número correcto");
 			return false;
 		}
@@ -440,24 +443,52 @@ public class SwingEditarEmpleados extends JDialog {
 		getBtEliminar().setEnabled(false);
 		
 		getTxDni().setText("");
-		getTxDni().setEnabled(true);
+		getTxDni().setEditable(false);
 		
 		getTxNombre().setText("");
-		getTxNombre().setEnabled(false);
+		getTxNombre().setEditable(false);
 		
 		getTxApellido().setText("");
-		getTxApellido().setEnabled(false);
+		getTxApellido().setEditable(false);
 		
 		getTxTelefono().setText("");
-		getTxTelefono().setEnabled(false);
+		getTxTelefono().setEditable(false);
 		
 		getTxFecha().setText("");
-		getTxFecha().setEnabled(false);
+		getTxFecha().setEditable(false);
 		
 		getTxFecha().setText("");
-		getTxFecha().setEnabled(false);
+		getTxFecha().setEditable(false);
 		
 		getTxSalario().setText("");
-		getTxSalario().setEnabled(false);
+		getTxSalario().setEditable(false);
+	}
+	private JPanel getPanel() {
+		if (panel == null) {
+			panel = new JPanel();
+			panel.setLayout(new BorderLayout(0, 0));
+			panel.add(getBtSalir(), BorderLayout.EAST);
+		}
+		return panel;
+	}
+	private JButton getBtSalir() {
+		if (btSalir == null) {
+			btSalir = new JButton("Salir");
+			btSalir.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					salir();
+				}
+			});
+		}
+		return btSalir;
+	}
+	
+	/**
+	 * Cierra la ventana para volver a la principal
+	 */
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
+		if(value==JOptionPane.OK_OPTION)
+			dispose();
 	}
 }

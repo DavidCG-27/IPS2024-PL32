@@ -161,12 +161,12 @@ public class GestionEmpleados {
                 + "WHERE dni = ?";
 
         try (Connection con = db.getConnection();PreparedStatement pst = con.prepareStatement(query)) {
-        	pst.setString(1, datosEmpleado[1]); // DNI
-            pst.setString(2, datosEmpleado[2]); // Nombre
-            pst.setString(3, datosEmpleado[3]); // Apellido
-            pst.setString(4, datosEmpleado[4]); // Teléfono
-            pst.setString(5, datosEmpleado[5]); // Fecha de nacimiento
-            pst.setDouble(6, Double.parseDouble(datosEmpleado[6])); // Salario
+        	pst.setString(1, datosEmpleado[0]); // DNI
+            pst.setString(2, datosEmpleado[1]); // Nombre
+            pst.setString(3, datosEmpleado[2]); // Apellido
+            pst.setString(4, datosEmpleado[3]); // Teléfono
+            pst.setString(5, datosEmpleado[4]); // Fecha de nacimiento
+            pst.setDouble(6, Double.parseDouble(datosEmpleado[5])); // Salario
             pst.setString(7, dni_empleado); // DNI actual (para la cláusula WHERE)
             
             pst.executeUpdate();
