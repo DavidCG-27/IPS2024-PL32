@@ -19,6 +19,9 @@ import java.awt.GridLayout;
 import javax.swing.JComboBox;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class SwingCompraEntradas extends JFrame {
 
@@ -30,14 +33,18 @@ public class SwingCompraEntradas extends JFrame {
 	private JLabel lblNewLabel;
 	private JLabel lblSeccion;
 	private JLabel lblNumeroDeAsientos;
-	private JSpinner spinner;
+	private JSpinner spinnerNumeroDeAsientos;
 
-	
+	private IPSPL3EQ2 serviceManage;
+	private JPanel panelOpciones;
+	private JButton btnCancelar;
+	private JButton btnConfirmar;
 
 	/**
 	 * Create the frame.
 	 */
 	public SwingCompraEntradas(IPSPL3EQ2 serviceManage) {
+		this.serviceManage = serviceManage;
 		setResizable(false);
 		setAlwaysOnTop(true);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -49,6 +56,7 @@ public class SwingCompraEntradas extends JFrame {
 		contentPane.setLayout(new BorderLayout(0, 0));
 		contentPane.add(getLblCompra(), BorderLayout.NORTH);
 		contentPane.add(getPanel(), BorderLayout.CENTER);
+		contentPane.add(getPanelOpciones(), BorderLayout.SOUTH);
 	}
 
 	private JLabel getLblCompra() {
@@ -68,19 +76,21 @@ public class SwingCompraEntradas extends JFrame {
 			panel.add(getLblSeccion());
 			panel.add(getCBSeccion());
 			panel.add(getLblNumeroDeAsientos());
-			panel.add(getSpinner());
+			panel.add(getSpinnerNumeroDeAsientos());
 		}
 		return panel;
 	}
 	private JComboBox getCBTribuna() {
 		if (cBTribuna == null) {
-			cBTribuna = new JComboBox();
+			cBTribuna = new JComboBox(serviceManage.getTribunas());
+			cBTribuna.setSelectedIndex(0);
 		}
 		return cBTribuna;
 	}
 	private JComboBox getCBSeccion() {
 		if (cBSeccion == null) {
-			cBSeccion = new JComboBox();
+			cBSeccion = new JComboBox(serviceManage.getSecciones());
+			cBSeccion.setSelectedIndex(0);
 		}
 		return cBSeccion;
 	}
@@ -108,10 +118,44 @@ public class SwingCompraEntradas extends JFrame {
 		}
 		return lblNumeroDeAsientos;
 	}
-	private JSpinner getSpinner() {
-		if (spinner == null) {
-			spinner = new JSpinner();
-			spinner.setModel(new SpinnerNumberModel(1, 0, 15, 1));
+	private JSpinner getSpinnerNumeroDeAsientos() {
+		if (spinnerNumeroDeAsientos == null) {
+			spinnerNumeroDeAsientos = new JSpinner();
+			spinnerNumeroDeAsientos.setModel(new SpinnerNumberModel(1, 0, serviceManage.getMaxAsientos(), 1));
 		}
-		return spinner;
-}}
+		return spinnerNumeroDeAsientos;
+	}
+	
+	private JPanel getPanelOpciones() {
+		if (panelOpciones == null) {
+			panelOpciones = new JPanel();
+			panelOpciones.setLayout(new GridLayout(0, 2, 0, 0));
+			panelOpciones.add(getBtnCancelar());
+			panelOpciones.add(getBtnConfirmar());
+		}
+		return panelOpciones;
+	}
+	private JButton getBtnCancelar() {
+		if (btnCancelar == null) {
+			btnCancelar = new JButton("Cancelar");
+			btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 17));
+			btnCancelar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					dispose();
+				}
+			});
+		}
+		return btnCancelar;
+	}
+	private JButton getBtnConfirmar() {
+		if (btnConfirmar == null) {
+			btnConfirmar = new JButton("Confirmar");
+			btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 17));
+			btnConfirmar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue());
+				}
+			});
+		}
+		return btnConfirmar;
+	}}
