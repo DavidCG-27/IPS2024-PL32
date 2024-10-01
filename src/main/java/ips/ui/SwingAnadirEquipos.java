@@ -356,4 +356,5 @@ public class SwingAnadirEquipos extends JDialog {
 		}
 		return cbSegundoEntrenador;
 	}
+
 }
