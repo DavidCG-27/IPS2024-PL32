@@ -1,3 +1,4 @@
+
 package ips.model;
 
 public class Equipo {

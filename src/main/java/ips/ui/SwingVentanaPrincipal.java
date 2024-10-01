@@ -1,117 +1,86 @@
+
 package ips.ui;
 
+import java.awt.EventQueue;
+
 import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
 
 import ips.service.IPSPL3EQ2;
 
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.EventQueue;
-import java.awt.event.ActionEvent;
+import java.awt.BorderLayout;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
-import javax.swing.SwingConstants;
 import java.awt.Font;
-import java.awt.BorderLayout;
-import javax.swing.JPanel;
-import java.awt.GridLayout;
-import javax.swing.UIManager;
-import java.awt.Color;
+import javax.swing.JButton;
+import java.awt.GridBagLayout;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.SwingConstants;
+import java.awt.FlowLayout;
 
-/**
- * Punto de entrada principal que incluye botones para la ejecucion de las
- * pantallas de las aplicaciones de ejemplo y acciones de inicializacion de la
- * base de datos. No sigue MVC pues es solamente temporal para que durante el
- * desarrollo se tenga posibilidad de realizar acciones de inicializacion
- */
-public class SwingVentanaPrincipal {
+public class SwingVentanaPrincipal extends JFrame {
 
-	private JFrame frmIpspleq;
+	private JPanel contentPane;
+	private JPanel panel;
+	private JButton btModificarEmpleados;
 	private JButton btAniadirEmpleados;
-	private JButton btnCompraEntradas;
-	JPanel panel;
-	private IPSPL3EQ2 serviceManager; // Objeto que une la lógica con la UI
+	private JButton btCompraEntradas;
+	private JButton btAniadirEquipos;
+	private IPSPL3EQ2 serviceManager;
+	private JLabel lbTitulo_1;  
 
 	/**
-	 * Create the application.
+	 * Create the frame.
 	 */
 	public SwingVentanaPrincipal() {
-		this.serviceManager = new IPSPL3EQ2();
-		initialize();
+		serviceManager = new IPSPL3EQ2();
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 563, 336);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
+		contentPane.add(getPanel(), BorderLayout.CENTER);
+		contentPane.add(getLbTitulo_1(), BorderLayout.NORTH);
 	}
 
 	public void run() {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					SwingVentanaPrincipal window = new SwingVentanaPrincipal();
-					window.getFrame().setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
+		this.setVisible(true);
+	}
+
+	private JPanel getPanel() {
+		if (panel == null) {
+			panel = new JPanel();
+			panel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panel.add(getBtAniadirEmpleados());
+			panel.add(getBtModificarEmpleados());
+			panel.add(getBtCompraEntradas());
+			panel.add(getBtAniadirEquipos());
+		}
+		return panel;
+	}
+
+	private JButton getBtModificarEmpleados() {
+		if (btModificarEmpleados == null) {
+			btModificarEmpleados = new JButton("Modificar Empleados");
+			btModificarEmpleados.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingEditarEmpleados sw = new SwingEditarEmpleados(serviceManager);
+					sw.setVisible(true);
 				}
-			}
-		});
-	}
-
-	/**
-	 * Initialize the contents of the frame.
-	 */
-	private void initialize() {
-		frmIpspleq = new JFrame();
-		frmIpspleq.setTitle("IPS-PL3-EQ2");
-		frmIpspleq.setBounds(0, 0, 466, 389);
-		frmIpspleq.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-		frmIpspleq.getContentPane().setLayout(new BorderLayout(0, 0));
-		
-		JLabel lbTitulo = new JLabel("IPS PL3 Equipo 2");
-		lbTitulo.setFont(new Font("Arial", Font.BOLD | Font.ITALIC, 35));
-		lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-		frmIpspleq.getContentPane().add(lbTitulo, BorderLayout.NORTH);
-		
-		panel = new JPanel();
-		frmIpspleq.getContentPane().add(panel, BorderLayout.CENTER);
-		panel.setLayout(new GridLayout(0, 3, 10, 4));
-		panel.add(getBtAniadirEmpleados());
-		
-		JButton btnAnadirEquipos = new JButton("Añadir equipos");
-		btnAnadirEquipos.setBackground(Color.LIGHT_GRAY);
-		btnAnadirEquipos.setForeground(Color.BLACK);
-		panel.add(btnAnadirEquipos);
-		
-		JButton btModificarEmpleados = new JButton("Modificar empleados");
-		btModificarEmpleados.setBackground(Color.LIGHT_GRAY);
-		btModificarEmpleados.setForeground(Color.BLACK);
-		panel.add(btModificarEmpleados);
-		
-		JButton btCompraEntradas = new JButton("Compra Entradas");
-		btCompraEntradas.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				SwingCompraEntradas nce = new SwingCompraEntradas(serviceManager);
-				nce.setVisible(true);
-			}
-		});
-		btCompraEntradas.setForeground(Color.BLACK);
-		btCompraEntradas.setBackground(Color.LIGHT_GRAY);
-		panel.add(btCompraEntradas);
-	
-		btnAnadirEquipos.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				SwingAnadirEquipos sw = new SwingAnadirEquipos(serviceManager);
-				sw.setVisible(true);
-			}
-		});
-	}
-
-	public JFrame getFrame() {
-		return this.frmIpspleq;
+			});
+		}
+		return btModificarEmpleados;
 	}
 
 	private JButton getBtAniadirEmpleados() {
 		if (btAniadirEmpleados == null) {
-			btAniadirEmpleados = new JButton("Añadir empleados");
-			btAniadirEmpleados.setBackground(Color.LIGHT_GRAY);
-			btAniadirEmpleados.setForeground(Color.BLACK);
+			btAniadirEmpleados = new JButton("Añadir Empleados");
 			btAniadirEmpleados.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					SwingAniadirEmpleados sw = new SwingAniadirEmpleados(serviceManager);
@@ -121,9 +90,39 @@ public class SwingVentanaPrincipal {
 		}
 		return btAniadirEmpleados;
 	}
-	
-	
-	
-	
-	
+
+	private JButton getBtCompraEntradas() {
+		if (btCompraEntradas == null) {
+			btCompraEntradas = new JButton("Comprar Entradas");
+			btCompraEntradas.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingCompraEntradas sw = new SwingCompraEntradas(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btCompraEntradas;
+	}
+
+	private JButton getBtAniadirEquipos() {
+		if (btAniadirEquipos == null) { 
+			btAniadirEquipos = new JButton("Añadir Equipos");
+			btAniadirEquipos.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingAnadirEquipos sw = new SwingAnadirEquipos(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btAniadirEquipos;
+	}
+
+	private JLabel getLbTitulo_1() {
+		if (lbTitulo_1 == null) {
+			lbTitulo_1 = new JLabel("IPS PL3 Equipo 2");
+			lbTitulo_1.setHorizontalAlignment(SwingConstants.CENTER);
+			lbTitulo_1.setFont(new Font("Arial", Font.BOLD, 18));
+		}
+		return lbTitulo_1;
+	}
 }
