@@ -51,7 +51,7 @@ CREATE TABLE Asignacion_Instalacion (
 );
 
 CREATE TABLE Equipos (
-    id_equipo INTEGER PRIMARY KEY,
+    id_equipo TEXT PRIMARY KEY,
     nombre TEXT NOT NULL,
     es_profesional INTEGER NOT NULL,        
     es_primer_equipo INTEGER,              
