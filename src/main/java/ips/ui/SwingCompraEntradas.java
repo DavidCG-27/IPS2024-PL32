@@ -1,7 +1,5 @@
 package ips.ui;
 
-import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -10,6 +8,7 @@ import ips.service.IPSPL3EQ2;
 
 import java.awt.BorderLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.Panel;
@@ -20,6 +19,7 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.Dialog.ModalExclusionType;
 
 public class SwingCompraEntradas extends JFrame {
 
@@ -37,12 +37,12 @@ public class SwingCompraEntradas extends JFrame {
 	private JPanel panelOpciones;
 	private JButton btnCancelar;
 	private JButton btnConfirmar;
-	private JButton btnMostrar;
 
 	/**
 	 * Create the frame.
 	 */
-	public SwingCompraEntradas(IPSPL3EQ2 serviceManage) {
+	public SwingCompraEntradas(IPSPL3EQ2 serviceManage, SwingVentanaPrincipal vp) {
+		setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
 		this.serviceManage = serviceManage;
 		setResizable(false);
 		setAlwaysOnTop(true);
@@ -56,6 +56,7 @@ public class SwingCompraEntradas extends JFrame {
 		contentPane.add(getLblCompra(), BorderLayout.NORTH);
 		contentPane.add(getPanel(), BorderLayout.CENTER);
 		contentPane.add(getPanelOpciones(), BorderLayout.SOUTH);
+		setLocationRelativeTo(vp.getFrame());
 	}
 
 	private JLabel getLblCompra() {
@@ -127,9 +128,8 @@ public class SwingCompraEntradas extends JFrame {
 	private JPanel getPanelOpciones() {
 		if (panelOpciones == null) {
 			panelOpciones = new JPanel();
-			panelOpciones.setLayout(new GridLayout(0, 3, 0, 0));
+			panelOpciones.setLayout(new GridLayout(0, 2, 0, 0));
 			panelOpciones.add(getBtnCancelar());
-			panelOpciones.add(getBtnMostrar());
 			panelOpciones.add(getBtnConfirmar());
 		}
 		return panelOpciones;
@@ -152,21 +152,16 @@ public class SwingCompraEntradas extends JFrame {
 			btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 17));
 			btnConfirmar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue());
+					if(serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue())) {
+						JOptionPane.showMessageDialog(getPanel(), "Entradas compradas", "Compra realizada.",JOptionPane.PLAIN_MESSAGE);
+						
+					}else {
+						JOptionPane.showMessageDialog(getPanel(), "No hay tantos asientos contiguos disponibles en esta sección", "Compra no realizada.", JOptionPane.PLAIN_MESSAGE);
+					}
+					
 				}
 			});
 		}
 		return btnConfirmar;
-	}
-	private JButton getBtnMostrar() {
-		if (btnMostrar == null) {
-			btnMostrar = new JButton("Mostrar");
-			btnMostrar.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					serviceManage.mostrarEntradas();
-				}
-			});
-		}
-		return btnMostrar;
 	}
 }

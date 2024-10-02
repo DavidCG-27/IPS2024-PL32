@@ -19,15 +19,12 @@ public class GestionEntradas {
 	private final int maxAsientosFila = 15;
 	public static final int PRECIO_UNIDAD = 30; 
 	
-	private static final String ASIENTOS_LIBRES_EN_FILA = "Select sum(asiento) from entradas where tribuna = ? and seccion = ? and fila = ?";
+	private static final String ASIENTOS_LIBRES_EN_FILA = "Select sum(asientos) from entradas where tribuna = ? and seccion = ? and fila = ?";
 
 	private static final String GUARDAR_ASIENTOS = "INSERT INTO Entradas (id,tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio) values (?,?,?,?,?,?,?,?)";
 	
 	private static final String TABLA_MOSTRAR = "Select * from entradas";
 		
-
-	
-	
 	
 	public String[] getTribunas() {
 		return tribunas;
@@ -59,7 +56,7 @@ public class GestionEntradas {
 		if (pedido.isFull()) {
 			try(Connection con = db.getConnection();
 					PreparedStatement pst = con.prepareStatement(GUARDAR_ASIENTOS);){ //INSERT INTO Entradas (id,tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio) values (?,?,?,?,?,?,?,?)
-					pst.setInt(1, generateID(pedido));
+					pst.setString(1, generateID(pedido));
 					pst.setString(2, pedido.getTribuna());
 					pst.setString(3, pedido.getSeccion());
 					pst.setInt(4, pedido.getFila());
@@ -68,7 +65,7 @@ public class GestionEntradas {
 					pst.setInt(7, pedido.getAsientoFinal());
 					pst.setInt(8, pedido.getPrecio());
 					
-					pst.executeQuery();
+					pst.execute();
 					return true;
 				} catch (SQLException e) {
 					e.printStackTrace();
@@ -78,38 +75,46 @@ public class GestionEntradas {
 		
 	}
 
-	private int generateID(PedidoEntradas pedido) {
-		System.out.println(pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial());
-		return Integer.parseInt(pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial());
+	private String generateID(PedidoEntradas pedido) {
+		return pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial();
 	}
 
 	private PedidoEntradas getFila(String tribuna, String seccion, int asientos) {
-		int fila;
-		int asientoInicial;
-		int asientoFinal;
-		for(int i = 1;i<=15;i++) {
-			try(Connection con = db.getConnection();
-					PreparedStatement pst = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA);){
-					pst.setString(1, tribuna);
-					pst.setString(2, seccion);
-					pst.setInt(3,i);	//fila
-					ResultSet rs = pst.executeQuery();
-					printResultSet(rs);
-					int asientosDisponibles = maxAsientosFila - rs.getInt(1);
-					if(asientosDisponibles >= asientos) {
-						fila = i;
-						asientoInicial = rs.getInt(1) + 1;
-						asientoFinal = asientoInicial + asientos - 1;
-						return new PedidoEntradas(tribuna,seccion,fila,asientos,asientoInicial,asientoFinal);
-						
-					}
-				} catch (SQLException e) {
-					e.printStackTrace();
-			}
-		
-		}
-		return null;
-	}	
+	    int fila = -1;  
+	    int asientoInicial = -1;
+	    int asientoFinal = -1;
+
+	    try (Connection con = db.getConnection()) {
+	        for (int i = 1; i <= 15; i++) {
+	            PreparedStatement pst = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA);
+	            pst.setString(1, tribuna);
+	            pst.setString(2, seccion);
+	            pst.setInt(3, i); // fila
+	            ResultSet rs = pst.executeQuery();
+
+	            int asientosOcupados = 0;
+	            if (rs.next()) {
+	                asientosOcupados = rs.getInt(1); // Obtener la suma de asientos
+	            }
+
+	            int asientosDisponibles = maxAsientosFila - asientosOcupados;
+
+	            if (asientosDisponibles >= asientos) {
+	                fila = i;
+	                asientoInicial = asientosOcupados + 1;
+	                asientoFinal = asientoInicial + asientos - 1;
+	                return new PedidoEntradas(tribuna, seccion, fila, asientos, asientoInicial, asientoFinal);
+	            }
+
+	            rs.close();
+	            pst.close();
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return null;
+	}
 	
 	public static void printResultSet(ResultSet resultSet) throws SQLException {
         // Obtiene los metadatos del ResultSet para obtener el número de columnas

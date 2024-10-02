@@ -59,6 +59,7 @@ public class SwingVentanaPrincipal {
 	 */
 	private void initialize() {
 		frmIpspleq = new JFrame();
+		
 		frmIpspleq.setTitle("IPS-PL3-EQ2");
 		frmIpspleq.setBounds(0, 0, 466, 389);
 		frmIpspleq.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -87,9 +88,10 @@ public class SwingVentanaPrincipal {
 		JButton btCompraEntradas = new JButton("Compra Entradas");
 		btCompraEntradas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				SwingCompraEntradas nce = new SwingCompraEntradas(serviceManager);
-				nce.setVisible(true);
+				createVentanaEntradas();
 			}
+
+			
 		});
 		btCompraEntradas.setForeground(Color.BLACK);
 		btCompraEntradas.setBackground(Color.LIGHT_GRAY);
@@ -101,10 +103,16 @@ public class SwingVentanaPrincipal {
 				sw.setVisible(true);
 			}
 		});
+		frmIpspleq.setLocationRelativeTo(null);
 	}
 
 	public JFrame getFrame() {
 		return this.frmIpspleq;
+	}
+	
+	private void createVentanaEntradas() {
+		SwingCompraEntradas nce = new SwingCompraEntradas(serviceManager,this);
+		nce.setVisible(true);
 	}
 
 	private JButton getBtAniadirEmpleados() {
