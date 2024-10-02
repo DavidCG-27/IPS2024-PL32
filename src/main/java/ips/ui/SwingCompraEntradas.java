@@ -2,8 +2,6 @@
 
 package ips.ui;
 
-import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -12,6 +10,7 @@ import ips.service.IPSPL3EQ2;
 
 import java.awt.BorderLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.Panel;
@@ -19,6 +18,10 @@ import java.awt.GridLayout;
 import javax.swing.JComboBox;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import java.awt.Dialog.ModalExclusionType;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -43,7 +46,8 @@ public class SwingCompraEntradas extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public SwingCompraEntradas(IPSPL3EQ2 serviceManage) {
+	public SwingCompraEntradas(IPSPL3EQ2 serviceManage, SwingVentanaPrincipal vp) {
+		setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
 		this.serviceManage = serviceManage;
 		setResizable(false);
 		setAlwaysOnTop(true);
@@ -153,9 +157,16 @@ public class SwingCompraEntradas extends JFrame {
 			btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 17));
 			btnConfirmar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue());
+					if(serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue())) {
+						JOptionPane.showMessageDialog(getPanel(), "Entradas compradas", "Compra realizada.",JOptionPane.PLAIN_MESSAGE);
+						
+					}else {
+						JOptionPane.showMessageDialog(getPanel(), "No hay tantos asientos contiguos disponibles en esta sección", "Compra no realizada.", JOptionPane.PLAIN_MESSAGE);
+					}
+					
 				}
 			});
 		}
 		return btnConfirmar;
-	}}
+	}
+}

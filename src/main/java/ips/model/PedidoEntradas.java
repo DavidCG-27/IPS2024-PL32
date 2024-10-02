@@ -87,7 +87,7 @@ public class PedidoEntradas {
 
 
 	public boolean isFull() {
-		if(getTribuna().isEmpty() || getSeccion().isEmpty() || getAsientos() <= 0 || getAsientoInicial() <= 0 || getAsientoFinal() <= 0 || getAsientoInicial() >= getAsientoFinal()) {
+		if(getTribuna().isEmpty() || getSeccion().isEmpty() || getAsientos() <= 0 || getAsientoInicial() <= 0 || getAsientoFinal() <= 0 || getAsientoInicial() > getAsientoFinal()) {
 			return false;
 		}
 		return true;
