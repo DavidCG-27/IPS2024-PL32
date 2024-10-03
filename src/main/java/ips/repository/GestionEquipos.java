@@ -176,65 +176,6 @@ public class GestionEquipos {
 				}
 			}
 		}
-		mostrarEquipos();
-		mostrarJugadores();
 		return exito;
 	}
-
-	public void mostrarEquipos() {
-		String sentencia = "SELECT * FROM Equipos";
-		try (Connection con = db.getConnection();
-				PreparedStatement pst = con.prepareStatement(sentencia);
-				ResultSet rs = pst.executeQuery()) {
-
-			// Imprimir encabezados
-			System.out.printf("%-15s %-30s %-15s %-15s %-20s %-25s %-25s%n", "ID Equipo", "Nombre", "Es Profesional",
-					"Es Primer Equipo", "Categoria", "ID Primer Entrenador", "ID Segundo Entrenador");
-			System.out.println(
-					"----------------------------------------------------------------------------------------------------------");
-
-			// Iterar sobre los resultados
-			while (rs.next()) {
-				String idEquipo = rs.getString("id_equipo");
-				String nombre = rs.getString("nombre");
-				boolean esProfesional = rs.getInt("es_profesional") == 1;
-				boolean esPrimerEquipo = rs.getInt("es_primer_equipo") == 1;
-				String categoria = rs.getString("categoria");
-				String idPrimerEntrenador = rs.getString("id_primer_entrenador");
-				String idSegundoEntrenador = rs.getString("id_segundo_entrenador");
-
-				// Imprimir los datos de cada equipo
-				System.out.printf("%-15s %-30s %-15s %-15s %-20s %-25s %-25s%n", idEquipo, nombre, esProfesional,
-						esPrimerEquipo, categoria, idPrimerEntrenador, idSegundoEntrenador);
-			}
-		} catch (SQLException e) {
-			System.out.println("ERROR al acceder a la base de datos");
-			e.printStackTrace();
-		}
-	}
-
-	public void mostrarJugadores() {
-		String sentencia = "SELECT * FROM Es_Jugador";
-		try (Connection con = db.getConnection();
-				PreparedStatement pst = con.prepareStatement(sentencia);
-				ResultSet rs = pst.executeQuery()) {
-
-			// Imprimir encabezados
-			System.out.printf("%-15s %-15s%n", "ID Jugador", "ID Equipo");
-			System.out.println("---------------------------------");
-
-			// Iterar sobre los resultados
-			while (rs.next()) {
-				String idJugador = rs.getString("id_jugador");
-				String idEquipo = rs.getString("id_equipo");
-
-				// Imprimir los datos de cada jugador
-				System.out.printf("%-15s %-15s%n", idJugador, idEquipo);
-			}
-		} catch (SQLException e) {
-			System.out.println("ERROR al acceder a la base de datos");
-			e.printStackTrace();
-		}
-	}
-
 }
