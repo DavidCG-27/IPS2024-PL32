@@ -107,7 +107,7 @@ public class IPSPL3EQ2 {
 	 * Busca a los entrenadores disponibles.
 	 * @return
 	 */
-	public String[] getEntrenadores(){ 
+	public List<String[]> getEntrenadores(){ 
 		return gestEquipos.getEntrenadores();
 	}
 	
@@ -138,7 +138,7 @@ public class IPSPL3EQ2 {
 	}
 	
 	/**
-	 * Registra el equipo en la base de datos.
+	 * Registra el equipo en la base de datos, incluyendo a los jugadores que participaran en el equipo.
 	 * @param id
 	 * @param profesional
 	 * @param categoria
@@ -147,18 +147,8 @@ public class IPSPL3EQ2 {
 	 * @param segundo
 	 * @return
 	 */
-	public boolean registrarEquipo(String id, boolean profesional, String categoria, String nombre, String primero, String segundo) {
-		return gestEquipos.registrarEquipo(id,nombre,profesional,categoria,primero,segundo);
-	}
-	
-	/**
-	 * Registra a los jugadores al equipo recien creado.
-	 * @param obtenerDatosJugadoresElegidos
-	 * @param text
-	 * @return
-	 */
-	public boolean registrarJugadores(List<String> datosJugadores, String idEquipo) {
-		return gestEquipos.registrarJugadores(datosJugadores,idEquipo);
+	public boolean registrarEquipo(String id, boolean profesional, String categoria, String nombre, String primero, String segundo,List<String> datosJugadores) {
+		return gestEquipos.registrarEquipoYJugadores(id,nombre,profesional,categoria,primero,segundo,datosJugadores);
 	}
 	
 	/**
@@ -187,6 +177,8 @@ public class IPSPL3EQ2 {
 		return UUID.randomUUID().toString();
 
 	}
+
+	
 
 
 }

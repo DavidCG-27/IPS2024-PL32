@@ -21,8 +21,6 @@ import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.DefaultListModel;
-import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -60,7 +58,6 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel lblSegundoEntrenador;
 	IPSPL3EQ2 serviceManager;
 	private JScrollPane scrollPaneListaEntrenadores;
-	private JList<String> listEntrenadores;
 	private JButton btnAnadirJugador;
 	private JButton btnContinuarDatos;
 	private JButton btnContinuar;
@@ -70,7 +67,6 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField txtSegundoEntrenador;
 	private JButton btnAñadirPrimerEntrenador;
 	private JButton btnAñadirSegundoEntrenador;
-	private DefaultListModel<String> modeloEntrenadores;
 	private String IDEquipo;
 	private JTable tableJugadoresAElegir;
 	private JTable tableJugadoresElegidos;
@@ -81,6 +77,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel panelCabecera;
 	private JLabel lblTablaElegir;
 	private JLabel lblTableElegido;
+	private JTable tableEntrenadores;
 
 	/**
 	 * Create the frame.
@@ -105,6 +102,7 @@ public class SwingAnadirEquipos extends JDialog {
 
 		IDEquipo = serviceManager.generarIDEquipo();
 		getTxtIDEquipo().setText(IDEquipo);
+		cargarEntrenadores();
 	}
 
 	/**
@@ -121,23 +119,6 @@ public class SwingAnadirEquipos extends JDialog {
 		equiposFormacion[3] = "Alevin";
 		equiposFormacion[4] = "Benjamin";
 		equiposFormacion[5] = "Pre-Benjamin";
-	}
-
-	/**
-	 * Genera los strings de los entrenadores para ser escogidos en la tabla como
-	 * opcion a primer o segundo entrenador
-	 */
-	private void cargarEntrenadores() {
-		String[] values = serviceManager.getEntrenadores();
-		if (values != null) {
-			for (String entrenador : values) {
-				modeloEntrenadores.addElement(entrenador);
-			}
-		} else {
-			JOptionPane.showMessageDialog(contentPane, "No hay entrenadores disponibles", "Error",
-					JOptionPane.ERROR_MESSAGE);
-		}
-
 	}
 
 	private JLabel getLblIDEquipo() {
@@ -315,18 +296,9 @@ public class SwingAnadirEquipos extends JDialog {
 	private JScrollPane getScrollPaneListaEntrenadores() {
 		if (scrollPaneListaEntrenadores == null) {
 			scrollPaneListaEntrenadores = new JScrollPane();
-			scrollPaneListaEntrenadores.setViewportView(getListEntrenadores());
+			scrollPaneListaEntrenadores.setViewportView(getTableEntrenadores());
 		}
 		return scrollPaneListaEntrenadores;
-	}
-
-	private JList<String> getListEntrenadores() {
-		if (listEntrenadores == null) {
-			modeloEntrenadores = new DefaultListModel<String>();
-			listEntrenadores = new JList<String>(modeloEntrenadores);
-			cargarEntrenadores();
-		}
-		return listEntrenadores;
 	}
 
 	private JButton getBtnAnadirJugador() {
@@ -407,24 +379,14 @@ public class SwingAnadirEquipos extends JDialog {
 	 */
 	protected void finalizarAnadirEquipo() {
 		boolean resultadoAnadirEquipo = serviceManager.registrarEquipo(getTxtIDEquipo().getText(),
-				getRbEsProfesionalSi().isSelected(),
-				(String)getCbCategoria().getSelectedItem(),
-				getTxtNombreEquipo().getText(),
-				getTxtPrimerEntrenador().getText(),
-				getTxtSegundoEntrenador().getText());
-		boolean resultadoAnadirJugadores = serviceManager.registrarJugadores(obtenerDatosJugadoresElegidos(),getTxtIDEquipo().getText());
-		if(resultadoAnadirEquipo ) {
-			if(resultadoAnadirJugadores ) {
-				JOptionPane.showMessageDialog(null, "Se ha añadido el equipo con exito.");
-				dispose();
-			}else {
-				JOptionPane.showMessageDialog(contentPane,
-						"No se ha podido añadir a los jugadores.", "Error",
-						JOptionPane.ERROR_MESSAGE);
-			}
-		}else {
-			JOptionPane.showMessageDialog(contentPane,
-					"No se ha podido añadir el equipo.", "Error",
+				getRbEsProfesionalSi().isSelected(), (String) getCbCategoria().getSelectedItem(),
+				getTxtNombreEquipo().getText(), getTxtPrimerEntrenador().getText(), getTxtSegundoEntrenador().getText(),
+				obtenerDatosJugadoresElegidos());
+		if (resultadoAnadirEquipo) {
+			JOptionPane.showMessageDialog(null, "Se ha añadido el equipo con exito.");
+			dispose();
+		} else {
+			JOptionPane.showMessageDialog(contentPane, "No se ha podido añadir el equipo.", "Error",
 					JOptionPane.ERROR_MESSAGE);
 		}
 	}
@@ -550,27 +512,71 @@ public class SwingAnadirEquipos extends JDialog {
 	}
 
 	private JButton getBtnAñadirPrimerEntrenador() {
-		if (btnAñadirPrimerEntrenador == null) {
-			btnAñadirPrimerEntrenador = new JButton("Añadir 1er Entrenador");
-			btnAñadirPrimerEntrenador.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					getTxtPrimerEntrenador().setText(getListEntrenadores().getSelectedValue());
-				}
-			});
-		}
-		return btnAñadirPrimerEntrenador;
+	    if (btnAñadirPrimerEntrenador == null) {
+	        btnAñadirPrimerEntrenador = new JButton("Añadir 1er Entrenador");
+	        btnAñadirPrimerEntrenador.addActionListener(new ActionListener() {
+	            public void actionPerformed(ActionEvent e) {
+	                anadirPrimerEntrenadorTXT();
+	            }
+	        });
+	    }
+	    return btnAñadirPrimerEntrenador;
+	}
+	
+	private void anadirPrimerEntrenadorTXT() {
+	    int filaSeleccionada = getTableEntrenadores().getSelectedRow();
+	    if (filaSeleccionada != -1) {
+	        String dni = getTableEntrenadores().getValueAt(filaSeleccionada, 0).toString();
+	        String nombre = getTableEntrenadores().getValueAt(filaSeleccionada, 1).toString();
+	        String apellido = getTableEntrenadores().getValueAt(filaSeleccionada, 2).toString();
+	        String datosEntrenador = dni + "- " + nombre + " " + apellido;
+	        getTxtPrimerEntrenador().setText(datosEntrenador);
+	    } else {
+	        JOptionPane.showMessageDialog(null, "Por favor, selecciona un entrenador de la tabla.");
+	    }
 	}
 
+
+
 	private JButton getBtnAñadirSegundoEntrenador() {
-		if (btnAñadirSegundoEntrenador == null) {
-			btnAñadirSegundoEntrenador = new JButton("Añadir 2do Entrenador");
-			btnAñadirSegundoEntrenador.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					getTxtSegundoEntrenador().setText(getListEntrenadores().getSelectedValue());
-				}
-			});
+	    if (btnAñadirSegundoEntrenador == null) {
+	        btnAñadirSegundoEntrenador = new JButton("Añadir 2do Entrenador");
+	        btnAñadirSegundoEntrenador.addActionListener(new ActionListener() {
+	            public void actionPerformed(ActionEvent e) {
+	                anadirSegundoEntrenadorTXT();
+	            }
+	        });
+	    }
+	    return btnAñadirSegundoEntrenador;
+	}
+
+	private void anadirSegundoEntrenadorTXT() {
+        int filaSeleccionada = getTableEntrenadores().getSelectedRow();
+        if (filaSeleccionada != -1) {
+            String dni = getTableEntrenadores().getValueAt(filaSeleccionada, 0).toString();
+	        String nombre = getTableEntrenadores().getValueAt(filaSeleccionada, 1).toString();
+	        String apellido = getTableEntrenadores().getValueAt(filaSeleccionada, 2).toString();
+	        String datosEntrenador = dni + "- " + nombre + " " + apellido;
+            getTxtSegundoEntrenador().setText(datosEntrenador);
+        } else {
+            JOptionPane.showMessageDialog(null, "Por favor, selecciona un entrenador de la tabla.");
+        }
+	}
+
+	/**
+	 * Genera los strings de los entrenadores para ser escogidos en la tabla como
+	 * opcion a primer o segundo entrenador
+	 */
+	private void cargarEntrenadores() {
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Salario" };
+		for (String col : columnas) {
+			model.addColumn(col);
 		}
-		return btnAñadirSegundoEntrenador;
+		List<String[]> entrenadores = serviceManager.getEntrenadores();
+		for (String[] entrenador : entrenadores) 
+			model.addRow(entrenador);
+		getTableEntrenadores().setModel(model);
 	}
 
 	/**
@@ -627,7 +633,6 @@ public class SwingAnadirEquipos extends JDialog {
 		if (lblEntrenadoresAElegir == null) {
 			lblEntrenadoresAElegir = new JLabel("Entrenadores disponibles:");
 			lblEntrenadoresAElegir.setFont(new Font("Arial Black", Font.BOLD, 12));
-			lblEntrenadoresAElegir.setLabelFor(getListEntrenadores());
 		}
 		return lblEntrenadoresAElegir;
 	}
@@ -677,5 +682,11 @@ public class SwingAnadirEquipos extends JDialog {
 			lblTableElegido.setLabelFor(getTableJugadoresElegidos());
 		}
 		return lblTableElegido;
+	}
+	private JTable getTableEntrenadores() {
+		if (tableEntrenadores == null) {
+			tableEntrenadores = new JTable();
+		}
+		return tableEntrenadores;
 	}
 }
