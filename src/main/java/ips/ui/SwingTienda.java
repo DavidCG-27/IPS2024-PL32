@@ -1,101 +1,535 @@
 package ips.ui;
 
-import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import ips.model.Merchandising;
+import ips.service.TiendaService;
 
-import javax.swing.JList;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.Font;
+
 import javax.swing.JButton;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
 import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.ListSelectionModel;
+import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.FlowLayout;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class SwingTienda extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private TiendaService service;
+	private JPanel panelEtiquetas;
 	private JLabel lblProductos;
-	private JList<Merchandising> listProductos;
-	private JLabel lblUnidades;
-	private JSpinner spnUnidades;
-	private JButton btnAnadir;
-	private JButton btnEliminar;
-	private JList<Merchandising> listCesta;
-	private JLabel lblCesta;
+	private JPanel panelCesta;
+	private JPanel panelBotones;
+	private JPanel panelPrecio;
+	private JPanel panelBoton;
 	private JLabel lblPrecio;
-	private JTextField tfPrecio;
+	private JLabel lbPrecioReal;
 	private JButton btnFinalizar;
 	private JButton btnCancelar;
+	private JPanel panelProductos;
+	private JPanel panelProducto;
+	private JPanel panelTablaProductos;
 	private JScrollPane scrollPaneProductos;
+	private JTable tableProductos;
+	private JPanel panelEtCesta;
+	private JLabel lblCesta;
+	private JPanel panelTablaCesta;
 	private JScrollPane scrollPaneCesta;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					SwingTienda frame = new SwingTienda();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+	private JTable tableCesta;
+	private JPanel panelAction;
+	private JPanel panelCenter;
+	private JPanel panel;
+	private JPanel panelBotonesCenter;
+	private JButton btnAñadir;
+	private JButton btnEliminar;
+	private JPanel panel_1;
+	private JLabel lblUnidades;
+	private JSpinner spnUnidades;
+	private JPanel panel_2;
+	private JLabel lblDolar;
+	
 
 	/**
 	 * Create the frame.
 	 */
-	public SwingTienda() {
+	public SwingTienda(TiendaService service) {
+		setMinimumSize(new Dimension(1300, 400));
+		this.service = service;
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 863, 475);
+		setBounds(100, 100, 1300, 553);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-
 		setContentPane(contentPane);
-		contentPane.setLayout(null);
-		contentPane.add(getLblProductos());
-		contentPane.add(getLblUnidades());
-		contentPane.add(getSpnUnidades());
-		contentPane.add(getBtnAnadir());
-		contentPane.add(getBtnEliminar());
-		contentPane.add(getLblCesta());
-		contentPane.add(getLblPrecio());
-		contentPane.add(getTfPrecio());
-		contentPane.add(getBtnFinalizar());
-		contentPane.add(getBtnCancelar());
-		contentPane.add(getScrollPaneProductos());
-		contentPane.add(getScrollPaneCesta());
+		contentPane.setLayout(new BorderLayout(0, 0));
+		contentPane.add(getPanelEtiquetas(), BorderLayout.NORTH);
+		contentPane.add(getPanelCesta(), BorderLayout.EAST);
+		contentPane.add(getPanelBotones(), BorderLayout.SOUTH);
+		contentPane.add(getPanelProductos(), BorderLayout.WEST);
+		contentPane.add(getPanelAction(), BorderLayout.CENTER);
+		rellenarTablaProductos();
+	}
+	
+	private void rellenarTablaProductos() {
+		DefaultTableModel tableModel = (DefaultTableModel) tableProductos.getModel();
+		tableModel.setRowCount(0);
+		for (Merchandising producto : service.getMerchandising()) {
+            Object[] rowData = {
+                producto.getNombre(), 
+                producto.getTipo().toString(),  
+                producto.getPrecio()
+            };
+            tableModel.addRow(rowData);  
+        }
+		listener();
+    }
+	
+	private void anadirCesta() {
+		int filaSeleccionada = tableProductos.getSelectedRow();
+		if (filaSeleccionada != -1) {
+			Merchandising producto = service.getProductosFila(filaSeleccionada);
+			contieneProducto(producto);
+            cambioInterfaz();
+		}
+	}
+
+	private void cambioInterfaz() {
+		getBtnFinalizar().setEnabled(true);
+		getSpnUnidades().setValue(1);
+	}
+
+	private void contieneProducto(Merchandising producto) {
+		int id = producto.getId();
+		if (service.contieneId(id)) {
+			actualizarPrecio(id);
+			actualizarInterfazPrecio(id);
+			actualizarInterfazUnidades(id);
+		}
+		else {
+			DefaultTableModel tableModel = (DefaultTableModel) tableCesta.getModel();
+			crearFilaProducto(tableModel, producto); 
+			service.nuevaVenta(id, (int) getSpnUnidades().getValue());
+			actualizarInterfazPrecio(id);
+		}
+	}
+	
+	private void actualizarInterfazUnidades(int id) {
+		int fila = service.getIndexFilaCesta(id);
+		tableCesta.getModel().setValueAt(service.getUnidades(id), fila, 2);
+	}
+
+	private void actualizarPrecio(int id) {
+		service.actualizarVenta(id, (int) getSpnUnidades().getValue());
+	}
+
+	private void actualizarInterfazPrecio(int id) {
+		double precioTotal = service.getPrecioTotal();
+		double precioProducto = service.getPrecioProducto(id);
+		int fila = service.getIndexFilaCesta(id);
+		tableCesta.getModel().setValueAt(String.format("%.2f",precioProducto), fila, 3);
+		lbPrecioReal.setText(String.format("%.2f", precioTotal));
+	}
+
+	private void crearFilaProducto(DefaultTableModel tableModel, Merchandising producto) {
+		String nombre = producto.getNombre();
+		String tipo = producto.getTipo().toString();
+		double numPrecio = service.calculaPrecio(producto.getId(), 
+				(int) getSpnUnidades().getValue());
+		String precio = String.valueOf(numPrecio);
+		String unidades = getSpnUnidades().getValue().toString();
+		Object[] rowData = {
+				nombre, 
+		        tipo,  
+		        unidades,
+		        precio
+		    };
+		tableModel.addRow(rowData);
+		}
+
+	
+
+	private void listener() {
+		tableProductos.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int filaSeleccionada = tableProductos.getSelectedRow(); // Obtener fila seleccionada
+                int columnaSeleccionada = tableProductos.getSelectedColumn(); // Obtener columna seleccionada
+
+                if (filaSeleccionada != -1 && columnaSeleccionada != -1) {
+                    btnAñadir.setEnabled(true);
+                    btnEliminar.setEnabled(false);
+                }
+            }
+        });
+	}
+	
+	private JPanel getPanelEtiquetas() {
+		if (panelEtiquetas == null) {
+			panelEtiquetas = new JPanel();
+			panelEtiquetas.setLayout(new GridLayout(1, 2, 0, 0));
+		}
+		return panelEtiquetas;
 	}
 	private JLabel getLblProductos() {
 		if (lblProductos == null) {
 			lblProductos = new JLabel("Productos:");
-			lblProductos.setFont(new Font("Tahoma", Font.PLAIN, 16));
-			lblProductos.setBounds(66, 50, 83, 32);
+			lblProductos.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return lblProductos;
 	}
-	private JList<Merchandising> getListProductos() {
-		if (listProductos == null) {
-			listProductos = new JList<Merchandising>();
+	private JPanel getPanelCesta() {
+		if (panelCesta == null) {
+			panelCesta = new JPanel();
+			panelCesta.setLayout(new BorderLayout(0, 0));
+			panelCesta.add(getPanel_1(), BorderLayout.NORTH);
+			panelCesta.add(getPanelTablaCesta(), BorderLayout.CENTER);
 		}
-		return listProductos;
+		return panelCesta;
 	}
-	private JLabel getLblUnidades() {
+	private JPanel getPanelBotones() {
+		if (panelBotones == null) {
+			panelBotones = new JPanel();
+			panelBotones.setLayout(new GridLayout(1, 2, 0, 0));
+			panelBotones.add(getPanelPrecio());
+			panelBotones.add(getPanelBoton());
+		}
+		return panelBotones;
+	}
+	private JPanel getPanelPrecio() {
+		if (panelPrecio == null) {
+			panelPrecio = new JPanel();
+			panelPrecio.add(getLblPrecio());
+			panelPrecio.add(getLbPrecioReal());
+			panelPrecio.add(getLblDolar());
+		}
+		return panelPrecio;
+	}
+	private JPanel getPanelBoton() {
+		if (panelBoton == null) {
+			panelBoton = new JPanel();
+			panelBoton.add(getBtnFinalizar());
+			panelBoton.add(getBtnCancelar());
+		}
+		return panelBoton;
+	}
+	private JLabel getLblPrecio() {
+		if (lblPrecio == null) {
+			lblPrecio = new JLabel("Precio:");
+			lblPrecio.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		}
+		return lblPrecio;
+	}
+	private JLabel getLbPrecioReal() {
+		if (lbPrecioReal == null) {
+			lbPrecioReal = new JLabel("0");
+			lbPrecioReal.setFont(new Font("Tahoma", Font.PLAIN, 18));
+		}
+		return lbPrecioReal;
+	}
+	private JButton getBtnFinalizar() {
+		if (btnFinalizar == null) {
+			btnFinalizar = new JButton("Finalizar");
+			btnFinalizar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					service.finalizarCompra();
+					inicializarInterfaz();
+				}
+			});
+			btnFinalizar.setEnabled(false);
+			btnFinalizar.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return btnFinalizar;
+	}
+	
+	private void inicializarInterfaz() {
+		getBtnFinalizar().setEnabled(false);
+		((DefaultTableModel)getTableCesta().getModel()).setRowCount(0);
+		getLbPrecioReal().setText("0");
+	}
+	
+	private JButton getBtnCancelar() {
+		if (btnCancelar == null) {
+			btnCancelar = new JButton("Cancelar");
+			btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return btnCancelar;
+	}
+	private JPanel getPanelProductos() {
+		if (panelProductos == null) {
+			panelProductos = new JPanel();
+			panelProductos.setLayout(new BorderLayout(0, 0));
+			panelProductos.add(getPanelProducto(), BorderLayout.NORTH);
+			panelProductos.add(getPanelTablaProductos(), BorderLayout.CENTER);
+		}
+		return panelProductos;
+	}
+	private JPanel getPanelProducto() {
+		if (panelProducto == null) {
+			panelProducto = new JPanel();
+			panelProducto.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelProducto.add(getLblProductos());
+		}
+		return panelProducto;
+	}
+	private JPanel getPanelTablaProductos() {
+		if (panelTablaProductos == null) {
+			panelTablaProductos = new JPanel();
+			panelTablaProductos.setLayout(new BorderLayout(0, 0));
+			panelTablaProductos.add(getScrollPaneProductos(), BorderLayout.CENTER);
+		}
+		return panelTablaProductos;
+	}
+	private JScrollPane getScrollPaneProductos() {
+		if (scrollPaneProductos == null) {
+			scrollPaneProductos = new JScrollPane();
+			scrollPaneProductos.setViewportView(getTableProductos());
+		}
+		return scrollPaneProductos;
+	}
+	private JTable getTableProductos() {
+		if (tableProductos == null) {
+			tableProductos = new JTable();
+			tableProductos.getTableHeader().setReorderingAllowed(false);
+			tableProductos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableProductos.setModel(new DefaultTableModel(
+				new Object[][] {
+				},
+				new String[] {
+					"Nombre", "Tipo", "Precio"
+				}
+				
+			) {
+				 /**
+				 * 
+				 */
+				private static final long serialVersionUID = 1L;
+
+				@Override
+				    public boolean isCellEditable(int row, int column) {
+				        return false;  // Ninguna celda es editable
+				    }
+			});
+		}
+		return tableProductos;
+	}
+	private JPanel getPanel_1() {
+		if (panelEtCesta == null) {
+			panelEtCesta = new JPanel();
+			panelEtCesta.add(getLblCesta());
+		}
+		return panelEtCesta;
+	}
+	private JLabel getLblCesta() {
+		if (lblCesta == null) {
+			lblCesta = new JLabel("Cesta:");
+			lblCesta.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return lblCesta;
+	}
+	private JPanel getPanelTablaCesta() {
+		if (panelTablaCesta == null) {
+			panelTablaCesta = new JPanel();
+			panelTablaCesta.setLayout(new BorderLayout(0, 0));
+			panelTablaCesta.add(getScrollPaneCesta());
+		}
+		return panelTablaCesta;
+	}
+	private JScrollPane getScrollPaneCesta() {
+		if (scrollPaneCesta == null) {
+			scrollPaneCesta = new JScrollPane();
+			scrollPaneCesta.setViewportView(getTableCesta());
+		}
+		return scrollPaneCesta;
+	}
+	private JTable getTableCesta() {
+		if (tableCesta == null) {
+			tableCesta = new JTable();
+			tableCesta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableCesta.getTableHeader().setReorderingAllowed(false);
+			tableCesta.setModel(new DefaultTableModel(
+				new Object[][] {
+				},
+				new String[] {
+					"Nombre", "Tipo", "Unidades", "Precio"
+				}
+			) {
+				 /**
+				 * 
+				 */
+				private static final long serialVersionUID = 1L;
+
+				@Override
+				    public boolean isCellEditable(int row, int column) {
+				        return false;  // Ninguna celda es editable
+				    }
+			});
+			listenerCesta();
+		}
+		return tableCesta;
+	}
+	
+	private void listenerCesta() {
+		tableCesta.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int filaSeleccionada = tableCesta.getSelectedRow(); // Obtener fila seleccionada
+                int columnaSeleccionada = tableCesta.getSelectedColumn(); // Obtener columna seleccionada
+
+                if (filaSeleccionada != -1 && columnaSeleccionada != -1) {
+                    btnAñadir.setEnabled(false);
+                    btnEliminar.setEnabled(true);
+                }
+            }
+        });		
+	}
+
+	private JPanel getPanelAction() {
+		if (panelAction == null) {
+			panelAction = new JPanel();
+			panelAction.setLayout(new BorderLayout(0, 0));
+			panelAction.add(getPanelCenter(), BorderLayout.CENTER);
+		}
+		return panelAction;
+	}
+	private JPanel getPanelCenter() {
+		if (panelCenter == null) {
+			panelCenter = new JPanel();
+			panelCenter.setLayout(new GridLayout(2, 1, 0, 0));
+			panelCenter.add(getPanel());
+			panelCenter.add(getPanel_1_1());
+		}
+		return panelCenter;
+	}
+	private JPanel getPanel() {
+		if (panel == null) {
+			panel = new JPanel();
+			panel.setLayout(new BorderLayout(0, 0));
+			panel.add(getPanel_1_2(), BorderLayout.SOUTH);
+			panel.add(getPanel_2(), BorderLayout.NORTH);
+		}
+		return panel;
+	}
+	private JPanel getPanel_1_1() {
+		if (panelBotonesCenter == null) {
+			panelBotonesCenter = new JPanel();
+			panelBotonesCenter.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelBotonesCenter.add(getBtnAñadir());
+			panelBotonesCenter.add(getBtnEliminar());
+		}
+		return panelBotonesCenter;
+	}
+	private JButton getBtnAñadir() {
+		if (btnAñadir == null) {
+			btnAñadir = new JButton("Añadir");
+			btnAñadir.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					anadirCesta();
+				}
+			});
+			btnAñadir.setEnabled(false);
+		}
+		return btnAñadir;
+	}
+	
+	
+	
+	private JButton getBtnEliminar() {
+		if (btnEliminar == null) {
+			btnEliminar = new JButton("Eliminar");
+			btnEliminar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					eliminarCesta();
+				}
+			});
+			btnEliminar.setEnabled(false);
+		}
+		return btnEliminar;
+	}
+	
+	private void eliminarCesta() {
+		int filaSeleccionada = getTableCesta().getSelectedRow();
+		int id = service.getCestasFila(filaSeleccionada).getId();
+		int unidades = service.getUnidades(id);
+		if (filaSeleccionada != -1) {
+			if ((int)getSpnUnidades().getValue() == unidades) {
+				eliminarFila(filaSeleccionada, id);
+			}
+			else if((int)getSpnUnidades().getValue() < unidades){
+				eliminarUnidades(filaSeleccionada, id);
+			}
+			else {
+                JOptionPane.showMessageDialog(this, "No tienes tantas unidades que eliminar"
+                		, "Información", JOptionPane.INFORMATION_MESSAGE);
+
+			}
+			interfazEliminar();
+		}
+	}
+
+	private void interfazEliminar() {
+		if (getTableCesta().getRowCount() == 0) {
+			getBtnFinalizar().setEnabled(false);
+		}
+		getSpnUnidades().setValue(1);
+	}
+	
+	
+
+	private void eliminarUnidades(int filaSeleccionada, int id) {
+		cambiarPrecio(id, filaSeleccionada);
+	}
+
+	private void cambiarPrecio(int id, int filaSeleccionada) {
+		service.actualizarVenta(id, -((int) getSpnUnidades().getValue()));
+		double precioTotal = service.getPrecioTotal();
+		double precioProducto = service.getPrecioProducto(id);
+		tableCesta.getModel().setValueAt(String.format("%.2f",precioProducto), filaSeleccionada, 3);
+		tableCesta.getModel().setValueAt(service.getUnidades(id), filaSeleccionada, 2);
+		lbPrecioReal.setText(String.format("%.2f", precioTotal));
+	}
+
+	private void eliminarFila(int filaSeleccionada, int id) {
+		service.eliminarVenta(id);
+		eliminarFilaInterfaz(filaSeleccionada);
+	}
+
+	private void eliminarFilaInterfaz(int filaSeleccionada) {
+		getLbPrecioReal().setText(String.format("%.2f", service.getPrecioTotal()));
+		DefaultTableModel model = (DefaultTableModel) tableCesta.getModel();
+		model.removeRow(filaSeleccionada);
+		getBtnEliminar().setEnabled(false);
+	}
+
+	private JPanel getPanel_1_2() {
+		if (panel_1 == null) {
+			panel_1 = new JPanel();
+			panel_1.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panel_1.add(getLblUnidades_1());
+			panel_1.add(getSpnUnidades());
+		}
+		return panel_1;
+	}
+	private JLabel getLblUnidades_1() {
 		if (lblUnidades == null) {
 			lblUnidades = new JLabel("Unidades:");
 			lblUnidades.setFont(new Font("Tahoma", Font.PLAIN, 12));
-			lblUnidades.setBounds(381, 146, 55, 21);
 		}
 		return lblUnidades;
 	}
@@ -103,89 +537,23 @@ public class SwingTienda extends JFrame {
 		if (spnUnidades == null) {
 			spnUnidades = new JSpinner();
 			spnUnidades.setModel(new SpinnerNumberModel(Integer.valueOf(1), Integer.valueOf(1), null, Integer.valueOf(1)));
-			spnUnidades.setBounds(446, 146, 43, 20);
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spnUnidades.getEditor();
+            editor.getTextField().setEditable(false);
+            spnUnidades.setEditor(editor);
 		}
 		return spnUnidades;
 	}
-	private JButton getBtnAnadir() {
-		if (btnAnadir == null) {
-			btnAnadir = new JButton("Añadir");
-			btnAnadir.setFont(new Font("Tahoma", Font.PLAIN, 12));
-			btnAnadir.setBounds(381, 194, 85, 27);
+	private JPanel getPanel_2() {
+		if (panel_2 == null) {
+			panel_2 = new JPanel();
 		}
-		return btnAnadir;
+		return panel_2;
 	}
-	private JButton getBtnEliminar() {
-		if (btnEliminar == null) {
-			btnEliminar = new JButton("Eliminar");
-			btnEliminar.setFont(new Font("Tahoma", Font.PLAIN, 12));
-			btnEliminar.setBounds(381, 259, 85, 27);
+	private JLabel getLblDolar() {
+		if (lblDolar == null) {
+			lblDolar = new JLabel("$");
+			lblDolar.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
-		return btnEliminar;
-	}
-	private JList<Merchandising> getListCesta() {
-		if (listCesta == null) {
-			listCesta = new JList<Merchandising>();
-		}
-		return listCesta;
-	}
-	private JLabel getLblCesta() {
-		if (lblCesta == null) {
-			lblCesta = new JLabel("Cesta:");
-			lblCesta.setFont(new Font("Tahoma", Font.PLAIN, 16));
-			lblCesta.setBounds(526, 50, 83, 32);
-		}
-		return lblCesta;
-	}
-	private JLabel getLblPrecio() {
-		if (lblPrecio == null) {
-			lblPrecio = new JLabel("Precio:");
-			lblPrecio.setFont(new Font("Tahoma", Font.PLAIN, 24));
-			lblPrecio.setBounds(66, 376, 83, 32);
-		}
-		return lblPrecio;
-	}
-	private JTextField getTfPrecio() {
-		if (tfPrecio == null) {
-			tfPrecio = new JTextField();
-			tfPrecio.setHorizontalAlignment(SwingConstants.CENTER);
-			tfPrecio.setText("0 $");
-			tfPrecio.setFont(new Font("Tahoma", Font.PLAIN, 24));
-			tfPrecio.setBounds(181, 381, 96, 27);
-			tfPrecio.setColumns(10);
-		}
-		return tfPrecio;
-	}
-	private JButton getBtnFinalizar() {
-		if (btnFinalizar == null) {
-			btnFinalizar = new JButton("Finalizar");
-			btnFinalizar.setFont(new Font("Tahoma", Font.PLAIN, 12));
-			btnFinalizar.setBounds(634, 387, 85, 27);
-		}
-		return btnFinalizar;
-	}
-	private JButton getBtnCancelar() {
-		if (btnCancelar == null) {
-			btnCancelar = new JButton("Cancelar");
-			btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 12));
-			btnCancelar.setBounds(729, 387, 85, 27);
-		}
-		return btnCancelar;
-	}
-	private JScrollPane getScrollPaneProductos() {
-		if (scrollPaneProductos == null) {
-			scrollPaneProductos = new JScrollPane();
-			scrollPaneProductos.setBounds(66, 104, 265, 224);
-			scrollPaneProductos.setViewportView(getListProductos());
-		}
-		return scrollPaneProductos;
-	}
-	private JScrollPane getScrollPaneCesta() {
-		if (scrollPaneCesta == null) {
-			scrollPaneCesta = new JScrollPane();
-			scrollPaneCesta.setBounds(526, 104, 265, 224);
-			scrollPaneCesta.setViewportView(getListCesta());
-		}
-		return scrollPaneCesta;
+		return lblDolar;
 	}
 }

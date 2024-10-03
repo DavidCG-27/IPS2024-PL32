@@ -3,17 +3,18 @@ package ips.model;
 public class Merchandising {
 	private int id;
 	private String nombre;
-	private double precio;
 	private TipoProducto tipo;
+	private double precio;
 	
 	
 	
-	public Merchandising(int id, String nombre, double precio, TipoProducto tipo) {
+	
+	public Merchandising(int id, String nombre, TipoProducto tipo, double precio) {
 		super();
 		this.id = id;
 		this.nombre = nombre;
-		this.precio = precio;
 		this.tipo = tipo;
+		this.precio = precio;
 	}
 
 	

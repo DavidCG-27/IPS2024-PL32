@@ -28,6 +28,8 @@ public class IPSPL3EQ2 {
 		this.db=new Database();
 		this.db.createDatabase(true);
 		this.gestEntr = new GestionEntradas();
+		this.gestMerch = new GestionMerchandising();
+		db.loadDatabase();
 	}
 	
 	/**

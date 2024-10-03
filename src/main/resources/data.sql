@@ -1,12 +1,8 @@
 --Datos para carga inicial de la base de datos
 
-INSERT INTO Merchandising (nombre, precio, tipo)
-VALUES 
-('Camiseta', 19.99, 'Ropa'),
-('Taza', 9.50, 'Accesorio'),
-('Gorra', 14.75, 'Ropa'),
-('Llavero', 4.99, 'Accesorio'),
-('Poster', 7.25, 'Decoración'),
-('Sudadera', 29.99, 'Ropa'),
-('Bolsa de tela', 12.00, 'Accesorio'),
-('Mochila', 24.99, 'Accesorio');
+INSERT INTO Merchandising (nombre, tipo, precio) VALUES
+('Camiseta Roja', 'camisetas', 18.50),
+('Pantalón Vaquero', 'pantalones', 49.99),
+('Medias de Lana', 'medias', 7.25),
+('Mochila Deportiva', 'mochilas', 29.99),
+('Bufanda de Seda', 'bufandas', 22.80);

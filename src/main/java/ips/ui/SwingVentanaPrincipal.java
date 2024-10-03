@@ -3,6 +3,7 @@ package ips.ui;
 import javax.swing.JFrame;
 
 import ips.service.IPSPL3EQ2;
+import ips.service.TiendaService;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -32,12 +33,14 @@ public class SwingVentanaPrincipal {
 	private JButton btnCompraEntradas;
 	JPanel panel;
 	private IPSPL3EQ2 serviceManager; // Objeto que une la lógica con la UI
+	private TiendaService tiendaService;
 
 	/**
 	 * Create the application.
 	 */
 	public SwingVentanaPrincipal() {
 		this.serviceManager = new IPSPL3EQ2();
+		this.tiendaService = new TiendaService();
 		initialize();
 	}
 
@@ -94,6 +97,17 @@ public class SwingVentanaPrincipal {
 		btCompraEntradas.setForeground(Color.BLACK);
 		btCompraEntradas.setBackground(Color.LIGHT_GRAY);
 		panel.add(btCompraEntradas);
+		
+		JButton btTienda = new JButton("Tienda");
+		btTienda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				SwingTienda st = new SwingTienda(tiendaService);
+				st.setVisible(true);
+			}
+		});
+		btTienda.setForeground(Color.BLACK);
+		btTienda.setBackground(Color.LIGHT_GRAY);
+		panel.add(btTienda);
 	
 		btnAnadirEquipos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
