@@ -1,4 +1,5 @@
 
+
 package ips.model;
 
 public class Entity {
@@ -29,7 +30,4 @@ public class Entity {
 	public void setText(String value) {
 		this.text = value;
 	}
-	// NOTA: se pueden generar getters y setters de forma automatica usando lombok:
-	// https://www.sitepoint.com/declutter-pojos-with-lombok-tutorial/
-	// http://www.baeldung.com/intro-to-project-lombok
 }
