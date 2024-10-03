@@ -3,6 +3,7 @@ DROP TABLE IF EXISTS Horarios;
 DROP TABLE IF EXISTS Instalaciones;
 DROP TABLE IF EXISTS Asignacion_Empleados;
 DROP TABLE IF EXISTS Asignacion_Instalacion;
+DROP TABLE IF EXISTS Asignacion_Instalacion;
 DROP TABLE IF EXISTS Equipos;
 DROP TABLE IF EXISTS Es_Jugador;
 DROP TABLE IF EXISTS Facturas;
@@ -52,7 +53,7 @@ CREATE TABLE Asignacion_Instalacion (
 );
 
 CREATE TABLE Equipos (
-    id_equipo INTEGER PRIMARY KEY,
+    id_equipo TEXT PRIMARY KEY,
     nombre TEXT NOT NULL,
     es_profesional INTEGER NOT NULL,        
     es_primer_equipo INTEGER,              

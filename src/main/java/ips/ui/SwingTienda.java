@@ -43,7 +43,7 @@ public class SwingTienda extends JFrame {
 	private JLabel lblPrecio;
 	private JLabel lbPrecioReal;
 	private JButton btnFinalizar;
-	private JButton btnCancelar;
+	private JButton btnSalir;
 	private JPanel panelProductos;
 	private JPanel panelProducto;
 	private JPanel panelTablaProductos;
@@ -84,6 +84,7 @@ public class SwingTienda extends JFrame {
 		contentPane.add(getPanelBotones(), BorderLayout.SOUTH);
 		contentPane.add(getPanelProductos(), BorderLayout.WEST);
 		contentPane.add(getPanelAction(), BorderLayout.CENTER);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		rellenarTablaProductos();
 	}
 	
@@ -225,7 +226,7 @@ public class SwingTienda extends JFrame {
 		if (panelBoton == null) {
 			panelBoton = new JPanel();
 			panelBoton.add(getBtnFinalizar());
-			panelBoton.add(getBtnCancelar());
+			panelBoton.add(getBtnSalir());
 		}
 		return panelBoton;
 	}
@@ -264,13 +265,25 @@ public class SwingTienda extends JFrame {
 		getLbPrecioReal().setText("0");
 	}
 	
-	private JButton getBtnCancelar() {
-		if (btnCancelar == null) {
-			btnCancelar = new JButton("Cancelar");
-			btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 12));
+	private JButton getBtnSalir() {
+		if (btnSalir == null) {
+			btnSalir = new JButton("Salir");
+			btnSalir.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					salir();
+				}
+			});
+			btnSalir.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
-		return btnCancelar;
+		return btnSalir;
 	}
+	
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
+		if(value==JOptionPane.OK_OPTION)
+			dispose();
+	}
+	
 	private JPanel getPanelProductos() {
 		if (panelProductos == null) {
 			panelProductos = new JPanel();

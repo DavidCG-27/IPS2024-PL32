@@ -1,28 +1,37 @@
+
+
 package ips.ui;
 
-import java.awt.EventQueue;
-
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import ips.service.IPSPL3EQ2;
+import ips.util.Util;
 import net.miginfocom.swing.MigLayout;
-import java.awt.FlowLayout;
-import java.awt.BorderLayout;
 import java.awt.CardLayout;
 
-import javax.swing.JTextArea;
-import javax.swing.JScrollBar;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.util.List;
 
-import javax.swing.JTextField;
-import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JTable;
+import javax.swing.JScrollPane;
+import javax.swing.table.DefaultTableModel;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridBagLayout;
+import java.awt.GridBagConstraints;
+import javax.swing.JTextField;
+import java.awt.Insets;
+import javax.swing.BoxLayout;
+import java.awt.Component;
+import java.awt.GridLayout;
+import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
@@ -41,125 +50,447 @@ public class SwingEditarEmpleados extends JDialog {
 	private IPSPL3EQ2 service;
 	private JPanel panelPrincipal;
 	private JPanel contentPane;
-	private JPanel panelEmpleados;
 	private JPanel panelEscoger;
-	private JTextArea textArea;
-	private JScrollBar scrollBar;
+	private JScrollPane scrollPane;
+	private JTable table;
+	private JPanel pnTitulos;
 	private JLabel lbEmpleados;
-	private JTextField textField;
-	private JLabel lbIntroduzcaDNI;
-	private JButton btContinuar;	
+	private JLabel lbDatos;
+	private JLabel lbDni;
+	private JTextField txDni;
+	private JLabel lblNewLabel_1;
+	private JLabel lbNombre;
+	private JTextField textField_1;
+	private JTextField txNombre;
+	private JLabel lbApellidos;
+	private JTextField txApellido;
+	private JLabel lbTelefono;
+	private JTextField txTelefono;
+	private JLabel lbFecha;
+	private JTextField txFecha;
+	private JLabel lbSalario;
+	private JTextField txSalario;
+	private JButton btEliminar;
+	private JButton btnActualizar;
+	private String dni_empleado;
+	private JPanel panel;
+	private JButton btSalir;
 	
 	
 	/**
 	 * Create the frame.
 	 */
 	public SwingEditarEmpleados(IPSPL3EQ2 service) {
+		dni_empleado="";
 		this.service=service;
 		setModal(true);
-		setBounds(100, 100, 611, 423);
+		setBounds(100, 100, 903, 509);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
-		contentPane.setLayout(new CardLayout());
-		contentPane.add(getPanelPrincipal(), "Panel1");
+		contentPane.setLayout(new CardLayout(0, 0));
+		contentPane.add(getPanelPrincipal(), "name_1157348123259400");
+		contentPane.add(getLblNewLabel_1(), "name_1157850622544400");
+		contentPane.add(getTextField_1_1(), "name_1157877627727000");
 		
-		mostrarEmpleadosDisponibles();
+		mostrarEmpleados();
 	}
 	
 	private JPanel getPanelPrincipal() {
 		if (panelPrincipal == null) {
 			panelPrincipal = new JPanel();
-			panelPrincipal.setLayout(new MigLayout("", "[][grow][grow]", "[][grow]"));
-			panelPrincipal.add(getLbEmpleados(), "cell 1 0,alignx center");
-			panelPrincipal.add(getPanelEmpleados(), "cell 1 1,grow");
-			panelPrincipal.add(getPanelEscoger(), "cell 2 1,grow");
+			panelPrincipal.setLayout(new BorderLayout(0, 0));
+			panelPrincipal.add(getScrollPane(), BorderLayout.WEST);
+			panelPrincipal.add(getPanelEscoger(), BorderLayout.CENTER);
+			panelPrincipal.add(getPnTitulos(), BorderLayout.NORTH);
+			panelPrincipal.add(getPanel(), BorderLayout.SOUTH);
 		}
 		return panelPrincipal;
 	}
 	
-	private void mostrarEmpleadosDisponibles() {
-		List<String> empleados = service.getEmpleados();
-		String listado = "";
-		for(String e : empleados) {
-			listado+=e;
-			listado+="---------------";
-		}
-		getTextArea().setText(listado);
-	}
-
-	private JPanel getPanelEmpleados() {
-		if (panelEmpleados == null) {
-			panelEmpleados = new JPanel();
-			panelEmpleados.setLayout(new BorderLayout(0, 0));
-			panelEmpleados.add(getTextArea(), BorderLayout.CENTER);
-			panelEmpleados.add(getScrollBar(), BorderLayout.EAST);
-		}
-		return panelEmpleados;
-	}
 	private JPanel getPanelEscoger() {
 		if (panelEscoger == null) {
 			panelEscoger = new JPanel();
-			panelEscoger.setLayout(new MigLayout("", "[][][][grow][]", "[][][][][][][][][][][][]"));
-			panelEscoger.add(getLbIntroduzcaDNI(), "cell 3 2,alignx center");
-			panelEscoger.add(getTextField(), "cell 3 3,growx");
-			panelEscoger.add(getBtContinuar(), "cell 4 11");
+			panelEscoger.setLayout(new GridLayout(0, 2, 5, 20));
+			panelEscoger.add(getLbDni());
+			panelEscoger.add(getTxDni());
+			panelEscoger.add(getLbNombre());
+			panelEscoger.add(getTxNombre());
+			panelEscoger.add(getLbApellidos());
+			panelEscoger.add(getTxApellido());
+			panelEscoger.add(getLbTelefono());
+			panelEscoger.add(getTxTelefono());
+			panelEscoger.add(getLbFecha());
+			panelEscoger.add(getTxFecha());
+			panelEscoger.add(getLbSalario());
+			panelEscoger.add(getTxSalario());
+			panelEscoger.add(getBtEliminar());
+			panelEscoger.add(getBtnActualizar());
 		}
 		return panelEscoger;
 	}
-	private JTextArea getTextArea() {
-		if (textArea == null) {
-			textArea = new JTextArea();
-			textArea.setEditable(false);
+	private JScrollPane getScrollPane() {
+		if (scrollPane == null) {
+			scrollPane = new JScrollPane();
+			scrollPane.setViewportView(getTable());
 		}
-		return textArea;
+		return scrollPane;
 	}
-	private JScrollBar getScrollBar() {
-		if (scrollBar == null) {
-			scrollBar = new JScrollBar();
+	private JTable getTable() {
+		if (table == null) {
+			table = new JTable();
+			table.getTableHeader().setReorderingAllowed(false);
+			table.setDefaultEditor(Object.class, null);
+			table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+	            @Override
+	            public void valueChanged(ListSelectionEvent event) {
+	                comprobarFilaSeleccionada(event);
+	            }
+	        });
 		}
-		return scrollBar;
-	}
-	private JLabel getLbEmpleados() {
-		if (lbEmpleados == null) {
-			lbEmpleados = new JLabel("Empleados actuales");
-			lbEmpleados.setFont(new Font("Arial", Font.BOLD, 14));
-			lbEmpleados.setHorizontalAlignment(SwingConstants.CENTER);
-		}
-		return lbEmpleados;
-	}
-	private JTextField getTextField() {
-		if (textField == null) {
-			textField = new JTextField();
-			textField.setColumns(10);
-		}
-		return textField;
-	}
-	private JLabel getLbIntroduzcaDNI() {
-		if (lbIntroduzcaDNI == null) {
-			lbIntroduzcaDNI = new JLabel("Introduzca DNI del empleado");
-		}
-		return lbIntroduzcaDNI;
-	}
-	private JButton getBtContinuar() {
-		if (btContinuar == null) {
-			btContinuar = new JButton("Continuar");
-			btContinuar.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					comprobarEstadoCorrecto();
-				}
-			});
-		}
-		return btContinuar;
+		return table;
 	}
 	
 	/**
-	 * Comprueba que se puede pasar a la siguiente ventana
+	 * Comprueba la fila seleccionada por el usuario y muestra los datos en el formulario
+	 * @param event
 	 */
-	private void comprobarEstadoCorrecto() {
-		if(getTextField().getText().isBlank() || getTextField().getText().isEmpty()) {
-			JOptionPane.showMessageDialog(contentPane, "ERROR\nRellene el DNI del empleado que quiere modificar");
+	private void comprobarFilaSeleccionada(ListSelectionEvent event) {
+		if (!event.getValueIsAdjusting()) {
+            int filaSeleccionada = table.getSelectedRow();
+            if (filaSeleccionada != -1) { // Verificamos que hay una fila seleccionada
+                String dni = (String) table.getValueAt(filaSeleccionada, 0); // Obtener el primer elemento
+                mostrarDatos(dni);
+            }
+        }
+	}
+
+	/**
+	 * Muestra los datos a modificar por el usuario en el formulario
+	 * @param dni
+	 */
+	private void mostrarDatos(String dni) {
+		
+		getBtEliminar().setEnabled(true);
+		getBtnActualizar().setEnabled(true);
+		
+		dni_empleado=dni;
+		String[] datos = service.obtenerDatosEmpleado(dni);
+		
+		getTxDni().setText(dni);
+		getTxDni().setEditable(true);
+		
+		getTxNombre().setText(datos[0]);
+		getTxNombre().setEditable(true);
+		
+		getTxApellido().setText(datos[1]);
+		getTxApellido().setEditable(true);
+		
+		getTxTelefono().setText(datos[2]);
+		getTxTelefono().setEditable(true);
+		
+		getTxFecha().setText(datos[3]);
+		getTxFecha().setEditable(true);
+		
+		getTxFecha().setText(datos[3]);
+		getTxFecha().setEditable(true);
+		
+		getTxSalario().setText(datos[4]);
+		getTxSalario().setEditable(true);
+	}
+
+	/**
+	 * Muestra los empleados disponibles en la tabla
+	 */
+	private void mostrarEmpleados() {
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] {"DNI", "Nombre", "Apellido", "Tel\u00E9fono", "Fecha Nacimiento", "Salario"};
+		for(String col : columnas) {
+			model.addColumn(col);
+		}		
+		List<String[]> empleados = service.getEmpleados();
+		for(String[] empleado : empleados)
+			model.addRow(empleado);
+		getTable().setModel(model);	
+	}
+	private JPanel getPnTitulos() {
+		if (pnTitulos == null) {
+			pnTitulos = new JPanel();
+			pnTitulos.setLayout(new GridLayout(0, 2, 0, 0));
+			pnTitulos.add(getLbEmpleados_1());
+			pnTitulos.add(getLbEmpleados_1_1());
 		}
+		return pnTitulos;
+	}
+	private JLabel getLbEmpleados_1() {
+		if (lbEmpleados == null) {
+			lbEmpleados = new JLabel("Empleados actuales");
+			lbEmpleados.setAlignmentX(Component.CENTER_ALIGNMENT);
+			lbEmpleados.setHorizontalAlignment(SwingConstants.CENTER);
+			lbEmpleados.setFont(new Font("Arial", Font.BOLD, 14));
+		}
+		return lbEmpleados;
+	}
+	private JLabel getLbEmpleados_1_1() {
+		if (lbDatos == null) {
+			lbDatos = new JLabel("Datos");
+			lbDatos.setHorizontalAlignment(SwingConstants.CENTER);
+			lbDatos.setFont(new Font("Arial", Font.BOLD, 14));
+		}
+		return lbDatos;
+	}
+	private JLabel getLbDni() {
+		if (lbDni == null) {
+			lbDni = new JLabel("DNI");
+			lbDni.setFont(new Font("Arial", Font.PLAIN, 10));
+			lbDni.setHorizontalAlignment(SwingConstants.RIGHT);
+		}
+		return lbDni;
+	}
+	private JTextField getTxDni() {
+		if (txDni == null) {
+			txDni = new JTextField();
+			txDni.setEditable(false);
+			txDni.setHorizontalAlignment(SwingConstants.LEFT);
+			txDni.setColumns(10);
+		}
+		return txDni;
+	}
+	private JLabel getLblNewLabel_1() {
+		if (lblNewLabel_1 == null) {
+			lblNewLabel_1 = new JLabel("New label");
+		}
+		return lblNewLabel_1;
+	}
+	private JLabel getLbNombre() {
+		if (lbNombre == null) {
+			lbNombre = new JLabel("Nombre");
+			lbNombre.setFont(new Font("Arial", Font.PLAIN, 10));
+			lbNombre.setHorizontalAlignment(SwingConstants.RIGHT);
+		}
+		return lbNombre;
+	}
+	private JTextField getTextField_1_1() {
+		if (textField_1 == null) {
+			textField_1 = new JTextField();
+			textField_1.setColumns(10);
+		}
+		return textField_1;
+	}
+	private JTextField getTxNombre() {
+		if (txNombre == null) {
+			txNombre = new JTextField();
+			txNombre.setEditable(false);
+			txNombre.setHorizontalAlignment(SwingConstants.LEFT);
+			txNombre.setColumns(10);
+		}
+		return txNombre;
+	}
+	private JLabel getLbApellidos() {
+		if (lbApellidos == null) {
+			lbApellidos = new JLabel("Apellidos");
+			lbApellidos.setFont(new Font("Arial", Font.PLAIN, 10));
+			lbApellidos.setHorizontalAlignment(SwingConstants.RIGHT);
+		}
+		return lbApellidos;
+	}
+	private JTextField getTxApellido() {
+		if (txApellido == null) {
+			txApellido = new JTextField();
+			txApellido.setEditable(false);
+			txApellido.setHorizontalAlignment(SwingConstants.LEFT);
+			txApellido.setColumns(10);
+		}
+		return txApellido;
+	}
+	private JLabel getLbTelefono() {
+		if (lbTelefono == null) {
+			lbTelefono = new JLabel("Telefono");
+			lbTelefono.setFont(new Font("Arial", Font.PLAIN, 10));
+			lbTelefono.setHorizontalAlignment(SwingConstants.RIGHT);
+		}
+		return lbTelefono;
+	}
+	private JTextField getTxTelefono() {
+		if (txTelefono == null) {
+			txTelefono = new JTextField();
+			txTelefono.setEditable(false);
+			txTelefono.setHorizontalAlignment(SwingConstants.LEFT);
+			txTelefono.setColumns(10);
+		}
+		return txTelefono;
+	}
+	private JLabel getLbFecha() {
+		if (lbFecha == null) {
+			lbFecha = new JLabel("Fecha Nacimiento");
+			lbFecha.setFont(new Font("Arial", Font.PLAIN, 10));
+			lbFecha.setHorizontalAlignment(SwingConstants.RIGHT);
+		}
+		return lbFecha;
+	}
+	private JTextField getTxFecha() {
+		if (txFecha == null) {
+			txFecha = new JTextField();
+			txFecha.setToolTipText("dd/MM/yyyy");
+			txFecha.setEditable(false);
+			txFecha.setHorizontalAlignment(SwingConstants.LEFT);
+			txFecha.setColumns(10);
+		}
+		return txFecha;
+	}
+	private JLabel getLbSalario() {
+		if (lbSalario == null) {
+			lbSalario = new JLabel("Salario");
+			lbSalario.setFont(new Font("Arial", Font.PLAIN, 10));
+			lbSalario.setHorizontalAlignment(SwingConstants.RIGHT);
+		}
+		return lbSalario;
+	}
+	private JTextField getTxSalario() {
+		if (txSalario == null) {
+			txSalario = new JTextField();
+			txSalario.setEditable(false);
+			txSalario.setHorizontalAlignment(SwingConstants.LEFT);
+			txSalario.setColumns(10);
+		}
+		return txSalario;
+	}
+	private JButton getBtEliminar() {
+		if (btEliminar == null) {
+			btEliminar = new JButton("Eliminar Empleado");
+			btEliminar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					eliminar();
+				}
+			});
+		}
+		return btEliminar;
+	}
+	
+	/**
+	 * Elimina al empleado seleccionado
+	 */
+	private void eliminar() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de eliminar al empleado con DNI '"+dni_empleado+"'?");
+		if(value==JOptionPane.OK_OPTION) {
+			service.eliminarEmpleado(dni_empleado);
+			JOptionPane.showMessageDialog(contentPane, "Empleado eliminado correctamente");
+			inicializar();
+		}
+	}
+	
+	private JButton getBtnActualizar() {
+		if (btnActualizar == null) {
+			btnActualizar = new JButton("Actualizar");
+			btnActualizar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					if(comprobarDatos())
+						actualizar();
+				}
+			});
+		}
+		return btnActualizar;
+	}
+	/**
+	 * Comprueba que la fecha y el salario tienen un formato correcto
+	 */
+	private boolean comprobarDatos() {
+		if(Util.vacioOBlanco(getTxDni().getText()) || Util.vacioOBlanco(getTxNombre().getText()) || Util.vacioOBlanco(getTxApellido().getText()) || Util.vacioOBlanco(getTxTelefono().getText()) || Util.vacioOBlanco(getTxFecha().getText()) || Util.vacioOBlanco(getTxSalario().getText()))
+		{
+			JOptionPane.showMessageDialog(contentPane,"ERROR\nNo puede haber campos vacíos o blancos. Rellene adecuadamente todos los campos");
+			return false;
+		}
+		else if(!Util.fechaCorrecta(getTxFecha().getText())) {
+			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de fecha incorrecta. Por favor, compruebe que la fecha es correcta y esta en el formato correcto (dd/MM/yyyy)");
+			return false;
+		}
+		else if(!Util.esNumero(getTxSalario().getText())) {
+			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de salario incorrecto. Por favor, compruebe que el salario se corresponde a un número correcto");
+			return false;
+		}
+		return true;
+	}
+	
+	/**
+	 * Actualiza los campos del empleado
+	 */
+	private void actualizar() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de actualizar los datos del empleado?");
+		if(value==JOptionPane.OK_OPTION) {
+			String[] datos = new String[6];
+			datos[0] = getTxDni().getText();
+			datos[1] = getTxNombre().getText();
+			datos[2] = getTxApellido().getText();
+			datos[3] = getTxTelefono().getText();
+			datos[4] = getTxFecha().getText();
+			datos[5] = getTxSalario().getText();
+			
+			service.actualizarEmpleado(datos, dni_empleado);
+			
+			JOptionPane.showMessageDialog(contentPane, "Empleado actualizado correctamente");
+			inicializar();
+		}
+		
+		
+	}
+	
+	/**
+	 * Inicializa la ventana para volver a usarse
+	 */
+	private void inicializar() {
+		mostrarEmpleados();
+		
+		getBtnActualizar().setEnabled(false);
+		getBtEliminar().setEnabled(false);
+		
+		getTxDni().setText("");
+		getTxDni().setEditable(false);
+		
+		getTxNombre().setText("");
+		getTxNombre().setEditable(false);
+		
+		getTxApellido().setText("");
+		getTxApellido().setEditable(false);
+		
+		getTxTelefono().setText("");
+		getTxTelefono().setEditable(false);
+		
+		getTxFecha().setText("");
+		getTxFecha().setEditable(false);
+		
+		getTxFecha().setText("");
+		getTxFecha().setEditable(false);
+		
+		getTxSalario().setText("");
+		getTxSalario().setEditable(false);
+	}
+	private JPanel getPanel() {
+		if (panel == null) {
+			panel = new JPanel();
+			panel.setLayout(new BorderLayout(0, 0));
+			panel.add(getBtSalir(), BorderLayout.EAST);
+		}
+		return panel;
+	}
+	private JButton getBtSalir() {
+		if (btSalir == null) {
+			btSalir = new JButton("Salir");
+			btSalir.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					salir();
+				}
+			});
+		}
+		return btSalir;
+	}
+	
+	/**
+	 * Cierra la ventana para volver a la principal
+	 */
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
+		if(value==JOptionPane.OK_OPTION)
+			dispose();
 	}
 }
