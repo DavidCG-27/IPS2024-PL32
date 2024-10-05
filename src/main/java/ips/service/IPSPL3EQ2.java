@@ -1,7 +1,7 @@
 
+
 package ips.service;
 
-import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -103,8 +103,52 @@ public class IPSPL3EQ2 {
 		return gestEntr.getTribunas();
 	}
 	
-	public String[] getEntrenadores(){ 
+	/**
+	 * Busca a los entrenadores disponibles.
+	 * @return
+	 */
+	public List<String[]> getEntrenadores(){ 
 		return gestEquipos.getEntrenadores();
+	}
+	
+	/**
+	 * Busca a los jugadores dependiendo de la categoria para ser elegidos.
+	 * @param categoria
+	 * @return
+	 */
+	public List<String[]> getJugadores(String categoria){ 
+		switch (categoria) {
+        case "Pre-Benjamin":
+        	return gestEquipos.getJugadores(6,8);
+        case "Benjamin":
+        	return gestEquipos.getJugadores(9,10);
+        case "Alevin":
+        	return gestEquipos.getJugadores(11,12);
+        case "Infantil":
+        	return gestEquipos.getJugadores(13,14);
+        case "Cadete":
+        	return gestEquipos.getJugadores(15,16);
+        case "Juvenil":
+        	return gestEquipos.getJugadores(17,19);
+        case "Equipo Filial":
+        	return gestEquipos.getJugadores(17,23);
+        default: //TANTO FILIAL COMO PRIMER EQUIPO
+            return gestEquipos.getJugadores(17,100);
+		}
+	}
+	
+	/**
+	 * Registra el equipo en la base de datos, incluyendo a los jugadores que participaran en el equipo.
+	 * @param id
+	 * @param profesional
+	 * @param categoria
+	 * @param nombre
+	 * @param primero
+	 * @param segundo
+	 * @return
+	 */
+	public boolean registrarEquipo(String id, boolean profesional, String categoria, String nombre, String primero, String segundo,List<String> datosJugadores) {
+		return gestEquipos.registrarEquipoYJugadores(id,nombre,profesional,categoria,primero,segundo,datosJugadores);
 	}
 	
 	/**
@@ -133,5 +177,8 @@ public class IPSPL3EQ2 {
 		return UUID.randomUUID().toString();
 
 	}
+
+	
+
 
 }

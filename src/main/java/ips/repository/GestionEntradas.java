@@ -1,3 +1,4 @@
+
 package ips.repository;
 
 public class GestionEntradas {

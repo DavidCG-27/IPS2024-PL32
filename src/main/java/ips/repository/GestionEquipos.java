@@ -2,11 +2,11 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 import ips.util.Database;
@@ -21,32 +21,161 @@ public class GestionEquipos {
 	 * 
 	 * @return
 	 */
-	public String[] getEntrenadores() {
+	public List<String[]> getEntrenadores() {
 		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
-
-			ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM Empleados WHERE posicion = 'Entrenador'");
-			rs.next();
-			int count = rs.getInt(1);
-			rs.close();
-
-			String[] result = new String[count];
-
-			rs = st.executeQuery("SELECT * FROM Empleados WHERE posicion = 'Entrenador'");
-			int index = 0;
+			List<String[]> result = new ArrayList<>();
+			ResultSet rs = st.executeQuery("SELECT * FROM Empleados WHERE posicion = 'Entrenador'");
 			while (rs.next()) {
 				String dni = rs.getString(1);
 				String nombre = rs.getString(2);
 				String apellido = rs.getString(3);
-				result[index] = nombre + " " + apellido + "-" + dni;
-				index++;
+				rs.getString(5);
+				int salario = rs.getInt(7);
+				// ---------------------------------------
+				String[] item = new String[4];
+				item[0] = dni;
+				item[1] = nombre;
+				item[2] = apellido;
+				item[3] = String.valueOf(salario);
+				result.add(item);
 			}
-			rs.close(); 
+			rs.close();
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
-			return new String[0]; 
+			return new ArrayList<>();
 		}
 	}
 
+	/**
+	 * Devuelve los jugadores de la edad requerida en forma de lista de String, para
+	 * poder usarlo en la tabla de jugadores en la opcion de añadir equipos.
+	 * 
+	 * @return
+	 */
+	public List<String[]> getJugadores(int edadMin, int edadMax) {
+		String sentencia = "SELECT * FROM Empleados WHERE posicion = 'Jugador' AND "
+				+ "DATE(substr(fecha_nacimiento, 7, 4) || '-' || substr(fecha_nacimiento, 4, 2) || '-' || substr(fecha_nacimiento, 1, 2)) "
+				+ "BETWEEN DATE('now', '-' || ? || ' years') AND DATE('now', '-' || ? || ' years');";
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia);) {
+			pst.setInt(1, edadMax);
+			pst.setInt(2, edadMin);
+			ResultSet rs = pst.executeQuery();
+			List<String[]> result = new ArrayList<>();
+			while (rs.next()) {
+				String dni = rs.getString(1);
+				String nombre = rs.getString(2);
+				String apellido = rs.getString(3);
+				String fecha_nacimiento = (rs.getString(5));
+				int salario = rs.getInt(7);
+				// ---------------------------------------
+				String[] item = new String[5];
+				item[0] = dni;
+				item[1] = nombre;
+				item[2] = apellido;
+				item[3] = (fecha_nacimiento);
+				item[4] = String.valueOf(salario);
+				result.add(item);
+			}
+			return result;
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	/**
+	 * Registra el equipo y añade a los jugadores a la base de datos.
+	 * 
+	 * @param id
+	 * @param nombre
+	 * @param profesional
+	 * @param categoria
+	 * @param primer
+	 * @param segundo
+	 * @param idJugadores
+	 * @return true si el registro fue exitoso, false en caso contrario
+	 */
+	public boolean registrarEquipoYJugadores(String id, String nombre, boolean profesional, String categoria,
+			String primer, String segundo, List<String> idJugadores) {
+		Connection con = null;
+		boolean exito = false;
+		String sentenciaEquipo = "INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES (?, ?, ?, ?, ?, ?, ?)";
+		String sentenciaJugadores = "INSERT INTO Es_Jugador (id_jugador, id_equipo) VALUES (?, ?)";
+
+		try {
+			con = db.getConnection();
+			con.setAutoCommit(false); // ESTO LO SAQUE DE RI PARA MANEJAR DOBLE TRANSACCION
+
+			// REGISTRAR EQUIPO
+			try (PreparedStatement pstEquipo = con.prepareStatement(sentenciaEquipo)) {
+				// METEMOS LOS DATOS
+				pstEquipo.setString(1, id);
+				pstEquipo.setString(2, nombre);
+				pstEquipo.setBoolean(3, profesional);
+
+				if (profesional) {
+					pstEquipo.setBoolean(4, "Primer Equipo".equals(categoria));
+					pstEquipo.setString(5, null);
+				} else {
+					pstEquipo.setBoolean(4, false);
+					pstEquipo.setString(5, categoria);
+				}
+
+				String idPrimerEntrenador = primer.split("-")[0];
+				String idSegundoEntrenador = segundo.split("-")[0];
+				pstEquipo.setString(6, idPrimerEntrenador);
+				pstEquipo.setString(7, idSegundoEntrenador);
+
+				// EJECUTAMOS Y COMPROBAMOS, SI VA PROSEGUIMOS CON LA SIGUIENTE TRANSACCION
+				int filasAfectadasEquipo = pstEquipo.executeUpdate();
+				if (filasAfectadasEquipo > 0) {
+					// REGISTRAMOS AHORA LOS JUGADORES
+					try (PreparedStatement pstJugadores = con.prepareStatement(sentenciaJugadores)) {
+						pstJugadores.setString(2, id);
+						int total = idJugadores.size();
+						int anadidos = 0;
+						for (String idJugador : idJugadores) {
+							pstJugadores.setString(1, idJugador);
+							int filasAfectadasJugador = pstJugadores.executeUpdate();
+							if (filasAfectadasJugador > 0) {
+								anadidos++;
+							}
+						}
+						// SI ESTO ES TRUE, FUNCIONO
+						if (total == anadidos) {
+							exito = true;
+						}
+					}
+				}
+			}
+
+			if (exito) {
+				con.commit();
+			} else {
+				con.rollback(); 
+			}
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+			try {
+				if (con != null) {
+					con.rollback(); 
+				}
+			} catch (SQLException rollbackEx) {
+				rollbackEx.printStackTrace();
+			}
+		} finally {
+			if (con != null) {
+				try {
+					con.close();
+				} catch (SQLException closeEx) {
+					closeEx.printStackTrace();
+				}
+			}
+		}
+		return exito;
+	}
 }
