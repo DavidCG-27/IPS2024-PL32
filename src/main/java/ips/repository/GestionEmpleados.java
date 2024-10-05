@@ -12,7 +12,6 @@ import java.util.*;
 
 import ips.model.Empleado;
 import ips.util.Database;
-import ips.util.Util;
 
 public class GestionEmpleados {
 	private static Database db = new Database();

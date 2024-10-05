@@ -9,7 +9,6 @@ import javax.swing.event.ListSelectionListener;
 
 import ips.service.IPSPL3EQ2;
 import ips.util.Util;
-import net.miginfocom.swing.MigLayout;
 import java.awt.CardLayout;
 
 import javax.swing.JLabel;
@@ -23,17 +22,13 @@ import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridBagLayout;
-import java.awt.GridBagConstraints;
 import javax.swing.JTextField;
-import java.awt.Insets;
-import javax.swing.BoxLayout;
 import java.awt.Component;
 import java.awt.GridLayout;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.FlowLayout;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o eliminarlos
@@ -51,30 +46,78 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JPanel panelPrincipal;
 	private JPanel contentPane;
 	private JPanel panelEscoger;
-	private JScrollPane scrollPane;
+	private JScrollPane panelTabla;
 	private JTable table;
 	private JPanel pnTitulos;
 	private JLabel lbEmpleados;
 	private JLabel lbDatos;
-	private JLabel lbDni;
-	private JTextField txDni;
-	private JLabel lblNewLabel_1;
-	private JLabel lbNombre;
-	private JTextField textField_1;
-	private JTextField txNombre;
-	private JLabel lbApellidos;
-	private JTextField txApellido;
-	private JLabel lbTelefono;
-	private JTextField txTelefono;
-	private JLabel lbFecha;
-	private JTextField txFecha;
-	private JLabel lbSalario;
-	private JTextField txSalario;
-	private JButton btEliminar;
-	private JButton btnActualizar;
 	private String dni_empleado;
-	private JPanel panel;
+	private JPanel panelSalir;
 	private JButton btSalir;
+	private JPanel panelHorario;
+	private JPanel panelEmpleado;
+	private JLabel lbHorario;
+	private JPanel panelEmpleadoTitulo;
+	private JPanel panelEmpleadoDatos;
+	private JPanel panelAjusteHorario;
+	private JPanel panelLunes;
+	private JPanel panelTituloLunes;
+	private JLabel lbLunes;
+	private JPanel panelDatosLunes;
+	private JLabel lbHIniLunes;
+	private JTextField txHIniLunes;
+	private JLabel lbHFinLunes;
+	private JTextField txHFinLunes;
+	private JPanel panelMartes;
+	private JPanel panelTituloMartes;
+	private JLabel lbMartes;
+	private JPanel panelDatosMartes;
+	private JLabel lbHIniMartes;
+	private JTextField txHIniMartes;
+	private JLabel lbHFinMartes;
+	private JTextField txHFinMartes;
+	private JPanel panelMiercoles;
+	private JPanel panelTituloMiercoles;
+	private JLabel lbMiercoles;
+	private JPanel panelDatosMiercoles;
+	private JLabel lbHIniMiercoles;
+	private JTextField txHIniMiercoles;
+	private JLabel lbHFinMiercoles;
+	private JTextField txHFinMiercoles;
+	private JPanel panelJueves;
+	private JPanel panelTituloJueves;
+	private JLabel lbJueves;
+	private JPanel panelDatosJueves;
+	private JLabel lbHIniJueves;
+	private JTextField txHIniJueves;
+	private JLabel lbHFinJueves;
+	private JTextField txHFinJueves;
+	private JPanel panelViernes;
+	private JPanel panelTituloViernes;
+	private JLabel lbViernes;
+	private JPanel panelDatosViernes;
+	private JLabel lbHIniViernes;
+	private JTextField txHIniViernes;
+	private JLabel lbHFinViernes;
+	private JTextField txHFinViernes;
+	private JPanel panelSabado;
+	private JPanel panelTituloSabado;
+	private JLabel lbSabado;
+	private JPanel panelDatosSabado;
+	private JLabel lbHIniSabado;
+	private JTextField txHIniSabado;
+	private JLabel lbHFinSabado;
+	private JTextField txHFinSabado;
+	private JPanel panelDomingo;
+	private JPanel panelTituloDomingo;
+	private JLabel lbDomingo;
+	private JPanel panelDatosDomingo;
+	private JLabel lbHIniDomingo;
+	private JTextField txHIniDomingo;
+	private JLabel lbHFinDomingo;
+	private JTextField txHFinDomingo;
+	private JPanel panelBotonera;
+	private JLabel lbDatosEmpleadoSeleccionado;
 	
 	
 	/**
@@ -84,15 +127,13 @@ public class SwingHorarioEmpleados extends JDialog {
 		dni_empleado="";
 		this.service=service;
 		setModal(true);
-		setBounds(100, 100, 903, 509);
+		setBounds(100, 100, 1153, 611);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
 		contentPane.setLayout(new CardLayout(0, 0));
 		contentPane.add(getPanelPrincipal(), "name_1157348123259400");
-		contentPane.add(getLblNewLabel_1(), "name_1157850622544400");
-		contentPane.add(getTextField_1_1(), "name_1157877627727000");
 		
 		mostrarEmpleados();
 	}
@@ -101,10 +142,11 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (panelPrincipal == null) {
 			panelPrincipal = new JPanel();
 			panelPrincipal.setLayout(new BorderLayout(0, 0));
-			panelPrincipal.add(getScrollPane(), BorderLayout.WEST);
+			panelPrincipal.add(getPanelTabla(), BorderLayout.WEST);
 			panelPrincipal.add(getPanelEscoger(), BorderLayout.CENTER);
 			panelPrincipal.add(getPnTitulos(), BorderLayout.NORTH);
-			panelPrincipal.add(getPanel(), BorderLayout.SOUTH);
+			panelPrincipal.add(getPanelSalir(), BorderLayout.SOUTH);
+			panelPrincipal.add(getPanelHorario(), BorderLayout.EAST);
 		}
 		return panelPrincipal;
 	}
@@ -112,30 +154,19 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JPanel getPanelEscoger() {
 		if (panelEscoger == null) {
 			panelEscoger = new JPanel();
-			panelEscoger.setLayout(new GridLayout(0, 2, 5, 20));
-			panelEscoger.add(getLbDni());
-			panelEscoger.add(getTxDni());
-			panelEscoger.add(getLbNombre());
-			panelEscoger.add(getTxNombre());
-			panelEscoger.add(getLbApellidos());
-			panelEscoger.add(getTxApellido());
-			panelEscoger.add(getLbTelefono());
-			panelEscoger.add(getTxTelefono());
-			panelEscoger.add(getLbFecha());
-			panelEscoger.add(getTxFecha());
-			panelEscoger.add(getLbSalario());
-			panelEscoger.add(getTxSalario());
-			panelEscoger.add(getBtEliminar());
-			panelEscoger.add(getBtnActualizar());
+			panelEscoger.setLayout(new GridLayout(3, 1, 5, 20));
+			panelEscoger.add(getPanel_1());
+			panelEscoger.add(getPanel_3());
+			panelEscoger.add(getPanelBotonera());
 		}
 		return panelEscoger;
 	}
-	private JScrollPane getScrollPane() {
-		if (scrollPane == null) {
-			scrollPane = new JScrollPane();
-			scrollPane.setViewportView(getTable());
+	private JScrollPane getPanelTabla() {
+		if (panelTabla == null) {
+			panelTabla = new JScrollPane();
+			panelTabla.setViewportView(getTable());
 		}
-		return scrollPane;
+		return panelTabla;
 	}
 	private JTable getTable() {
 		if (table == null) {
@@ -172,32 +203,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	 */
 	private void mostrarDatos(String dni) {
 		
-		getBtEliminar().setEnabled(true);
-		getBtnActualizar().setEnabled(true);
-		
-		dni_empleado=dni;
-		String[] datos = service.obtenerDatosEmpleado(dni);
-		
-		getTxDni().setText(dni);
-		getTxDni().setEditable(true);
-		
-		getTxNombre().setText(datos[0]);
-		getTxNombre().setEditable(true);
-		
-		getTxApellido().setText(datos[1]);
-		getTxApellido().setEditable(true);
-		
-		getTxTelefono().setText(datos[2]);
-		getTxTelefono().setEditable(true);
-		
-		getTxFecha().setText(datos[3]);
-		getTxFecha().setEditable(true);
-		
-		getTxFecha().setText(datos[3]);
-		getTxFecha().setEditable(true);
-		
-		getTxSalario().setText(datos[4]);
-		getTxSalario().setEditable(true);
+		//SIN TERMINAR
 	}
 
 	/**
@@ -217,18 +223,19 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JPanel getPnTitulos() {
 		if (pnTitulos == null) {
 			pnTitulos = new JPanel();
-			pnTitulos.setLayout(new GridLayout(0, 2, 0, 0));
+			pnTitulos.setLayout(new GridLayout(0, 3, 0, 0));
 			pnTitulos.add(getLbEmpleados_1());
 			pnTitulos.add(getLbEmpleados_1_1());
+			pnTitulos.add(getLbHorario());
 		}
 		return pnTitulos;
 	}
 	private JLabel getLbEmpleados_1() {
 		if (lbEmpleados == null) {
-			lbEmpleados = new JLabel("Empleados actuales");
+			lbEmpleados = new JLabel("Empleados");
 			lbEmpleados.setAlignmentX(Component.CENTER_ALIGNMENT);
 			lbEmpleados.setHorizontalAlignment(SwingConstants.CENTER);
-			lbEmpleados.setFont(new Font("Arial", Font.BOLD, 14));
+			lbEmpleados.setFont(new Font("Arial", Font.BOLD, 20));
 		}
 		return lbEmpleados;
 	}
@@ -236,242 +243,26 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (lbDatos == null) {
 			lbDatos = new JLabel("Datos");
 			lbDatos.setHorizontalAlignment(SwingConstants.CENTER);
-			lbDatos.setFont(new Font("Arial", Font.BOLD, 14));
+			lbDatos.setFont(new Font("Arial", Font.BOLD, 20));
 		}
 		return lbDatos;
 	}
-	private JLabel getLbDni() {
-		if (lbDni == null) {
-			lbDni = new JLabel("DNI");
-			lbDni.setFont(new Font("Arial", Font.PLAIN, 10));
-			lbDni.setHorizontalAlignment(SwingConstants.RIGHT);
-		}
-		return lbDni;
-	}
-	private JTextField getTxDni() {
-		if (txDni == null) {
-			txDni = new JTextField();
-			txDni.setEditable(false);
-			txDni.setHorizontalAlignment(SwingConstants.LEFT);
-			txDni.setColumns(10);
-		}
-		return txDni;
-	}
-	private JLabel getLblNewLabel_1() {
-		if (lblNewLabel_1 == null) {
-			lblNewLabel_1 = new JLabel("New label");
-		}
-		return lblNewLabel_1;
-	}
-	private JLabel getLbNombre() {
-		if (lbNombre == null) {
-			lbNombre = new JLabel("Nombre");
-			lbNombre.setFont(new Font("Arial", Font.PLAIN, 10));
-			lbNombre.setHorizontalAlignment(SwingConstants.RIGHT);
-		}
-		return lbNombre;
-	}
-	private JTextField getTextField_1_1() {
-		if (textField_1 == null) {
-			textField_1 = new JTextField();
-			textField_1.setColumns(10);
-		}
-		return textField_1;
-	}
-	private JTextField getTxNombre() {
-		if (txNombre == null) {
-			txNombre = new JTextField();
-			txNombre.setEditable(false);
-			txNombre.setHorizontalAlignment(SwingConstants.LEFT);
-			txNombre.setColumns(10);
-		}
-		return txNombre;
-	}
-	private JLabel getLbApellidos() {
-		if (lbApellidos == null) {
-			lbApellidos = new JLabel("Apellidos");
-			lbApellidos.setFont(new Font("Arial", Font.PLAIN, 10));
-			lbApellidos.setHorizontalAlignment(SwingConstants.RIGHT);
-		}
-		return lbApellidos;
-	}
-	private JTextField getTxApellido() {
-		if (txApellido == null) {
-			txApellido = new JTextField();
-			txApellido.setEditable(false);
-			txApellido.setHorizontalAlignment(SwingConstants.LEFT);
-			txApellido.setColumns(10);
-		}
-		return txApellido;
-	}
-	private JLabel getLbTelefono() {
-		if (lbTelefono == null) {
-			lbTelefono = new JLabel("Telefono");
-			lbTelefono.setFont(new Font("Arial", Font.PLAIN, 10));
-			lbTelefono.setHorizontalAlignment(SwingConstants.RIGHT);
-		}
-		return lbTelefono;
-	}
-	private JTextField getTxTelefono() {
-		if (txTelefono == null) {
-			txTelefono = new JTextField();
-			txTelefono.setEditable(false);
-			txTelefono.setHorizontalAlignment(SwingConstants.LEFT);
-			txTelefono.setColumns(10);
-		}
-		return txTelefono;
-	}
-	private JLabel getLbFecha() {
-		if (lbFecha == null) {
-			lbFecha = new JLabel("Fecha Nacimiento");
-			lbFecha.setFont(new Font("Arial", Font.PLAIN, 10));
-			lbFecha.setHorizontalAlignment(SwingConstants.RIGHT);
-		}
-		return lbFecha;
-	}
-	private JTextField getTxFecha() {
-		if (txFecha == null) {
-			txFecha = new JTextField();
-			txFecha.setToolTipText("dd/MM/yyyy");
-			txFecha.setEditable(false);
-			txFecha.setHorizontalAlignment(SwingConstants.LEFT);
-			txFecha.setColumns(10);
-		}
-		return txFecha;
-	}
-	private JLabel getLbSalario() {
-		if (lbSalario == null) {
-			lbSalario = new JLabel("Salario");
-			lbSalario.setFont(new Font("Arial", Font.PLAIN, 10));
-			lbSalario.setHorizontalAlignment(SwingConstants.RIGHT);
-		}
-		return lbSalario;
-	}
-	private JTextField getTxSalario() {
-		if (txSalario == null) {
-			txSalario = new JTextField();
-			txSalario.setEditable(false);
-			txSalario.setHorizontalAlignment(SwingConstants.LEFT);
-			txSalario.setColumns(10);
-		}
-		return txSalario;
-	}
-	private JButton getBtEliminar() {
-		if (btEliminar == null) {
-			btEliminar = new JButton("Eliminar Empleado");
-			btEliminar.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					eliminar();
-				}
-			});
-		}
-		return btEliminar;
-	}
 	
-	/**
-	 * Elimina al empleado seleccionado
-	 */
-	private void eliminar() {
-		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de eliminar al empleado con DNI '"+dni_empleado+"'?");
-		if(value==JOptionPane.OK_OPTION) {
-			service.eliminarEmpleado(dni_empleado);
-			JOptionPane.showMessageDialog(contentPane, "Empleado eliminado correctamente");
-			inicializar();
-		}
-	}
-	
-	private JButton getBtnActualizar() {
-		if (btnActualizar == null) {
-			btnActualizar = new JButton("Actualizar");
-			btnActualizar.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					if(comprobarDatos())
-						actualizar();
-				}
-			});
-		}
-		return btnActualizar;
-	}
-	/**
-	 * Comprueba que la fecha y el salario tienen un formato correcto
-	 */
-	private boolean comprobarDatos() {
-		if(Util.vacioOBlanco(getTxDni().getText()) || Util.vacioOBlanco(getTxNombre().getText()) || Util.vacioOBlanco(getTxApellido().getText()) || Util.vacioOBlanco(getTxTelefono().getText()) || Util.vacioOBlanco(getTxFecha().getText()) || Util.vacioOBlanco(getTxSalario().getText()))
-		{
-			JOptionPane.showMessageDialog(contentPane,"ERROR\nNo puede haber campos vacíos o blancos. Rellene adecuadamente todos los campos");
-			return false;
-		}
-		else if(!Util.fechaCorrecta(getTxFecha().getText())) {
-			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de fecha incorrecta. Por favor, compruebe que la fecha es correcta y esta en el formato correcto (dd/MM/yyyy)");
-			return false;
-		}
-		else if(!Util.esNumero(getTxSalario().getText())) {
-			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de salario incorrecto. Por favor, compruebe que el salario se corresponde a un número correcto");
-			return false;
-		}
-		return true;
-	}
-	
-	/**
-	 * Actualiza los campos del empleado
-	 */
-	private void actualizar() {
-		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de actualizar los datos del empleado?");
-		if(value==JOptionPane.OK_OPTION) {
-			String[] datos = new String[6];
-			datos[0] = getTxDni().getText();
-			datos[1] = getTxNombre().getText();
-			datos[2] = getTxApellido().getText();
-			datos[3] = getTxTelefono().getText();
-			datos[4] = getTxFecha().getText();
-			datos[5] = getTxSalario().getText();
-			
-			service.actualizarEmpleado(datos, dni_empleado);
-			
-			JOptionPane.showMessageDialog(contentPane, "Empleado actualizado correctamente");
-			inicializar();
-		}
-		
-		
-	}
 	
 	/**
 	 * Inicializa la ventana para volver a usarse
 	 */
 	private void inicializar() {
 		mostrarEmpleados();
-		
-		getBtnActualizar().setEnabled(false);
-		getBtEliminar().setEnabled(false);
-		
-		getTxDni().setText("");
-		getTxDni().setEditable(false);
-		
-		getTxNombre().setText("");
-		getTxNombre().setEditable(false);
-		
-		getTxApellido().setText("");
-		getTxApellido().setEditable(false);
-		
-		getTxTelefono().setText("");
-		getTxTelefono().setEditable(false);
-		
-		getTxFecha().setText("");
-		getTxFecha().setEditable(false);
-		
-		getTxFecha().setText("");
-		getTxFecha().setEditable(false);
-		
-		getTxSalario().setText("");
-		getTxSalario().setEditable(false);
+		//SIN TERMINAR
 	}
-	private JPanel getPanel() {
-		if (panel == null) {
-			panel = new JPanel();
-			panel.setLayout(new BorderLayout(0, 0));
-			panel.add(getBtSalir(), BorderLayout.EAST);
+	private JPanel getPanelSalir() {
+		if (panelSalir == null) {
+			panelSalir = new JPanel();
+			panelSalir.setLayout(new BorderLayout(0, 0));
+			panelSalir.add(getBtSalir(), BorderLayout.EAST);
 		}
-		return panel;
+		return panelSalir;
 	}
 	private JButton getBtSalir() {
 		if (btSalir == null) {
@@ -492,5 +283,510 @@ public class SwingHorarioEmpleados extends JDialog {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
 		if(value==JOptionPane.OK_OPTION)
 			dispose();
+	}
+	private JPanel getPanelHorario() {
+		if (panelHorario == null) {
+			panelHorario = new JPanel();
+			panelHorario.setLayout(new GridLayout(7, 1, 0, 0));
+			panelHorario.add(getPanelLunes());
+			panelHorario.add(getPanelMartes());
+			panelHorario.add(getPanelMiercoles());
+			panelHorario.add(getPanelJueves());
+			panelHorario.add(getPanelViernes());
+			panelHorario.add(getPanelSabado());
+			panelHorario.add(getPanelDomingo());
+		}
+		return panelHorario;
+	}
+	private JPanel getPanel_1() {
+		if (panelEmpleado == null) {
+			panelEmpleado = new JPanel();
+			panelEmpleado.setLayout(new BorderLayout(0, 0));
+			panelEmpleado.add(getPanel_2(), BorderLayout.NORTH);
+			panelEmpleado.add(getPanel_1_1());
+		}
+		return panelEmpleado;
+	}
+	private JLabel getLbHorario() {
+		if (lbHorario == null) {
+			lbHorario = new JLabel("Horario");
+			lbHorario.setHorizontalAlignment(SwingConstants.CENTER);
+			lbHorario.setFont(new Font("Arial", Font.BOLD, 20));
+		}
+		return lbHorario;
+	}
+	private JPanel getPanel_2() {
+		if (panelEmpleadoTitulo == null) {
+			panelEmpleadoTitulo = new JPanel();
+			panelEmpleadoTitulo.add(getLbDatosEmpleadoSeleccionado());
+		}
+		return panelEmpleadoTitulo;
+	}
+	private JPanel getPanel_1_1() {
+		if (panelEmpleadoDatos == null) {
+			panelEmpleadoDatos = new JPanel();
+			panelEmpleadoDatos.setLayout(new GridLayout(3, 2, 5, 5));
+		}
+		return panelEmpleadoDatos;
+	}
+	private JPanel getPanel_3() {
+		if (panelAjusteHorario == null) {
+			panelAjusteHorario = new JPanel();
+		}
+		return panelAjusteHorario;
+	}
+	private JPanel getPanelLunes() {
+		if (panelLunes == null) {
+			panelLunes = new JPanel();
+			panelLunes.setLayout(new GridLayout(2, 0, 0, 0));
+			panelLunes.add(getPanelTituloLunes());
+			panelLunes.add(getPanelDatosLunes_1());
+		}
+		return panelLunes;
+	}
+	private JPanel getPanelTituloLunes() {
+		if (panelTituloLunes == null) {
+			panelTituloLunes = new JPanel();
+			panelTituloLunes.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelTituloLunes.add(getLbLunes());
+		}
+		return panelTituloLunes;
+	}
+	private JLabel getLbLunes() {
+		if (lbLunes == null) {
+			lbLunes = new JLabel("Lunes");
+			lbLunes.setHorizontalAlignment(SwingConstants.CENTER);
+			lbLunes.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbLunes;
+	}
+	private JPanel getPanelDatosLunes_1() {
+		if (panelDatosLunes == null) {
+			panelDatosLunes = new JPanel();
+			panelDatosLunes.add(getLbHIniLunes_1());
+			panelDatosLunes.add(getTxHIniLunes());
+			panelDatosLunes.add(getLbHFinLunes_1());
+			panelDatosLunes.add(getTxHFinLunes());
+		}
+		return panelDatosLunes;
+	}
+	private JLabel getLbHIniLunes_1() {
+		if (lbHIniLunes == null) {
+			lbHIniLunes = new JLabel("Hora inicio:");
+		}
+		return lbHIniLunes;
+	}
+	private JTextField getTxHIniLunes() {
+		if (txHIniLunes == null) {
+			txHIniLunes = new JTextField();
+			txHIniLunes.setEditable(false);
+			txHIniLunes.setColumns(10);
+		}
+		return txHIniLunes;
+	}
+	private JLabel getLbHFinLunes_1() {
+		if (lbHFinLunes == null) {
+			lbHFinLunes = new JLabel("Hora Fin:");
+		}
+		return lbHFinLunes;
+	}
+	private JTextField getTxHFinLunes() {
+		if (txHFinLunes == null) {
+			txHFinLunes = new JTextField();
+			txHFinLunes.setEditable(false);
+			txHFinLunes.setColumns(10);
+		}
+		return txHFinLunes;
+	}
+	private JPanel getPanelMartes() {
+		if (panelMartes == null) {
+			panelMartes = new JPanel();
+			panelMartes.setLayout(new GridLayout(2, 0, 0, 0));
+			panelMartes.add(getPanelTituloMartes());
+			panelMartes.add(getPanelDatosLunes_1_1());
+		}
+		return panelMartes;
+	}
+	private JPanel getPanelTituloMartes() {
+		if (panelTituloMartes == null) {
+			panelTituloMartes = new JPanel();
+			panelTituloMartes.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelTituloMartes.add(getLbMartes());
+		}
+		return panelTituloMartes;
+	}
+	private JLabel getLbMartes() {
+		if (lbMartes == null) {
+			lbMartes = new JLabel("Martes");
+			lbMartes.setHorizontalAlignment(SwingConstants.CENTER);
+			lbMartes.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbMartes;
+	}
+	private JPanel getPanelDatosLunes_1_1() {
+		if (panelDatosMartes == null) {
+			panelDatosMartes = new JPanel();
+			panelDatosMartes.add(getLbHIniLunes_1_1());
+			panelDatosMartes.add(getTxHIniMartes());
+			panelDatosMartes.add(getLbHFinLunes_1_1());
+			panelDatosMartes.add(getTxHFinMartes());
+		}
+		return panelDatosMartes;
+	}
+	private JLabel getLbHIniLunes_1_1() {
+		if (lbHIniMartes == null) {
+			lbHIniMartes = new JLabel("Hora inicio:");
+		}
+		return lbHIniMartes;
+	}
+	private JTextField getTxHIniMartes() {
+		if (txHIniMartes == null) {
+			txHIniMartes = new JTextField();
+			txHIniMartes.setEditable(false);
+			txHIniMartes.setColumns(10);
+		}
+		return txHIniMartes;
+	}
+	private JLabel getLbHFinLunes_1_1() {
+		if (lbHFinMartes == null) {
+			lbHFinMartes = new JLabel("Hora Fin:");
+		}
+		return lbHFinMartes;
+	}
+	private JTextField getTxHFinMartes() {
+		if (txHFinMartes == null) {
+			txHFinMartes = new JTextField();
+			txHFinMartes.setEditable(false);
+			txHFinMartes.setColumns(10);
+		}
+		return txHFinMartes;
+	}
+	private JPanel getPanelMiercoles() {
+		if (panelMiercoles == null) {
+			panelMiercoles = new JPanel();
+			panelMiercoles.setLayout(new GridLayout(2, 0, 0, 0));
+			panelMiercoles.add(getPanelTituloMiercoles());
+			panelMiercoles.add(getPanelDatosMiercoles());
+		}
+		return panelMiercoles;
+	}
+	private JPanel getPanelTituloMiercoles() {
+		if (panelTituloMiercoles == null) {
+			panelTituloMiercoles = new JPanel();
+			panelTituloMiercoles.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelTituloMiercoles.add(getLbMiercoles());
+		}
+		return panelTituloMiercoles;
+	}
+	private JLabel getLbMiercoles() {
+		if (lbMiercoles == null) {
+			lbMiercoles = new JLabel("Miercoles");
+			lbMiercoles.setHorizontalAlignment(SwingConstants.CENTER);
+			lbMiercoles.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbMiercoles;
+	}
+	private JPanel getPanelDatosMiercoles() {
+		if (panelDatosMiercoles == null) {
+			panelDatosMiercoles = new JPanel();
+			panelDatosMiercoles.add(getLbHIniMiercoles());
+			panelDatosMiercoles.add(getTxHIniMiercoles());
+			panelDatosMiercoles.add(getLbHFinMiercoles());
+			panelDatosMiercoles.add(getTxHFinMiercoles());
+		}
+		return panelDatosMiercoles;
+	}
+	private JLabel getLbHIniMiercoles() {
+		if (lbHIniMiercoles == null) {
+			lbHIniMiercoles = new JLabel("Hora inicio:");
+		}
+		return lbHIniMiercoles;
+	}
+	private JTextField getTxHIniMiercoles() {
+		if (txHIniMiercoles == null) {
+			txHIniMiercoles = new JTextField();
+			txHIniMiercoles.setEditable(false);
+			txHIniMiercoles.setColumns(10);
+		}
+		return txHIniMiercoles;
+	}
+	private JLabel getLbHFinMiercoles() {
+		if (lbHFinMiercoles == null) {
+			lbHFinMiercoles = new JLabel("Hora Fin:");
+		}
+		return lbHFinMiercoles;
+	}
+	private JTextField getTxHFinMiercoles() {
+		if (txHFinMiercoles == null) {
+			txHFinMiercoles = new JTextField();
+			txHFinMiercoles.setEditable(false);
+			txHFinMiercoles.setColumns(10);
+		}
+		return txHFinMiercoles;
+	}
+	private JPanel getPanelJueves() {
+		if (panelJueves == null) {
+			panelJueves = new JPanel();
+			panelJueves.setLayout(new GridLayout(2, 0, 0, 0));
+			panelJueves.add(getPanelTituloJueves());
+			panelJueves.add(getPanelDatosLunes_1_2());
+		}
+		return panelJueves;
+	}
+	private JPanel getPanelTituloJueves() {
+		if (panelTituloJueves == null) {
+			panelTituloJueves = new JPanel();
+			panelTituloJueves.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelTituloJueves.add(getLbJueves());
+		}
+		return panelTituloJueves;
+	}
+	private JLabel getLbJueves() {
+		if (lbJueves == null) {
+			lbJueves = new JLabel("Jueves");
+			lbJueves.setHorizontalAlignment(SwingConstants.CENTER);
+			lbJueves.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbJueves;
+	}
+	private JPanel getPanelDatosLunes_1_2() {
+		if (panelDatosJueves == null) {
+			panelDatosJueves = new JPanel();
+			panelDatosJueves.add(getLbHIniJueves());
+			panelDatosJueves.add(getTxHIniJueves());
+			panelDatosJueves.add(getLbHFinLunes_1_2());
+			panelDatosJueves.add(getTxHFinJueves());
+		}
+		return panelDatosJueves;
+	}
+	private JLabel getLbHIniJueves() {
+		if (lbHIniJueves == null) {
+			lbHIniJueves = new JLabel("Hora inicio:");
+		}
+		return lbHIniJueves;
+	}
+	private JTextField getTxHIniJueves() {
+		if (txHIniJueves == null) {
+			txHIniJueves = new JTextField();
+			txHIniJueves.setEditable(false);
+			txHIniJueves.setColumns(10);
+		}
+		return txHIniJueves;
+	}
+	private JLabel getLbHFinLunes_1_2() {
+		if (lbHFinJueves == null) {
+			lbHFinJueves = new JLabel("Hora Fin:");
+		}
+		return lbHFinJueves;
+	}
+	private JTextField getTxHFinJueves() {
+		if (txHFinJueves == null) {
+			txHFinJueves = new JTextField();
+			txHFinJueves.setEditable(false);
+			txHFinJueves.setColumns(10);
+		}
+		return txHFinJueves;
+	}
+	private JPanel getPanelViernes() {
+		if (panelViernes == null) {
+			panelViernes = new JPanel();
+			panelViernes.setLayout(new GridLayout(2, 0, 0, 0));
+			panelViernes.add(getPanelTituloViernes());
+			panelViernes.add(getPanelDatosViernes());
+		}
+		return panelViernes;
+	}
+	private JPanel getPanelTituloViernes() {
+		if (panelTituloViernes == null) {
+			panelTituloViernes = new JPanel();
+			panelTituloViernes.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelTituloViernes.add(getLbViernes());
+		}
+		return panelTituloViernes;
+	}
+	private JLabel getLbViernes() {
+		if (lbViernes == null) {
+			lbViernes = new JLabel("Viernes");
+			lbViernes.setHorizontalAlignment(SwingConstants.CENTER);
+			lbViernes.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbViernes;
+	}
+	private JPanel getPanelDatosViernes() {
+		if (panelDatosViernes == null) {
+			panelDatosViernes = new JPanel();
+			panelDatosViernes.add(getLbHIniViernes());
+			panelDatosViernes.add(getTxHIniViernes());
+			panelDatosViernes.add(getLbHFinViernes());
+			panelDatosViernes.add(getTxHFinViernes());
+		}
+		return panelDatosViernes;
+	}
+	private JLabel getLbHIniViernes() {
+		if (lbHIniViernes == null) {
+			lbHIniViernes = new JLabel("Hora inicio:");
+		}
+		return lbHIniViernes;
+	}
+	private JTextField getTxHIniViernes() {
+		if (txHIniViernes == null) {
+			txHIniViernes = new JTextField();
+			txHIniViernes.setEditable(false);
+			txHIniViernes.setColumns(10);
+		}
+		return txHIniViernes;
+	}
+	private JLabel getLbHFinViernes() {
+		if (lbHFinViernes == null) {
+			lbHFinViernes = new JLabel("Hora Fin:");
+		}
+		return lbHFinViernes;
+	}
+	private JTextField getTxHFinViernes() {
+		if (txHFinViernes == null) {
+			txHFinViernes = new JTextField();
+			txHFinViernes.setEditable(false);
+			txHFinViernes.setColumns(10);
+		}
+		return txHFinViernes;
+	}
+	private JPanel getPanelSabado() {
+		if (panelSabado == null) {
+			panelSabado = new JPanel();
+			panelSabado.setLayout(new GridLayout(2, 0, 0, 0));
+			panelSabado.add(getPanelTituloSabado());
+			panelSabado.add(getPanelDatosSabado());
+		}
+		return panelSabado;
+	}
+	private JPanel getPanelTituloSabado() {
+		if (panelTituloSabado == null) {
+			panelTituloSabado = new JPanel();
+			panelTituloSabado.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelTituloSabado.add(getLbSabado());
+		}
+		return panelTituloSabado;
+	}
+	private JLabel getLbSabado() {
+		if (lbSabado == null) {
+			lbSabado = new JLabel("Sábado");
+			lbSabado.setHorizontalAlignment(SwingConstants.CENTER);
+			lbSabado.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbSabado;
+	}
+	private JPanel getPanelDatosSabado() {
+		if (panelDatosSabado == null) {
+			panelDatosSabado = new JPanel();
+			panelDatosSabado.add(getLbHIniSabado());
+			panelDatosSabado.add(getTxHIniSabado());
+			panelDatosSabado.add(getLbHFinSabado());
+			panelDatosSabado.add(getTxHFinSabado());
+		}
+		return panelDatosSabado;
+	}
+	private JLabel getLbHIniSabado() {
+		if (lbHIniSabado == null) {
+			lbHIniSabado = new JLabel("Hora inicio:");
+		}
+		return lbHIniSabado;
+	}
+	private JTextField getTxHIniSabado() {
+		if (txHIniSabado == null) {
+			txHIniSabado = new JTextField();
+			txHIniSabado.setEditable(false);
+			txHIniSabado.setColumns(10);
+		}
+		return txHIniSabado;
+	}
+	private JLabel getLbHFinSabado() {
+		if (lbHFinSabado == null) {
+			lbHFinSabado = new JLabel("Hora Fin:");
+		}
+		return lbHFinSabado;
+	}
+	private JTextField getTxHFinSabado() {
+		if (txHFinSabado == null) {
+			txHFinSabado = new JTextField();
+			txHFinSabado.setEditable(false);
+			txHFinSabado.setColumns(10);
+		}
+		return txHFinSabado;
+	}
+	private JPanel getPanelDomingo() {
+		if (panelDomingo == null) {
+			panelDomingo = new JPanel();
+			panelDomingo.setLayout(new GridLayout(2, 0, 0, 0));
+			panelDomingo.add(getPanelTituloDomingo());
+			panelDomingo.add(getPanelDatosLunes_1_3());
+		}
+		return panelDomingo;
+	}
+	private JPanel getPanelTituloDomingo() {
+		if (panelTituloDomingo == null) {
+			panelTituloDomingo = new JPanel();
+			panelTituloDomingo.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelTituloDomingo.add(getLbDomingo());
+		}
+		return panelTituloDomingo;
+	}
+	private JLabel getLbDomingo() {
+		if (lbDomingo == null) {
+			lbDomingo = new JLabel("Domingo");
+			lbDomingo.setHorizontalAlignment(SwingConstants.CENTER);
+			lbDomingo.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbDomingo;
+	}
+	private JPanel getPanelDatosLunes_1_3() {
+		if (panelDatosDomingo == null) {
+			panelDatosDomingo = new JPanel();
+			panelDatosDomingo.add(getLbHIniLunes_1_2());
+			panelDatosDomingo.add(getTxHIniDomingo());
+			panelDatosDomingo.add(getLbHFinLunes_1_3());
+			panelDatosDomingo.add(getTxHFinDomingo());
+		}
+		return panelDatosDomingo;
+	}
+	private JLabel getLbHIniLunes_1_2() {
+		if (lbHIniDomingo == null) {
+			lbHIniDomingo = new JLabel("Hora inicio:");
+		}
+		return lbHIniDomingo;
+	}
+	private JTextField getTxHIniDomingo() {
+		if (txHIniDomingo == null) {
+			txHIniDomingo = new JTextField();
+			txHIniDomingo.setEditable(false);
+			txHIniDomingo.setColumns(10);
+		}
+		return txHIniDomingo;
+	}
+	private JLabel getLbHFinLunes_1_3() {
+		if (lbHFinDomingo == null) {
+			lbHFinDomingo = new JLabel("Hora Fin:");
+		}
+		return lbHFinDomingo;
+	}
+	private JTextField getTxHFinDomingo() {
+		if (txHFinDomingo == null) {
+			txHFinDomingo = new JTextField();
+			txHFinDomingo.setEditable(false);
+			txHFinDomingo.setColumns(10);
+		}
+		return txHFinDomingo;
+	}
+	private JPanel getPanelBotonera() {
+		if (panelBotonera == null) {
+			panelBotonera = new JPanel();
+		}
+		return panelBotonera;
+	}
+	private JLabel getLbDatosEmpleadoSeleccionado() {
+		if (lbDatosEmpleadoSeleccionado == null) {
+			lbDatosEmpleadoSeleccionado = new JLabel("Datos del empleado seleccionado");
+			lbDatosEmpleadoSeleccionado.setFont(new Font("Arial", Font.ITALIC, 13));
+		}
+		return lbDatosEmpleadoSeleccionado;
 	}
 }
