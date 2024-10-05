@@ -1,5 +1,3 @@
-
-
 package ips.ui;
 
 import java.awt.EventQueue;
@@ -9,6 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import ips.service.IPSPL3EQ2;
+import ips.service.TiendaService;
 
 import java.awt.BorderLayout;
 import net.miginfocom.swing.MigLayout;
@@ -33,12 +32,15 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JButton btAniadirEquipos;
 	private IPSPL3EQ2 serviceManager;
 	private JLabel lbTitulo_1;  
+	private TiendaService tiendaService;
+	private JButton btTienda;
 
 	/**
 	 * Create the frame.
 	 */
 	public SwingVentanaPrincipal() {
 		serviceManager = new IPSPL3EQ2();
+		tiendaService = new TiendaService();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 563, 336);
 		contentPane = new JPanel();
@@ -62,6 +64,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtModificarEmpleados());
 			panel.add(getBtCompraEntradas());
 			panel.add(getBtAniadirEquipos());
+			panel.add(getBtTienda());
 		}
 		return panel;
 	}
@@ -125,5 +128,17 @@ public class SwingVentanaPrincipal extends JFrame {
 			lbTitulo_1.setFont(new Font("Arial", Font.BOLD, 18));
 		}
 		return lbTitulo_1;
+	}
+	private JButton getBtTienda() {
+		if (btTienda == null) {
+			btTienda = new JButton("Tienda");
+			btTienda.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingTienda st = new SwingTienda(tiendaService);
+					st.setVisible(true);
+				}
+			});
+		}
+		return btTienda;
 	}
 }

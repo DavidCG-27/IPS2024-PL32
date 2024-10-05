@@ -1,6 +1,5 @@
 
 --Datos para carga inicial de la base de datos
-
 -- Insertar empleados en la tabla Empleados
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES
 ('12345678A', 'Juan', 'García', '555-1234', '15/07/1985', 'Gerente', 45000.00, 0),
@@ -124,3 +123,10 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('ENT008', 'Patricia', 'Ramírez', '123456828', '1986-08-20', 'Entrenador', 3600, 1),
 ('ENT009', 'Diego', 'Vásquez', '123456829', '1975-09-25', 'Entrenador', 3700, 1),
 ('ENT010', 'Claudia', 'Salazar', '123456830', '1992-10-30', 'Entrenador', 3000, 1);
+
+INSERT INTO Merchandising (nombre, tipo, precio) VALUES
+('Camiseta Roja', 'camisetas', 18.50),
+('Pantalón Vaquero', 'pantalones', 49.99),
+('Medias de Lana', 'medias', 7.25),
+('Mochila Deportiva', 'mochilas', 29.99),
+('Bufanda de Seda', 'bufandas', 22.80);

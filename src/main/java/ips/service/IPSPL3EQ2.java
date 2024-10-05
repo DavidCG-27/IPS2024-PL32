@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.UUID;
 
 import ips.model.Empleado;
+import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
+import ips.repository.GestionMerchandising;
 import ips.repository.GestionEntradas;
 import ips.repository.GestionEquipos;
 import ips.util.Database;
@@ -22,6 +24,7 @@ public class IPSPL3EQ2 {
 
 	private GestionEquipos gestEquipos;
 	private GestionEmpleados gestEmpl;
+	private GestionMerchandising gestMerch;
 	private Database db;
 	private GestionEntradas gestEntr;
 	
@@ -32,6 +35,7 @@ public class IPSPL3EQ2 {
 		this.db.createDatabase(true);
 		this.db.loadDatabase();
 		this.gestEntr = new GestionEntradas();
+		this.gestMerch = new GestionMerchandising();
 	}
 
 	/**
@@ -85,6 +89,11 @@ public class IPSPL3EQ2 {
 	public String[] getPuestosTrabajo(boolean esDeportivo) {
 		return this.gestEmpl.puestosDisponibles(esDeportivo);
 	}
+	
+	public List<Merchandising> getMerchandising(){
+		return gestMerch.getMerchandising();
+	}
+	
 
 	/**
 	 * Devuelve una lista con el toString de todos los empleados disponibles
@@ -181,4 +190,5 @@ public class IPSPL3EQ2 {
 	
 
 
+	
 }

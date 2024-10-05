@@ -8,6 +8,8 @@ DROP TABLE IF EXISTS Equipos;
 DROP TABLE IF EXISTS Es_Jugador;
 DROP TABLE IF EXISTS Facturas;
 DROP TABLE IF EXISTS Entradas;
+DROP TABLE IF EXISTS Merchandising;
+DROP TABLE IF EXISTS VentasMerchandising;
 
 CREATE TABLE Empleados (
     dni TEXT PRIMARY KEY,
@@ -88,3 +90,20 @@ CREATE TABLE Entradas (
     asiento INTEGER NOT NULL,
     UNIQUE (tribuna, seccion, fila, asiento)
 );
+
+CREATE TABLE Merchandising (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT,
+    tipo TEXT,
+    precio DECIMAL(6, 2)
+);
+
+CREATE TABLE VentasMerchandising (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    factura_id INTEGER NOT NULL,          
+    merch_id INTEGER NOT NULL,            
+    cantidad INTEGER NOT NULL,            
+    FOREIGN KEY (factura_id) REFERENCES Facturas(id),  
+    FOREIGN KEY (merch_id) REFERENCES Merchandising(id) 
+);
+
