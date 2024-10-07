@@ -58,7 +58,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JPanel getPanel() {
 		if (panel == null) {
 			panel = new JPanel();
-			panel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 20));
 			panel.add(getBtAniadirEmpleados());
 			panel.add(getBtModificarEmpleados());
 			panel.add(getBtCompraEntradas());
