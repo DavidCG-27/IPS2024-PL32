@@ -1,11 +1,13 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 
 import ips.model.PedidoEntradas;
 import ips.util.Database;
@@ -23,7 +25,11 @@ public class GestionEntradas {
 
 	private static final String GUARDAR_ASIENTOS = "INSERT INTO Entradas (id,tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio) values (?,?,?,?,?,?,?,?)";
 	
+	private static final String GUARDAR_FACTURA = "INSERT INTO Facturas (id,importe,fecha_venta,concepto) values (?,?,?,'ENTRADA')";
+	
 	private static final String TABLA_MOSTRAR = "Select * from entradas";
+	
+	private static final String TABLA_MOSTRAR2 = "Select * from facturas";
 		
 	
 	public String[] getTribunas() {
@@ -48,15 +54,17 @@ public class GestionEntradas {
 			return false;
 		}
 		guardarPedido(pedido);
+		guardarFactura(pedido);
+		mostrarTabla();
 		return true;
 		
 	}
 
-	private boolean guardarPedido(PedidoEntradas pedido) {
+	private void guardarPedido(PedidoEntradas pedido) {
 		if (pedido.isFull()) {
 			try(Connection con = db.getConnection();
 					PreparedStatement pst = con.prepareStatement(GUARDAR_ASIENTOS);){ //INSERT INTO Entradas (id,tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio) values (?,?,?,?,?,?,?,?)
-					pst.setString(1, generateID(pedido));
+					pst.setInt(1, generateID(pedido));
 					pst.setString(2, pedido.getTribuna());
 					pst.setString(3, pedido.getSeccion());
 					pst.setInt(4, pedido.getFila());
@@ -66,18 +74,34 @@ public class GestionEntradas {
 					pst.setInt(8, pedido.getPrecio());
 					
 					pst.execute();
-					return true;
 				} catch (SQLException e) {
 					e.printStackTrace();
 			}
 		}
-		return false;
 		
 	}
 
-	private String generateID(PedidoEntradas pedido) {
-		return pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial();
+	private void guardarFactura(PedidoEntradas pedido) {
+		if (pedido.isFull()) {
+			try(Connection con = db.getConnection();
+					PreparedStatement pst = con.prepareStatement(GUARDAR_FACTURA);){ 
+					pst.setInt(1, generateID(pedido));
+					pst.setFloat(2, pedido.getPrecio());
+					pst.setString(3, LocalDate.now().toString());
+					
+					pst.execute();
+				} catch (SQLException e) {
+					e.printStackTrace();
+			}
+		}
+		
 	}
+
+	private int generateID(PedidoEntradas pedido) {
+		return (pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial()).hashCode();
+	}
+	
+	
 
 	private PedidoEntradas getFila(String tribuna, String seccion, int asientos) {
 	    int fila = -1;  
@@ -146,6 +170,16 @@ public class GestionEntradas {
 			} catch (SQLException e) {
 				e.printStackTrace();
 		}
+		
+		try(Connection con = db.getConnection()){
+			Statement st = con.createStatement();
+			ResultSet rs = st.executeQuery(TABLA_MOSTRAR2);
+			printResultSet(rs);
+		
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+	}
 	}
 	
 
