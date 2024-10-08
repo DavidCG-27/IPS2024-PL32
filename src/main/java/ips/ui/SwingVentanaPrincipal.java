@@ -34,13 +34,9 @@ public class SwingVentanaPrincipal extends JFrame {
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
 	private JButton btTienda;
-<<<<<<< HEAD
 	private JButton btnHorarios;
 	private JButton btnGestInstalaciones;
-=======
-	private JButton lbHorarios;
 	private JButton btHistorialVentas;
->>>>>>> branch 'main' of https://github.com/UO295168/IPS2024-PL32.git
 
 	/**
 	 * Create the frame.
@@ -73,13 +69,9 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtCompraEntradas());
 			panel.add(getBtAniadirEquipos());
 			panel.add(getBtTienda());
-<<<<<<< HEAD
+			panel.add(getBtHistorialVentas());
 			panel.add(getBtnHorarios());
 			panel.add(getBtnGestInstalaciones());
-=======
-			panel.add(getBtHistorialVentas());
-			panel.add(getLbHorarios());
->>>>>>> branch 'main' of https://github.com/UO295168/IPS2024-PL32.git
 		}
 		return panel;
 	}
@@ -170,18 +162,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		}
 		return btnHorarios;
 	}
-	private JButton getBtnGestInstalaciones() {
-		if (btnGestInstalaciones == null) {
-			btnGestInstalaciones = new JButton("Gestionar Reservas Instalaciones");
-			btnGestInstalaciones.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(serviceManager);
-					sw.setVisible(true);
-				}
-			});
-		}
-		return btnGestInstalaciones;
-	}
+	
 	private JButton getBtHistorialVentas() {
 		if (btHistorialVentas == null) {
 			btHistorialVentas = new JButton("Historial de ventas");
@@ -193,5 +174,18 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return btHistorialVentas;
+	}
+	
+	private JButton getBtnGestInstalaciones() {
+		if (btnGestInstalaciones == null) {
+			btnGestInstalaciones = new JButton("Gestionar Reservas Instalaciones");
+			btnGestInstalaciones.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btnGestInstalaciones;
 	}
 }
