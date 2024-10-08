@@ -1,55 +1,73 @@
+
 package ips.ui;
 
-import java.awt.EventQueue;
-
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+
+import ips.service.IPSPL3EQ2;
+import net.miginfocom.swing.MigLayout;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import java.awt.Font;
+import javax.swing.JDialog;
+import javax.swing.JButton;
+import java.awt.CardLayout;
+import javax.swing.JComboBox;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
+import java.awt.event.ActionEvent;
+import javax.swing.JRadioButton;
+import javax.swing.ButtonGroup;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Color;
+import javax.swing.ListSelectionModel;
 
-public class SwingGestionarInstalaciones extends JFrame {
-
-	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
-	private JPanel panel;
+public class SwingGestionarInstalaciones extends JDialog {
 
 	/**
-	 * Launch the application.
+	 * 
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() { 
-			public void run() {
-				try {
-					SwingGestionarInstalaciones frame = new SwingGestionarInstalaciones();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private CardLayout layout;
+	IPSPL3EQ2 serviceManager;
 
 	/**
 	 * Create the frame.
+	 * 
+	 * @param serviceManager
 	 */
-	public SwingGestionarInstalaciones() {
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
+	public SwingGestionarInstalaciones(IPSPL3EQ2 serviceManager) {
+		this.serviceManager = serviceManager;
+		setBounds(100, 100, 1000, 350);
+		setMinimumSize(new Dimension(1100, 300));
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
-		contentPane.setLayout(new BorderLayout(0, 0));
-		contentPane.add(getPanel());
+		this.setModal(true);
+
+		this.layout = new CardLayout(0, 0);
+		contentPane.setLayout(layout);
 	}
 
-	private JPanel getPanel() {
-		if (panel == null) {
-			panel = new JPanel();
-			panel.setBackground(new Color(255, 255, 255));
-			panel.setLayout(new BorderLayout(0, 0));
-		}
-		return panel;
+	/**
+	 * Retorna true si esta vacio o blanco el string pasado como parámetro
+	 * 
+	 * @param value String a comprobar
+	 * @return true si lo cumple
+	 */
+	private boolean vacioOBlanco(String value) {
+		return value.isBlank() || value.isEmpty();
 	}
 }
