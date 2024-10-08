@@ -186,6 +186,15 @@ public class IPSPL3EQ2 {
 		return UUID.randomUUID().toString();
 
 	}
+	
+	/**
+	 * Comprueba que el DNI no este asociado a ningun empleado más
+	 * @param dni 
+	 * @return true si no existe el DNI en la base de datos o false en caso contrario
+	 */
+	public boolean compruebaDni(String dni) {
+		return gestEmpl.compruebaDni(dni);
+	}
 
 	
 
