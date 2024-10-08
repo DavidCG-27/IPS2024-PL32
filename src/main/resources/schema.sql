@@ -83,12 +83,15 @@ CREATE TABLE Facturas (
 );
 
 CREATE TABLE Entradas (
-    id INTEGER PRIMARY KEY,
+    id TEXT PRIMARY KEY,
     tribuna TEXT NOT NULL,
     seccion TEXT NOT NULL,
     fila INTEGER NOT NULL,
-    asiento INTEGER NOT NULL,
-    UNIQUE (tribuna, seccion, fila, asiento)
+    asientos INTEGER NOT NULL,
+    asientoInicial INTEGER,
+    asientoFinal INTEGER,
+    precio INTEGER,
+    UNIQUE (id,tribuna, seccion, fila, asientos)
 );
 
 CREATE TABLE Merchandising (
