@@ -95,7 +95,7 @@ CREATE TABLE Merchandising (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT,
     tipo TEXT,
-    precio DECIMAL(6, 2)
+    precio REAL
 );
 
 CREATE TABLE VentasMerchandising (
