@@ -56,7 +56,6 @@ public class GestionEntradas {
 		}
 		guardarPedido(pedido);
 		guardarFactura(pedido);
-		mostrarTabla();
 		return true;
 		
 	}
