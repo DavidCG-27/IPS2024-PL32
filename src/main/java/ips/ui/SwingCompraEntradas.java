@@ -46,7 +46,7 @@ public class SwingCompraEntradas extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public SwingCompraEntradas(IPSPL3EQ2 serviceManage, SwingVentanaPrincipal vp) {
+	public SwingCompraEntradas(IPSPL3EQ2 serviceManage) {
 		setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
 		this.serviceManage = serviceManage;
 		setResizable(false);
