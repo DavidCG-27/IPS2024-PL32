@@ -38,7 +38,7 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('34567891V', 'Diego', 'Soto', '666321456', '09/03/1992', 'Entrenador', 3100.00, 1),
 ('34567892W', 'Gabriela', 'Alonso', '666654789', '15/01/1990', 'Jugador', 2800.00, 1),
 ('34567893X', 'Cristian', 'González', '666987123', '20/02/1994', 'Entrenador', 3300.00, 1),
-('34567894Y', 'Natalia', 'Fuentes', '666258963', '12/05/1993', 'Jugador', 2900.00, 1);
+('34567894Y', 'Natalia', 'Fuentes', '666258963', '12/05/1993', 'Jugador', 2900.00, 1); 
 
 -- Jugadores del Primer Equipo
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES

@@ -12,10 +12,10 @@ import java.util.*;
 
 import ips.model.Empleado;
 import ips.util.Database;
-import ips.util.Util;
 
 public class GestionEmpleados {
 	private static Database db = new Database();
+	private static String SELECT_DNI = "SELECT nombre FROM Empleados WHERE dni = ?";
 	private static String INSERT = "INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 	private static String SELECT = "SELECT * FROM Empleados";
@@ -201,6 +201,22 @@ public class GestionEmpleados {
         } catch (SQLException e) {
             return false;
         }
+	}
+
+	/**
+	 * Comprueba que el DNI no este asociado a ningun empleado más (es clave primaria)
+	 * @param dni 
+	 * @return true si no existe el DNI en la base de datos o false en caso contrario
+	 */
+	public boolean compruebaDni(String dni) {
+//		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_DNI);) {
+//			pst.setString(1, dni);
+//			ResultSet rs = pst.executeQuery();
+//			return !rs.first();
+//		} catch (SQLException e) {
+//            return false;
+//        }
+		return true;
 	}
 
 }

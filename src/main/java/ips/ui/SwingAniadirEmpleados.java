@@ -186,16 +186,23 @@ public class SwingAniadirEmpleados extends JDialog {
 			btContinuar = new JButton("Continuar");
 			btContinuar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					if (comprobarCampos()) {
-						activarPuestosTrabajo(getRbSiEsDeportivo().isSelected());
-						layout.show(contentPane, "Panel2");
-					}
+					continuar();
 				}
+
+				
 			});
 		}
 		return btContinuar;
 	}
 	
+	private void continuar() {
+		if (comprobarCampos()) {
+			if(serviceManager.compruebaDni(getTxDni().getText())) {
+				activarPuestosTrabajo(getRbSiEsDeportivo().isSelected());
+				layout.show(contentPane, "Panel2");
+			}
+		}
+	}
 
 	/**
 	 * Después de que el usuario haya rellenado el primer formulario, añade al combo box de puestos de trabajo los puestos disponibles, dependiendo de si el usuario haya selecciona la opcion deportivo o no.
