@@ -209,14 +209,13 @@ public class GestionEmpleados {
 	 * @return true si no existe el DNI en la base de datos o false en caso contrario
 	 */
 	public boolean compruebaDni(String dni) {
-//		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_DNI);) {
-//			pst.setString(1, dni);
-//			ResultSet rs = pst.executeQuery();
-//			return !rs.first();
-//		} catch (SQLException e) {
-//            return false;
-//        }
-		return true;
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_DNI);) {
+			pst.setString(1, dni);
+			ResultSet rs = pst.executeQuery();
+			return !rs.next();
+		} catch (SQLException e) {
+            return false;
+        }
 	}
 
 }
