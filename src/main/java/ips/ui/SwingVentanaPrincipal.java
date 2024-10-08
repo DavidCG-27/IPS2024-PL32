@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import ips.service.FacturaService;
 import ips.service.IPSPL3EQ2;
 import ips.service.TiendaService;
 
@@ -31,9 +32,15 @@ public class SwingVentanaPrincipal extends JFrame {
 	private IPSPL3EQ2 serviceManager;
 	private JLabel lbTitulo_1;  
 	private TiendaService tiendaService;
+	private FacturaService facturaService;
 	private JButton btTienda;
+<<<<<<< HEAD
 	private JButton btnHorarios;
 	private JButton btnGestInstalaciones;
+=======
+	private JButton lbHorarios;
+	private JButton btHistorialVentas;
+>>>>>>> branch 'main' of https://github.com/UO295168/IPS2024-PL32.git
 
 	/**
 	 * Create the frame.
@@ -41,6 +48,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	public SwingVentanaPrincipal() {
 		serviceManager = new IPSPL3EQ2();
 		tiendaService = new TiendaService();
+		facturaService = new FacturaService();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 563, 336);
 		contentPane = new JPanel();
@@ -65,8 +73,13 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtCompraEntradas());
 			panel.add(getBtAniadirEquipos());
 			panel.add(getBtTienda());
+<<<<<<< HEAD
 			panel.add(getBtnHorarios());
 			panel.add(getBtnGestInstalaciones());
+=======
+			panel.add(getBtHistorialVentas());
+			panel.add(getLbHorarios());
+>>>>>>> branch 'main' of https://github.com/UO295168/IPS2024-PL32.git
 		}
 		return panel;
 	}
@@ -138,7 +151,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			btTienda = new JButton("Tienda");
 			btTienda.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					SwingTienda st = new SwingTienda(tiendaService);
+					SwingTienda st = new SwingTienda(tiendaService, facturaService);
 					st.setVisible(true);
 				}
 			});
@@ -168,5 +181,17 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return btnGestInstalaciones;
+	}
+	private JButton getBtHistorialVentas() {
+		if (btHistorialVentas == null) {
+			btHistorialVentas = new JButton("Historial de ventas");
+			btHistorialVentas.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingHistorialVentas sh = new SwingHistorialVentas(facturaService);
+					sh.setVisible(true);
+				}
+			});
+		}
+		return btHistorialVentas;
 	}
 }
