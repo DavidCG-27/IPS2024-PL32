@@ -82,10 +82,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		return btModificarEmpleados;
 	}
 	
-	private void createVentanaEntradas() {
-		SwingCompraEntradas nce = new SwingCompraEntradas(serviceManager,this);
-		nce.setVisible(true);
-	}
+	
 
 	private JButton getBtAniadirEmpleados() {
 		if (btAniadirEmpleados == null) {
