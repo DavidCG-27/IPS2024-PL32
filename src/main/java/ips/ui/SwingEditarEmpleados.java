@@ -385,14 +385,15 @@ public class SwingEditarEmpleados extends JDialog {
 			btnActualizar = new JButton("Actualizar");
 			btnActualizar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					if(comprobarDatos())
-						if(getTxDni().getText()==dni_empleado)
+					if(comprobarDatos()) {
+						if(getTxDni().getText().equals(dni_empleado))
 							actualizar();
 						else if(service.compruebaDni(getTxDni().getText()))
 							actualizar();
 						else {
 							JOptionPane.showMessageDialog(contentPane, "El DNI ya esta asociado a otro empleado", "Error", JOptionPane.ERROR_MESSAGE);
 						}
+					}
 				}
 			});
 		}
