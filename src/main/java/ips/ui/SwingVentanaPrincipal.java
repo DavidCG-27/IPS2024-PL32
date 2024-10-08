@@ -32,7 +32,8 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JLabel lbTitulo_1;  
 	private TiendaService tiendaService;
 	private JButton btTienda;
-	private JButton lbHorarios;
+	private JButton btnHorarios;
+	private JButton btnGestInstalaciones;
 
 	/**
 	 * Create the frame.
@@ -64,7 +65,8 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtCompraEntradas());
 			panel.add(getBtAniadirEquipos());
 			panel.add(getBtTienda());
-			panel.add(getLbHorarios());
+			panel.add(getBtnHorarios());
+			panel.add(getBtnGestInstalaciones());
 		}
 		return panel;
 	}
@@ -143,16 +145,28 @@ public class SwingVentanaPrincipal extends JFrame {
 		}
 		return btTienda;
 	}
-	private JButton getLbHorarios() {
-		if (lbHorarios == null) {
-			lbHorarios = new JButton("Añadir Horarios");
-			lbHorarios.addActionListener(new ActionListener() {
+	private JButton getBtnHorarios() {
+		if (btnHorarios == null) {
+			btnHorarios = new JButton("Añadir Horarios");
+			btnHorarios.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					SwingHorarioEmpleados sw = new SwingHorarioEmpleados(serviceManager);
 					sw.setVisible(true);
 				}
 			});
 		}
-		return lbHorarios;
+		return btnHorarios;
+	}
+	private JButton getBtnGestInstalaciones() {
+		if (btnGestInstalaciones == null) {
+			btnGestInstalaciones = new JButton("Gestionar Reservas Instalaciones");
+			btnGestInstalaciones.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btnGestInstalaciones;
 	}
 }
