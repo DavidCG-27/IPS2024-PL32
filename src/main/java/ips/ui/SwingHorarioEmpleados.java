@@ -37,6 +37,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.LineBorder;
 import java.awt.Color;
+import javax.swing.ListSelectionModel;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o eliminarlos
@@ -169,11 +170,12 @@ public class SwingHorarioEmpleados extends JDialog {
 		setModal(true);
 		setBounds(100, 100, 1153, 611);
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
 		contentPane.setLayout(new CardLayout(0, 0));
-		contentPane.add(getPanelPrincipal(), "name_1157348123259400");
+		contentPane.add(getPanelPrincipal(), "panelPrincipal");
 		
 		mostrarEmpleados();
 	}
@@ -181,6 +183,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JPanel getPanelPrincipal() {
 		if (panelPrincipal == null) {
 			panelPrincipal = new JPanel();
+			panelPrincipal.setBackground(Color.WHITE);
 			panelPrincipal.setLayout(new BorderLayout(0, 0));
 			panelPrincipal.add(getPanelTabla(), BorderLayout.WEST);
 			panelPrincipal.add(getPanelEscoger(), BorderLayout.CENTER);
@@ -213,6 +216,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JTable getTable() {
 		if (table == null) {
 			table = new JTable();
+			table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			table.getTableHeader().setReorderingAllowed(false);
 			table.setDefaultEditor(Object.class, null);
 			table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
@@ -912,13 +916,36 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JRadioButton getRdHorarioSemanal() {
 		if (rdHorarioSemanal == null) {
 			rdHorarioSemanal = new JRadioButton("Horario Semanal");
+			rdHorarioSemanal.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					mostrarSemanal();
+				}
+			});
+			rdHorarioSemanal.setSelected(true);
 			buttonGroup.add(rdHorarioSemanal);
 		}
 		return rdHorarioSemanal;
 	}
+	
+
+	private void mostrarSemanal() {
+		//
+		
+	}
+
+	private void mostrarDiario() {
+		//
+	}
+	
 	private JRadioButton getRdHorarioDiario() {
 		if (rdHorarioDiario == null) {
 			rdHorarioDiario = new JRadioButton("Horario Diario");
+			rdHorarioDiario.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					mostrarDiario();
+				}
+
+			});
 			buttonGroup.add(rdHorarioDiario);
 		}
 		return rdHorarioDiario;
