@@ -28,6 +28,9 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Color;
+import java.awt.SystemColor;
+import javax.swing.ListSelectionModel;
 
 public class SwingAnadirEquipos extends JDialog {
 
@@ -90,6 +93,7 @@ public class SwingAnadirEquipos extends JDialog {
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
@@ -131,6 +135,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtIDEquipo() {
 		if (txtIDEquipo == null) {
 			txtIDEquipo = new JTextField();
+			txtIDEquipo.setBackground(Color.WHITE);
 			txtIDEquipo.setEditable(false);
 			txtIDEquipo.setColumns(10);
 		}
@@ -147,6 +152,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtNombreEquipo() {
 		if (txtNombreEquipo == null) {
 			txtNombreEquipo = new JTextField();
+			txtNombreEquipo.setBackground(Color.WHITE);
 			txtNombreEquipo.setColumns(10);
 		}
 		return txtNombreEquipo;
@@ -184,6 +190,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelDatosEquipo() {
 		if (panelDatosEquipo == null) {
 			panelDatosEquipo = new JPanel();
+			panelDatosEquipo.setBackground(Color.WHITE);
 			panelDatosEquipo.setLayout(new MigLayout("", "[80,grow][130,grow][100,grow][grow]",
 					"[][][grow][grow][][][][][][][][][][][][][][][][][][][][][]"));
 			panelDatosEquipo.add(getLblDatosEquipo(), "cell 1 2,alignx center");
@@ -211,6 +218,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelJugadoresEquipo() {
 		if (panelJugadoresEquipo == null) {
 			panelJugadoresEquipo = new JPanel();
+			panelJugadoresEquipo.setBackground(Color.WHITE);
 			panelJugadoresEquipo.setLayout(new BorderLayout(0, 0));
 			panelJugadoresEquipo.add(getScrollPaneJugadoresAElegir(), BorderLayout.WEST);
 			panelJugadoresEquipo.add(getScrollPaneJugadoresElegidos(), BorderLayout.EAST);
@@ -245,6 +253,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelBotonesSINO() {
 		if (panelBotonesSINO == null) {
 			panelBotonesSINO = new JPanel();
+			panelBotonesSINO.setBackground(Color.WHITE);
 			panelBotonesSINO.add(getRbEsProfesionalSi());
 			panelBotonesSINO.add(getRbEsProfesionalNo());
 		}
@@ -254,6 +263,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JRadioButton getRbEsProfesionalSi() {
 		if (rbEsProfesionalSi == null) {
 			rbEsProfesionalSi = new JRadioButton("Profesional");
+			rbEsProfesionalSi.setBackground(Color.WHITE);
 			rbEsProfesionalSi.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					getCbCategoria().setModel(new DefaultComboBoxModel<String>(equiposProfesionales));
@@ -268,6 +278,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JRadioButton getRbEsProfesionalNo() {
 		if (rbEsProfesionalNo == null) {
 			rbEsProfesionalNo = new JRadioButton("Formacion");
+			rbEsProfesionalNo.setBackground(Color.WHITE);
 			rbEsProfesionalNo.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					getCbCategoria().setModel(new DefaultComboBoxModel<String>(equiposFormacion));
@@ -281,6 +292,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JComboBox<String> getCbCategoria() {
 		if (cbCategoria == null) {
 			cbCategoria = new JComboBox<String>();
+			cbCategoria.setBackground(Color.WHITE);
 			cbCategoria.setModel(new DefaultComboBoxModel<String>(equiposProfesionales));
 		}
 		return cbCategoria;
@@ -296,6 +308,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JScrollPane getScrollPaneListaEntrenadores() {
 		if (scrollPaneListaEntrenadores == null) {
 			scrollPaneListaEntrenadores = new JScrollPane();
+			scrollPaneListaEntrenadores.setBackground(Color.WHITE);
 			scrollPaneListaEntrenadores.setViewportView(getTableEntrenadores());
 		}
 		return scrollPaneListaEntrenadores;
@@ -480,6 +493,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JScrollPane getScrollPaneJugadoresAElegir() {
 		if (scrollPaneJugadoresAElegir == null) {
 			scrollPaneJugadoresAElegir = new JScrollPane();
+			scrollPaneJugadoresAElegir.setBackground(Color.WHITE);
 			scrollPaneJugadoresAElegir.setViewportView(getTableJugadoresAElegir());
 		}
 		return scrollPaneJugadoresAElegir;
@@ -488,6 +502,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JScrollPane getScrollPaneJugadoresElegidos() {
 		if (scrollPaneJugadoresElegidos == null) {
 			scrollPaneJugadoresElegidos = new JScrollPane();
+			scrollPaneJugadoresElegidos.setBackground(Color.WHITE);
 			scrollPaneJugadoresElegidos.setViewportView(getTableJugadoresElegidos());
 		}
 		return scrollPaneJugadoresElegidos;
@@ -496,6 +511,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtPrimerEntrenador() {
 		if (txtPrimerEntrenador == null) {
 			txtPrimerEntrenador = new JTextField();
+			txtPrimerEntrenador.setBackground(Color.WHITE);
 			txtPrimerEntrenador.setEditable(false);
 			txtPrimerEntrenador.setColumns(10);
 		}
@@ -505,6 +521,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtSegundoEntrenador() {
 		if (txtSegundoEntrenador == null) {
 			txtSegundoEntrenador = new JTextField();
+			txtSegundoEntrenador.setBackground(Color.WHITE);
 			txtSegundoEntrenador.setEditable(false);
 			txtSegundoEntrenador.setColumns(10);
 		}
@@ -521,7 +538,7 @@ public class SwingAnadirEquipos extends JDialog {
 	        });
 	    }
 	    return btnAñadirPrimerEntrenador;
-	}
+	} 
 	
 	private void anadirPrimerEntrenadorTXT() {
 	    int filaSeleccionada = getTableEntrenadores().getSelectedRow();
@@ -548,7 +565,7 @@ public class SwingAnadirEquipos extends JDialog {
 	        });
 	    }
 	    return btnAñadirSegundoEntrenador;
-	}
+	} 
 
 	private void anadirSegundoEntrenadorTXT() {
         int filaSeleccionada = getTableEntrenadores().getSelectedRow();
@@ -606,6 +623,10 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTable getTableJugadoresAElegir() {
 		if (tableJugadoresAElegir == null) {
 			tableJugadoresAElegir = new JTable();
+			tableJugadoresAElegir.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+			tableJugadoresAElegir.setBackground(Color.WHITE);
+			tableJugadoresAElegir.getTableHeader().setReorderingAllowed(false);
+			tableJugadoresAElegir.setDefaultEditor(Object.class, null);
 		}
 		return tableJugadoresAElegir;
 	}
@@ -613,6 +634,10 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTable getTableJugadoresElegidos() {
 		if (tableJugadoresElegidos == null) {
 			tableJugadoresElegidos = new JTable();
+			tableJugadoresElegidos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableJugadoresElegidos.setBackground(Color.WHITE);
+			tableJugadoresElegidos.getTableHeader().setReorderingAllowed(false);
+			tableJugadoresElegidos.setDefaultEditor(Object.class, null);
 		}
 		return tableJugadoresElegidos;
 	}
@@ -620,6 +645,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelBotones() {
 		if (panelBotones == null) {
 			panelBotones = new JPanel();
+			panelBotones.setBackground(Color.WHITE);
 			panelBotones.setAlignmentX(Component.LEFT_ALIGNMENT);
 			panelBotones.setLayout(new BorderLayout(0, 0));
 			panelBotones.add(getBtAtras1(), BorderLayout.WEST);
@@ -652,6 +678,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelAnadirBorrar() {
 		if (panelAnadirBorrar == null) {
 			panelAnadirBorrar = new JPanel();
+			panelAnadirBorrar.setBackground(Color.WHITE);
 			panelAnadirBorrar.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
 			panelAnadirBorrar.add(getBtnAnadirJugador());
 			panelAnadirBorrar.add(getBtnBorrarJugador());
@@ -661,6 +688,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelCabecera() {
 		if (panelCabecera == null) {
 			panelCabecera = new JPanel();
+			panelCabecera.setBackground(Color.WHITE);
 			panelCabecera.setLayout(new BorderLayout(0, 0));
 			panelCabecera.add(getLblTablaElegir(),BorderLayout.WEST);
 			panelCabecera.add(getLblTableElegido(),BorderLayout.EAST);
@@ -686,6 +714,9 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTable getTableEntrenadores() {
 		if (tableEntrenadores == null) {
 			tableEntrenadores = new JTable();
+			tableEntrenadores.setBackground(Color.WHITE);
+			tableEntrenadores.getTableHeader().setReorderingAllowed(false);
+			tableEntrenadores.setDefaultEditor(Object.class, null);
 		}
 		return tableEntrenadores;
 	}
