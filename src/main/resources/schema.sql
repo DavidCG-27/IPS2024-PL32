@@ -27,7 +27,6 @@ CREATE TABLE Horarios (
     h_inicio TEXT NOT NULL,
     h_fin TEXT NOT NULL,
     fecha TEXT,
-    dia TEXT,
     tipo_horario TEXT,
     CHECK (tipo_horario IN ('DIARIO', 'SEMANAL'))
 );

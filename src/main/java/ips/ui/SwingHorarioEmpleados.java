@@ -14,18 +14,23 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
+import java.util.Date;
 import java.util.List;
 
 import javax.swing.JDialog;
 import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
+
+import com.toedter.calendar.JDateChooser;
+
 import java.awt.BorderLayout;
 import javax.swing.JTextField;
 import java.awt.Component;
 import java.awt.GridLayout;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.time.Instant;
 import java.awt.event.ActionEvent;
 import java.awt.FlowLayout;
 import javax.swing.JRadioButton;
@@ -159,6 +164,9 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JComboBox<String> cbDias;
 	private JButton btReiniciar;
 	private JButton btConfirmar;
+	private JButton lbActualizarVista;
+	private JPanel panelEscogerSouth;
+	private JDateChooser dcFecha;
 	
 	
 	/**
@@ -198,10 +206,11 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (panelEscoger == null) {
 			panelEscoger = new JPanel();
 			panelEscoger.setBorder(new LineBorder(new Color(0, 0, 0)));
-			panelEscoger.setLayout(new GridLayout(3, 1, 5, 20));
+			panelEscoger.setLayout(new GridLayout(2, 1, 5, 20));
 			panelEscoger.add(getPanel_1());
-			panelEscoger.add(getPanel_3());
-			panelEscoger.add(getPanelBotonera());
+//			panelEscoger.add(getPanel_3());
+//			panelEscoger.add(getPanelBotonera());
+			panelEscoger.add(getPanelEscogerSouth());
 		}
 		return panelEscoger;
 	}
@@ -238,7 +247,8 @@ public class SwingHorarioEmpleados extends JDialog {
             int filaSeleccionada = table.getSelectedRow();
             if (filaSeleccionada != -1) {
                 String dni = (String) table.getValueAt(filaSeleccionada, 0);
-                mostrarDatos(dni);
+                dni_empleado = dni;
+                mostrarDatos();
             }
         }
 	}
@@ -247,8 +257,11 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * Muestra los datos a modificar por el usuario en el formulario
 	 * @param dni
 	 */
-	private void mostrarDatos(String dni) {
-		
+	private void mostrarDatos() {
+		if(getRdHorarioSemanal().isSelected())
+			mostrarSemanal();
+		else
+			mostrarDiario();
 	}
 
 	/**
@@ -918,7 +931,8 @@ public class SwingHorarioEmpleados extends JDialog {
 			rdHorarioSemanal = new JRadioButton("Horario Semanal");
 			rdHorarioSemanal.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					mostrarSemanal();
+					getDcFecha().setVisible(false);
+					getCbDias().setVisible(true);
 				}
 			});
 			rdHorarioSemanal.setSelected(true);
@@ -929,20 +943,84 @@ public class SwingHorarioEmpleados extends JDialog {
 	
 
 	private void mostrarSemanal() {
-		//
+		List<String> horarioSemanal = service.getHorarioSemanal(dni_empleado);
+		String h_fin = horarioSemanal.get(0);
+		String h_ini = horarioSemanal.get(1);
 		
+		getTxHIniLunes().setText(h_ini);
+		getTxHIniMartes().setText(h_ini);
+		getTxHIniMiercoles().setText(h_ini);
+		getTxHIniJueves().setText(h_ini);
+		getTxHIniViernes().setText(h_ini);
+		getTxHIniSabado().setText(h_ini);
+		getTxHIniDomingo().setText(h_ini);
+		
+		getTxHFinLunes().setText(h_fin);
+		getTxHFinMartes().setText(h_fin);;
+		getTxHFinMiercoles().setText(h_fin);;
+		getTxHFinJueves().setText(h_fin);;
+		getTxHFinViernes().setText(h_fin);;
+		getTxHFinSabado().setText(h_fin);;
+		getTxHFinDomingo().setText(h_fin);;
+
+
 	}
 
 	private void mostrarDiario() {
-		//
+		mostrarSemanal();
+		List<String[]> horarioDiario = service.getHorarioDiario(dni_empleado);
+		if(!horarioDiario.isEmpty()) {
+			for(String[] h : horarioDiario) {
+				pintarHorarioDiario(h[0],h[1],h[2]);
+			}
+		}
+			
+		
 	}
-	
+
+	private void pintarHorarioDiario(String dia, String h_fin, String h_ini) {
+		switch(dia) {
+		case "Lunes":
+			getTxHIniLunes().setText(h_ini);
+			getTxHFinLunes().setText(h_fin);
+			break;
+		case "Martes":
+			getTxHIniMartes().setText(h_ini);
+			getTxHFinMartes().setText(h_fin);
+			break;
+		case "Miercoles":
+			getTxHIniMiercoles().setText(h_ini);
+			getTxHFinMiercoles().setText(h_fin);
+			break;
+		case "Jueves":
+			getTxHIniJueves().setText(h_ini);
+			getTxHFinJueves().setText(h_fin);
+			break;
+		case "Viernes":
+			getTxHIniViernes().setText(h_ini);
+			getTxHFinViernes().setText(h_fin);
+			break;
+		case "Sabado":
+			getTxHIniSabado().setText(h_ini);
+			getTxHFinSabado().setText(h_fin);
+			break;
+		case "Domingo":
+			getTxHIniDomingo().setText(h_ini);
+			getTxHFinDomingo().setText(h_fin);
+			break;
+		default:
+			break;
+		}
+		
+	}
+
 	private JRadioButton getRdHorarioDiario() {
 		if (rdHorarioDiario == null) {
 			rdHorarioDiario = new JRadioButton("Horario Diario");
 			rdHorarioDiario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					mostrarDiario();
+					getDcFecha().setVisible(true);
+					getCbDias().setVisible(false);
 				}
 
 			});
@@ -1032,6 +1110,8 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (panelDiaComboBox == null) {
 			panelDiaComboBox = new JPanel();
 			panelDiaComboBox.add(getCbDias());
+			panelDiaComboBox.add(getDcFecha());
+			panelDiaComboBox.add(getLbActualizarVista());
 		}
 		return panelDiaComboBox;
 	}
@@ -1081,7 +1161,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		}
 		return spMinFin;
 	}
-	private JComboBox<String>getCbDias() {
+	private JComboBox<String> getCbDias() {
 		if (cbDias == null) {
 			cbDias = new JComboBox<>();
 			cbDias.setModel(new DefaultComboBoxModel(new String[] {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"}));
@@ -1099,5 +1179,43 @@ public class SwingHorarioEmpleados extends JDialog {
 			btConfirmar = new JButton("Confirmar");
 		}
 		return btConfirmar;
+	}
+	private JButton getLbActualizarVista() {
+		if (lbActualizarVista == null) {
+			lbActualizarVista = new JButton("Actualizar Vista");
+			lbActualizarVista.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					actualizarVista();
+				}
+
+				
+			});
+		}
+		return lbActualizarVista;
+	}
+	
+	private JDateChooser getDcFecha() {
+		if (dcFecha == null) {
+			dcFecha = new JDateChooser();
+			dcFecha.setDateFormatString("dd/MM/yyyy");
+			dcFecha.setVisible(false);
+			dcFecha.setMinSelectableDate(Date.from(Instant.now()));
+		}
+		return dcFecha;
+	}
+	
+	private void actualizarVista() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	private JPanel getPanelEscogerSouth() {
+		if (panelEscogerSouth == null) {
+			panelEscogerSouth = new JPanel();
+			panelEscogerSouth.setLayout(new BorderLayout(0, 0));
+			panelEscogerSouth.add(getPanel_3(), BorderLayout.CENTER);
+			panelEscogerSouth.add(getPanelBotonera(), BorderLayout.SOUTH);
+		}
+		return panelEscogerSouth;
 	}
 }
