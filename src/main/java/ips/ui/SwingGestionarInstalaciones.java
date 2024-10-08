@@ -18,7 +18,7 @@ public class SwingGestionarInstalaciones extends JFrame {
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
+		EventQueue.invokeLater(new Runnable() { 
 			public void run() {
 				try {
 					SwingGestionarInstalaciones frame = new SwingGestionarInstalaciones();

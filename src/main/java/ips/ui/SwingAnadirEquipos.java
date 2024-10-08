@@ -29,7 +29,6 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Color;
-import java.awt.SystemColor;
 import javax.swing.ListSelectionModel;
 
 public class SwingAnadirEquipos extends JDialog {
