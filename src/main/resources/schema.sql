@@ -3,7 +3,7 @@ DROP TABLE IF EXISTS Horarios;
 DROP TABLE IF EXISTS Instalaciones;
 DROP TABLE IF EXISTS Asignacion_Empleados;
 DROP TABLE IF EXISTS Asignacion_Instalacion;
-DROP TABLE IF EXISTS Asignacion_Instalacion;
+DROP TABLE IF EXISTS Asignacion_reserva_instalacion;
 DROP TABLE IF EXISTS Equipos;
 DROP TABLE IF EXISTS Es_Jugador;
 DROP TABLE IF EXISTS Facturas;
@@ -47,6 +47,18 @@ CREATE TABLE Asignacion_Empleados (
 CREATE TABLE Asignacion_Instalacion (
     instalacion_id INTEGER,
     horario_id INTEGER,
+    equipo_id TEXT,
+    PRIMARY KEY (instalacion_id, horario_id, equipo_id),
+    FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id),
+    FOREIGN KEY (horario_id) REFERENCES Horarios(id)
+    FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
+);
+
+CREATE TABLE Asignacion_reserva_instalacion (
+    instalacion_id INTEGER,
+    horario_id INTEGER,
+    nombre_usuario TEXT NOT NULL,
+    tarjeta INTEGER NOT NULL,
     PRIMARY KEY (instalacion_id, horario_id),
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id)

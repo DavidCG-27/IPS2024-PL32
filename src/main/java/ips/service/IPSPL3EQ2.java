@@ -11,6 +11,7 @@ import ips.repository.GestionEmpleados;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionEntradas;
 import ips.repository.GestionEquipos;
+import ips.repository.GestionInstalaciones;
 import ips.util.Database;
 
 
@@ -27,6 +28,7 @@ public class IPSPL3EQ2 {
 	private GestionMerchandising gestMerch;
 	private Database db;
 	private GestionEntradas gestEntr;
+	private GestionInstalaciones gestInstalaciones;
 	
 	public IPSPL3EQ2() { 
 		this.gestEquipos = new GestionEquipos();
@@ -36,6 +38,8 @@ public class IPSPL3EQ2 {
 		this.db.loadDatabase();
 		this.gestEntr = new GestionEntradas();
 		this.gestMerch = new GestionMerchandising();
+		this.gestInstalaciones = new GestionInstalaciones();
+		
 	}
 
 	/**
@@ -110,6 +114,14 @@ public class IPSPL3EQ2 {
 
 	public String[] getTribunas() {
 		return gestEntr.getTribunas();
+	}
+	
+	/**
+	 * Devuelve los horarios de las instalaciones
+	 * @return
+	 */
+	public List<String[]> getHorariosInstalaciones() {
+		return gestInstalaciones.getHorarios();
 	}
 	
 	/**
@@ -216,5 +228,6 @@ public class IPSPL3EQ2 {
 		gestEntr.mostrarTabla();
 		
 	}
+
 
 }
