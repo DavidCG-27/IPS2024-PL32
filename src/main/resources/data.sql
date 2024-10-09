@@ -188,9 +188,9 @@ INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, catego
 ('EQU005', 'Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006');
 
 
-INSERT INTO Instalaciones (id, nombre_instalacion) VALUES
-(1, 'Campo principal'),
-(2, 'Campo filial'),
-(3, 'Campo de entrenamiento 1'),
-(4, 'Campo de entrenamiento 2');
+INSERT INTO Instalaciones ( nombre_instalacion) VALUES
+( 'Campo principal'),
+( 'Campo filial'),
+( 'Campo de entrenamiento 1'),
+( 'Campo de entrenamiento 2');
 

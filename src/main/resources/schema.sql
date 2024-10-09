@@ -30,7 +30,7 @@ CREATE TABLE Horarios (
 );
 
 CREATE TABLE Instalaciones (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre_instalacion TEXT NOT NULL
 );
 
@@ -65,7 +65,7 @@ CREATE TABLE Asignacion_reserva_instalacion (
 );
 
 CREATE TABLE Equipos (
-    id_equipo TEXT PRIMARY KEY,
+    id_equipo TEXT PRIMARY KEY ,
     nombre TEXT NOT NULL,
     es_profesional INTEGER NOT NULL,        
     es_primer_equipo INTEGER,              

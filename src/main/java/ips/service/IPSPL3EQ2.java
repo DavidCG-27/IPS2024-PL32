@@ -159,6 +159,14 @@ public class IPSPL3EQ2 {
 	}
 	
 	/**
+	 * Devuelve las instalaciones disponibles para la reserva
+	 * @return
+	 */
+	public List<String> obtenerInstalaciones() {
+		return gestInstalaciones.getInstalaciones();
+	}
+	
+	/**
 	 * Registra el equipo en la base de datos, incluyendo a los jugadores que participaran en el equipo.
 	 * @param id
 	 * @param profesional
@@ -228,6 +236,8 @@ public class IPSPL3EQ2 {
 		gestEntr.mostrarTabla();
 		
 	}
+
+	
 
 
 }
