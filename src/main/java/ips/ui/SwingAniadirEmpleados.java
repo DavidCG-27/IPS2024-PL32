@@ -17,10 +17,6 @@ import javax.swing.JButton;
 import java.awt.CardLayout;
 import javax.swing.JComboBox;
 import java.awt.event.ActionListener;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
@@ -201,6 +197,8 @@ public class SwingAniadirEmpleados extends JDialog {
 				activarPuestosTrabajo(getRbSiEsDeportivo().isSelected());
 				layout.show(contentPane, "Panel2");
 			}
+			else
+				JOptionPane.showMessageDialog(contentPane, "El DNI ya esta asociado a otro empleado", "Error", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
