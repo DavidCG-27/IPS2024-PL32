@@ -257,7 +257,8 @@ public class SwingTienda extends JFrame {
 						int id = facturaService.finalizarCompra(tiendaService.getPrecioTotal());
 						tiendaService.facturaMerch(id);
 						inicializarInterfaz();
-						JOptionPane.showMessageDialog(contentPane, "La compra se ha realizado con éxito");
+						JOptionPane.showMessageDialog(contentPane, "La compra se ha realizado con éxito \n"
+								+ tiendaService.getCompraString());
 					}
 				}
 			});
@@ -572,7 +573,7 @@ public class SwingTienda extends JFrame {
 	}
 	private JLabel getLblDolar() {
 		if (lblDolar == null) {
-			lblDolar = new JLabel("$");
+			lblDolar = new JLabel("€");
 			lblDolar.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
 		return lblDolar;

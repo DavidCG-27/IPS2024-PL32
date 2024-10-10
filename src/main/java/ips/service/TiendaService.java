@@ -128,5 +128,15 @@ public class TiendaService {
 		}
 	}
 
+	public String getCompraString() {
+		String cadena = "Resumen de la compra: \n";
+		for (Merchandising m: cesta) {
+			cadena += "Producto: " + m.getNombre() + " > Unidades: " + ventas.get(m.getId())
+			+ " > Precio: " + m.getPrecio() + "\n";
+		}
+		cadena += "Precio total: " + String.format("%.2f", getPrecioTotal());
+		return cadena;
+	}
+
 	
 }
