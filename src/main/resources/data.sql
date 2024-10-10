@@ -195,3 +195,51 @@ INSERT INTO Instalaciones ( nombre_instalacion) VALUES
 ( 'Campo de entrenamiento 1'),
 ( 'Campo de entrenamiento 2');
 
+INSERT INTO Horarios (id, h_inicio, h_fin, fecha, tipo_horario) VALUES
+(101, '09:00', '17:00', '15/10/2024', 'DIARIO'),
+(102, '10:00', '18:00', '16/10/2024', 'DIARIO'),
+(103, '08:00', '16:00', '17/10/2024', 'DIARIO'),
+(104, '14:00', '22:00', '18/10/2024', 'DIARIO'),
+(105, '09:00', '12:00', 'Lunes', 'SEMANAL'),
+(106, '10:00', '13:00', 'Martes', 'SEMANAL'),
+(107, '15:00', '19:00', 'Miércoles', 'SEMANAL'),
+(108, '08:00', '14:00', '19/10/2024', 'DIARIO'),
+(109, '10:00', '18:00', '21/10/2024', 'DIARIO'),
+(110, '09:30', '17:30', '22/10/2024', 'DIARIO'),
+(111, '11:00', '15:00', 'Lunes', 'SEMANAL'),
+(112, '11:00', '15:00', 'Martes', 'SEMANAL'),
+(113, '11:00', '15:00', 'Miércoles', 'SEMANAL'),
+(114, '11:00', '15:00', 'Jueves', 'SEMANAL'),
+(115, '11:00', '15:00', 'Viernes', 'SEMANAL'),
+(116, '08:00', '12:00', 'Sábado', 'SEMANAL'),
+(117, '09:00', '13:00', '24/10/2024', 'DIARIO'),
+(118, '15:00', '19:00', '25/10/2024', 'DIARIO'),
+(119, '07:30', '15:30', '22/10/2024', 'DIARIO');
+
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva) VALUES
+('12345678A', 101, 'TRABAJO'),
+('87654321B', 102, 'ENTREVISTA'),
+('11223344C', 103, 'TRABAJO'),
+('99887766D', 104, 'ENTREVISTA'),
+('55667788E', 101, 'TRABAJO'),
+('44332211F', 105, 'ENTREVISTA'),
+('22334455G', 106, 'TRABAJO'),
+('33445566H', 107, 'ENTREVISTA'),
+('20202020K', 101, 'TRABAJO'),
+('30303030L', 102, 'ENTREVISTA'),
+('12345678A', 108, 'TRABAJO'),
+('11223344C', 109, 'TRABAJO'),
+('55667788E', 110, 'TRABAJO'),
+('22334455G', 111, 'TRABAJO'),
+('33445566H', 112, 'TRABAJO'),
+('98765432B', 113, 'TRABAJO'),
+('12345679C', 114, 'TRABAJO'),
+('12345680D', 115, 'TRABAJO'),
+('12345681E', 116, 'TRABAJO'),
+('12345682F', 117, 'TRABAJO'),
+('12345683G', 118, 'TRABAJO'),
+('12345684H', 119, 'TRABAJO');
+
+
+
