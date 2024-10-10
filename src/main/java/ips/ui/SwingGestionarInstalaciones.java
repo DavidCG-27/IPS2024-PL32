@@ -4,7 +4,6 @@ package ips.ui;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
-
 import ips.service.IPSPL3EQ2;
 import javax.swing.JDialog;
 import java.awt.CardLayout;
@@ -17,6 +16,8 @@ import java.awt.Dimension;
 import java.awt.Color;
 import javax.swing.border.LineBorder;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
@@ -157,6 +158,29 @@ public class SwingGestionarInstalaciones extends JDialog {
 		getBtnContinuar().setEnabled(true);
 	}
 
+	private boolean comprobarFinalizacion() {
+		if (getTxtNombreReservante().getText().isBlank()) {
+			JOptionPane.showMessageDialog(contentPane, "Debe añadirse un nombre para la reserva", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if (getTxtTarjeta().getText().isBlank()) {
+			JOptionPane.showMessageDialog(contentPane, "Debe añadirse un numero de tarjeta para la reserva", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		return true;
+
+	}
+
+	public void finalizarReserva() {
+		
+		
+		JOptionPane.showMessageDialog(contentPane, "Se ha añadido la reserva con exito", "Información",
+		        JOptionPane.INFORMATION_MESSAGE);
+		this.dispose();
+	}
+
 	private boolean diferenciaTiempoValida() {
 		int horaIni = (Integer) spHoraIni.getValue();
 		int minIni = (Integer) spMinIni.getValue();
@@ -277,7 +301,8 @@ public class SwingGestionarInstalaciones extends JDialog {
 			panelDatosReservante = new JPanel();
 			panelDatosReservante.setBorder(new LineBorder(new Color(0, 0, 0)));
 			panelDatosReservante.setBackground(Color.WHITE);
-			panelDatosReservante.setLayout(new MigLayout("", "[grow][grow][grow]", "[][][grow][][grow][grow][][][][][][][][][][][][][][][][][][]"));
+			panelDatosReservante.setLayout(new MigLayout("", "[grow][grow][grow]",
+					"[][][grow][][grow][grow][][][][][][][][][][][][][][][][][][]"));
 			panelDatosReservante.add(getLblNombreReservante(), "cell 0 3,alignx trailing,growy");
 			panelDatosReservante.add(getTxtNombreReservante(), "cell 1 3,growx,aligny center");
 			panelDatosReservante.add(getLblTarjeta(), "cell 0 4,alignx trailing,aligny baseline");
@@ -428,6 +453,13 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JButton getBtnAnadirReserva() {
 		if (btnAnadirReserva == null) {
 			btnAnadirReserva = new JButton("Añadir Reserva");
+			btnAnadirReserva.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					if (comprobarFinalizacion()) {
+						finalizarReserva();
+					}
+				}
+			});
 		}
 		return btnAnadirReserva;
 	}
@@ -445,6 +477,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return cbInstalaciones;
 	}
+
 	private JTextField getTxtNombreReservante() {
 		if (txtNombreReservante == null) {
 			txtNombreReservante = new JTextField();
@@ -452,6 +485,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return txtNombreReservante;
 	}
+
 	private JLabel getLblNombreReservante() {
 		if (lblNombreReservante == null) {
 			lblNombreReservante = new JLabel("Nombre del usuario: ");
@@ -459,6 +493,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return lblNombreReservante;
 	}
+
 	private JTextField getTxtTarjeta() {
 		if (txtTarjeta == null) {
 			txtTarjeta = new JTextField();
@@ -466,6 +501,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return txtTarjeta;
 	}
+
 	private JLabel getLblTarjeta() {
 		if (lblTarjeta == null) {
 			lblTarjeta = new JLabel("Numero de tarjeta:");
@@ -473,12 +509,14 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return lblTarjeta;
 	}
+
 	private JLabel getLblImporte() {
 		if (lblImporte == null) {
 			lblImporte = new JLabel("Importe a pagar:");
 		}
 		return lblImporte;
 	}
+
 	private JTextField getTxtImporte() {
 		if (txtImporte == null) {
 			txtImporte = new JTextField();

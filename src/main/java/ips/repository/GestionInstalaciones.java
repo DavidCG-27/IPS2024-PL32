@@ -1,9 +1,12 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +41,11 @@ public class GestionInstalaciones {
 	            String nombreEquipo = rs.getString(7); 
 
 	            String[] item = new String[5]; 
+	            LocalTime hFinalReserva = LocalTime.parse(hFin, DateTimeFormatter.ofPattern("HH:mm"));
+	            
+	            LocalTime hFinalReservaMasBloqueo = hFinalReserva.plusHours(1).plusMinutes(30);
+	            
+	            hFin = hFinalReservaMasBloqueo.format(DateTimeFormatter.ofPattern("HH:mm"));
 	            item[0] = hInicio;
 	            item[1] = hFin;
 	            item[2] = fecha;
@@ -81,5 +89,48 @@ public class GestionInstalaciones {
 	    
 	    return result;
 	}
+	
+	public boolean insertReservaYHorario(int instalacionId, int horarioId, String nombreUsuario, int tarjeta, String hInicio, String hFin, String fecha) {
+	    String insertReservaSql = "INSERT INTO Asignacion_reserva_instalacion (instalacion_id, horario_id, nombre_usuario, tarjeta) VALUES (?, ?, ?, ?)";
+	    String insertHorarioSql = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
 
+	    try (Connection con = db.getConnection()) {
+	        con.setAutoCommit(false);
+
+	        try (PreparedStatement pst = con.prepareStatement(insertReservaSql);
+	             PreparedStatement pstmt = con.prepareStatement(insertHorarioSql)) {
+
+	            pst.setInt(1, instalacionId);
+	            pst.setInt(2, horarioId);
+	            pst.setString(3, nombreUsuario);
+	            pst.setInt(4, tarjeta);
+	            int filasAfectadasReserva = pst.executeUpdate();
+
+	            pstmt.setString(1, hInicio);
+	            pstmt.setString(2, hFin);
+	            pstmt.setString(3, fecha);
+	            int filasAfectadasHorario = pstmt.executeUpdate();
+
+	            if (filasAfectadasReserva > 0 && filasAfectadasHorario > 0) {
+	                con.commit();
+	                return true;
+	            } else {
+	                con.rollback();
+	                return false;
+	            }
+	        } catch (SQLException e) {
+	            con.rollback();
+	            System.out.println("ERROR al insertar los datos");
+	            e.printStackTrace();
+	            return false;
+	        }
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+
+
+	
 }

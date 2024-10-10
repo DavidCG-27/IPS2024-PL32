@@ -180,6 +180,10 @@ public class IPSPL3EQ2 {
 		return gestEquipos.registrarEquipoYJugadores(id,nombre,profesional,categoria,primero,segundo,datosJugadores);
 	}
 	
+	public boolean registrarHorariorReserva() {
+		return gestInstalaciones.insertReservaYHorario(0, 0, null, 0, null, null, null);
+	}
+	
 	/**
 	 * Retorna los datos basicos de un empleado en un array de String
 	 * @param dni DNI del empleado
