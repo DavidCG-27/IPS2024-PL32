@@ -195,6 +195,7 @@ INSERT INTO Instalaciones ( nombre_instalacion) VALUES
 ( 'Campo de entrenamiento 1'),
 ( 'Campo de entrenamiento 2');
 
+
 INSERT INTO Facturas (id, importe, fecha_venta, concepto)
 VALUES
     (1, 50.00, '01-10-2024', 'ENTRADA'),
