@@ -24,32 +24,37 @@ public class GestionInstalaciones {
 	 * @return
 	 */
 	public List<String[]> getHorarios() {
-	    try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
+	    try (Connection con = db.getConnection(); 
+	         Statement st = con.createStatement()) {
 	        List<String[]> result = new ArrayList<>();
 	        ResultSet rs = st.executeQuery(
-	                "SELECT i.id AS instalacion_id, i.nombre_instalacion, ai.horario_id, "
-	                        + "h.h_inicio, h.h_fin, h.fecha, e.nombre FROM Instalaciones i "
-	                        + "INNER JOIN Asignacion_Instalacion ai ON i.id = ai.instalacion_id "
-	                        + "INNER JOIN Horarios h ON ai.horario_id = h.id "
-	                        + "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo;");
+	            "SELECT i.id AS instalacion_id, i.nombre_instalacion, ai.horario_id, " +
+	            "h.h_inicio, h.h_fin, h.fecha, e.nombre FROM Instalaciones i " +
+	            "INNER JOIN Asignacion_Instalacion ai ON i.id = ai.instalacion_id " +
+	            "INNER JOIN Horarios h ON ai.horario_id = h.id " +
+	            "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo " +
+	            "UNION ALL " +
+	            "SELECT i.id AS instalacion_id, i.nombre_instalacion, ar.horario_id, " +
+	            "h.h_inicio, h.h_fin, h.fecha, ar.nombre_usuario FROM Instalaciones i " +
+	            "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id " +
+	            "INNER JOIN Horarios h ON ar.horario_id = h.id;");
 
 	        while (rs.next()) {
-	            String nombreInstalacion = rs.getString(2);
-	            String hInicio = rs.getString(4);
-	            String hFin = rs.getString(5);
-	            String fecha = rs.getString(6);
-	            String nombreEquipo = rs.getString(7); 
+	            String nombreInstalacion = rs.getString("nombre_instalacion");
+	            String hInicio = rs.getString("h_inicio");
+	            String hFin = rs.getString("h_fin");
+	            String fecha = rs.getString("fecha");
+	            String nombreUsuario = rs.getString("nombre"); 
 
 	            String[] item = new String[5]; 
 	            LocalTime hFinalReserva = LocalTime.parse(hFin, DateTimeFormatter.ofPattern("HH:mm"));
-	            
 	            LocalTime hFinalReservaMasBloqueo = hFinalReserva.plusHours(1).plusMinutes(30);
-	            
 	            hFin = hFinalReservaMasBloqueo.format(DateTimeFormatter.ofPattern("HH:mm"));
+
 	            item[0] = hInicio;
 	            item[1] = hFin;
 	            item[2] = fecha;
-	            item[3] = nombreEquipo;
+	            item[3] = nombreUsuario; 
 	            item[4] = nombreInstalacion; 
 	            result.add(item);
 	        }
@@ -61,6 +66,64 @@ public class GestionInstalaciones {
 	        return new ArrayList<>();
 	    }
 	}
+
+	
+	/**
+	 * Solicita los horarios para el dia electo como forma de facilitar la eleccion
+	 * 
+	 * @return
+	 */
+	public List<String[]> getHorariosSeleccion(String date) {
+	    try (Connection con = db.getConnection(); 
+	         PreparedStatement pst = con.prepareStatement(
+	            "SELECT i.id AS instalacion_id, i.nombre_instalacion, ai.horario_id, " +
+	            "h.h_inicio, h.h_fin, h.fecha, e.nombre FROM Instalaciones i " +
+	            "INNER JOIN Asignacion_Instalacion ai ON i.id = ai.instalacion_id " +
+	            "INNER JOIN Horarios h ON ai.horario_id = h.id " +
+	            "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo " +
+	            "WHERE h.fecha = ? " +
+	            "UNION ALL " +
+	            "SELECT i.id AS instalacion_id, i.nombre_instalacion, ar.horario_id, " +
+	            "h.h_inicio, h.h_fin, h.fecha, ar.nombre_usuario FROM Instalaciones i " +
+	            "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id " +
+	            "INNER JOIN Horarios h ON ar.horario_id = h.id " +
+	            "WHERE h.fecha = ?")) {
+
+	        pst.setString(1, date);
+	        pst.setString(2, date);
+	        List<String[]> result = new ArrayList<>();
+	        ResultSet rs = pst.executeQuery();
+
+	        while (rs.next()) {
+	            String nombreInstalacion = rs.getString("nombre_instalacion");
+	            String hInicio = rs.getString("h_inicio");
+	            String hFin = rs.getString("h_fin");
+	            String fecha = rs.getString("fecha");
+	            String nombreUsuario = rs.getString("nombre"); 
+
+	            String[] item = new String[5]; 
+	            LocalTime hFinalReserva = LocalTime.parse(hFin, DateTimeFormatter.ofPattern("HH:mm"));
+	            LocalTime hFinalReservaMasBloqueo = hFinalReserva.plusHours(1).plusMinutes(30);
+	            hFin = hFinalReservaMasBloqueo.format(DateTimeFormatter.ofPattern("HH:mm"));
+
+	            item[0] = hInicio;
+	            item[1] = hFin;
+	            item[2] = fecha;
+	            item[3] = nombreUsuario;
+	            item[4] = nombreInstalacion; 
+	            result.add(item);
+	        }
+	        rs.close();
+	        return result;
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	        return new ArrayList<>();
+	    }
+	}
+
+
+
 
 	/**
 	 * Obtiene una lista de las instalaciones desde la base de datos.
@@ -90,6 +153,17 @@ public class GestionInstalaciones {
 	    return result;
 	}
 	
+	/**
+	 * Registra la reserva en la tabla de reservas y introduce los datos en el horario
+	 * @param instalacionId
+	 * @param horarioId
+	 * @param nombreUsuario
+	 * @param tarjeta
+	 * @param hInicio
+	 * @param hFin
+	 * @param fecha
+	 * @return
+	 */
 	public boolean insertReservaYHorario(int instalacionId, int horarioId, String nombreUsuario, int tarjeta, String hInicio, String hFin, String fecha) {
 	    String insertReservaSql = "INSERT INTO Asignacion_reserva_instalacion (instalacion_id, horario_id, nombre_usuario, tarjeta) VALUES (?, ?, ?, ?)";
 	    String insertHorarioSql = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
@@ -131,6 +205,75 @@ public class GestionInstalaciones {
 	    }
 	}
 
+	/**
+	 * Comprueba que la fecha de reserva este libre
+	 * @param date
+	 * @param horaIni
+	 * @param minIni
+	 * @param horaFin
+	 * @param minFin
+	 * @param id_instalacion
+	 * @return
+	 */
+	public boolean comprobarFecha(String date, int horaIni, int minIni, int horaFin, int minFin, String id_instalacion) {
+		System.out.println("Hola");
+	    String horaInicio = String.format("%02d:%02d", horaIni, minIni);
+	    String horaFinal = String.format("%02d:%02d", horaFin, minFin);
 
-	
+	    int totalMinutosIni = horaIni * 60 + minIni - 90;
+	    int nuevaHoraIni = totalMinutosIni / 60;
+	    int nuevaMinsIni = totalMinutosIni % 60;
+
+	    if (nuevaHoraIni <8) {
+	        nuevaHoraIni = 8;
+	        nuevaMinsIni = 0;
+	    }
+
+	    String horaLimite = String.format("%02d:%02d", nuevaHoraIni, nuevaMinsIni);
+
+	    String query = "SELECT COUNT(*) FROM Horarios h " +
+	                   "JOIN Asignacion_Instalacion ai ON h.id = ai.horario_id " +
+	                   "WHERE h.fecha = ? AND ai.instalacion_id = ? AND " +
+	                   "(h.h_inicio < ? AND h.h_fin > ?) " +
+	                   "UNION ALL " +
+	                   "SELECT COUNT(*) FROM Horarios h " +
+	                   "JOIN Asignacion_reserva_instalacion ar ON h.id = ar.horario_id " +
+	                   "WHERE h.fecha = ? AND ar.instalacion_id = ? AND " +
+	                   "(h.h_inicio < ? AND h.h_fin > ?)";
+
+	    try (Connection conn = db.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(query)) {
+
+	    	stmt.setString(1, date);
+	    	System.out.println("Fecha: " + date);
+	    	stmt.setString(2, id_instalacion);
+	    	System.out.println("ID Instalación: " + id_instalacion);
+	    	stmt.setString(3, horaFinal);
+	    	System.out.println("Hora Final: " + horaFinal);
+	    	stmt.setString(4, horaLimite);
+	    	System.out.println("Hora Límite: " + horaLimite);
+	    	stmt.setString(5, date);
+	    	System.out.println("Fecha (segunda vez): " + date);
+	    	stmt.setString(6, id_instalacion);
+	    	System.out.println("ID Instalación (segunda vez): " + id_instalacion);
+	    	stmt.setString(7, horaFinal);
+	    	System.out.println("Hora Final (segunda vez): " + horaFinal);
+	    	stmt.setString(8, horaInicio);
+	    	System.out.println("Hora Inicio: " + horaInicio);
+
+
+	        ResultSet rs = stmt.executeQuery();
+	        int totalConflictos = 0;
+
+	        while (rs.next()) {
+	            totalConflictos += rs.getInt(1); // Sumar el conteo de ambas consultas
+	        }
+	        
+	        return totalConflictos == 0;
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    return false;
+	}
+
 }

@@ -124,6 +124,10 @@ public class IPSPL3EQ2 {
 		return gestInstalaciones.getHorarios();
 	}
 	
+	public List<String[]> getHorariosInstalaciones(String datosDelDia) {
+		return gestInstalaciones.getHorariosSeleccion(datosDelDia);
+	}
+	
 	/**
 	 * Busca a los entrenadores disponibles.
 	 * @return
@@ -180,8 +184,12 @@ public class IPSPL3EQ2 {
 		return gestEquipos.registrarEquipoYJugadores(id,nombre,profesional,categoria,primero,segundo,datosJugadores);
 	}
 	
-	public boolean registrarHorariorReserva() {
-		return gestInstalaciones.insertReservaYHorario(0, 0, null, 0, null, null, null);
+	public boolean registrarHorariorReserva(int instalacionId, int horarioId, String nombreUsuario, int tarjeta, String hInicio, String hFin, String fecha) {
+		return gestInstalaciones.insertReservaYHorario(instalacionId, horarioId, nombreUsuario, tarjeta, hInicio, hFin, fecha);
+	}
+	
+	public boolean comprobarFecha(String date, int horaIni, int minIni, int horaFin, int minFin, String instalacion) {
+		return gestInstalaciones.comprobarFecha(date,horaIni,minIni,horaFin,minFin,instalacion);
 	}
 	
 	/**
@@ -220,10 +228,6 @@ public class IPSPL3EQ2 {
 		return gestEmpl.compruebaDni(dni);
 	}
 
-	
-
-
-	
 	public int getMaxFila() {
 		return gestEntr.getMaxFilas();
 	}
@@ -240,8 +244,6 @@ public class IPSPL3EQ2 {
 		gestEntr.mostrarTabla();
 		
 	}
-
-	
 
 
 }
