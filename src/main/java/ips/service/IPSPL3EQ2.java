@@ -11,6 +11,7 @@ import ips.repository.GestionEmpleados;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionEntradas;
 import ips.repository.GestionEquipos;
+import ips.repository.GestionInstalaciones;
 import ips.util.Database;
 
 
@@ -27,6 +28,7 @@ public class IPSPL3EQ2 {
 	private GestionMerchandising gestMerch;
 	private Database db;
 	private GestionEntradas gestEntr;
+	private GestionInstalaciones gestInstalaciones;
 	
 	public IPSPL3EQ2() { 
 		this.gestEquipos = new GestionEquipos();
@@ -36,6 +38,8 @@ public class IPSPL3EQ2 {
 		this.db.loadDatabase();
 		this.gestEntr = new GestionEntradas();
 		this.gestMerch = new GestionMerchandising();
+		this.gestInstalaciones = new GestionInstalaciones();
+		
 	}
 
 	/**
@@ -113,6 +117,18 @@ public class IPSPL3EQ2 {
 	}
 	
 	/**
+	 * Devuelve los horarios de las instalaciones
+	 * @return
+	 */
+	public List<String[]> getHorariosInstalaciones() {
+		return gestInstalaciones.getHorarios();
+	}
+	
+	public List<String[]> getHorariosInstalaciones(String datosDelDia) {
+		return gestInstalaciones.getHorariosSeleccion(datosDelDia);
+	}
+	
+	/**
 	 * Busca a los entrenadores disponibles.
 	 * @return
 	 */
@@ -147,6 +163,14 @@ public class IPSPL3EQ2 {
 	}
 	
 	/**
+	 * Devuelve las instalaciones disponibles para la reserva
+	 * @return
+	 */
+	public List<String> obtenerInstalaciones() {
+		return gestInstalaciones.getInstalaciones();
+	}
+	
+	/**
 	 * Registra el equipo en la base de datos, incluyendo a los jugadores que participaran en el equipo.
 	 * @param id
 	 * @param profesional
@@ -158,6 +182,14 @@ public class IPSPL3EQ2 {
 	 */
 	public boolean registrarEquipo(String id, boolean profesional, String categoria, String nombre, String primero, String segundo,List<String> datosJugadores) {
 		return gestEquipos.registrarEquipoYJugadores(id,nombre,profesional,categoria,primero,segundo,datosJugadores);
+	}
+	
+	public boolean registrarHorariorReserva(int instalacionId, int horarioId, String nombreUsuario, int tarjeta, String hInicio, String hFin, String fecha) {
+		return gestInstalaciones.insertReservaYHorario(instalacionId, horarioId, nombreUsuario, tarjeta, hInicio, hFin, fecha);
+	}
+	
+	public boolean comprobarFecha(String date, int horaIni, int minIni, int horaFin, int minFin, String instalacion) {
+		return gestInstalaciones.comprobarFecha(date,horaIni,minIni,horaFin,minFin,instalacion);
 	}
 	
 	/**
@@ -196,10 +228,6 @@ public class IPSPL3EQ2 {
 		return gestEmpl.compruebaDni(dni);
 	}
 
-	
-
-
-	
 	public int getMaxFila() {
 		return gestEntr.getMaxFilas();
 	}
@@ -217,12 +245,9 @@ public class IPSPL3EQ2 {
 		
 	}
 
-	public List<String> getHorarioSemanal(String dni) {
-		return gestEmpl.getHorarioSemanal(dni);
-	}
-
 	public List<String[]> getHorarioDiario(String dni_empleado) {
 		return gestEmpl.getHorarioDiario(dni_empleado);
 	}
+
 
 }

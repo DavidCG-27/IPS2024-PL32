@@ -130,3 +130,68 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Medias de Lana', 'medias', 7.25),
 ('Mochila Deportiva', 'mochilas', 29.99),
 ('Bufanda de Seda', 'bufandas', 22.80);
+
+INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUES
+(1, 1, 'EQU001'),
+(1, 2, 'EQU001'),
+(1, 3, 'EQU001'),
+(1, 4, 'EQU002'),
+(1, 5, 'EQU002'),
+(1, 6, 'EQU003'),
+(1, 7, 'EQU003'),
+(1, 8, 'EQU004'),
+(2, 9, 'EQU002'),
+(2, 10, 'EQU003'),
+(2, 11, 'EQU005'),
+(2, 12, 'EQU004'),
+(3, 13, 'EQU001'),
+(3, 14, 'EQU002'),
+(3, 15, 'EQU005'),
+(3, 16, 'EQU003'),
+(4, 17, 'EQU001'),
+(4, 18, 'EQU004'),
+(4, 19, 'EQU005'),
+(4, 20, 'EQU002');
+
+
+INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES
+(1, '08:00', '09:00', '10/10/2024'),  
+(2, '09:00', '10:00', '10/10/2024'),
+(3, '10:00', '11:00', '10/10/2024'),
+(4, '11:00', '12:00', '10/10/2024'),
+
+(5, '08:00', '09:00', '11/10/2024'), 
+(6, '09:00', '10:00', '11/10/2024'),
+(7, '10:00', '11:00', '11/10/2024'),
+(8, '11:00', '12:00', '11/10/2024'),
+
+(9, '08:00', '09:00', '12/10/2024'), 
+(10, '09:00', '10:00', '12/10/2024'),
+(11, '10:00', '11:00', '12/10/2024'),
+(12, '11:00', '12:00', '12/10/2024'),
+
+(13, '08:00', '09:00', '13/10/2024'), 
+(14, '09:00', '10:00', '13/10/2024'),
+(15, '10:00', '11:00', '13/10/2024'),
+(16, '11:00', '12:00', '13/10/2024'),
+
+(17, '08:00', '09:00', '14/10/2024'),  
+(18, '09:00', '10:00', '14/10/2024'),
+(19, '10:00', '11:00', '14/10/2024'),
+(20, '11:00', '12:00', '14/10/2024');
+
+
+INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
+('EQU001', 'Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
+('EQU002', 'Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
+('EQU003', 'Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
+('EQU004', 'Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
+('EQU005', 'Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006');
+
+
+INSERT INTO Instalaciones ( nombre_instalacion) VALUES
+( 'Campo principal'),
+( 'Campo filial'),
+( 'Campo de entrenamiento 1'),
+( 'Campo de entrenamiento 2');
+
