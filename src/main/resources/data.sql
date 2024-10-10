@@ -195,7 +195,7 @@ INSERT INTO Instalaciones ( nombre_instalacion) VALUES
 ( 'Campo de entrenamiento 1'),
 ( 'Campo de entrenamiento 2');
 
-¡INSERT INTO Horarios (id, h_inicio, h_fin, fecha, tipo_horario) VALUES
+INSERT INTO Horarios (id, h_inicio, h_fin, fecha, tipo_horario) VALUES
 (101, '09:00', '17:00', '15/10/2024', 'DIARIO'),
 (102, '10:00', '18:00', '16/10/2024', 'DIARIO'),
 (103, '08:00', '16:00', '17/10/2024', 'DIARIO'),
