@@ -245,6 +245,11 @@ public class IPSPL3EQ2 {
 		
 	}
 
+
+	public List<String> getHorarioSemanal(String dni) {
+		return gestEmpl.getHorarioSemanal(dni);
+	}
+
 	public List<String[]> getHorarioDiario(String dni_empleado) {
 		return gestEmpl.getHorarioDiario(dni_empleado);
 	}
