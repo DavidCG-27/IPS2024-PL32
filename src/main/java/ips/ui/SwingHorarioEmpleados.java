@@ -44,6 +44,7 @@ import javax.swing.border.LineBorder;
 import java.awt.Color;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ChangeListener;
+import javax.swing.JSeparator;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o eliminarlos
@@ -171,6 +172,14 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JPanel panelHorarioCard;
 	private JPanel panelHorarioDiario;
 	private CardLayout layoutHorario;
+	private JLabel lbDiaDiario;
+	private JSeparator separator;
+	private JSeparator separator_1;
+	private JPanel panelDatosDiaDiario;
+	private JLabel lbHIniDiaDiario;
+	private JTextField txHIniDiaDiario;
+	private JLabel lbHFinDiaDiario;
+	private JTextField txHFinDiaDiario;
 	
 	
 	/**
@@ -316,8 +325,32 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * Inicializa la ventana para volver a usarse
 	 */
 	private void inicializar() {
+		
 		mostrarEmpleados();
-		//SIN TERMINAR
+		
+		getTxDni().setText("");
+		getTxNombre().setText("");
+		getTxApellidos().setText("");
+		getTxHIniLunes().setText("");
+		getTxHIniMartes().setText("");
+		getTxHIniMiercoles().setText("");
+		getTxHIniJueves().setText("");
+		getTxHIniViernes().setText("");
+		getTxHIniSabado().setText("");
+		getTxHIniDomingo().setText("");
+		
+		getTxHFinLunes().setText("");
+		getTxHFinMartes().setText("");
+		getTxHFinMiercoles().setText("");
+		getTxHFinJueves().setText("");
+		getTxHFinViernes().setText("");
+		getTxHFinSabado().setText("");
+		getTxHFinDomingo().setText("");
+		
+		getTxHIniDiaDiario().setText("");
+		getTxHFinDiaDiario().setText("");
+		layoutHorario.show(getPanelHorarioCard(), "HorarioSemanal");
+
 	}
 	private JPanel getPanelSalir() {
 		if (panelSalir == null) {
@@ -961,14 +994,16 @@ public class SwingHorarioEmpleados extends JDialog {
 		getTxHIniDomingo().setText(h_ini);
 		
 		getTxHFinLunes().setText(h_fin);
-		getTxHFinMartes().setText(h_fin);;
-		getTxHFinMiercoles().setText(h_fin);;
-		getTxHFinJueves().setText(h_fin);;
-		getTxHFinViernes().setText(h_fin);;
-		getTxHFinSabado().setText(h_fin);;
-		getTxHFinDomingo().setText(h_fin);;
+		getTxHFinMartes().setText(h_fin);
+		getTxHFinMiercoles().setText(h_fin);
+		getTxHFinJueves().setText(h_fin);
+		getTxHFinViernes().setText(h_fin);
+		getTxHFinSabado().setText(h_fin);
+		getTxHFinDomingo().setText(h_fin);
 
-
+		getRdHorarioSemanal().setSelected(true);
+		getRdHorarioDiario().setSelected(false);
+		mostrarSemanal();
 	}
 
 	private void mostrarDiario() {
@@ -1290,7 +1325,74 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JPanel getPanelHorarioDiario() {
 		if (panelHorarioDiario == null) {
 			panelHorarioDiario = new JPanel();
+			panelHorarioDiario.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelHorarioDiario.setLayout(new GridLayout(7, 1, 0, 0));
+			panelHorarioDiario.add(getSeparator_1());
+			panelHorarioDiario.add(getSeparator());
+			panelHorarioDiario.add(getLbDiaDiario());
+			panelHorarioDiario.add(getPanelDatosDiaDiario());
 		}
 		return panelHorarioDiario;
+	}
+	private JLabel getLbDiaDiario() {
+		if (lbDiaDiario == null) {
+			lbDiaDiario = new JLabel("Dia seleccionado");
+			lbDiaDiario.setHorizontalAlignment(SwingConstants.CENTER);
+			lbDiaDiario.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbDiaDiario;
+	}
+	private JSeparator getSeparator() {
+		if (separator == null) {
+			separator = new JSeparator();
+			separator.setVisible(false);
+		}
+		return separator;
+	}
+	private JSeparator getSeparator_1() {
+		if (separator_1 == null) {
+			separator_1 = new JSeparator();
+			separator_1.setVisible(false);
+			separator_1.setForeground(Color.WHITE);
+		}
+		return separator_1;
+	}
+	private JPanel getPanelDatosDiaDiario() {
+		if (panelDatosDiaDiario == null) {
+			panelDatosDiaDiario = new JPanel();
+			panelDatosDiaDiario.add(getLbHIniDiaDiario());
+			panelDatosDiaDiario.add(getTxHIniDiaDiario());
+			panelDatosDiaDiario.add(getLbHFinDiaDiario());
+			panelDatosDiaDiario.add(getTxHFinDiaDiario());
+		}
+		return panelDatosDiaDiario;
+	}
+	private JLabel getLbHIniDiaDiario() {
+		if (lbHIniDiaDiario == null) {
+			lbHIniDiaDiario = new JLabel("Hora inicio:");
+		}
+		return lbHIniDiaDiario;
+	}
+	private JTextField getTxHIniDiaDiario() {
+		if (txHIniDiaDiario == null) {
+			txHIniDiaDiario = new JTextField();
+			txHIniDiaDiario.setEditable(false);
+			txHIniDiaDiario.setColumns(10);
+		}
+		return txHIniDiaDiario;
+	}
+	private JLabel getLbHFinDiaDiario() {
+		if (lbHFinDiaDiario == null) {
+			lbHFinDiaDiario = new JLabel("Hora Fin:");
+		}
+		return lbHFinDiaDiario;
+	}
+	private JTextField getTxHFinDiaDiario() {
+		if (txHFinDiaDiario == null) {
+			txHFinDiaDiario = new JTextField();
+			txHFinDiaDiario.setEditable(false);
+			txHFinDiaDiario.setColumns(10);
+		}
+		return txHFinDiaDiario;
 	}
 }
