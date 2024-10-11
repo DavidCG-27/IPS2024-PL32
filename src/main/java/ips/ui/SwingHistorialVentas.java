@@ -4,11 +4,15 @@ package ips.ui;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import com.toedter.calendar.JDateChooser;
 
 import ips.model.Factura;
+import ips.model.Factura.Concepto;
 import ips.service.FacturaService;
 
 import javax.swing.JLabel;
@@ -63,6 +67,7 @@ public class SwingHistorialVentas extends JFrame {
 	 * @param historialVentasService 
 	 */
 	public SwingHistorialVentas(FacturaService historialVentasService) {
+		setMinimumSize(new Dimension(1300, 300));
 		service = historialVentasService;
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 1067, 440);
@@ -92,7 +97,40 @@ public class SwingHistorialVentas extends JFrame {
             precio += factura.getImporte();
             tableModel.addRow(rowData);  
         }
+		listener();
 		getLblPrecioReal().setText(String.format("%.2f",precio));
+	}
+
+	private void listener() {
+		// Obtener el modelo de selección del JTable
+        ListSelectionModel selectionModel = getTableHistorial().getSelectionModel();
+        selectionModel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); // Solo permite una selección a la vez
+
+        // Agregar un ListSelectionListener para escuchar cuando una fila es seleccionada
+        selectionModel.addListSelectionListener(new ListSelectionListener() {
+            @Override
+            public void valueChanged(ListSelectionEvent event) {
+                // Verificar si el evento es de ajuste final (para evitar dos veces el evento)
+                if (!event.getValueIsAdjusting()) {
+                    // Obtener la fila seleccionada
+                    int selectedRow = getTableHistorial().getSelectedRow();
+                    if (selectedRow != -1) { // Si hay una fila seleccionada
+                        if (comprobarEsMechardising(selectedRow)) {
+                        	
+                        }
+                    }
+                }
+            }
+
+			
+        });
+	}
+	private boolean comprobarEsMechardising(int selectedRow) {
+        String concepto = (String) getTableHistorial().getValueAt(selectedRow, 0);
+        if (concepto == Concepto.MERCHANDISING.toString()) {
+        	return true;
+        }
+		return false;
 	}
 
 	private JPanel getPanelSuperior() {
@@ -282,9 +320,19 @@ public class SwingHistorialVentas extends JFrame {
 	private JButton getBtnAtras() {
 		if (btnAtras == null) {
 			btnAtras = new JButton("Atras");
+			btnAtras.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					salir();
+				}
+			});
 			btnAtras.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return btnAtras;
+	}
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
+		if(value==JOptionPane.OK_OPTION)
+			dispose();
 	}
 	private JPanel getPanelCentral() {
 		if (panelCentral == null) {
