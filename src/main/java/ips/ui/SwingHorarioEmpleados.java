@@ -327,7 +327,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private void inicializar() {
 		
 		mostrarEmpleados();
-		
+		 
 		getTxDni().setText("");
 		getTxNombre().setText("");
 		getTxApellidos().setText("");
