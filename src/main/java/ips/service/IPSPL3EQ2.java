@@ -225,6 +225,7 @@ public class IPSPL3EQ2 {
 	 * @return true si no existe el DNI en la base de datos o false en caso contrario
 	 */
 	public boolean compruebaDni(String dni) {
+		if(dni.isBlank() || dni.isEmpty()) return true;
 		return gestEmpl.compruebaDni(dni);
 	}
 

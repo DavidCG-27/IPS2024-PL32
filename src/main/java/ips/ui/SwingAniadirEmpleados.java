@@ -346,11 +346,17 @@ public class SwingAniadirEmpleados extends JDialog {
 	private boolean comprobarCampos() {
 		if (getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
 			if (!(Util.vacioOBlanco(getTxNombre().getText()) && Util.vacioOBlanco(getTxApellidos().getText())
-					&& Util.vacioOBlanco(getTxDni().getText()) && Util.vacioOBlanco(getTxTlf().getText())
+					&& Util.vacioOBlanco(getTxTlf().getText())
 					&& Util.vacioOBlanco(getTxFechaNacimiento().getText()))) {
+				if(Util.vacioOBlanco(getTxDni().getText())) {
+					if(Util.compruebaFechaYDni(getTxFechaNacimiento().getText())) {
+						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado mayor de 14 años ha de tener DNI asignado", "ERROR", JOptionPane.ERROR_MESSAGE);
+						return false;
+					}
+				}
 				if (Util.fechaCorrecta(getTxFechaNacimiento().getText())) {
 					if(getRbNoEsDeportivo().isSelected() && !Util.esMayorDeEdad(Util.deStringAFecha(getTxFechaNacimiento().getText()))) {
-						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado no deportivo debe ser mayor de edad");
+						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado no deportivo debe ser mayor de edad", "ERROR", JOptionPane.ERROR_MESSAGE);
 						return false;
 					}
 					else {

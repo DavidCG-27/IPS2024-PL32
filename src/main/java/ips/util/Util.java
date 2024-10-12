@@ -6,6 +6,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.text.Format;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -246,6 +249,18 @@ public class Util {
 	public static String dateToIsoString(Date javaDate) {
 		Format formatter = new SimpleDateFormat("dd/MM/yyyy");
 		return formatter.format(javaDate);
+	}
+
+	/**
+	 * Comprueba que la fecha introducida puede NO tener dni (ha de ser mayor de 14 años)
+	 * @return true si es mayor y puede no tener dni o false en caso contrario
+	 */
+	public static boolean compruebaFechaYDni(String fechaNacimiento) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate fechaNac = LocalDate.parse(fechaNacimiento, formatter);
+        LocalDate fechaActual = LocalDate.now();
+        long edad = ChronoUnit.YEARS.between(fechaNac, fechaActual);
+        return edad >= 14;
 	}
 
 }
