@@ -339,6 +339,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JTable getTable() {
 		if (table == null) {
 			table = new JTable();
+			table.setEnabled(false);
 			table.setBackground(Color.WHITE);
 			table.getTableHeader().setReorderingAllowed(false);
 			table.setDefaultEditor(Object.class, null);
