@@ -4,6 +4,8 @@ package ips.ui;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+
+import ips.service.FacturaService;
 import ips.service.IPSPL3EQ2;
 import javax.swing.JDialog;
 import java.awt.CardLayout;
@@ -72,6 +74,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JTextField txtImporte;
 	private JLabel lblDatosDiaReserva;
 	private JLabel lblDatosReservante;
+	private JButton btnsalir;
 
 	/**
 	 * Create the frame.
@@ -164,7 +167,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private boolean comprobarFecha() {
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 		int horaIni = (Integer) getSpHoraIni().getValue();
-		int minIni = (Integer) getSpMinIni().getValue();
+		int minIni = (Integer) getSpMinIni().getValue(); 
 		int horaFin = (Integer) getSpHoraFin().getValue();
 		int minFin = (Integer) getSpMinFin().getValue();
 		
@@ -186,7 +189,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	 */
 	private void confirmarHorario() {
 		getPanelDatosReservante().setVisible(true);
-		setBounds(100, 100, 1200, 350);
+		setBounds(100, 100, 1400, 350);
 		calcularImporte();
 		deshabilitarDatos();
 	}
@@ -271,11 +274,20 @@ public class SwingGestionarInstalaciones extends JDialog {
 	 * En caso de estar todos los datos bien introducidos, formaliza la reserva.
 	 */
 	public void finalizarReserva() {
-//		if(service.registrarHorariorReserva(getCbInstalaciones().getSelectedItem(), importe, title, importe, title, title, title)) {
-//			JOptionPane.showMessageDialog(contentPane, "Se ha añadido la reserva con exito", "Información",
-//			        JOptionPane.INFORMATION_MESSAGE);
-//			this.dispose();
-//		}
+		String[] parts = getCbInstalaciones().getSelectedItem().toString().split("\\[|\\]|,"); 
+		String idInstalacion = parts[1].trim();
+		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+		if(service.registrarHorariorReserva(Integer.parseInt(idInstalacion), getTxtNombreReservante().getText()
+				, Integer.parseInt(getTxtTarjeta().getText())
+				, String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue())
+				, String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue())
+				, sdf.format(getDcFechaInicio().getDate()))) {
+			FacturaService fs = new FacturaService();
+			fs.finalizarReserva(importe);
+			JOptionPane.showMessageDialog(contentPane, "Se ha añadido la reserva con exito", "Información",
+			        JOptionPane.INFORMATION_MESSAGE);
+			this.dispose();
+		}
 	}
 
 	private boolean diferenciaTiempoValida() {
@@ -299,6 +311,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 			panelPrincipal.setBackground(Color.WHITE);
 			panelPrincipal.setLayout(new BorderLayout(0, 0));
 			panelPrincipal.add(getPanelTabla(), BorderLayout.WEST);
+			getPanelTabla().setPreferredSize(new Dimension(600, 100));
 			panelPrincipal.add(getPanelDatos(), BorderLayout.CENTER);
 			panelPrincipal.add(getPanelCabecera(), BorderLayout.NORTH);
 			panelPrincipal.add(getPanelDatosReservante(), BorderLayout.EAST);
@@ -327,7 +340,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 
 	private void mostrarHorarios() {
 		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Equipo", "Instalacion" };
+		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion" , "ID"};
 		for (String col : columnas) {
 			model.addColumn(col);
 		}
@@ -352,6 +365,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 			panelDatos.add(getPanelHoraFinSpinner(), "cell 2 5,growx,aligny center");
 			panelDatos.add(getLblSeleccionarInstalacion(), "cell 1 6,alignx trailing,growy");
 			panelDatos.add(getCbInstalaciones(), "cell 2 6,growx");
+			panelDatos.add(getBtnsalir(), "cell 1 23,grow");
 			panelDatos.add(getBtnContinuar(), "cell 2 23");
 		}
 		return panelDatos;
@@ -638,5 +652,20 @@ public class SwingGestionarInstalaciones extends JDialog {
 			lblDatosReservante.setFont(new Font("Arial Black", Font.BOLD, 12));
 		}
 		return lblDatosReservante;
+	}
+	private JButton getBtnsalir() {
+		if (btnsalir == null) {
+			btnsalir = new JButton("Salir");
+			btnsalir.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					cerrarVentana();
+				}
+			});
+		}
+		return btnsalir;
+	}
+	
+	private void cerrarVentana(){
+		this.dispose();
 	}
 }

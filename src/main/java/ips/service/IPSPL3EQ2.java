@@ -184,9 +184,9 @@ public class IPSPL3EQ2 {
 		return gestEquipos.registrarEquipoYJugadores(id,nombre,profesional,categoria,primero,segundo,datosJugadores);
 	}
 	
-	public boolean registrarHorariorReserva(int instalacionId, int horarioId, String nombreUsuario, int tarjeta, String hInicio, String hFin, String fecha) {
-		return gestInstalaciones.insertReservaYHorario(instalacionId, horarioId, nombreUsuario, tarjeta, hInicio, hFin, fecha);
-	}
+	public boolean registrarHorariorReserva(int instalacionId, String nombreUsuario, int tarjeta, String hInicio, String hFin, String fecha) {
+		return gestInstalaciones.insertReservaYHorario(instalacionId, nombreUsuario, tarjeta, hInicio, hFin, fecha);
+	} 
 	
 	public boolean comprobarFecha(String date, int horaIni, int minIni, int horaFin, int minFin, String instalacion) {
 		return gestInstalaciones.comprobarFecha(date,horaIni,minIni,horaFin,minFin,instalacion);
