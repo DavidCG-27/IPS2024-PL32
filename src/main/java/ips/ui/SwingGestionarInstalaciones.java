@@ -156,10 +156,6 @@ public class SwingGestionarInstalaciones extends JDialog {
 			JOptionPane.showMessageDialog(contentPane, "No se ha seleccionado una instalacion", "Error",
 					JOptionPane.ERROR_MESSAGE);
 		}
-		if (!diferenciaTiempoValida()) {
-			JOptionPane.showMessageDialog(contentPane, "No se ha elegido el minimo de horas para la reserva", "Error",
-					JOptionPane.ERROR_MESSAGE);
-		}
 		return true;
 	}
 
@@ -296,19 +292,6 @@ public class SwingGestionarInstalaciones extends JDialog {
 					JOptionPane.INFORMATION_MESSAGE);
 			this.dispose();
 		}
-	}
-
-	private boolean diferenciaTiempoValida() {
-		int horaIni = (Integer) spHoraIni.getValue();
-		int minIni = (Integer) spMinIni.getValue();
-		int horaFin = (Integer) spHoraFin.getValue();
-		int minFin = (Integer) spMinFin.getValue();
-
-		int totalMinIni = horaIni * 60 + minIni;
-		int totalMinFin = horaFin * 60 + minFin;
-
-		int diferenciaMinutos = Math.abs(totalMinFin - totalMinIni);
-		return diferenciaMinutos >= 60;
 	}
 
 	//////////////////////////////////////////////////////////////////////////////
