@@ -276,7 +276,6 @@ public class SwingGestionarInstalaciones extends JDialog {
 //			        JOptionPane.INFORMATION_MESSAGE);
 //			this.dispose();
 //		}
-		
 	}
 
 	private boolean diferenciaTiempoValida() {
