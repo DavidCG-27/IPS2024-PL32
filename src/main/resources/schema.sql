@@ -23,7 +23,7 @@ CREATE TABLE Empleados (
 );
 
 CREATE TABLE Horarios (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     h_inicio TEXT NOT NULL,
     h_fin TEXT NOT NULL,
     fecha TEXT,
