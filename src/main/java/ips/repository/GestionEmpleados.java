@@ -15,6 +15,7 @@ import ips.util.Database;
 
 public class GestionEmpleados {
 	private static Database db = new Database();
+	private static String SELECT_HORARIO_SEMANAL = "SELECT H.h_inicio, H.h_fin FROM Empleados E JOIN Asignacion_Empleados AE ON E.dni = AE.empleado_id JOIN Horarios H ON AE.horario_id = H.id WHERE E.dni = ? AND H.tipo_horario = 'SEMANAL' AND AE.tipo_reserva = 'TRABAJO'";
 	private static String SELECT_DNI = "SELECT nombre FROM Empleados WHERE dni = ?";
 	private static String INSERT = "INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -23,6 +24,13 @@ public class GestionEmpleados {
 	private static final String[] puestosNoDeportivos = { "Gerente", "Vendedor de entradas/abonos",
 			"Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina",
 			"Director de comunicaciones" };
+	private static final String SELECT_HORARIO_DIARIO = "SELECT H.fecha, H.h_inicio, H.h_fin "
+			+ "FROM Empleados E "
+			+ "JOIN Asignacion_Empleados AE ON E.dni = AE.empleado_id "
+			+ "JOIN Horarios H ON AE.horario_id = H.id "
+			+ "WHERE E.dni = ? "
+			+ "AND H.tipo_horario = 'DIARIO' "
+			+ "AND AE.tipo_reserva = 'TRABAJO' ";
 
 	/**
 	 * Añade empleados a la base de datos
@@ -209,14 +217,52 @@ public class GestionEmpleados {
 	 * @return true si no existe el DNI en la base de datos o false en caso contrario
 	 */
 	public boolean compruebaDni(String dni) {
-//		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_DNI);) {
-//			pst.setString(1, dni);
-//			ResultSet rs = pst.executeQuery();
-//			return !rs.first();
-//		} catch (SQLException e) {
-//            return false;
-//        }
-		return true;
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_DNI);) {
+			pst.setString(1, dni);
+			ResultSet rs = pst.executeQuery();
+			return !rs.next();
+		} catch (SQLException e) {
+            return false;
+        }
+	}
+
+	public List<String> getHorarioSemanal(String dni) {
+		List<String> result = new ArrayList<>();
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
+			pst.setString(1, dni);
+			ResultSet rs = pst.executeQuery();
+			if(rs.next()) {
+				result.add(rs.getString(1));
+				result.add(rs.getString(2));
+			}
+			else {
+				result.add("Sin horario");
+				result.add("Sin horario");
+			}
+			return result;
+		} catch (SQLException e) {
+			result.add("Sin horario");
+			result.add("Sin horario");
+            return result;
+        }
+	}
+
+	public List<String[]> getHorarioDiario(String dni) {
+		List<String[]> result = new ArrayList<>();
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_DIARIO);) {
+			pst.setString(1, dni);
+			ResultSet rs = pst.executeQuery();
+			String[] horarioDia = new String[3];
+			while(rs.next()) {
+				horarioDia[0]=(rs.getString(1));
+				horarioDia[1]=(rs.getString(2));
+				horarioDia[2]=(rs.getString(3));
+				result.add(horarioDia);
+			}
+			return result;
+		} catch (SQLException e) {
+            return result;
+        }
 	}
 
 }

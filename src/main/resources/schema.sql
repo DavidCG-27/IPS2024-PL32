@@ -26,7 +26,9 @@ CREATE TABLE Horarios (
     id INTEGER PRIMARY KEY,
     h_inicio TEXT NOT NULL,
     h_fin TEXT NOT NULL,
-    fecha TEXT NOT NULL
+    fecha TEXT,
+    tipo_horario TEXT,
+    CHECK (tipo_horario IN ('DIARIO', 'SEMANAL'))
 );
 
 CREATE TABLE Instalaciones (

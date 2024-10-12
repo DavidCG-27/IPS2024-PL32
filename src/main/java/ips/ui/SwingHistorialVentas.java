@@ -1,22 +1,32 @@
 package ips.ui;
 
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.GridLayout;
 import com.toedter.calendar.JDateChooser;
 
+import ips.model.Factura;
 import ips.service.FacturaService;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import javax.swing.JButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JTextPane;
+import javax.swing.ListSelectionModel;
+import java.awt.Dimension;
+import java.awt.event.ActionListener;
+import java.util.Date;
+import java.util.List;
+import java.awt.event.ActionEvent;
+
 
 public class SwingHistorialVentas extends JFrame {
 
@@ -32,9 +42,8 @@ public class SwingHistorialVentas extends JFrame {
 	private JButton btnFiltrar;
 	private JPanel panelDerecho;
 	private JPanel panelIzq;
-	private JScrollPane scrollPane;
+	private JScrollPane scrollPaneFacturas;
 	private JTable tableHistorial;
-	private JTextPane textPane;
 	private JPanel panelSur;
 	private JPanel panel;
 	private JPanel panelAtras;
@@ -46,6 +55,8 @@ public class SwingHistorialVentas extends JFrame {
 	private JLabel lblPrecioReal;
 	private JLabel lbDolar;
 	private FacturaService service;
+	private JScrollPane scrollPaneExt;
+	private JTable tableExt;
 
 
 	/**
@@ -54,11 +65,10 @@ public class SwingHistorialVentas extends JFrame {
 	 */
 	public SwingHistorialVentas(FacturaService historialVentasService) {
 		service = historialVentasService;
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 1067, 440);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
 		contentPane.add(getPanelSuperior(), BorderLayout.NORTH);
@@ -72,7 +82,18 @@ public class SwingHistorialVentas extends JFrame {
 	private void rellenarTabla() {
 		DefaultTableModel tableModel = (DefaultTableModel) tableHistorial.getModel();
 		tableModel.setRowCount(0);
-		service.getFacturas();
+		double precio = 0;
+		for (Factura factura : service.getFacturas()) {
+            Object[] rowData = {
+                factura.getConcepto().toString(), 
+                factura.getFecha(),  
+                factura.getImporte()
+                
+            };
+            precio += factura.getImporte();
+            tableModel.addRow(rowData);  
+        }
+		getLblPrecioReal().setText(String.format("%.2f",precio));
 	}
 
 	private JPanel getPanelSuperior() {
@@ -111,6 +132,8 @@ public class SwingHistorialVentas extends JFrame {
 	private JDateChooser getDcFechaInicio() {
 		if (dcFechaInicio == null) {
 			dcFechaInicio = new JDateChooser();
+			dcFechaInicio.setDateFormatString("dd-MM-yyyy");
+			dcFechaInicio.setPreferredSize(new Dimension(90, 19));
 		}
 		return dcFechaInicio;
 	}
@@ -124,57 +147,116 @@ public class SwingHistorialVentas extends JFrame {
 	private JDateChooser getDcFechaFinal() {
 		if (dcFechaFinal == null) {
 			dcFechaFinal = new JDateChooser();
+			dcFechaFinal.setDateFormatString("dd-MM-yyyy");
+			dcFechaFinal.setPreferredSize(new Dimension(90, 19));
 		}
 		return dcFechaFinal;
 	}
 	private JButton getBtnFiltrar() {
 		if (btnFiltrar == null) {
 			btnFiltrar = new JButton("Filtrar");
+			btnFiltrar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					filtrar();
+				}
+			});
 			btnFiltrar.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return btnFiltrar;
 	}
+	
+	private void filtrar() {
+		if (compruebaDateChooser()) {
+			List<Factura> facturas = service.getFacturas(getDcFechaInicio().getDate()
+					, getDcFechaFinal().getDate());
+			rellenarTablaFiltro(facturas);
+		}
+	}
+	
+	private void rellenarTablaFiltro(List<Factura> facturas) {
+		DefaultTableModel model = (DefaultTableModel) getTableHistorial().getModel();
+		model.setRowCount(0);
+        double precio = 0;
+
+		for (Factura factura : facturas) {
+            Object[] rowData = {
+                factura.getConcepto().toString(), 
+                factura.getFecha(),  
+                factura.getImporte()
+            };
+            precio += factura.getImporte();
+            model.addRow(rowData);  
+        }
+		getLblPrecioReal().setText(String.format("%.2f",precio));
+	}
+
+	private boolean compruebaDateChooser() {
+		Date fechaIni = getDcFechaInicio().getDate();
+		Date fechaFin = getDcFechaFinal().getDate();
+		if (fechaFin == null || fechaIni == null) {
+            JOptionPane.showMessageDialog(this, "Formato de fecha inválido. Por favor usa dd-MM-yyyy.", 
+                    "Advertencia", JOptionPane.WARNING_MESSAGE);
+            getDcFechaFinal().setDate(null);
+            getDcFechaInicio().setDate(null);
+			return false;
+		}
+		else if (fechaFin.before(fechaIni)) {
+			JOptionPane.showMessageDialog(this, "La fecha final debe ser anterior a la inicial", 
+                    "Advertencia", JOptionPane.WARNING_MESSAGE);
+			getDcFechaFinal().setDate(null);
+	        getDcFechaInicio().setDate(null);
+			return false;
+		}
+		return true;
+		
+	}
+
 	private JPanel getPanelDerecho() {
 		if (panelDerecho == null) {
 			panelDerecho = new JPanel();
-			panelDerecho.add(getTextPane());
+			panelDerecho.setLayout(new BorderLayout(0, 0));
+			panelDerecho.add(getScrollPaneExt());
 		}
 		return panelDerecho;
 	}
 	private JPanel getPanelIzq() {
 		if (panelIzq == null) {
 			panelIzq = new JPanel();
-			panelIzq.add(getScrollPane());
+			panelIzq.setLayout(new BorderLayout(0, 0));
+			panelIzq.add(getScrollPaneFacturas());
 			
 		}
 		return panelIzq;
 	}
-	private JScrollPane getScrollPane() {
-		if (scrollPane == null) {
-			scrollPane = new JScrollPane();
-			scrollPane.setViewportView(getTableHistorial());
+	private JScrollPane getScrollPaneFacturas() {
+		if (scrollPaneFacturas == null) {
+			scrollPaneFacturas = new JScrollPane();
+			scrollPaneFacturas.setViewportView(getTableHistorial());
 		}
-		return scrollPane;
+		return scrollPaneFacturas;
 	}
 	private JTable getTableHistorial() {
 		if (tableHistorial == null) {
 			tableHistorial = new JTable();
+			tableHistorial.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableHistorial.getTableHeader().setReorderingAllowed(false);
 			tableHistorial.setModel(new DefaultTableModel(
 				new Object[][] {
 				},
 				new String[] {
 					"Concepto", "Fecha", "Total"
 				}
-			));
+				
+			) {
+				private static final long serialVersionUID = 1L;
+
+				@Override
+				    public boolean isCellEditable(int row, int column) {
+				        return false;  // Ninguna celda es editable
+				    }
+			});
 		}
 		return tableHistorial;
-	}
-	private JTextPane getTextPane() {
-		if (textPane == null) {
-			textPane = new JTextPane();
-			textPane.setPreferredSize(new Dimension(400, 200));  // Ancho: 300, Alto: 200
-		}
-		return textPane;
 	}
 	private JPanel getPanelSur() {
 		if (panelSur == null) {
@@ -245,9 +327,38 @@ public class SwingHistorialVentas extends JFrame {
 	}
 	private JLabel getLbDolar() {
 		if (lbDolar == null) {
-			lbDolar = new JLabel("$");
+			lbDolar = new JLabel("€");
 			lbDolar.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
 		return lbDolar;
+	}
+	private JScrollPane getScrollPaneExt() {
+		if (scrollPaneExt == null) {
+			scrollPaneExt = new JScrollPane();
+			scrollPaneExt.setViewportView(getTableExt());
+		}
+		return scrollPaneExt;
+	}
+	private JTable getTableExt() {
+		if (tableExt == null) {
+			tableExt = new JTable();
+			tableExt.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableExt.getTableHeader().setReorderingAllowed(false);
+			tableExt.setModel(new DefaultTableModel(
+				new Object[][] {
+				},
+				new String[] {
+					"Nombre Producto", "Tipo", "Unidades", "Precio"
+				}
+			){
+				private static final long serialVersionUID = 1L;
+
+				@Override
+				    public boolean isCellEditable(int row, int column) {
+				        return false;  // Ninguna celda es editable
+				    }
+			});
+		}
+		return tableExt;
 	}
 }
