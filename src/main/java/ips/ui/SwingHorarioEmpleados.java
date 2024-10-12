@@ -4,6 +4,7 @@ package ips.ui;
 
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.ChangeEvent;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
@@ -35,7 +36,6 @@ import java.awt.event.ActionEvent;
 import java.awt.FlowLayout;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
-import javax.swing.BoxLayout;
 import javax.swing.JSpinner;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
@@ -43,6 +43,8 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.border.LineBorder;
 import java.awt.Color;
 import javax.swing.ListSelectionModel;
+import javax.swing.event.ChangeListener;
+import javax.swing.JSeparator;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o eliminarlos
@@ -68,7 +70,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private String dni_empleado;
 	private JPanel panelSalir;
 	private JButton btSalir;
-	private JPanel panelHorario;
+	private JPanel panelHorarioSemanal;
 	private JPanel panelEmpleado;
 	private JLabel lbHorario;
 	private JPanel panelEmpleadoTitulo;
@@ -164,9 +166,20 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JComboBox<String> cbDias;
 	private JButton btReiniciar;
 	private JButton btConfirmar;
-	private JButton lbActualizarVista;
+	private JButton btActualizarVista;
 	private JPanel panelEscogerSouth;
 	private JDateChooser dcFecha;
+	private JPanel panelHorarioCard;
+	private JPanel panelHorarioDiario;
+	private CardLayout layoutHorario;
+	private JLabel lbDiaDiario;
+	private JSeparator separator;
+	private JSeparator separator_1;
+	private JPanel panelDatosDiaDiario;
+	private JLabel lbHIniDiaDiario;
+	private JTextField txHIniDiaDiario;
+	private JLabel lbHFinDiaDiario;
+	private JTextField txHFinDiaDiario;
 	
 	
 	/**
@@ -197,7 +210,8 @@ public class SwingHorarioEmpleados extends JDialog {
 			panelPrincipal.add(getPanelEscoger(), BorderLayout.CENTER);
 			panelPrincipal.add(getPnTitulos(), BorderLayout.NORTH);
 			panelPrincipal.add(getPanelSalir(), BorderLayout.SOUTH);
-			panelPrincipal.add(getPanelHorario(), BorderLayout.EAST);
+			panelPrincipal.add(getPanelHorarioCard(), BorderLayout.EAST);
+
 		}
 		return panelPrincipal;
 	}
@@ -311,8 +325,32 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * Inicializa la ventana para volver a usarse
 	 */
 	private void inicializar() {
+		
 		mostrarEmpleados();
-		//SIN TERMINAR
+		 
+		getTxDni().setText("");
+		getTxNombre().setText("");
+		getTxApellidos().setText("");
+		getTxHIniLunes().setText("");
+		getTxHIniMartes().setText("");
+		getTxHIniMiercoles().setText("");
+		getTxHIniJueves().setText("");
+		getTxHIniViernes().setText("");
+		getTxHIniSabado().setText("");
+		getTxHIniDomingo().setText("");
+		
+		getTxHFinLunes().setText("");
+		getTxHFinMartes().setText("");
+		getTxHFinMiercoles().setText("");
+		getTxHFinJueves().setText("");
+		getTxHFinViernes().setText("");
+		getTxHFinSabado().setText("");
+		getTxHFinDomingo().setText("");
+		
+		getTxHIniDiaDiario().setText("");
+		getTxHFinDiaDiario().setText("");
+		layoutHorario.show(getPanelHorarioCard(), "HorarioSemanal");
+
 	}
 	private JPanel getPanelSalir() {
 		if (panelSalir == null) {
@@ -342,20 +380,20 @@ public class SwingHorarioEmpleados extends JDialog {
 		if(value==JOptionPane.OK_OPTION)
 			dispose();
 	}
-	private JPanel getPanelHorario() {
-		if (panelHorario == null) {
-			panelHorario = new JPanel();
-			panelHorario.setBorder(new LineBorder(new Color(0, 0, 0)));
-			panelHorario.setLayout(new GridLayout(7, 1, 0, 0));
-			panelHorario.add(getPanelLunes());
-			panelHorario.add(getPanelMartes());
-			panelHorario.add(getPanelMiercoles());
-			panelHorario.add(getPanelJueves());
-			panelHorario.add(getPanelViernes());
-			panelHorario.add(getPanelSabado());
-			panelHorario.add(getPanelDomingo());
+	private JPanel getPanelHorarioSemanal() {
+		if (panelHorarioSemanal == null) {
+			panelHorarioSemanal = new JPanel();
+			panelHorarioSemanal.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelHorarioSemanal.setLayout(new GridLayout(7, 1, 0, 0));
+			panelHorarioSemanal.add(getPanelLunes());
+			panelHorarioSemanal.add(getPanelMartes());
+			panelHorarioSemanal.add(getPanelMiercoles());
+			panelHorarioSemanal.add(getPanelJueves());
+			panelHorarioSemanal.add(getPanelViernes());
+			panelHorarioSemanal.add(getPanelSabado());
+			panelHorarioSemanal.add(getPanelDomingo());
 		}
-		return panelHorario;
+		return panelHorarioSemanal;
 	}
 	private JPanel getPanel_1() {
 		if (panelEmpleado == null) {
@@ -931,8 +969,8 @@ public class SwingHorarioEmpleados extends JDialog {
 			rdHorarioSemanal = new JRadioButton("Horario Semanal");
 			rdHorarioSemanal.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					getDcFecha().setVisible(false);
-					getCbDias().setVisible(true);
+					activarYDesactivar(false);
+					layoutHorario.show(getPanelHorarioCard(), "HorarioSemanal");
 				}
 			});
 			rdHorarioSemanal.setSelected(true);
@@ -944,8 +982,8 @@ public class SwingHorarioEmpleados extends JDialog {
 
 	private void mostrarSemanal() {
 		List<String> horarioSemanal = service.getHorarioSemanal(dni_empleado);
-		String h_fin = horarioSemanal.get(0);
-		String h_ini = horarioSemanal.get(1);
+		String h_ini = horarioSemanal.get(0);
+		String h_fin = horarioSemanal.get(1);
 		
 		getTxHIniLunes().setText(h_ini);
 		getTxHIniMartes().setText(h_ini);
@@ -956,14 +994,16 @@ public class SwingHorarioEmpleados extends JDialog {
 		getTxHIniDomingo().setText(h_ini);
 		
 		getTxHFinLunes().setText(h_fin);
-		getTxHFinMartes().setText(h_fin);;
-		getTxHFinMiercoles().setText(h_fin);;
-		getTxHFinJueves().setText(h_fin);;
-		getTxHFinViernes().setText(h_fin);;
-		getTxHFinSabado().setText(h_fin);;
-		getTxHFinDomingo().setText(h_fin);;
+		getTxHFinMartes().setText(h_fin);
+		getTxHFinMiercoles().setText(h_fin);
+		getTxHFinJueves().setText(h_fin);
+		getTxHFinViernes().setText(h_fin);
+		getTxHFinSabado().setText(h_fin);
+		getTxHFinDomingo().setText(h_fin);
 
-
+		getRdHorarioSemanal().setSelected(true);
+		getRdHorarioDiario().setSelected(false);
+		mostrarSemanal();
 	}
 
 	private void mostrarDiario() {
@@ -974,6 +1014,7 @@ public class SwingHorarioEmpleados extends JDialog {
 				pintarHorarioDiario(h[0],h[1],h[2]);
 			}
 		}
+		
 			
 		
 	}
@@ -1019,8 +1060,8 @@ public class SwingHorarioEmpleados extends JDialog {
 			rdHorarioDiario = new JRadioButton("Horario Diario");
 			rdHorarioDiario.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					getDcFecha().setVisible(true);
-					getCbDias().setVisible(false);
+					activarYDesactivar(true);
+					layoutHorario.show(getPanelHorarioCard(), "HorarioDiario");
 				}
 
 			});
@@ -1028,6 +1069,14 @@ public class SwingHorarioEmpleados extends JDialog {
 		}
 		return rdHorarioDiario;
 	}
+
+	private void activarYDesactivar(boolean cond) {
+		getDcFecha().setVisible(cond);
+		getCbDias().setVisible(!cond);
+		getBtActualizarVista().setVisible(cond);
+		
+	}
+	
 	private JPanel getPanelHoraInicio1() {
 		if (panelHoraInicio1 == null) {
 			panelHoraInicio1 = new JPanel();
@@ -1111,7 +1160,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			panelDiaComboBox = new JPanel();
 			panelDiaComboBox.add(getCbDias());
 			panelDiaComboBox.add(getDcFecha());
-			panelDiaComboBox.add(getLbActualizarVista());
+			panelDiaComboBox.add(getBtActualizarVista());
 		}
 		return panelDiaComboBox;
 	}
@@ -1124,6 +1173,11 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JSpinner getSpHoraIni() {
 		if (spHoraIni == null) {
 			spHoraIni = new JSpinner();
+			spHoraIni.addChangeListener(new ChangeListener() {
+				public void stateChanged(ChangeEvent e) {
+					delimitarHora(e);
+				}
+			});
 			spHoraIni.setModel(new SpinnerNumberModel(0, 0, 23, 1));
 		}
 		return spHoraIni;
@@ -1137,6 +1191,11 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JSpinner getSpMinIni() {
 		if (spMinIni == null) {
 			spMinIni = new JSpinner();
+			spMinIni.addChangeListener(new ChangeListener() {
+				public void stateChanged(ChangeEvent e) {
+					delimitarHora(e);
+				}
+			});
 			spMinIni.setModel(new SpinnerNumberModel(0, 0, 59, 1));
 		}
 		return spMinIni;
@@ -1144,6 +1203,11 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JSpinner getSpHoraFin() {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
+			spHoraFin.addChangeListener(new ChangeListener() {
+				public void stateChanged(ChangeEvent e) {
+					delimitarHora(e);
+				}
+			});
 			spHoraFin.setModel(new SpinnerNumberModel(0, 0, 23, 1));
 		}
 		return spHoraFin;
@@ -1157,10 +1221,42 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JSpinner getSpMinFin() {
 		if (spMinFin == null) {
 			spMinFin = new JSpinner();
+			spMinFin.addChangeListener(new ChangeListener() {
+				public void stateChanged(ChangeEvent e) {
+					delimitarHora(e);
+				}
+			});
 			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));
 		}
 		return spMinFin;
 	}
+	
+	/**
+	 * Delimita la hora final para que no se pueda coger una anterior a la inicial.
+	 * @param e
+	 */
+	public void delimitarHora(ChangeEvent e) {
+        int horaIni = (int) spHoraIni.getValue();
+        int minIni = (int) spMinIni.getValue();
+
+        // Obtener valores actuales de hora y minuto finales
+        int horaFin = (int) spHoraFin.getValue();
+        int minFin = (int) spMinFin.getValue();
+
+        // Ajustar las horas y minutos finales según el inicio seleccionado
+        if (horaFin < horaIni || (horaFin == horaIni && minFin < minIni)) {
+            spHoraFin.setValue(horaIni);
+            spMinFin.setValue(minIni);
+        }
+
+        // Ajustar el modelo del spinner de minutos finales para que no sea menor al minuto inicial
+        if (horaIni == horaFin) {
+            ((SpinnerNumberModel) spMinFin.getModel()).setMinimum(minIni);
+        } else {
+            ((SpinnerNumberModel) spMinFin.getModel()).setMinimum(0);
+        }
+    }
+	
 	private JComboBox<String> getCbDias() {
 		if (cbDias == null) {
 			cbDias = new JComboBox<>();
@@ -1180,18 +1276,19 @@ public class SwingHorarioEmpleados extends JDialog {
 		}
 		return btConfirmar;
 	}
-	private JButton getLbActualizarVista() {
-		if (lbActualizarVista == null) {
-			lbActualizarVista = new JButton("Actualizar Vista");
-			lbActualizarVista.addActionListener(new ActionListener() {
+	private JButton getBtActualizarVista() {
+		if (btActualizarVista == null) {
+			btActualizarVista = new JButton("Actualizar Vista");
+			btActualizarVista.setVisible(false);
+			btActualizarVista.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					actualizarVista();
+					mostrarDiario();
 				}
 
 				
 			});
 		}
-		return lbActualizarVista;
+		return btActualizarVista;
 	}
 	
 	private JDateChooser getDcFecha() {
@@ -1200,14 +1297,11 @@ public class SwingHorarioEmpleados extends JDialog {
 			dcFecha.setDateFormatString("dd/MM/yyyy");
 			dcFecha.setVisible(false);
 			dcFecha.setMinSelectableDate(Date.from(Instant.now()));
+//			dcFecha.getDate
 		}
 		return dcFecha;
 	}
 	
-	private void actualizarVista() {
-		// TODO Auto-generated method stub
-		
-	}
 	
 	private JPanel getPanelEscogerSouth() {
 		if (panelEscogerSouth == null) {
@@ -1217,5 +1311,88 @@ public class SwingHorarioEmpleados extends JDialog {
 			panelEscogerSouth.add(getPanelBotonera(), BorderLayout.SOUTH);
 		}
 		return panelEscogerSouth;
+	}
+	private JPanel getPanelHorarioCard() {
+		if (panelHorarioCard == null) {
+			panelHorarioCard = new JPanel();
+			layoutHorario = new CardLayout(0, 0);
+			panelHorarioCard.setLayout(layoutHorario);
+			panelHorarioCard.add(getPanelHorarioSemanal(), "HorarioSemanal");
+			panelHorarioCard.add(getPanelHorarioDiario(), "HorarioDiario");
+		}
+		return panelHorarioCard;
+	}
+	private JPanel getPanelHorarioDiario() {
+		if (panelHorarioDiario == null) {
+			panelHorarioDiario = new JPanel();
+			panelHorarioDiario.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelHorarioDiario.setLayout(new GridLayout(7, 1, 0, 0));
+			panelHorarioDiario.add(getSeparator_1());
+			panelHorarioDiario.add(getSeparator());
+			panelHorarioDiario.add(getLbDiaDiario());
+			panelHorarioDiario.add(getPanelDatosDiaDiario());
+		}
+		return panelHorarioDiario;
+	}
+	private JLabel getLbDiaDiario() {
+		if (lbDiaDiario == null) {
+			lbDiaDiario = new JLabel("Dia seleccionado");
+			lbDiaDiario.setHorizontalAlignment(SwingConstants.CENTER);
+			lbDiaDiario.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 15));
+		}
+		return lbDiaDiario;
+	}
+	private JSeparator getSeparator() {
+		if (separator == null) {
+			separator = new JSeparator();
+			separator.setVisible(false);
+		}
+		return separator;
+	}
+	private JSeparator getSeparator_1() {
+		if (separator_1 == null) {
+			separator_1 = new JSeparator();
+			separator_1.setVisible(false);
+			separator_1.setForeground(Color.WHITE);
+		}
+		return separator_1;
+	}
+	private JPanel getPanelDatosDiaDiario() {
+		if (panelDatosDiaDiario == null) {
+			panelDatosDiaDiario = new JPanel();
+			panelDatosDiaDiario.add(getLbHIniDiaDiario());
+			panelDatosDiaDiario.add(getTxHIniDiaDiario());
+			panelDatosDiaDiario.add(getLbHFinDiaDiario());
+			panelDatosDiaDiario.add(getTxHFinDiaDiario());
+		}
+		return panelDatosDiaDiario;
+	}
+	private JLabel getLbHIniDiaDiario() {
+		if (lbHIniDiaDiario == null) {
+			lbHIniDiaDiario = new JLabel("Hora inicio:");
+		}
+		return lbHIniDiaDiario;
+	}
+	private JTextField getTxHIniDiaDiario() {
+		if (txHIniDiaDiario == null) {
+			txHIniDiaDiario = new JTextField();
+			txHIniDiaDiario.setEditable(false);
+			txHIniDiaDiario.setColumns(10);
+		}
+		return txHIniDiaDiario;
+	}
+	private JLabel getLbHFinDiaDiario() {
+		if (lbHFinDiaDiario == null) {
+			lbHFinDiaDiario = new JLabel("Hora Fin:");
+		}
+		return lbHFinDiaDiario;
+	}
+	private JTextField getTxHFinDiaDiario() {
+		if (txHFinDiaDiario == null) {
+			txHFinDiaDiario = new JTextField();
+			txHFinDiaDiario.setEditable(false);
+			txHFinDiaDiario.setColumns(10);
+		}
+		return txHFinDiaDiario;
 	}
 }

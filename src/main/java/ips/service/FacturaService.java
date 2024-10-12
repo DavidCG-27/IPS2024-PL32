@@ -25,6 +25,14 @@ public class FacturaService {
         return gestVentas.insertFactura(precio, fechaFormateada, "MERCHANDISING");
         
 	}
+	
+	public int finalizarReserva(double precio) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        String fechaFormateada = fechaHoy.format(formatter);
+        return gestVentas.insertFactura(precio, fechaFormateada, "INSTALACION");
+        
+	}
 
 	public List<Factura> getFacturas() {
 		facturas = gestVentas.getFacturas();

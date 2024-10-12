@@ -131,6 +131,114 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Mochila Deportiva', 'mochilas', 29.99),
 ('Bufanda de Seda', 'bufandas', 22.80);
 
+INSERT INTO Horarios (h_inicio, h_fin, fecha, tipo_horario) VALUES
+('09:00', '17:00', '2024-10-15', 'DIARIO'),
+('10:00', '18:00', '2024-10-16', 'DIARIO'),
+('08:00', '16:00', '2024-10-17', 'DIARIO'),
+('14:00', '22:00', '2024-10-18', 'DIARIO'),
+('09:00', '12:00', 'Lunes', 'SEMANAL'),
+('10:00', '13:00', 'Martes', 'SEMANAL'),
+('15:00', '19:00', 'Miércoles', 'SEMANAL'),
+('08:00', '14:00', '2024-10-19', 'DIARIO'),
+('10:00', '18:00', '2024-10-21', 'DIARIO'),
+('09:30', '17:30', '2024-10-22', 'DIARIO'),
+('11:00', '15:00', 'Lunes', 'SEMANAL'),
+('11:00', '15:00', 'Martes', 'SEMANAL'),
+('11:00', '15:00', 'Miércoles', 'SEMANAL'),
+('11:00', '15:00', 'Jueves', 'SEMANAL'),
+('11:00', '15:00', 'Viernes', 'SEMANAL'),
+('08:00', '12:00', 'Sábado', 'SEMANAL'),
+('09:00', '13:00', '2024-10-24', 'DIARIO'),
+('15:00', '19:00', '2024-10-25', 'DIARIO'),
+('07:30', '15:30', '2024-10-22', 'DIARIO');
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva) VALUES
+('12345678A', 1, 'TRABAJO'),
+('87654321B', 2, 'ENTREVISTA'),
+('11223344C', 3, 'TRABAJO'),
+('99887766D', 4, 'ENTREVISTA'),
+('55667788E', 1, 'TRABAJO'),
+('44332211F', 5, 'ENTREVISTA'),
+('22334455G', 6, 'TRABAJO'),
+('33445566H', 7, 'ENTREVISTA'),
+('20202020K', 1, 'TRABAJO'),
+('30303030L', 2, 'ENTREVISTA'),
+('12345678A', 8, 'TRABAJO'),
+('11223344C', 9, 'TRABAJO'),
+('55667788E', 10, 'TRABAJO'),
+('22334455G', 11, 'TRABAJO'),
+('33445566H', 12, 'TRABAJO'),
+('98765432B', 13, 'TRABAJO'),
+('12345679C', 14, 'TRABAJO'),
+('12345680D', 15, 'TRABAJO'),
+('12345681E', 16, 'TRABAJO'),
+('12345682F', 17, 'TRABAJO'),
+('12345683G', 18, 'TRABAJO'),
+('12345684H', 19, 'TRABAJO');
+
+INSERT INTO Horarios (h_inicio, h_fin, fecha, tipo_horario) VALUES
+('08:00', '09:00', '2024-10-10', NULL),
+('09:00', '10:00', '2024-10-10', NULL),
+('10:00', '11:00', '2024-10-10', NULL),
+('11:00', '12:00', '2024-10-10', NULL),
+
+('08:00', '09:00', '2024-10-11', NULL),
+('09:00', '10:00', '2024-10-11', NULL),
+('10:00', '11:00', '2024-10-11', NULL),
+('11:00', '12:00', '2024-10-11', NULL),
+
+('08:00', '09:00', '2024-10-12', NULL),
+('09:00', '10:00', '2024-10-12', NULL),
+('10:00', '11:00', '2024-10-12', NULL),
+('11:00', '12:00', '2024-10-12', NULL),
+
+('08:00', '09:00', '2024-10-13', NULL),
+('09:00', '10:00', '2024-10-13', NULL),
+('10:00', '11:00', '2024-10-13', NULL),
+('11:00', '12:00', '2024-10-13', NULL),
+
+('08:00', '09:00', '2024-10-14', NULL),
+('09:00', '10:00', '2024-10-14', NULL),
+('10:00', '11:00', '2024-10-14', NULL),
+('11:00', '12:00', '2024-10-14', NULL);
+
+INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUES
+(1, 20, 'EQU001'),
+(1, 21, 'EQU001'),
+(1, 22, 'EQU001'),
+(1, 23, 'EQU002'),
+(1, 24, 'EQU002'),
+(1, 25, 'EQU003'),
+(1, 26, 'EQU003'),
+(1, 27, 'EQU004'),
+(2, 28, 'EQU002'),
+(2, 29, 'EQU003'),
+(2, 30, 'EQU005'),
+(2, 31, 'EQU004'),
+(3, 32, 'EQU001'),
+(3, 33, 'EQU002'),
+(3, 34, 'EQU005'),
+(3, 35, 'EQU003'),
+(4, 36, 'EQU001'),
+(4, 37, 'EQU004'),
+(4, 38, 'EQU005'),
+(4, 39, 'EQU002');
+
+
+INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
+('EQU001', 'Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
+('EQU002', 'Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
+('EQU003', 'Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
+('EQU004', 'Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
+('EQU005', 'Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006');
+
+
+INSERT INTO Instalaciones ( nombre_instalacion) VALUES
+( 'Campo principal'),
+( 'Campo filial'),
+( 'Campo de entrenamiento 1'),
+( 'Campo de entrenamiento 2');
+
 INSERT INTO Facturas (id, importe, fecha_venta, concepto)
 VALUES
     (1, 50.00, '01-10-2024', 'ENTRADA'),
