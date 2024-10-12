@@ -194,11 +194,11 @@ public class IPSPL3EQ2 {
 	
 	/**
 	 * Retorna los datos basicos de un empleado en un array de String
-	 * @param dni DNI del empleado
+	 * @param id DNI del empleado
 	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento y salario.
 	 */
-	public String[] obtenerDatosEmpleado(String dni) {
-		return gestEmpl.obtenerDatosEmpleado(dni);
+	public String[] obtenerDatosEmpleado(String id) {
+		return gestEmpl.obtenerDatosEmpleado(id);
 	}
 
 	public void actualizarEmpleado(String[] datos, String dni_empleado) {

@@ -158,10 +158,10 @@ public class SwingEditarEmpleados extends JDialog {
 	 */
 	private void comprobarFilaSeleccionada(ListSelectionEvent event) {
 		if (!event.getValueIsAdjusting()) {
-            int filaSeleccionada = table.getSelectedRow();
+            int filaSeleccionada = getTable().getSelectedRow();
             if (filaSeleccionada != -1) { // Verificamos que hay una fila seleccionada
-                String dni = (String) table.getValueAt(filaSeleccionada, 0); // Obtener el primer elemento
-                mostrarDatos(dni);
+                String id = (String) getTable().getValueAt(filaSeleccionada, 0); // Obtener el primer elemento
+                mostrarDatos(id);
             }
         }
 	}
@@ -170,13 +170,16 @@ public class SwingEditarEmpleados extends JDialog {
 	 * Muestra los datos a modificar por el usuario en el formulario
 	 * @param dni
 	 */
-	private void mostrarDatos(String dni) {
+	private void mostrarDatos(String id) {
 		
 		getBtEliminar().setEnabled(true);
 		getBtnActualizar().setEnabled(true);
 		
+        int filaSeleccionada = getTable().getSelectedRow();
+		String dni = (String) table.getValueAt(filaSeleccionada, 1);
+		
 		dni_empleado=dni;
-		String[] datos = service.obtenerDatosEmpleado(dni);
+		String[] datos = service.obtenerDatosEmpleado(id);
 		
 		getTxDni().setText(dni);
 		getTxDni().setEditable(true);
@@ -193,9 +196,6 @@ public class SwingEditarEmpleados extends JDialog {
 		getTxFecha().setText(datos[3]);
 		getTxFecha().setEditable(true);
 		
-		getTxFecha().setText(datos[3]);
-		getTxFecha().setEditable(true);
-		
 		getTxSalario().setText(datos[4]);
 		getTxSalario().setEditable(true);
 	}
@@ -205,7 +205,7 @@ public class SwingEditarEmpleados extends JDialog {
 	 */
 	private void mostrarEmpleados() {
 		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] {"DNI", "Nombre", "Apellido", "Tel\u00E9fono", "Fecha Nacimiento", "Salario"};
+		String[] columnas = new String[] {"ID", "DNI", "Nombre", "Apellido", "Tel\u00E9fono", "Fecha Nacimiento", "Salario"};
 		for(String col : columnas) {
 			model.addColumn(col);
 		}		
@@ -403,7 +403,7 @@ public class SwingEditarEmpleados extends JDialog {
 	 * Comprueba que la fecha y el salario tienen un formato correcto
 	 */
 	private boolean comprobarDatos() {
-		if(Util.vacioOBlanco(getTxDni().getText()) || Util.vacioOBlanco(getTxNombre().getText()) || Util.vacioOBlanco(getTxApellido().getText()) || Util.vacioOBlanco(getTxTelefono().getText()) || Util.vacioOBlanco(getTxFecha().getText()) || Util.vacioOBlanco(getTxSalario().getText()))
+		if(Util.vacioOBlanco(getTxNombre().getText()) || Util.vacioOBlanco(getTxApellido().getText()) || Util.vacioOBlanco(getTxTelefono().getText()) || Util.vacioOBlanco(getTxFecha().getText()) || Util.vacioOBlanco(getTxSalario().getText()))
 		{
 			JOptionPane.showMessageDialog(contentPane,"ERROR\nNo puede haber campos vacíos o blancos. Rellene adecuadamente todos los campos");
 			return false;
@@ -411,6 +411,12 @@ public class SwingEditarEmpleados extends JDialog {
 		else if(!Util.fechaCorrecta(getTxFecha().getText())) {
 			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de fecha incorrecta. Por favor, compruebe que la fecha es correcta y esta en el formato correcto (dd/MM/yyyy)");
 			return false;
+		}
+		else if(Util.vacioOBlanco(getTxDni().getText())) {
+			if(Util.compruebaFechaYDni(getTxFecha().getText())) {
+				JOptionPane.showMessageDialog(contentPane, "ERROR\nUn empleado mayor de 14 años ha de tener DNI asignado", "ERROR", JOptionPane.ERROR_MESSAGE);
+				return false;
+			}
 		}
 		else if(!Util.esNumero(getTxSalario().getText())) {
 			JOptionPane.showMessageDialog(contentPane,"ERROR\nFormato de salario incorrecto. Por favor, compruebe que el salario se corresponde a un número correcto");

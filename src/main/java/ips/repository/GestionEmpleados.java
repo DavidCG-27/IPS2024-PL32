@@ -110,16 +110,17 @@ public class GestionEmpleados {
 			List<String[]> result = new ArrayList<>();
 
 			while (rs.next()) {
-				String dni = rs.getString(1);
-				String nombre = rs.getString(2);
-				String apellido = rs.getString(3);
-				String telefono = rs.getString(4);
-				String fecha_nacimiento = (rs.getString(5));
-				String posicion = rs.getString(6);
-				int salario = rs.getInt(7);
-				boolean esDeportivo = rs.getBoolean(8);
+				String id = rs.getString(1);
+				String dni = rs.getString(2);
+				String nombre = rs.getString(3);
+				String apellido = rs.getString(4);
+				String telefono = rs.getString(5);
+				String fecha_nacimiento = (rs.getString(6));
+				String posicion = rs.getString(7);
+				int salario = rs.getInt(8);
+				boolean esDeportivo = rs.getBoolean(9);
 				result.add(
-						new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo)
+						new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo)
 								.formateaEmpleado());
 			}
 			return result;
@@ -133,14 +134,14 @@ public class GestionEmpleados {
 	/**
 	 * Retorna los datos basicos de un empleado en un array de String
 	 * 
-	 * @param dni DNI del empleado
+	 * @param id DNI del empleado
 	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento
 	 *         y salario.
 	 */
-	public String[] obtenerDatosEmpleado(String dni) {
-		String[] result = new String[6];
+	public String[] obtenerDatosEmpleado(String id) {
+		String[] result = new String[7];
 		try (Connection con = db.getConnection(); Statement st = con.createStatement();) {
-			String query = "SELECT nombre, apellido, telefono, fecha_nacimiento, salario FROM Empleados WHERE dni = '"+dni+"'";
+			String query = "SELECT nombre, apellido, telefono, fecha_nacimiento, salario FROM Empleados WHERE id = '"+id+"'";
 			ResultSet rs = st.executeQuery(query);
 			result[0]=rs.getString(1); 
 			result[1]=rs.getString(2); 

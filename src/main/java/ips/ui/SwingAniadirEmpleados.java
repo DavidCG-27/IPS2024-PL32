@@ -1,5 +1,4 @@
 
-
 package ips.ui;
 
 import javax.swing.JPanel;
