@@ -15,7 +15,7 @@ public class FacturaService {
 	
 	public FacturaService() {
 		this.gestVentas = new GestionVentas();
-		facturas = gestVentas.getFacturas();
+		
 	}
 
 	public int finalizarCompra(double precio) {
@@ -27,6 +27,7 @@ public class FacturaService {
 	}
 
 	public List<Factura> getFacturas() {
+		facturas = gestVentas.getFacturas();
 		return facturas;
 	}
 
@@ -34,7 +35,19 @@ public class FacturaService {
 		SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
         String fechaIncio = dateFormat.format(inicio);
         String fechaFin = dateFormat.format(fin);
-        return gestVentas.getFacturas(fechaIncio, fechaFin);
+        facturas = gestVentas.getFacturas(fechaIncio, fechaFin);
+        return facturas;
+	}
+	
+	
+	public List<Object[]> getVentasMerch(int row) {
+		List<Object[]> lista = gestVentas.getVentasMerch(
+				facturas.get(row).getId());
+		for (Object[] o: lista) {
+			o[2] = String.format("%.2f",o[2]);
+			o[3] = String.format("%.2f",o[3]);
+		}
+		return lista;
 	}
 
 }

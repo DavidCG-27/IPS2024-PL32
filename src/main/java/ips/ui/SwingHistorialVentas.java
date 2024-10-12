@@ -86,12 +86,14 @@ public class SwingHistorialVentas extends JFrame {
 	private void rellenarTabla() {
 		DefaultTableModel tableModel = (DefaultTableModel) tableHistorial.getModel();
 		tableModel.setRowCount(0);
+		DefaultTableModel model = (DefaultTableModel) getTableExt().getModel();
+		model.setRowCount(0);
 		double precio = 0;
 		for (Factura factura : service.getFacturas()) {
             Object[] rowData = {
                 factura.getConcepto().toString(), 
                 factura.getFecha(),  
-                factura.getImporte()
+                String.format("%.2f",  factura.getImporte())
                 
             };
             precio += factura.getImporte();
@@ -116,15 +118,34 @@ public class SwingHistorialVentas extends JFrame {
                     int selectedRow = getTableHistorial().getSelectedRow();
                     if (selectedRow != -1) { // Si hay una fila seleccionada
                         if (comprobarEsMechardising(selectedRow)) {
-                        	
+                        	rellenarTablaExp(selectedRow);
+                        } else {
+                        	DefaultTableModel model = (DefaultTableModel) getTableExt().getModel();
+                    		model.setRowCount(0);
                         }
                     }
                 }
             }
-
-			
         });
 	}
+	
+	private void rellenarTablaExp(int selectedRow) {
+		List<Object[]> array = service.getVentasMerch(selectedRow);
+		DefaultTableModel model = (DefaultTableModel) getTableExt().getModel();
+		model.setRowCount(0);
+
+		for (Object[] o : array) {
+            Object[] rowData = {
+                o[0], 
+                o[1],  
+                o[2], 
+                o[3]
+            };
+            model.addRow(rowData);  
+        }
+	}
+
+	
 	private boolean comprobarEsMechardising(int selectedRow) {
         String concepto = (String) getTableHistorial().getValueAt(selectedRow, 0);
         if (concepto == Concepto.MERCHANDISING.toString()) {
@@ -195,6 +216,8 @@ public class SwingHistorialVentas extends JFrame {
 			btnFiltrar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					filtrar();
+					DefaultTableModel model = (DefaultTableModel) getTableExt().getModel();
+					model.setRowCount(0);
 				}
 			});
 			btnFiltrar.setFont(new Font("Tahoma", Font.PLAIN, 12));
@@ -224,6 +247,7 @@ public class SwingHistorialVentas extends JFrame {
             precio += factura.getImporte();
             model.addRow(rowData);  
         }
+		listener();
 		getLblPrecioReal().setText(String.format("%.2f",precio));
 	}
 
@@ -395,16 +419,9 @@ public class SwingHistorialVentas extends JFrame {
 				new Object[][] {
 				},
 				new String[] {
-					"Nombre Producto", "Tipo", "Unidades", "Precio"
+					"Nombre producto", "Unidades", "Precio", "Precio total"
 				}
-			){
-				private static final long serialVersionUID = 1L;
-
-				@Override
-				    public boolean isCellEditable(int row, int column) {
-				        return false;  // Ninguna celda es editable
-				    }
-			});
+			));
 		}
 		return tableExt;
 	}
