@@ -65,27 +65,153 @@ public class GestionInstalaciones {
 			return new ArrayList<>();
 		}
 	}
+	
+	/**
+	 * Solicita los horarios para el día electo, tanto como de la instalacion como forma de facilitar la elección
+	 * @param date
+	 * @param datosInstalaciones
+	 * @return
+	 */
+	public List<String[]> getHorariosSeleccionMixta(String date, String datosInstalaciones) {
+	    try (Connection con = db.getConnection();
+	         PreparedStatement pst = con.prepareStatement(
+	             "SELECT i.id AS instalacion_id, i.nombre_instalacion, ai.horario_id, " +
+	             "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, e.nombre " +
+	             "FROM Instalaciones i " +
+	             "INNER JOIN Asignacion_Instalacion ai ON i.id = ai.instalacion_id " +
+	             "INNER JOIN Horarios h ON ai.horario_id = h.id " +
+	             "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo " +
+	             "WHERE h.fecha = ? AND i.id = ? " +
+	             "UNION ALL " +
+	             "SELECT i.id AS instalacion_id, i.nombre_instalacion, ar.horario_id, " +
+	             "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, ar.nombre_usuario " +
+	             "FROM Instalaciones i " +
+	             "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id " +
+	             "INNER JOIN Horarios h ON ar.horario_id = h.id " +
+	             "WHERE h.fecha = ? AND i.id = ?")) {
+
+	        pst.setString(1, date);
+	        pst.setString(2, datosInstalaciones);
+	        pst.setString(3, date);
+	        pst.setString(4, datosInstalaciones);
+	        
+	        List<String[]> result = new ArrayList<>();
+	        ResultSet rs = pst.executeQuery();
+
+	        while (rs.next()) {
+	            String nombreInstalacion = rs.getString("nombre_instalacion");
+	            String hInicio = rs.getString("h_inicio");
+	            String hFin = rs.getString("h_fin");
+	            String fecha = rs.getString("fecha");
+	            String nombreUsuario = rs.getString("nombre");
+	            String horarioId = rs.getString("horario_id");
+
+	            String[] item = new String[6];
+	            LocalTime hFinalReserva = LocalTime.parse(hFin, DateTimeFormatter.ofPattern("HH:mm"));
+	            LocalTime hFinalReservaMasBloqueo = hFinalReserva.plusHours(1).plusMinutes(30);
+	            hFin = hFinalReservaMasBloqueo.format(DateTimeFormatter.ofPattern("HH:mm"));
+
+	            item[0] = hInicio;
+	            item[1] = hFin;
+	            item[2] = fecha;
+	            item[3] = nombreUsuario;
+	            item[4] = nombreInstalacion;
+	            item[5] = horarioId;
+	            result.add(item);
+	        }
+	        rs.close();
+	        return result;
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	        return new ArrayList<>();
+	    }
+	}
+
 
 	/**
 	 * Solicita los horarios para el día electo como forma de facilitar la elección
 	 * 
+	 * @param datosInstalaciones
+	 * 
 	 * @return
 	 */
-	public List<String[]> getHorariosSeleccion(String date) {
+	public List<String[]> getHorariosSeleccionFecha(String date) {
 		try (Connection con = db.getConnection();
 				PreparedStatement pst = con
 						.prepareStatement("SELECT i.id AS instalacion_id, i.nombre_instalacion, ai.horario_id, "
-								+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, e.nombre FROM Instalaciones i "
+								+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, e.nombre "
+								+ "FROM Instalaciones i "
 								+ "INNER JOIN Asignacion_Instalacion ai ON i.id = ai.instalacion_id "
 								+ "INNER JOIN Horarios h ON ai.horario_id = h.id "
-								+ "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo WHERE h.fecha = ? " + "UNION ALL "
-								+ "SELECT i.id AS instalacion_id, i.nombre_instalacion, ar.horario_id, "
-								+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, ar.nombre_usuario FROM Instalaciones i "
+								+ "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo " + "WHERE h.fecha = ? "
+								+ "UNION ALL " + "SELECT i.id AS instalacion_id, i.nombre_instalacion, ar.horario_id, "
+								+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, ar.nombre_usuario "
+								+ "FROM Instalaciones i "
 								+ "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id "
-								+ "INNER JOIN Horarios h ON ar.horario_id = h.id WHERE h.fecha = ?")) {
+								+ "INNER JOIN Horarios h ON ar.horario_id = h.id " + "WHERE h.fecha = ?")) {
 
 			pst.setString(1, date);
 			pst.setString(2, date);
+
+			List<String[]> result = new ArrayList<>();
+			ResultSet rs = pst.executeQuery();
+
+			while (rs.next()) {
+				String nombreInstalacion = rs.getString("nombre_instalacion");
+				String hInicio = rs.getString("h_inicio");
+				String hFin = rs.getString("h_fin");
+				String fecha = rs.getString("fecha");
+				String nombreUsuario = rs.getString("nombre");
+				String horarioId = rs.getString("horario_id");
+
+				String[] item = new String[6];
+				LocalTime hFinalReserva = LocalTime.parse(hFin, DateTimeFormatter.ofPattern("HH:mm"));
+				LocalTime hFinalReservaMasBloqueo = hFinalReserva.plusHours(1).plusMinutes(30);
+				hFin = hFinalReservaMasBloqueo.format(DateTimeFormatter.ofPattern("HH:mm"));
+
+				item[0] = hInicio;
+				item[1] = hFin;
+				item[2] = fecha;
+				item[3] = nombreUsuario;
+				item[4] = nombreInstalacion;
+				item[5] = horarioId;
+				result.add(item);
+			}
+			rs.close();
+			return result;
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+			return new ArrayList<>();
+		}
+	}
+
+	/**
+	 * Solicita los horarios para la instalacion electa como forma de facilitar la
+	 * elección
+	 * 
+	 * @param datosInstalaciones
+	 * @return
+	 */
+	public List<String[]> getHorariosSeleccionCampo(String datosInstalaciones) {
+		try (Connection con = db.getConnection();
+				PreparedStatement pst = con
+						.prepareStatement("SELECT i.id AS instalacion_id, i.nombre_instalacion, ai.horario_id, "
+								+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, e.nombre "
+								+ "FROM Instalaciones i "
+								+ "INNER JOIN Asignacion_Instalacion ai ON i.id = ai.instalacion_id "
+								+ "INNER JOIN Horarios h ON ai.horario_id = h.id "
+								+ "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo " + "WHERE i.id = ? "
+								+ "UNION ALL " + "SELECT i.id AS instalacion_id, i.nombre_instalacion, ar.horario_id, "
+								+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, ar.nombre_usuario "
+								+ "FROM Instalaciones i "
+								+ "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id "
+								+ "INNER JOIN Horarios h ON ar.horario_id = h.id " + "WHERE i.id = ?")) {
+
+			pst.setString(1, datosInstalaciones);
+			pst.setString(2, datosInstalaciones);
+
 			List<String[]> result = new ArrayList<>();
 			ResultSet rs = pst.executeQuery();
 
@@ -162,7 +288,7 @@ public class GestionInstalaciones {
 	public boolean insertReservaYHorario(int instalacionId, String nombreUsuario, int tarjeta, String hInicio,
 			String hFin, String fecha) {
 		String insertReservaSql = "INSERT INTO Asignacion_reserva_instalacion (instalacion_id, horario_id, nombre_usuario, tarjeta) VALUES (?, ?, ?, ?)";
-		String insertHorarioSql = "INSERT INTO Horarios (h_inicio, h_fin, fecha, tipo_horario) VALUES (?, ?, ?, ?)";
+		String insertHorarioSql = "INSERT INTO Horarios (h_inicio, h_fin, fecha)  VALUES (?, ?, ?)";
 
 		try (Connection con = db.getConnection()) {
 			con.setAutoCommit(false);
@@ -172,7 +298,6 @@ public class GestionInstalaciones {
 				pstmt.setString(1, hInicio);
 				pstmt.setString(2, hFin);
 				pstmt.setString(3, fecha);
-				pstmt.setString(4, null);
 
 				int filasAfectadasHorario = pstmt.executeUpdate();
 				if (filasAfectadasHorario > 0) {
@@ -222,7 +347,6 @@ public class GestionInstalaciones {
 	 */
 	public boolean comprobarFecha(String date, int horaIni, int minIni, int horaFin, int minFin,
 			String id_instalacion) {
-		System.out.println("Hola");
 		String horaInicio = String.format("%02d:%02d", horaIni, minIni);
 		String horaFinal = String.format("%02d:%02d", horaFin, minFin);
 
