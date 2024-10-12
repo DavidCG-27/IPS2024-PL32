@@ -13,7 +13,7 @@ DROP TABLE IF EXISTS VentasMerchandising;
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    dni TEXT NOT NULL,
+    dni TEXT,
     nombre TEXT NOT NULL,
     apellido TEXT NOT NULL,
     telefono TEXT,
@@ -27,8 +27,7 @@ CREATE TABLE Horarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     h_inicio TEXT NOT NULL,
     h_fin TEXT NOT NULL,
-    fecha TEXT,
-    tipo_horario TEXT,
+    fecha TEXT
 );
 
 CREATE TABLE Instalaciones (
@@ -40,10 +39,11 @@ CREATE TABLE Asignacion_Empleados (
     empleado_id TEXT,
     horario_id INTEGER,
     tipo_reserva TEXT,
+    tipo_horario TEXT,
     PRIMARY KEY (empleado_id, horario_id),
     FOREIGN KEY (empleado_id) REFERENCES Empleados(dni),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id),
-    CHECK (tipo_reserva IN ('TRABAJO', 'ENTREVISTA'))
+    CHECK (tipo_reserva IN ('TRABAJO', 'ENTREVISTA')),
     CHECK (tipo_horario IN ('DIARIO', 'SEMANAL'))
 );
 
