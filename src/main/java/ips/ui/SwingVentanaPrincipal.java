@@ -33,6 +33,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private TiendaService tiendaService;
 	private JButton btTienda;
 	private JButton lbHorarios;
+	private JButton btnFranjasEntrevistas;
 
 	/**
 	 * Create the frame.
@@ -65,6 +66,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtAniadirEquipos());
 			panel.add(getBtTienda());
 			panel.add(getLbHorarios());
+			panel.add(getBtnFranjasEntrevistas());
 		}
 		return panel;
 	}
@@ -154,5 +156,17 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return lbHorarios;
+	}
+	private JButton getBtnFranjasEntrevistas() {
+		if (btnFranjasEntrevistas == null) {
+			btnFranjasEntrevistas = new JButton("Crear Franjas");
+			btnFranjasEntrevistas.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingCreacionFranjas sw = new SwingCreacionFranjas(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btnFranjasEntrevistas;
 	}
 }

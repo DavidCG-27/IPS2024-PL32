@@ -11,6 +11,7 @@ import ips.repository.GestionEmpleados;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionEntradas;
 import ips.repository.GestionEquipos;
+import ips.repository.GestionFranjas;
 import ips.util.Database;
 
 
@@ -27,6 +28,7 @@ public class IPSPL3EQ2 {
 	private GestionMerchandising gestMerch;
 	private Database db;
 	private GestionEntradas gestEntr;
+	private GestionFranjas gestFranjas;
 	
 	public IPSPL3EQ2() { 
 		this.gestEquipos = new GestionEquipos();
@@ -36,6 +38,7 @@ public class IPSPL3EQ2 {
 		this.db.loadDatabase();
 		this.gestEntr = new GestionEntradas();
 		this.gestMerch = new GestionMerchandising();
+		this.gestFranjas = new GestionFranjas();
 	}
 
 	/**
@@ -215,6 +218,17 @@ public class IPSPL3EQ2 {
 	public void mostrarEntradas() {
 		gestEntr.mostrarTabla();
 		
+	}
+
+	public void setSelectedTrainer(String dni, String nombre, String apellido) {
+		gestFranjas.setEntrenadorDni(dni);
+		gestFranjas.setSelectedEntrenadorNombre(nombre);
+		gestFranjas.setSelectedEntrenadorApellido(apellido);
+		
+	}
+
+	public String getEntrenadorSeleccionado() {
+		return gestFranjas.getSelectedEntrenador();
 	}
 
 }
