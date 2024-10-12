@@ -7,6 +7,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.plaf.synth.SynthOptionPaneUI;
 
 import ips.service.IPSPL3EQ2;
 import ips.util.Util;
@@ -184,6 +185,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JTextField txHIniDiaDiario;
 	private JLabel lbHFinDiaDiario;
 	private JTextField txHFinDiaDiario;
+	private JButton btEliminar;
 	
 	
 	/**
@@ -293,6 +295,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			mostrarSemanal();
 		else
 			mostrarDiario();
+		getBtEliminar().setEnabled(true);
 	}
 
 	/**
@@ -344,7 +347,8 @@ public class SwingHorarioEmpleados extends JDialog {
 	private void inicializar() {
 		
 		mostrarEmpleados();
-		 
+		
+		getBtReiniciar().setEnabled(false);
 		getTxDni().setText("");
 		getTxNombre().setText("");
 		getTxApellidos().setText("");
@@ -916,6 +920,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (panelBotonera == null) {
 			panelBotonera = new JPanel();
 			panelBotonera.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panelBotonera.add(getBtEliminar());
 			panelBotonera.add(getBtReiniciar());
 			panelBotonera.add(getBtConfirmar());
 		}
@@ -1041,18 +1046,20 @@ public class SwingHorarioEmpleados extends JDialog {
 		}
 	}
 
-	private void pintarHorarioDiario(List<List<String>>horarioDiario) {
+	private void pintarHorarioDiario(List<List<String>> horarioDiario) {
 		for(List<String> horario : horarioDiario) {
-			for(String fecha : horario) {
-				if(Util.deStringAFecha(fecha).equals(getDcFecha().getDate())) {
-					id_horario_diario = horario.get(3);
-					getTxHIniDiaDiario().setText(horario.get(0));
-					getTxHFinDiaDiario().setText(horario.get(1));
-					getLbDiaDiario().setText(horario.get(2));
-				}
+			Date fechaDate = Util.deStringAFecha(horario.get(2));
+			if(Util.compareDates(fechaDate, getDcFecha().getDate())) {
+				id_horario_diario = horario.get(3);
+				getTxHIniDiaDiario().setText(horario.get(0));
+				getTxHFinDiaDiario().setText(horario.get(1));
+				getLbDiaDiario().setText(horario.get(2));
+				return;
 			}
 		}
-		
+		getLbDiaDiario().setText("Dia seleccionado");
+		getTxHIniDiaDiario().setText("");
+		getTxHFinDiaDiario().setText("");
 	}
 
 	private JRadioButton getRdHorarioDiario() {
@@ -1259,17 +1266,14 @@ public class SwingHorarioEmpleados extends JDialog {
         int horaIni = (int) spHoraIni.getValue();
         int minIni = (int) spMinIni.getValue();
 
-        // Obtener valores actuales de hora y minuto finales
         int horaFin = (int) spHoraFin.getValue();
         int minFin = (int) spMinFin.getValue();
 
-        // Ajustar las horas y minutos finales según el inicio seleccionado
         if (horaFin < horaIni || (horaFin == horaIni && minFin < minIni)) {
             spHoraFin.setValue(horaIni);
-            spMinFin.setValue(minIni);
+            spMinFin.setValue(minIni+1);
         }
 
-        // Ajustar el modelo del spinner de minutos finales para que no sea menor al minuto inicial
         if (horaIni == horaFin) {
             ((SpinnerNumberModel) spMinFin.getModel()).setMinimum(minIni);
         } else {
@@ -1409,5 +1413,57 @@ public class SwingHorarioEmpleados extends JDialog {
 			txHFinDiaDiario.setColumns(10);
 		}
 		return txHFinDiaDiario;
+	}
+	private JButton getBtEliminar() {
+		if (btEliminar == null) {
+			btEliminar = new JButton("Eliminar");
+			btEliminar.setEnabled(false);
+			btEliminar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					eliminar();
+				}
+			});
+		}
+		return btEliminar;
+	}
+
+	private void eliminar() {
+		int value=JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de eliminar el horario?\nSe eliminará definitivamente", "Eliminar", JOptionPane.WARNING_MESSAGE);
+		if(value==JOptionPane.OK_OPTION) {
+			eliminarHorario();
+		}
+	}
+
+	private void eliminarHorario() {
+		boolean result;
+		
+		if(getRdHorarioDiario().isSelected()) {
+			if(id_horario_diario==null) {
+				JOptionPane.showMessageDialog(contentPane, "Error al eliminar\nNo ha seleccionado ningún horario", "Error al eliminar", JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+			result=service.eliminarHorario(id_horario_diario, id_empleado);
+		}
+		else {
+			if(id_horario_semanal==null) {
+				JOptionPane.showMessageDialog(contentPane, "Error al eliminar\nNo ha seleccionado ningún horario", "Error al eliminar", JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+			result=service.eliminarHorario(id_horario_semanal, id_empleado);
+		}
+		if(result) {
+			JOptionPane.showMessageDialog(contentPane, "Horario eliminado correctamente");
+			inicializar();
+		}
+		else {
+			JOptionPane.showMessageDialog(contentPane, "Ha ocurrido un error", "Error", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private void reiniciar() {
+		int value=JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de reiniciar?\nSe perderán los datos que no se hayan guardado", "Reiniciar", JOptionPane.WARNING_MESSAGE);
+		if(value==JOptionPane.OK_OPTION) {
+			inicializar();
+		}
 	}
 }

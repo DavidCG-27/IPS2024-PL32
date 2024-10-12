@@ -254,6 +254,15 @@ public class IPSPL3EQ2 {
 	public List<List<String>> getHorarioDiario(String id) {
 		return gestEmpl.getHorarioDiario(id);
 	}
+	
+	/**
+	 * Elimina el horario
+	 * @param id_horario
+	 * @param id_empleado 
+	 */
+	public boolean eliminarHorario(String id_horario, String id_empleado) {
+		return gestEmpl.eliminarHorario(id_horario, id_empleado);
+	}
 
 
 }

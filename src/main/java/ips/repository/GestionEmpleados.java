@@ -17,7 +17,7 @@ public class GestionEmpleados {
 	private static Database db = new Database();
 	private static String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id"
 			+ " FROM Empleados e"
-			+ " JOIN Asignacion_Empleados ae ON e.dni = ae.empleado_id"
+			+ " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
 			+ " JOIN Horarios h ON ae.horario_id = h.id"
 			+ " WHERE e.id = ?"
 			+ "  AND ae.tipo_reserva = 'TRABAJO'"
@@ -31,12 +31,14 @@ public class GestionEmpleados {
 			"Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina",
 			"Director de comunicaciones" };
 	private static final String SELECT_HORARIO_DIARIO = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
-			+ " FROM Empleados e"
-			+ " JOIN Asignacion_Empleados ae ON e.dni = ae.empleado_id"
-			+ " JOIN Horarios h ON ae.horario_id = h.id"
-			+ " WHERE e.id = ?"
-			+ "  AND ae.tipo_reserva = 'TRABAJO'"
-			+ "  AND ae.tipo_horario = 'DIARIO'";
+	        + " FROM Empleados e"
+	        + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
+	        + " JOIN Horarios h ON ae.horario_id = h.id"
+	        + " WHERE e.id = ?"
+	        + "  AND ae.tipo_reserva = 'TRABAJO'"
+	        + "  AND ae.tipo_horario = 'DIARIO'";
+
+	private static final String DELETE_HORARIO = "DELETE FROM Asignacion_Empleados WHERE empleado_id = ? AND horario_id = ?";
 
 	/**
 	 * Añade empleados a la base de datos
@@ -262,17 +264,38 @@ public class GestionEmpleados {
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_DIARIO);) {
 			pst.setString(1, id);
 			ResultSet rs = pst.executeQuery();
-			List<String> horario = new ArrayList<>();
 			while(rs.next()) {
+				List<String> horario = new ArrayList<>();
 				horario.add(rs.getString(1));
 				horario.add(rs.getString(2));
 				horario.add(rs.getString(3));
 				horario.add(rs.getString(4));
+				result.add(horario);
 			}
 			return result;
 		} catch (SQLException e) {
-            return result;
+			e.printStackTrace();
+			return result;
         }
+	}
+
+	public boolean eliminarHorario(String id_horario, String id_empleado) {
+		try (Connection con = db.getConnection();
+			PreparedStatement pst = con.prepareStatement(DELETE_HORARIO);) {
+	        pst.setString(1, id_horario);
+	        pst.setString(2, id_empleado);
+	        
+	        int filasAfectadas = pst.executeUpdate();
+	        
+	        if (filasAfectadas > 0) {
+	            return true; 
+	        } else {
+	            return false;
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
 	}
 
 }

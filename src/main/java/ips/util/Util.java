@@ -39,6 +39,23 @@ public class Util {
 	}
 	
 	/**
+	 * Compara la fecha de dos objetos Date (el equals no se puede usar ya que compara tambien los minutos y demás datos)
+	 * @param date1
+	 * @param date2
+	 * @return true si son iguales o false en caso contrario
+	 */
+	public static boolean compareDates(Date date1, Date date2) {
+		if(date1==null || date2==null) return false;
+		
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+        String formattedDate1 = sdf.format(date1);
+        String formattedDate2 = sdf.format(date2);
+
+        return formattedDate1.equals(formattedDate2);
+    }
+	
+	/**
 	 * Comprueba si un String se puede convertir en un numero
 	 * @param numero
 	 * @return true si es numero o false si no
