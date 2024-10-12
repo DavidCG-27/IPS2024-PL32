@@ -1003,7 +1003,6 @@ public class SwingHorarioEmpleados extends JDialog {
 
 		getRdHorarioSemanal().setSelected(true);
 		getRdHorarioDiario().setSelected(false);
-		mostrarSemanal();
 	}
 
 	private void mostrarDiario() {
