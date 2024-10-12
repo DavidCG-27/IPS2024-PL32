@@ -124,8 +124,16 @@ public class IPSPL3EQ2 {
 		return gestInstalaciones.getHorarios();
 	}
 	
-	public List<String[]> getHorariosInstalaciones(String datosDelDia) {
-		return gestInstalaciones.getHorariosSeleccion(datosDelDia);
+	public List<String[]> getHorariosInstalacionesMixta(String datosDelDia,String datosInstalaciones) {
+		return gestInstalaciones.getHorariosSeleccionMixta(datosDelDia,datosInstalaciones);
+	}
+	
+	public List<String[]> getHorariosInstalacionesFecha(String datosDelDia) {
+		return gestInstalaciones.getHorariosSeleccionFecha(datosDelDia);
+	}
+	
+	public List<String[]> getHorariosInstalacionesCampo(String datosInstalaciones) {
+		return gestInstalaciones.getHorariosSeleccionCampo(datosInstalaciones);
 	}
 	
 	/**

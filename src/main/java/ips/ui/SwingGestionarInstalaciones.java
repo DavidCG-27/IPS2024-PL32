@@ -39,6 +39,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	 */
 	private IPSPL3EQ2 service;
 	private int importe;
+	private boolean campoElegido;
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private CardLayout layout;
@@ -98,6 +99,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		mostrarHorarios();
 		configurarSpinners();
 		cargarInstalaciones();
+		campoElegido = false;
 	}
 
 	/////////////////////////////////////////////////////////////////////////////
@@ -121,7 +123,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		int minIni = (Integer) spMinIni.getValue();
 
 		int nuevaHoraFin = horaIni;
-		int nuevosMinFin = minIni + 60; 
+		int nuevosMinFin = minIni + 60;
 
 		if (nuevosMinFin >= 60) {
 			nuevaHoraFin++;
@@ -141,51 +143,55 @@ public class SwingGestionarInstalaciones extends JDialog {
 
 	/**
 	 * Comprueba que los campos esten correctos en la seccion de datos de la reserva
+	 * 
 	 * @return
 	 */
 	private boolean comprobarCampos() {
-		if(getDcFechaInicio().getDate()==null) {
+		if (getDcFechaInicio().getDate() == null) {
 			JOptionPane.showMessageDialog(contentPane, "No se ha seleccionado la fecha de la reserva", "Error",
 					JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
-		if(getCbInstalaciones().getSelectedItem()==null) {
+		if (getCbInstalaciones().getSelectedItem() == null) {
 			JOptionPane.showMessageDialog(contentPane, "No se ha seleccionado una instalacion", "Error",
 					JOptionPane.ERROR_MESSAGE);
 		}
-		if(!diferenciaTiempoValida()) {
+		if (!diferenciaTiempoValida()) {
 			JOptionPane.showMessageDialog(contentPane, "No se ha elegido el minimo de horas para la reserva", "Error",
 					JOptionPane.ERROR_MESSAGE);
 		}
 		return true;
 	}
-	
+
 	/**
-	 * Comprueba que el dia elegido y a la hora elegida no haya ningun compromiso con ningun equipo.
+	 * Comprueba que el dia elegido y a la hora elegida no haya ningun compromiso
+	 * con ningun equipo.
+	 * 
 	 * @return
 	 */
 	private boolean comprobarFecha() {
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 		int horaIni = (Integer) getSpHoraIni().getValue();
-		int minIni = (Integer) getSpMinIni().getValue(); 
+		int minIni = (Integer) getSpMinIni().getValue();
 		int horaFin = (Integer) getSpHoraFin().getValue();
 		int minFin = (Integer) getSpMinFin().getValue();
-		
-		if(service.comprobarFecha(sdf.format(getDcFechaInicio().getDate()),horaIni,minIni,
-				horaFin,minFin,getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1])) {
+
+		if (service.comprobarFecha(sdf.format(getDcFechaInicio().getDate()), horaIni, minIni, horaFin, minFin,
+				getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1])) {
 			JOptionPane.showMessageDialog(contentPane, "Se puede reservar el dia y hora seleccionados.", "Información",
-			        JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.INFORMATION_MESSAGE);
 			return true;
-		}
-		else {
-			JOptionPane.showMessageDialog(contentPane, "No se puede reservar el dia y hora elegidos puesto que esta ocupado.", "Error",
+		} else {
+			JOptionPane.showMessageDialog(contentPane,
+					"No se puede reservar el dia y hora elegidos puesto que esta ocupado.", "Error",
 					JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 	}
-	
+
 	/**
-	 * Revisa los datos del horario, y en caso de ser correctos procede a pedir los datos del reservante
+	 * Revisa los datos del horario, y en caso de ser correctos procede a pedir los
+	 * datos del reservante
 	 */
 	private void confirmarHorario() {
 		getPanelDatosReservante().setVisible(true);
@@ -195,30 +201,31 @@ public class SwingGestionarInstalaciones extends JDialog {
 	}
 
 	/**
-	 * Calcula el importe a pagar por el usuario de la reserva y lo muestra en un txt field
+	 * Calcula el importe a pagar por el usuario de la reserva y lo muestra en un
+	 * txt field
 	 */
 	private void calcularImporte() {
-		int importe = calcularHoras()*50;
-		getTxtImporte().setText(importe+" €");
+		int importe = calcularHoras() * 50;
+		getTxtImporte().setText(importe + " €");
 		this.importe = importe;
 	}
-	
+
 	/**
 	 * Calcula las horas para proceder a calcular el importe.
+	 * 
 	 * @return
 	 */
 	public int calcularHoras() {
-	    int minutosInicio = (Integer) getSpHoraIni().getValue() * 60 + (Integer) getSpMinIni().getValue();
-	    int minutosFin = (Integer) getSpHoraFin().getValue() * 60 + (Integer) getSpMinFin().getValue();
-	    int diferenciaMinutos = minutosFin - minutosInicio;
-	    int horasDiferencia = diferenciaMinutos / 60;
-	    return horasDiferencia;
+		int minutosInicio = (Integer) getSpHoraIni().getValue() * 60 + (Integer) getSpMinIni().getValue();
+		int minutosFin = (Integer) getSpHoraFin().getValue() * 60 + (Integer) getSpMinFin().getValue();
+		int diferenciaMinutos = minutosFin - minutosInicio;
+		int horasDiferencia = diferenciaMinutos / 60;
+		return horasDiferencia;
 	}
 
-
 	/**
-	 * Deshabilita los datos del panel de horario para no poder ser modificado mientras pide
-	 * los datos del reservante.
+	 * Deshabilita los datos del panel de horario para no poder ser modificado
+	 * mientras pide los datos del reservante.
 	 */
 	private void deshabilitarDatos() {
 		getDcFechaInicio().setEnabled(false);
@@ -231,7 +238,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	}
 
 	/**
-	 * Vuelve a habilitar el panel de datos del horario para su  modificacion.
+	 * Vuelve a habilitar el panel de datos del horario para su modificacion.
 	 */
 	private void habilitarDatos() {
 		getDcFechaInicio().setEnabled(true);
@@ -247,6 +254,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 
 	/**
 	 * Revisa los datos del usuario
+	 * 
 	 * @return
 	 */
 	private boolean comprobarFinalizacion() {
@@ -261,31 +269,31 @@ public class SwingGestionarInstalaciones extends JDialog {
 			return false;
 		}
 		try {
-	        Integer.parseInt(getTxtTarjeta().getText());
-	        return true;
-	    } catch (NumberFormatException e) {
-	    	JOptionPane.showMessageDialog(contentPane, "El numero de la tarjeta debe ser un numero", "Error",
+			Integer.parseInt(getTxtTarjeta().getText());
+			return true;
+		} catch (NumberFormatException e) {
+			JOptionPane.showMessageDialog(contentPane, "El numero de la tarjeta debe ser un numero", "Error",
 					JOptionPane.ERROR_MESSAGE);
-	    	return false;
-	    }
+			return false;
+		}
 	}
 
 	/**
 	 * En caso de estar todos los datos bien introducidos, formaliza la reserva.
 	 */
 	public void finalizarReserva() {
-		String[] parts = getCbInstalaciones().getSelectedItem().toString().split("\\[|\\]|,"); 
+		String[] parts = getCbInstalaciones().getSelectedItem().toString().split("\\[|\\]|,");
 		String idInstalacion = parts[1].trim();
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-		if(service.registrarHorariorReserva(Integer.parseInt(idInstalacion), getTxtNombreReservante().getText()
-				, Integer.parseInt(getTxtTarjeta().getText())
-				, String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue())
-				, String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue())
-				, sdf.format(getDcFechaInicio().getDate()))) {
+		if (service.registrarHorariorReserva(Integer.parseInt(idInstalacion), getTxtNombreReservante().getText(),
+				Integer.parseInt(getTxtTarjeta().getText()),
+				String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue()),
+				String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue()),
+				sdf.format(getDcFechaInicio().getDate()))) {
 			FacturaService fs = new FacturaService();
 			fs.finalizarReserva(importe);
 			JOptionPane.showMessageDialog(contentPane, "Se ha añadido la reserva con exito", "Información",
-			        JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.INFORMATION_MESSAGE);
 			this.dispose();
 		}
 	}
@@ -340,7 +348,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 
 	private void mostrarHorarios() {
 		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion" , "ID"};
+		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion", "ID" };
 		for (String col : columnas) {
 			model.addColumn(col);
 		}
@@ -445,23 +453,62 @@ public class SwingGestionarInstalaciones extends JDialog {
 			dcFechaInicio = new JDateChooser();
 			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
 			dcFechaInicio.addPropertyChangeListener("date", evt -> {
-				Date selectedDate = dcFechaInicio.getDate();
-				if (selectedDate != null) {
-					String datosDelDia = obtenerDatosDelDia(selectedDate);
-					DefaultTableModel model = new DefaultTableModel();
-					String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Equipo", "Instalacion" };
-					for (String col : columnas) {
-						model.addColumn(col);
-					}
-					List<String[]> horarios = service.getHorariosInstalaciones(datosDelDia);
-					for (String[] horario : horarios)
-						model.addRow(horario);
-					getTable().setModel(model);
+				if (campoElegido) {
+					actualizaListaHorariosMixta();
+				} else {
+					actualizaListaHorariosFecha();
 				}
 			});
 
 		}
 		return dcFechaInicio;
+	}
+
+	private void actualizaListaHorariosCampo() {
+		String datosInstalacion = getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1];
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Equipo", "Instalacion" };
+		for (String col : columnas) {
+			model.addColumn(col);
+		}
+		List<String[]> horarios = service.getHorariosInstalacionesCampo(datosInstalacion);
+		for (String[] horario : horarios)
+			model.addRow(horario);
+		getTable().setModel(model);
+	}
+
+	private void actualizaListaHorariosFecha() {
+		Date selectedDate = dcFechaInicio.getDate();
+		if (selectedDate != null) {
+			String datosDelDia = obtenerDatosDelDia(selectedDate);
+
+			DefaultTableModel model = new DefaultTableModel();
+			String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Equipo", "Instalacion" };
+			for (String col : columnas) {
+				model.addColumn(col);
+			}
+			List<String[]> horarios = service.getHorariosInstalacionesFecha(datosDelDia);
+			for (String[] horario : horarios)
+				model.addRow(horario);
+			getTable().setModel(model);
+		}
+	}
+
+	private void actualizaListaHorariosMixta() {
+		Date selectedDate = dcFechaInicio.getDate();
+		if (selectedDate != null) {
+			String datosDelDia = obtenerDatosDelDia(selectedDate);
+			String datosInstalacion = getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1];
+			DefaultTableModel model = new DefaultTableModel();
+			String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Equipo", "Instalacion" };
+			for (String col : columnas) {
+				model.addColumn(col);
+			}
+			List<String[]> horarios = service.getHorariosInstalacionesMixta(datosDelDia, datosInstalacion);
+			for (String[] horario : horarios)
+				model.addRow(horario);
+			getTable().setModel(model);
+		}
 	}
 
 	private String obtenerDatosDelDia(Date fecha) {
@@ -584,7 +631,15 @@ public class SwingGestionarInstalaciones extends JDialog {
 
 	private JComboBox<String> getCbInstalaciones() {
 		if (cbInstalaciones == null) {
-			cbInstalaciones = new JComboBox<String>();
+			cbInstalaciones = new JComboBox<>();
+			cbInstalaciones.addActionListener(e -> {
+				this.campoElegido = true;
+				if (getDcFechaInicio().getDate() == null) {
+					actualizaListaHorariosCampo();
+				} else {
+					actualizaListaHorariosMixta();
+				}
+			});
 		}
 		return cbInstalaciones;
 	}
@@ -639,6 +694,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return txtImporte;
 	}
+
 	private JLabel getLblDatosDiaReserva() {
 		if (lblDatosDiaReserva == null) {
 			lblDatosDiaReserva = new JLabel("Dia de la reserva:");
@@ -646,6 +702,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return lblDatosDiaReserva;
 	}
+
 	private JLabel getLblDatosReservante() {
 		if (lblDatosReservante == null) {
 			lblDatosReservante = new JLabel("Datos del usuario:");
@@ -653,6 +710,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return lblDatosReservante;
 	}
+
 	private JButton getBtnsalir() {
 		if (btnsalir == null) {
 			btnsalir = new JButton("Salir");
@@ -664,8 +722,8 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return btnsalir;
 	}
-	
-	private void cerrarVentana(){
+
+	private void cerrarVentana() {
 		this.dispose();
 	}
 }
