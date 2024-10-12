@@ -15,7 +15,13 @@ import ips.util.Database;
 
 public class GestionEmpleados {
 	private static Database db = new Database();
-	private static String SELECT_HORARIO_SEMANAL = "SELECT H.h_inicio, H.h_fin FROM Empleados E JOIN Asignacion_Empleados AE ON E.dni = AE.empleado_id JOIN Horarios H ON AE.horario_id = H.id WHERE E.dni = ? AND H.tipo_horario = 'SEMANAL' AND AE.tipo_reserva = 'TRABAJO'";
+	private static String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id"
+			+ " FROM Empleados e"
+			+ " JOIN Asignacion_Empleados ae ON e.dni = ae.empleado_id"
+			+ " JOIN Horarios h ON ae.horario_id = h.id"
+			+ " WHERE e.id = ?"
+			+ "  AND ae.tipo_reserva = 'TRABAJO'"
+			+ "  AND ae.tipo_horario = 'SEMANAL'";
 	private static String SELECT_DNI = "SELECT nombre FROM Empleados WHERE dni = ?";
 	private static String INSERT = "INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -24,13 +30,13 @@ public class GestionEmpleados {
 	private static final String[] puestosNoDeportivos = { "Gerente", "Vendedor de entradas/abonos",
 			"Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina",
 			"Director de comunicaciones" };
-	private static final String SELECT_HORARIO_DIARIO = "SELECT H.fecha, H.h_inicio, H.h_fin "
-			+ "FROM Empleados E "
-			+ "JOIN Asignacion_Empleados AE ON E.dni = AE.empleado_id "
-			+ "JOIN Horarios H ON AE.horario_id = H.id "
-			+ "WHERE E.dni = ? "
-			+ "AND H.tipo_horario = 'DIARIO' "
-			+ "AND AE.tipo_reserva = 'TRABAJO' ";
+	private static final String SELECT_HORARIO_DIARIO = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
+			+ " FROM Empleados e"
+			+ " JOIN Asignacion_Empleados ae ON e.dni = ae.empleado_id"
+			+ " JOIN Horarios h ON ae.horario_id = h.id"
+			+ " WHERE e.id = ?"
+			+ "  AND ae.tipo_reserva = 'TRABAJO'"
+			+ "  AND ae.tipo_horario = 'DIARIO'";
 
 	/**
 	 * Añade empleados a la base de datos
@@ -227,38 +233,41 @@ public class GestionEmpleados {
         }
 	}
 
-	public List<String> getHorarioSemanal(String dni) {
+	public List<String> getHorarioSemanal(String id) {
 		List<String> result = new ArrayList<>();
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
-			pst.setString(1, dni);
+			pst.setString(1, id);
 			ResultSet rs = pst.executeQuery();
 			if(rs.next()) {
 				result.add(rs.getString(1));
 				result.add(rs.getString(2));
+				result.add(rs.getString(3));
 			}
 			else {
+				result.add("Sin horario"); 
 				result.add("Sin horario");
-				result.add("Sin horario");
+				result.add("");
 			}
 			return result;
 		} catch (SQLException e) {
 			result.add("Sin horario");
 			result.add("Sin horario");
+			result.add("");
             return result;
         }
 	}
 
-	public List<String[]> getHorarioDiario(String dni) {
-		List<String[]> result = new ArrayList<>();
+	public List<List<String>> getHorarioDiario(String id) {
+		List<List<String>> result = new ArrayList<>();
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_DIARIO);) {
-			pst.setString(1, dni);
+			pst.setString(1, id);
 			ResultSet rs = pst.executeQuery();
-			String[] horarioDia = new String[3];
+			List<String> horario = new ArrayList<>();
 			while(rs.next()) {
-				horarioDia[0]=(rs.getString(1));
-				horarioDia[1]=(rs.getString(2));
-				horarioDia[2]=(rs.getString(3));
-				result.add(horarioDia);
+				horario.add(rs.getString(1));
+				horario.add(rs.getString(2));
+				horario.add(rs.getString(3));
+				horario.add(rs.getString(4));
 			}
 			return result;
 		} catch (SQLException e) {
