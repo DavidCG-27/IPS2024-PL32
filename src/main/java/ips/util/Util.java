@@ -280,4 +280,14 @@ public class Util {
         return edad >= 14;
 	}
 
+	/**
+	 * Pasamos un objeto Date a String
+	 * @param date Fecha
+	 * @return fecha en formato dd/MM/yyyy
+	 */
+	public static String deFechaAString(Date date) {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+        return formatter.format(date);
+	}
+
 }

@@ -1,5 +1,4 @@
 
-
 package ips.repository;
 
 import java.sql.Connection;
@@ -14,29 +13,25 @@ import ips.model.Empleado;
 import ips.util.Database;
 
 public class GestionEmpleados {
+	private static final String UPDATE_HORARIO = "UPDATE Horarios SET h_inicio = ?, h_fin = ? WHERE id = ?";
+	private static final String INSERT_ASIGNACION_EMPLEADOS = "INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES (?, ?, ?, ?)";
+	private static final String INSERT_HORARIO = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
 	private static Database db = new Database();
-	private static String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id"
-			+ " FROM Empleados e"
-			+ " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
-			+ " JOIN Horarios h ON ae.horario_id = h.id"
-			+ " WHERE e.id = ?"
-			+ "  AND ae.tipo_reserva = 'TRABAJO'"
-			+ "  AND ae.tipo_horario = 'SEMANAL'";
-	private static String SELECT_DNI = "SELECT nombre FROM Empleados WHERE dni = ?";
-	private static String INSERT = "INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
+	private static final String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id" + " FROM Empleados e"
+			+ " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id" + " JOIN Horarios h ON ae.horario_id = h.id"
+			+ " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'" + "  AND ae.tipo_horario = 'SEMANAL'";
+	private static final String SELECT_DNI = "SELECT nombre FROM Empleados WHERE dni = ?";
+	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-	private static String SELECT = "SELECT * FROM Empleados";
+	private static final String SELECT_EMPLEADOS = "SELECT * FROM Empleados";
 	private static final String[] puestosDeportivos = { "Jugador", "Entrenador" };
 	private static final String[] puestosNoDeportivos = { "Gerente", "Vendedor de entradas/abonos",
 			"Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina",
 			"Director de comunicaciones" };
 	private static final String SELECT_HORARIO_DIARIO = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
-	        + " FROM Empleados e"
-	        + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
-	        + " JOIN Horarios h ON ae.horario_id = h.id"
-	        + " WHERE e.id = ?"
-	        + "  AND ae.tipo_reserva = 'TRABAJO'"
-	        + "  AND ae.tipo_horario = 'DIARIO'";
+			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
+			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
+			+ "  AND ae.tipo_horario = 'DIARIO'";
 
 	private static final String DELETE_HORARIO = "DELETE FROM Asignacion_Empleados WHERE empleado_id = ? AND horario_id = ?";
 
@@ -47,7 +42,7 @@ public class GestionEmpleados {
 	 * @return true si se añadio correctamente o false en caso contrario
 	 */
 	public boolean aniadirEmpleados(Empleado empleado) {
-		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(INSERT);) {
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(INSERT_EMPLEADO);) {
 			pst.setString(1, empleado.getDni());
 			pst.setString(2, empleado.getNombre());
 			pst.setString(3, empleado.getApellido());
@@ -114,7 +109,7 @@ public class GestionEmpleados {
 	 */
 	public List<String[]> getEmpleadosListaString() {
 		try (Connection con = db.getConnection(); Statement st = con.createStatement();) {
-			ResultSet rs = st.executeQuery(SELECT);
+			ResultSet rs = st.executeQuery(SELECT_EMPLEADOS);
 			List<String[]> result = new ArrayList<>();
 
 			while (rs.next()) {
@@ -127,9 +122,8 @@ public class GestionEmpleados {
 				String posicion = rs.getString(7);
 				int salario = rs.getInt(8);
 				boolean esDeportivo = rs.getBoolean(9);
-				result.add(
-						new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo)
-								.formateaEmpleado());
+				result.add(new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
+						esDeportivo).formateaEmpleado());
 			}
 			return result;
 		} catch (SQLException e) {
@@ -143,19 +137,20 @@ public class GestionEmpleados {
 	 * Retorna los datos basicos de un empleado en un array de String
 	 * 
 	 * @param id DNI del empleado
-	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento
-	 *         y salario.
+	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento y
+	 *         salario.
 	 */
 	public String[] obtenerDatosEmpleado(String id) {
 		String[] result = new String[7];
 		try (Connection con = db.getConnection(); Statement st = con.createStatement();) {
-			String query = "SELECT nombre, apellido, telefono, fecha_nacimiento, salario FROM Empleados WHERE id = '"+id+"'";
+			String query = "SELECT nombre, apellido, telefono, fecha_nacimiento, salario FROM Empleados WHERE id = '"
+					+ id + "'";
 			ResultSet rs = st.executeQuery(query);
-			result[0]=rs.getString(1); 
-			result[1]=rs.getString(2); 
-			result[2]=rs.getString(3); 
-			result[3]=rs.getString(4); 
-			result[4]=rs.getInt(5)+""; 
+			result[0] = rs.getString(1);
+			result[1] = rs.getString(2);
+			result[2] = rs.getString(3);
+			result[3] = rs.getString(4);
+			result[4] = rs.getInt(5) + "";
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -166,64 +161,60 @@ public class GestionEmpleados {
 
 	/**
 	 * Actualiza el empleado con los datos pasados como parametro
+	 * 
 	 * @param datosEmpleado DNI, nombre, apellido, telefono, fecha, salario
-	 * @param dni_empleado DNI del empleado (para buscarlo)
+	 * @param dni_empleado  DNI del empleado (para buscarlo)
 	 */
 	public void actualizarEmpleado(String[] datosEmpleado, String dni_empleado) {
-        String query = "UPDATE Empleados SET "
-        		+ "dni = ?, "
-                + "nombre = ?, "
-                + "apellido = ?, "
-                + "telefono = ?, "
-                + "fecha_nacimiento = ?, "
-                + "salario = ? "
-                + "WHERE dni = ?";
+		String query = "UPDATE Empleados SET " + "dni = ?, " + "nombre = ?, " + "apellido = ?, " + "telefono = ?, "
+				+ "fecha_nacimiento = ?, " + "salario = ? " + "WHERE dni = ?";
 
-        try (Connection con = db.getConnection();PreparedStatement pst = con.prepareStatement(query)) {
-        	pst.setString(1, datosEmpleado[0]); // DNI
-            pst.setString(2, datosEmpleado[1]); // Nombre
-            pst.setString(3, datosEmpleado[2]); // Apellido
-            pst.setString(4, datosEmpleado[3]); // Teléfono
-            pst.setString(5, datosEmpleado[4]); // Fecha de nacimiento
-            pst.setDouble(6, Double.parseDouble(datosEmpleado[5])); // Salario
-            pst.setString(7, dni_empleado); // DNI actual (para la cláusula WHERE)
-            
-            pst.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } catch (NumberFormatException e) {
-            System.out.println("Error al convertir el salario a un número.");
-        }
-    }
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(query)) {
+			pst.setString(1, datosEmpleado[0]); 
+			pst.setString(2, datosEmpleado[1]);
+			pst.setString(3, datosEmpleado[2]); 
+			pst.setString(4, datosEmpleado[3]);
+			pst.setString(5, datosEmpleado[4]);
+			pst.setDouble(6, Double.parseDouble(datosEmpleado[5]));
+			pst.setString(7, dni_empleado); 
+
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} catch (NumberFormatException e) {
+			System.out.println("Error al convertir el salario a un número.");
+		}
+	}
 
 	public boolean eliminarEmpleado(String dni) {
-		
-		// Verifica que el DNI no sea nulo o vacío
-        if (dni == null || dni.trim().isEmpty()) {
-            throw new IllegalArgumentException("El DNI no puede ser nulo o vacío.");
-        }
-        
-        String query = "DELETE FROM Empleados WHERE dni = ?";
+		if (dni == null || dni.trim().isEmpty()) {
+			throw new IllegalArgumentException("El DNI no puede ser nulo o vacío.");
+		}
 
-        try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(query)) {
-        	pst.setString(1, dni);
+		String query = "DELETE FROM Empleados WHERE dni = ?";
 
-            int filasEliminadas = pst.executeUpdate();
-            
-            if (filasEliminadas > 0) {
-               return true;
-            } else {
-                return false;
-            }
-        } catch (SQLException e) {
-            return false;
-        }
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(query)) {
+			pst.setString(1, dni);
+
+			int filasEliminadas = pst.executeUpdate();
+
+			if (filasEliminadas > 0) {
+				return true;
+			} else {
+				return false;
+			}
+		} catch (SQLException e) {
+			return false;
+		}
 	}
 
 	/**
-	 * Comprueba que el DNI no este asociado a ningun empleado más (es clave primaria)
-	 * @param dni 
-	 * @return true si no existe el DNI en la base de datos o false en caso contrario
+	 * Comprueba que el DNI no este asociado a ningun empleado más (es clave
+	 * primaria)
+	 * 
+	 * @param dni
+	 * @return true si no existe el DNI en la base de datos o false en caso
+	 *         contrario
 	 */
 	public boolean compruebaDni(String dni) {
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_DNI);) {
@@ -231,22 +222,22 @@ public class GestionEmpleados {
 			ResultSet rs = pst.executeQuery();
 			return !rs.next();
 		} catch (SQLException e) {
-            return false;
-        }
+			return false;
+		}
 	}
 
 	public List<String> getHorarioSemanal(String id) {
 		List<String> result = new ArrayList<>();
-		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
+		try (Connection con = db.getConnection();
+				PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
 			pst.setString(1, id);
 			ResultSet rs = pst.executeQuery();
-			if(rs.next()) {
+			if (rs.next()) {
 				result.add(rs.getString(1));
 				result.add(rs.getString(2));
 				result.add(rs.getString(3));
-			}
-			else {
-				result.add("Sin horario"); 
+			} else {
+				result.add("Sin horario");
 				result.add("Sin horario");
 				result.add("");
 			}
@@ -255,16 +246,17 @@ public class GestionEmpleados {
 			result.add("Sin horario");
 			result.add("Sin horario");
 			result.add("");
-            return result;
-        }
+			return result;
+		}
 	}
 
 	public List<List<String>> getHorarioDiario(String id) {
 		List<List<String>> result = new ArrayList<>();
-		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_DIARIO);) {
+		try (Connection con = db.getConnection();
+				PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_DIARIO);) {
 			pst.setString(1, id);
 			ResultSet rs = pst.executeQuery();
-			while(rs.next()) {
+			while (rs.next()) {
 				List<String> horario = new ArrayList<>();
 				horario.add(rs.getString(1));
 				horario.add(rs.getString(2));
@@ -276,26 +268,140 @@ public class GestionEmpleados {
 		} catch (SQLException e) {
 			e.printStackTrace();
 			return result;
-        }
+		}
 	}
 
 	public boolean eliminarHorario(String id_horario, String id_empleado) {
-		try (Connection con = db.getConnection();
-			PreparedStatement pst = con.prepareStatement(DELETE_HORARIO);) {
-	        pst.setString(1, id_horario);
-	        pst.setString(2, id_empleado);
-	        
-	        int filasAfectadas = pst.executeUpdate();
-	        
-	        if (filasAfectadas > 0) {
-	            return true; 
-	        } else {
-	            return false;
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	        return false;
-	    }
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(DELETE_HORARIO);) {
+			pst.setString(1, id_horario);
+			pst.setString(2, id_empleado);
+
+			int filasAfectadas = pst.executeUpdate();
+
+			if (filasAfectadas > 0) {
+				return true;
+			} else {
+				return false;
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/**
+	 * Añade un horario diario a la BD
+	 * 
+	 * @param h_inicio       Hora de inicio
+	 * @param h_fin          Hora de fin
+	 * @param deFechaAString Fecha del dia en concreto
+	 */
+	public boolean aniadirHorarioDiario(String id_empleado, String h_inicio, String h_fin, String fecha) {
+		PreparedStatement psHorario = null;
+		PreparedStatement psAsignacion = null;
+		PreparedStatement psSelect = null;
+		PreparedStatement psUpdate = null;
+		ResultSet rs = null;
+		ResultSet generatedKeys = null;
+
+		try (Connection con = db.getConnection();) {
+			con.setAutoCommit(false);
+
+			psSelect = con.prepareStatement(SELECT_HORARIO_DIARIO);
+			psSelect.setInt(1, Integer.parseInt(id_empleado));
+			rs = psSelect.executeQuery();
+
+			if (rs.next()) {
+				int horarioId = rs.getInt("id");
+				psUpdate = con.prepareStatement(UPDATE_HORARIO);
+				psUpdate.setString(1, h_inicio);
+				psUpdate.setString(2, h_fin);
+				psUpdate.setInt(3, horarioId);
+				psUpdate.executeUpdate();
+			} else {
+				psHorario = con.prepareStatement(INSERT_HORARIO, Statement.RETURN_GENERATED_KEYS);
+				psHorario.setString(1, h_inicio);
+				psHorario.setString(2, h_fin);
+				psHorario.setString(3, fecha);
+				psHorario.executeUpdate();
+
+				generatedKeys = psHorario.getGeneratedKeys();
+				int horarioId = 0;
+				if (generatedKeys.next()) {
+					horarioId = generatedKeys.getInt(1);
+				}
+
+				psAsignacion = con.prepareStatement(INSERT_ASIGNACION_EMPLEADOS);
+				psAsignacion.setInt(1, Integer.parseInt(id_empleado));
+				psAsignacion.setInt(2, horarioId);
+				psAsignacion.setString(3, "TRABAJO");
+				psAsignacion.setString(4, "DIARIO");
+				psAsignacion.executeUpdate();
+
+				generatedKeys.close();
+				psHorario.close();
+				psAsignacion.close();
+			}
+			con.commit();
+			con.close();
+			return true;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin) {
+		PreparedStatement psHorario = null;
+		PreparedStatement psAsignacion = null;
+		PreparedStatement psSelect = null;
+		PreparedStatement psUpdate = null;
+		ResultSet rs = null;
+		ResultSet generatedKeys = null;
+		try (Connection con = db.getConnection();) {
+			con.setAutoCommit(false);
+
+			psSelect = con.prepareStatement(SELECT_HORARIO_SEMANAL);
+			psSelect.setInt(1, Integer.parseInt(id_empleado));
+			rs = psSelect.executeQuery();
+
+			if (rs.next()) {
+				int horarioId = rs.getInt("id");
+				psUpdate = con.prepareStatement(UPDATE_HORARIO);
+				psUpdate.setString(1, h_inicio);
+				psUpdate.setString(2, h_fin);
+				psUpdate.setInt(3, horarioId);
+			} else {
+				psHorario = con.prepareStatement(INSERT_HORARIO, Statement.RETURN_GENERATED_KEYS);
+				psHorario.setString(1, h_inicio);
+				psHorario.setString(2, h_fin);
+				psHorario.setString(3, null);
+				psHorario.executeUpdate();
+
+				generatedKeys = psHorario.getGeneratedKeys();
+				int horarioId = 0;
+				if (generatedKeys.next()) {
+					horarioId = generatedKeys.getInt(1);
+				}
+
+				psAsignacion = con.prepareStatement(INSERT_ASIGNACION_EMPLEADOS);
+				psAsignacion.setInt(1, Integer.parseInt(id_empleado));
+				psAsignacion.setInt(2, horarioId);
+				psAsignacion.setString(3, "TRABAJO");
+				psAsignacion.setString(4, "SEMANAL");
+				psAsignacion.executeUpdate();
+				
+				generatedKeys.close();
+				psHorario.close();
+				psAsignacion.close();
+			}
+			con.commit();
+			con.close();
+			return true;
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 }

@@ -272,5 +272,27 @@ public class IPSPL3EQ2 {
 		return gestEmpl.eliminarHorario(id_horario, id_empleado);
 	}
 
+	/**
+	 * Añade un horario diario a la BD
+	 * @param h_inicio Hora de inicio
+	 * @param h_fin Hora de fin
+	 * @param deFechaAString Fecha del dia en concreto
+	 * @return 
+	 */
+	public boolean aniadirHorarioDiario(String id_empleado, String h_inicio, String h_fin, String fecha) {
+		return gestEmpl.aniadirHorarioDiario(id_empleado, h_inicio,h_fin,fecha);
+		
+	}
+
+	/**
+	 * Añade un horario semanal a la BD
+	 * @param h_inicio Hora de inicio
+	 * @param h_fin Hora de fin
+	 */
+	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin) {
+		return gestEmpl.aniadirHorarioSemanal(id_empleado, h_inicio, h_fin);
+		
+	}
+
 
 }
