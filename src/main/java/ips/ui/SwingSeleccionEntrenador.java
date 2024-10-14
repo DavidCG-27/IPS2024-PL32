@@ -112,6 +112,9 @@ public class SwingSeleccionEntrenador extends JFrame {
 				public void actionPerformed(ActionEvent e) {
 					if(seleccionado) {
 						swingCreacionFranjas.updateTextoEntrenador();
+						swingCreacionFranjas.cargarJugadores(serviceManager.getEntrenadorSeleccionadoDni());
+						swingCreacionFranjas.repaint();
+						swingCreacionFranjas.revalidate();
 						dispose();
 					}else {
 						JOptionPane.showMessageDialog(null,"Debe seleccionar un entrenador para confirmar.","Error", JOptionPane.ERROR_MESSAGE);

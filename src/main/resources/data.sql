@@ -113,16 +113,16 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 
 
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES 
-('ENT001', 'Fernando', 'Sánchez', '123456821', '1980-01-15', 'Entrenador', 3000, 1),
-('ENT002', 'María', 'López', '123456822', '1985-02-20', 'Entrenador', 3200, 1),
-('ENT003', 'Carlos', 'Martínez', '123456823', '1978-03-25', 'Entrenador', 3500, 1),
-('ENT004', 'Ana', 'González', '123456824', '1990-04-30', 'Entrenador', 3100, 1),
-('ENT005', 'Javier', 'Pérez', '123456825', '1982-05-05', 'Entrenador', 3000, 1),
-('ENT006', 'Laura', 'Hernández', '123456826', '1988-06-10', 'Entrenador', 3400, 1),
-('ENT007', 'José', 'Torres', '123456827', '1983-07-15', 'Entrenador', 3300, 1),
-('ENT008', 'Patricia', 'Ramírez', '123456828', '1986-08-20', 'Entrenador', 3600, 1),
-('ENT009', 'Diego', 'Vásquez', '123456829', '1975-09-25', 'Entrenador', 3700, 1),
-('ENT010', 'Claudia', 'Salazar', '123456830', '1992-10-30', 'Entrenador', 3000, 1);
+('ENT001', 'Fernando', 'Sánchez', '123456821', '15/01/1980', 'Entrenador', 3000, 1),
+('ENT002', 'María', 'López', '123456822', '20/02/1985', 'Entrenador', 3200, 1),
+('ENT003', 'Carlos', 'Martínez', '123456823', '25/03/1978', 'Entrenador', 3500, 1),
+('ENT004', 'Ana', 'González', '123456824', '30/04/1990', 'Entrenador', 3100, 1),
+('ENT005', 'Javier', 'Pérez', '123456825', '05/05/1982', 'Entrenador', 3000, 1),
+('ENT006', 'Laura', 'Hernández', '123456826', '10/06/1988', 'Entrenador', 3400, 1),
+('ENT007', 'José', 'Torres', '123456827', '15/07/1983', 'Entrenador', 3300, 1),
+('ENT008', 'Patricia', 'Ramírez', '123456828', '20/08/1986', 'Entrenador', 3600, 1),
+('ENT009', 'Diego', 'Vásquez', '123456829', '25/09/1975', 'Entrenador', 3700, 1),
+('ENT010', 'Claudia', 'Salazar', '123456830', '30/10/1992', 'Entrenador', 3000, 1);
 
 INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Camiseta Roja', 'camisetas', 18.50),
@@ -130,3 +130,129 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Medias de Lana', 'medias', 7.25),
 ('Mochila Deportiva', 'mochilas', 29.99),
 ('Bufanda de Seda', 'bufandas', 22.80);
+
+INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES 
+('09:00', '17:00', '15/10/2024'), 
+('10:00', '16:00', '16/10/2024'), 
+('11:00', '19:00', '17/10/2024'), 
+('08:00', '16:00', '18/10/2024'), 
+('14:00', '20:00', '19/10/2024'), 
+('10:00', '14:00', '20/10/2024'), 
+('09:00', '15:00', '21/10/2024'), 
+('12:00', '18:00', '22/10/2024'), 
+('08:00', '12:00', '23/10/2024'), 
+('10:00', '18:00', '24/10/2024'), 
+('08:00', '14:00', '25/10/2024'), 
+('10:00', '16:00', '26/10/2024'), 
+('11:00', '15:00', '27/10/2024'), 
+('09:00', '17:00', '28/10/2024'), 
+('14:00', '20:00', '29/10/2024'), 
+('08:00', '16:00', '30/10/2024'); 
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
+(1, 1, 'TRABAJO', 'SEMANAL'),
+(2, 2, 'TRABAJO', 'DIARIO'),
+(3, 3, 'TRABAJO', 'DIARIO'),
+(4, 4, 'TRABAJO', 'SEMANAL'),
+(5, 5, 'TRABAJO', 'DIARIO'),
+(6, 6, 'TRABAJO', 'DIARIO'),
+(7, 7, 'TRABAJO', 'SEMANAL'),
+(8, 8, 'TRABAJO', 'DIARIO'),
+(9, 9, 'TRABAJO', 'DIARIO'),
+(10, 10, 'TRABAJO', 'SEMANAL'),
+(11, 11, 'TRABAJO', 'DIARIO'),
+(12, 12, 'TRABAJO', 'DIARIO'),
+(13, 13, 'TRABAJO', 'SEMANAL'),
+(2, 14, 'TRABAJO', 'DIARIO'),
+(14, 15, 'TRABAJO', 'SEMANAL'),
+(22, 1, 'TRABAJO', 'DIARIO'),
+(23, 2, 'TRABAJO', 'DIARIO'),
+(24, 3, 'TRABAJO', 'SEMANAL'),
+(25, 4, 'TRABAJO', 'DIARIO'),
+(26, 5, 'TRABAJO', 'DIARIO'),
+(27, 6, 'TRABAJO', 'SEMANAL'),
+(28, 7, 'TRABAJO', 'DIARIO'),
+(29, 8, 'TRABAJO', 'DIARIO'),
+(30, 9, 'TRABAJO', 'SEMANAL'),
+(31, 10, 'TRABAJO', 'DIARIO'),
+(32, 11, 'TRABAJO', 'DIARIO'),
+(33, 12, 'TRABAJO', 'SEMANAL'),
+(34, 13, 'TRABAJO', 'DIARIO'),
+(35, 14, 'TRABAJO', 'DIARIO'),
+(36, 15, 'TRABAJO', 'SEMANAL'),
+(37, 1, 'TRABAJO', 'DIARIO');
+
+
+INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
+('08:00', '09:00', '10/10/2024'),
+('09:00', '10:00', '10/10/2024'),
+('10:00', '11:00', '10/10/2024'),
+('11:00', '12:00', '10/10/2024'),
+
+('08:00', '09:00', '11/10/2024'),
+('09:00', '10:00', '11/10/2024'),
+('10:00', '11:00', '11/10/2024'),
+('11:00', '12:00', '11/10/2024'),
+
+('08:00', '09:00', '12/10/2024'),
+('09:00', '10:00', '12/10/2024'),
+('10:00', '11:00', '12/10/2024'),
+('11:00', '12:00', '12/10/2024'),
+
+('08:00', '09:00', '13/10/2024'),
+('09:00', '10:00', '13/10/2024'),
+('10:00', '11:00', '13/10/2024'),
+('11:00', '12:00', '13/10/2024'),
+
+('08:00', '09:00', '14/10/2024'),
+('09:00', '10:00', '14/10/2024'),
+('10:00', '11:00', '14/10/2024'),
+('11:00', '12:00', '14/10/2024');
+
+
+INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUES
+(1, 20, 'EQU001'),
+(1, 21, 'EQU001'),
+(1, 22, 'EQU001'),
+(1, 23, 'EQU002'),
+(1, 24, 'EQU002'),
+(1, 25, 'EQU003'),
+(1, 26, 'EQU003'),
+(1, 27, 'EQU004'),
+(2, 28, 'EQU002'),
+(2, 29, 'EQU003'),
+(2, 30, 'EQU005'),
+(2, 31, 'EQU004'),
+(3, 32, 'EQU001'),
+(3, 33, 'EQU002'),
+(3, 34, 'EQU005'),
+(3, 35, 'EQU003'),
+(4, 36, 'EQU001'),
+(4, 37, 'EQU004'),
+(4, 38, 'EQU005'),
+(4, 39, 'EQU002');
+
+
+INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
+('EQU001', 'Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
+('EQU002', 'Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
+('EQU003', 'Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
+('EQU004', 'Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
+('EQU005', 'Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006');
+
+
+INSERT INTO Instalaciones ( nombre_instalacion) VALUES
+( 'Campo principal'),
+( 'Campo filial'),
+( 'Campo de entrenamiento 1'),
+( 'Campo de entrenamiento 2');
+
+INSERT INTO Facturas (id, importe, fecha_venta, concepto)
+VALUES
+    (1, 50.00, '01/10/2024', 'ENTRADA'),
+    (2, 120.00, '02/10/2024', 'INSTALACION'),
+    (3, 35.00, '03/10/2024', 'ENTRADA'),
+    (4, 200.00, '04/10/2024', 'INSTALACION'),
+    (5, 60.00, '05/10/2024', 'ENTRADA'),
+    (6, 150.00, '06/10/2024', 'INSTALACION'),
+    (7, 45.00, '07/10/2024', 'ENTRADA');

@@ -2,6 +2,7 @@
 
 package ips.service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -231,4 +232,31 @@ public class IPSPL3EQ2 {
 		return gestFranjas.getSelectedEntrenador();
 	}
 
+	public List<String[]> getJugadoresDeEntrenador(String entrenadorDNI) {
+		return gestFranjas.getJugadoresDeEntrenador(entrenadorDNI);
+	}
+
+	public String getEntrenadorSeleccionadoDni() {
+		return gestFranjas.getEntrenadorDni();
+	}
+
+	public void setSelectedPlayer(String dni, String nombre, String apellido) {
+		gestFranjas.setSelectedPlayer(dni,nombre,apellido);
+		
+	}
+
+	public String getCurrentErrorFranjas() {
+		return gestFranjas.getCurrentError();
+	}
+
+	public boolean checkDataFranjas(Date dia, Date horaInicio, Date horaFinal) {
+		return gestFranjas.checkData(dia,horaInicio,horaFinal);
+	}
+
+	public void agregarFranjaEntrevistas(Date date, Date value, Date value2) {
+		gestFranjas.nuevaFranja(date,value,value);
+		
+	}
+
+	
 }
