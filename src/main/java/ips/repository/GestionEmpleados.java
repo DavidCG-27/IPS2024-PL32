@@ -360,7 +360,6 @@ public class GestionEmpleados {
 		ResultSet generatedKeys = null;
 		try (Connection con = db.getConnection();) {
 			con.setAutoCommit(false);
-
 			psSelect = con.prepareStatement(SELECT_HORARIO_SEMANAL);
 			psSelect.setInt(1, Integer.parseInt(id_empleado));
 			rs = psSelect.executeQuery();
@@ -371,6 +370,7 @@ public class GestionEmpleados {
 				psUpdate.setString(1, h_inicio);
 				psUpdate.setString(2, h_fin);
 				psUpdate.setInt(3, horarioId);
+				psUpdate.executeUpdate();
 			} else {
 				psHorario = con.prepareStatement(INSERT_HORARIO, Statement.RETURN_GENERATED_KEYS);
 				psHorario.setString(1, h_inicio);
