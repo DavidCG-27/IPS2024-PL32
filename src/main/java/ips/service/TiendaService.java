@@ -139,12 +139,16 @@ public class TiendaService {
 
 	public String getCompraString() {
 		String cadena = "Resumen de la compra: \n";
+		String precioTotalProducto;
+		String precioProducto;
 		for (Merchandising m: cesta) {
+			precioTotalProducto = String.format("%.2f", ventas.get(m.getId()) * m.getPrecio());
+			precioProducto = String.format("%.2f", m.getPrecio());
 			cadena += "Producto: " + m.getNombre() + " > Unidades: " + ventas.get(m.getId())
-			+ " > Precio: " + m.getPrecio() + " > Precio total: " +
-			String.format("%,2f", ventas.get(m.getId()) * m.getPrecio())+"\n";
+			+ " > Precio: " + precioProducto + " > Precio total: " + precioTotalProducto +"\n";
 		}
-		cadena += "Precio total: " + String.format("%.2f", getPrecioTotal());
+		String precioTotal = String.format("%.2f", getPrecioTotal());
+		cadena += "Precio total: " + precioTotal;
 		return cadena;
 	}
 

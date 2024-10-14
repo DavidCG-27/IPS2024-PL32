@@ -125,11 +125,36 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('ENT010', 'Claudia', 'Salazar', '123456830', '30/10/1992', 'Entrenador', 3000, 1);
 
 INSERT INTO Merchandising (nombre, tipo, precio) VALUES
-('Camiseta Roja', 'CAMISETAS', 18.50),
-('Pantalón Vaquero', 'PANTALONES', 49.99),
-('Medias de Lana', 'MEDIAS', 7.25),
-('Mochila Deportiva', 'MOCHILAS', 29.99),
-('Bufanda de Seda', 'BUFANDAS', 22.80);
+('Camiseta Verde', 'CAMISETAS', 19.99),
+('Camiseta Negra', 'CAMISETAS', 17.50),
+('Camiseta Azul', 'CAMISETAS', 18.75),
+('Camiseta Amarilla', 'CAMISETAS', 20.00),
+('Camiseta Gris', 'CAMISETAS', 16.80),
+('Pantalón Deportivo', 'PANTALONES', 40.00),
+('Pantalón Cargo', 'PANTALONES', 45.99),
+('Pantalón de Vestir', 'PANTALONES', 55.50),
+('Pantalón Corto', 'PANTALONES', 25.75),
+('Pantalón Chino', 'PANTALONES', 48.99),
+('Medias de Algodón', 'MEDIAS', 6.50),
+('Medias Negras', 'MEDIAS', 8.00),
+('Medias Deportivas', 'MEDIAS', 10.20),
+('Medias de Rayas', 'MEDIAS', 7.75),
+('Medias Térmicas', 'MEDIAS', 9.50),
+('Mochila Escolar', 'MOCHILAS', 35.00),
+('Mochila de Cuero', 'MOCHILAS', 70.00),
+('Mochila Urbana', 'MOCHILAS', 45.99),
+('Mochila de Viaje', 'MOCHILAS', 55.75),
+('Mochila Plegable', 'MOCHILAS', 30.50),
+('Bufanda de Algodón', 'BUFANDAS', 18.00),
+('Bufanda a Cuadros', 'BUFANDAS', 25.99),
+('Bufanda de Lana', 'BUFANDAS', 27.50),
+('Bufanda Negra', 'BUFANDAS', 20.75),
+('Bufanda Estampada', 'BUFANDAS', 22.00),
+('Camiseta Manga Larga', 'CAMISETAS', 21.50),
+('Camiseta sin Mangas', 'CAMISETAS', 15.75),
+('Pantalón Slim Fit', 'PANTALONES', 52.50),
+('Pantalón de Mezclilla', 'PANTALONES', 47.99),
+('Bufanda de Terciopelo', 'BUFANDAS', 30.00);
 
 INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES 
 ('09:00', '17:00', '15/10/2024'), 
