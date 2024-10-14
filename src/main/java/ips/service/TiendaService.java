@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import ips.model.Merchandising;
-
+import ips.model.Merchandising.TipoProducto;
 import ips.repository.GestionMerchandising;
 import ips.util.Database;
 
@@ -52,6 +52,15 @@ public class TiendaService {
 		}
 		return null;
 	}
+	
+	private Merchandising buscarCesta(int id) {
+		for (Merchandising m: cesta) {
+			if (m.getId() == id) {
+				return m;
+			}
+		}
+		return null;
+	}
 
 	public void nuevaVenta(int id, int unidades) {
 		ventas.put(id, unidades);
@@ -89,7 +98,7 @@ public class TiendaService {
 	public double getPrecioTotal() {
 		double precio = 0;
 		for(int key: ventas.keySet()) {
-			precio += ventas.get(key) * buscarProducto(key).getPrecio();
+			precio += ventas.get(key) * buscarCesta(key).getPrecio();
 		}
 		return precio;
 	}
@@ -130,12 +139,58 @@ public class TiendaService {
 
 	public String getCompraString() {
 		String cadena = "Resumen de la compra: \n";
+		String precioTotalProducto;
+		String precioProducto;
 		for (Merchandising m: cesta) {
+			precioTotalProducto = String.format("%.2f", ventas.get(m.getId()) * m.getPrecio());
+			precioProducto = String.format("%.2f", m.getPrecio());
 			cadena += "Producto: " + m.getNombre() + " > Unidades: " + ventas.get(m.getId())
-			+ " > Precio: " + m.getPrecio() + "\n";
+			+ " > Precio: " + precioProducto + " > Precio total: " + precioTotalProducto +"\n";
 		}
-		cadena += "Precio total: " + String.format("%.2f", getPrecioTotal());
+		String precioTotal = String.format("%.2f", getPrecioTotal());
+		cadena += "Precio total: " + precioTotal;
 		return cadena;
+	}
+
+	public List<Merchandising> filtro(String filtro) {
+		List<Merchandising> filtroProductos = new ArrayList<Merchandising>();
+		switch (filtro) {
+		case "Todos":
+			filtroProductos = gestMerch.getMerchandising();
+			productos = filtroProductos;
+			break;
+		case "Camisetas":
+			filtroProductos = gestMerch.getMerchandisingFiltro(TipoProducto.CAMISETAS);
+			productos = filtroProductos;
+			break;
+		case "Pantalones":
+			filtroProductos = gestMerch.getMerchandisingFiltro(TipoProducto.PANTALONES);
+			productos = filtroProductos;
+			break;
+		case "Medias":
+			filtroProductos = gestMerch.getMerchandisingFiltro(TipoProducto.MEDIAS);
+			productos = filtroProductos;
+			break;
+		case "Mochilas":
+			filtroProductos = gestMerch.getMerchandisingFiltro(TipoProducto.MOCHILAS);
+			productos = filtroProductos;
+			break;
+		case "Bufandas":
+			filtroProductos = gestMerch.getMerchandisingFiltro(TipoProducto.BUFANDAS);
+			productos = filtroProductos;
+			break;
+		default:
+			filtroProductos = gestMerch.getMerchandising();
+			productos = filtroProductos;
+			break;
+		}
+		return filtroProductos;		
+	}
+
+	public void inicializarListas() {
+		productos = gestMerch.getMerchandising();
+		ventas.clear();
+		cesta.clear();
 	}
 
 	

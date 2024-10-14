@@ -79,7 +79,7 @@ public class Util {
 	 */
 	public static boolean fechaCorrecta(String fecha) {
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-        formato.setLenient(false); // Importante para hacer una validación estricta
+        formato.setLenient(false);
         try {
             Date fechaParseada = formato.parse(fecha);
 
@@ -107,15 +107,12 @@ public class Util {
 	public static boolean esMayorDeEdad(Date date) {
 		Calendar calendarioActual = Calendar.getInstance();
         
-        // Resto 18 años a la fecha actual
         calendarioActual.add(Calendar.YEAR, -18);
         Date fechaMayorDeEdad = calendarioActual.getTime();
         
-        //Obtengo la fecha de nacimiento del TextField y la paso a Date
         Date fechaDeNacimiento = date;
         
-        // Comparo la fecha de nacimiento con la fecha mayor de edad
-        return fechaDeNacimiento.before(fechaMayorDeEdad); // Si nació antes, es mayor de edad
+        return fechaDeNacimiento.before(fechaMayorDeEdad);
 	}
 	
 	/**
@@ -152,11 +149,9 @@ public class Util {
 			if (asArray) {
 				mapper.configOverride(pojoClass).setFormat(JsonFormat.Value.forShape(JsonFormat.Shape.ARRAY));
 				String value = mapper.writeValueAsString(pojoList);
-				return value.replace("],", "],\n").replace("\"", ""); // con saltos de linea y sin comillas
-				// otra alternativa es utilizar las clases especificas para csv que suministra
-				// Jackson (jackson-dataformat-csv)
+				return value.replace("],", "],\n").replace("\"", ""); 
 			} else {
-				return mapper.writeValueAsString(pojoList).replaceAll("},", "},\n"); // con saltos de linea
+				return mapper.writeValueAsString(pojoList).replaceAll("},", "},\n");
 			}
 		} catch (JsonProcessingException e) {
 			throw new ApplicationException(e);

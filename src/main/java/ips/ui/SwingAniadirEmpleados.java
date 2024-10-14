@@ -4,22 +4,25 @@ package ips.ui;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 import ips.util.Util;
-import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import java.awt.Font;
 import javax.swing.JDialog;
 import javax.swing.JButton;
-import java.awt.CardLayout;
 import javax.swing.JComboBox;
 import java.awt.event.ActionListener;
+import java.time.Instant;
+import java.util.Date;
 import java.awt.event.ActionEvent;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
+import java.awt.GridLayout;
+import java.awt.Color;
+import com.toedter.calendar.JDateChooser;
 
 public class SwingAniadirEmpleados extends JDialog {
 
@@ -39,47 +42,70 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel lbDatosPersonales;
 	private JLabel lbDatosProfesionales;
 	private JLabel lbFecha;
-	private JTextField txFechaNacimiento;
 	private JLabel lbEmpleadoDeportivo;
-	private JButton btContinuar;
-	private JPanel panel1;
-	private JPanel panel2;
-	private JLabel lbDatosProfesionales2;
-	private JComboBox<String> cbPosicion;
-	private JLabel lbPosicion;
-	private JLabel lbSalario;
-	private JTextField txSalario;
 	private JButton btAniadir;
-	private JButton btAtras1;
-	private CardLayout layout;
+	private JPanel panel1;
 	private JRadioButton rbSiEsDeportivo;
 	private JRadioButton rbNoEsDeportivo;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
-	private IPSPL3EQ2 serviceManager;
+	private EmpleadosService serviceManager;
+	private JLabel label;
+	private JLabel label_1;
+	private JLabel label_2;
+	private JLabel label_4;
+	private JLabel label_5;
+	private JLabel label_6;
+	private JLabel label_7;
+	private JLabel label_8;
+	private JLabel label_9;
+	private JLabel label_10;
+	private JLabel label_11;
+	private JLabel label_12;
+	private JLabel label_13;
+	private JLabel label_14;
+	private JLabel label_15;
+	private JLabel label_16;
+	private JLabel label_17;
+	private JLabel label_18;
+	private JLabel label_22;
+	private JLabel label_23;
+	private JLabel label_24;
+	private JLabel label_25;
+	private JLabel label_26;
+	private JLabel label_27;
+	private JLabel label_28;
+	private JLabel label_31;
+	private JLabel lbPuesto;
+	private JComboBox<String> cbPosicion;
+	private JLabel lbSalario;
+	private JTextField txSalario;
+	private JButton btSalir;
+	private JDateChooser dcFecha;
 
 	/**
 	 * Create the frame.
 	 * 
 	 * @param serviceManager
 	 */
-	public SwingAniadirEmpleados(IPSPL3EQ2 serviceManager) {
+	public SwingAniadirEmpleados(EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
 		setBounds(100, 100, 725, 331);
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
 		this.setModal(true);
+		contentPane.setLayout(new GridLayout(1, 2, 0, 0));
+		contentPane.add(getPanel1());
 
-		this.layout = new CardLayout(0, 0);
-		contentPane.setLayout(layout);
-		contentPane.add(getPanel1(), "Panel1");
-		contentPane.add(getPanel2(), "Panel2");
+		mostrarPuestos();
 	}
 
 	private JLabel getLbNombre() {
 		if (lbNombre == null) {
 			lbNombre = new JLabel("Nombre: ");
+			lbNombre.setFont(new Font("Arial", Font.PLAIN, 10));
 		}
 		return lbNombre;
 	}
@@ -95,6 +121,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel getLbApellidos() {
 		if (lbApellidos == null) {
 			lbApellidos = new JLabel("Apellidos:");
+			lbApellidos.setFont(new Font("Arial", Font.PLAIN, 10));
 		}
 		return lbApellidos;
 	}
@@ -110,6 +137,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel getLbDni() {
 		if (lbDni == null) {
 			lbDni = new JLabel("DNI:");
+			lbDni.setFont(new Font("Arial", Font.PLAIN, 10));
 		}
 		return lbDni;
 	}
@@ -125,6 +153,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel getLbTlf() {
 		if (lbTlf == null) {
 			lbTlf = new JLabel("Teléfono");
+			lbTlf.setFont(new Font("Arial", Font.PLAIN, 10));
 		}
 		return lbTlf;
 	}
@@ -140,7 +169,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel getLbDatosPersonales() {
 		if (lbDatosPersonales == null) {
 			lbDatosPersonales = new JLabel("Datos Personales");
-			lbDatosPersonales.setFont(new Font("Arial Black", Font.BOLD, 10));
+			lbDatosPersonales.setFont(new Font("Arial Black", Font.BOLD, 12));
 		}
 		return lbDatosPersonales;
 	}
@@ -148,7 +177,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel getLbDatosProfesionales() {
 		if (lbDatosProfesionales == null) {
 			lbDatosProfesionales = new JLabel("Datos Profesionales");
-			lbDatosProfesionales.setFont(new Font("Arial Black", Font.BOLD, 10));
+			lbDatosProfesionales.setFont(new Font("Arial Black", Font.BOLD, 12));
 		}
 		return lbDatosProfesionales;
 	}
@@ -156,106 +185,429 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JLabel getLbFecha() {
 		if (lbFecha == null) {
 			lbFecha = new JLabel("Fecha Nacimiento");
+			lbFecha.setFont(new Font("Arial", Font.PLAIN, 10));
 		}
 		return lbFecha;
 	}
 
-	private JTextField getTxFechaNacimiento() {
-		if (txFechaNacimiento == null) {
-			txFechaNacimiento = new JTextField();
-			txFechaNacimiento.setToolTipText("dd/MM/yyyy");
-			txFechaNacimiento.setColumns(10);
+	private JDateChooser getDcFecha() {
+		if (dcFecha == null) {
+			dcFecha = new JDateChooser();
+			dcFecha.setDateFormatString("dd/MM/yyyy");
+			dcFecha.setVisible(true);
+			dcFecha.setMaxSelectableDate(Date.from(Instant.now()));
 		}
-		return txFechaNacimiento;
+		return dcFecha;
 	}
 
 	private JLabel getLbEmpleadoDeportivo() {
 		if (lbEmpleadoDeportivo == null) {
 			lbEmpleadoDeportivo = new JLabel("Es empleado deportivo");
+			lbEmpleadoDeportivo.setFont(new Font("Arial", Font.PLAIN, 10));
 		}
 		return lbEmpleadoDeportivo;
 	}
 
-	private JButton getBtContinuar() {
-		if (btContinuar == null) {
-			btContinuar = new JButton("Continuar");
-			btContinuar.addActionListener(new ActionListener() {
+	private JButton getBtAniadir() {
+		if (btAniadir == null) {
+			btAniadir = new JButton("Añadir");
+			btAniadir.setForeground(Color.WHITE);
+			btAniadir.setBackground(new Color(0, 225, 56));
+			btAniadir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					continuar();
+					aniadir();
 				}
 
-				
 			});
 		}
-		return btContinuar;
+		return btAniadir;
 	}
-	
-	private void continuar() {
+
+	private void aniadir() {
 		if (comprobarCampos()) {
-			if(serviceManager.compruebaDni(getTxDni().getText())) {
-				activarPuestosTrabajo(getRbSiEsDeportivo().isSelected());
-				layout.show(contentPane, "Panel2");
-			}
-			else
-				JOptionPane.showMessageDialog(contentPane, "El DNI ya esta asociado a otro empleado", "Error", JOptionPane.ERROR_MESSAGE);
+			if (serviceManager.compruebaDni(getTxDni().getText())) {
+				if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), Util.deFechaAString(getDcFecha().getDate()), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
+					JOptionPane.showMessageDialog(contentPane, "¡Añadido con éxito!");
+					dispose();
+				}
+				else {
+					JOptionPane.showMessageDialog(contentPane, "ERROR\nNo se ha podido añadir el empleado");
+				}
+			} else
+				JOptionPane.showMessageDialog(contentPane, "El DNI ya esta asociado a otro empleado", "Error",
+						JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
 	/**
-	 * Después de que el usuario haya rellenado el primer formulario, añade al combo box de puestos de trabajo los puestos disponibles, dependiendo de si el usuario haya selecciona la opcion deportivo o no.
+	 * Después de que el usuario haya rellenado el primer formulario, añade al combo
+	 * box de puestos de trabajo los puestos disponibles, dependiendo de si el
+	 * usuario haya selecciona la opcion deportivo o no.
 	 */
 	private void activarPuestosTrabajo(boolean esDeportivo) {
 		getCbPosicion().removeAllItems();
-		getCbPosicion().setModel(new DefaultComboBoxModel<>(serviceManager.getPuestosTrabajo(esDeportivo)));		
+		getCbPosicion().setModel(new DefaultComboBoxModel<>(serviceManager.getPuestosTrabajo(esDeportivo)));
 	}
 
 	private JPanel getPanel1() {
 		if (panel1 == null) {
 			panel1 = new JPanel();
-			panel1.setLayout(
-					new MigLayout("", "[grow][][][grow]", "[][][grow][][][][][][][][][][][][][][][][][][][][][]"));
-			panel1.add(getLbDatosPersonales(), "cell 1 1,alignx center");
-			panel1.add(getLbNombre(), "cell 0 3,alignx trailing");
-			panel1.add(getTxNombre(), "cell 1 3");
-			panel1.add(getLbApellidos(), "cell 0 4,alignx trailing");
-			panel1.add(getTxApellidos(), "cell 1 4");
-			panel1.add(getLbDni(), "cell 0 5,alignx trailing");
-			panel1.add(getTxDni(), "cell 1 5");
-			panel1.add(getLbTlf(), "cell 0 6,alignx trailing");
-			panel1.add(getTxTlf(), "cell 1 6");
-			panel1.add(getLbFecha(), "cell 0 7,alignx trailing");
-			panel1.add(getTxFechaNacimiento(), "cell 1 7,alignx left");
-			panel1.add(getLbDatosProfesionales(), "cell 1 9,alignx center");
-			panel1.add(getLbEmpleadoDeportivo(), "cell 0 11,alignx right");
-			panel1.add(getRbSiEsDeportivo(), "flowx,cell 1 11");
-			panel1.add(getBtContinuar(), "cell 3 22,alignx right");
-			panel1.add(getRbNoEsDeportivo(), "cell 1 11");
+			panel1.setBackground(Color.WHITE);
+			panel1.setLayout(new GridLayout(0, 4, 0, 0));
+			panel1.add(getLabel_9());
+			panel1.add(getLbDatosPersonales());
+			panel1.add(getLabel_4());
+			panel1.add(getLabel_1());
+			panel1.add(getLabel_17());
+			panel1.add(getLbNombre());
+			panel1.add(getTxNombre());
+			panel1.add(getLabel_13());
+			panel1.add(getLabel_18());
+			panel1.add(getLbApellidos());
+			panel1.add(getTxApellidos());
+			panel1.add(getLabel_12());
+			panel1.add(getLabel_16());
+			panel1.add(getLbDni());
+			panel1.add(getTxDni());
+			panel1.add(getLabel_10());
+			panel1.add(getLabel_15());
+			panel1.add(getLbTlf());
+			panel1.add(getTxTlf());
+			panel1.add(getLabel_8());
+			panel1.add(getLabel_31());
+			panel1.add(getLbFecha());
+			panel1.add(getDcFecha());
+			panel1.add(getLabel());
+			panel1.add(getLabel_2());
+			panel1.add(getLbEmpleadoDeportivo());
+			panel1.add(getRbSiEsDeportivo());
+			panel1.add(getRbNoEsDeportivo());
+			panel1.add(getLabel_28());
+			panel1.add(getLbDatosProfesionales());
+			panel1.add(getLabel_5());
+			panel1.add(getLabel_6());
+			panel1.add(getLabel_7());
+			panel1.add(getLbPuesto());
+			panel1.add(getCbPosicion());
+			panel1.add(getLabel_11());
+			panel1.add(getLabel_14());
+			panel1.add(getLabel_32_1());
+			panel1.add(getTxSalario());
+			panel1.add(getLabel_22());
+			panel1.add(getLabel_25());
+			panel1.add(getLabel_26());
+			panel1.add(getLabel_27());
+			panel1.add(getLabel_23());
+			panel1.add(getLabel_24());
+			panel1.add(getBtSalir());
+			panel1.add(getBtAniadir());
 		}
 		return panel1;
 	}
 
-	private JPanel getPanel2() {
-		if (panel2 == null) {
-			panel2 = new JPanel();
-			panel2.setLayout(
-					new MigLayout("", "[][][][][][][grow][][][][][][][grow]", "[][][][][][][][][][][][][][][]"));
-			panel2.add(getLbDatosProfesionales2(), "cell 6 1,alignx center");
-			panel2.add(getLbPosicion(), "cell 5 3,alignx trailing");
-			panel2.add(getCbPosicion(), "cell 6 3,growx");
-			panel2.add(getLbSalario(), "cell 5 4,alignx trailing");
-			panel2.add(getTxSalario(), "cell 6 4,growx");
-			panel2.add(getBtAtras1(), "cell 0 14,aligny bottom");
-			panel2.add(getBtAniadir(), "cell 13 14,alignx right");
+	/**
+	 * Comprueba que el salario es correcto (es un numero)
+	 * 
+	 * @return
+	 */
+	private boolean salarioCorrecto() {
+		try {
+			Double.parseDouble(getTxSalario().getText());
+			return true;
+		} catch (NumberFormatException e) {
+			return false;
 		}
-		return panel2;
 	}
 
-	private JLabel getLbDatosProfesionales2() {
-		if (lbDatosProfesionales2 == null) {
-			lbDatosProfesionales2 = new JLabel("Datos Profesionales");
-			lbDatosProfesionales2.setFont(new Font("Arial Black", Font.BOLD, 10));
+	/**
+	 * Comprueba que todos los campos de la seccion de datos personales están
+	 * rellenados, comprueba la que fecha es correcta y comprueba que esta
+	 * selecciondo si es deportivo o no.
+	 * 
+	 * @return true si lo cumple todo o false en caso contrario
+	 */
+	private boolean comprobarCampos() {
+		if (getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
+			if (!camposBlancos()) {
+				if (!telefonoEsNumero()) {
+					JOptionPane.showMessageDialog(contentPane, "Error\nEl teléfono debe ser un número", "Error",
+							JOptionPane.ERROR_MESSAGE);
+					return false;
+				}
+				if (!salarioCorrecto()) {
+					JOptionPane.showMessageDialog(getPanel1(), "ERROR\nEl salario ha de ser un número", "ERROR",
+							JOptionPane.ERROR_MESSAGE);
+					return false;
+				}
+				if (Util.vacioOBlanco(getTxDni().getText())) {
+					if (Util.compruebaFechaYDni(Util.deFechaAString(getDcFecha().getDate()))) {
+						JOptionPane.showMessageDialog(getPanel1(),
+								"ERROR\nUn empleado mayor de 14 años ha de tener DNI asignado", "ERROR",
+								JOptionPane.ERROR_MESSAGE);
+						return false;
+					}
+				}
+				if (Util.fechaCorrecta(Util.deFechaAString(getDcFecha().getDate()))) {
+					if (getRbNoEsDeportivo().isSelected()
+							&& !Util.esMayorDeEdad(Util.deStringAFecha(Util.deFechaAString(getDcFecha().getDate())))) {
+						JOptionPane.showMessageDialog(getPanel1(),
+								"ERROR\nUn empleado no deportivo debe ser mayor de edad", "ERROR",
+								JOptionPane.ERROR_MESSAGE);
+						return false;
+					} else {
+						return true;
+					}
+				} else {
+					JOptionPane.showMessageDialog(getPanel1(),
+							"ERROR\nCompruebe el formato de fecha y que el año no supere al actual");
+					return false;
+				}
+
+			}
 		}
-		return lbDatosProfesionales2;
+		JOptionPane.showMessageDialog(getPanel1(), "ERROR\nRellene todos los datos correctamente");
+		return false;
+	}
+
+	private boolean telefonoEsNumero() {
+		try {
+			Integer.parseInt(getTxTlf().getText());
+			return true;
+		} catch (NumberFormatException e) {
+			return false;
+		}
+	}
+
+	private boolean camposBlancos() {
+		return (Util.vacioOBlanco(getTxNombre().getText()) || Util.vacioOBlanco(getTxApellidos().getText())
+				|| Util.vacioOBlanco(getTxTlf().getText()) || getDcFecha().getDate() == null
+				|| getCbPosicion().getSelectedItem() == null) || Util.vacioOBlanco(getTxSalario().getText());
+	}
+
+	private JRadioButton getRbSiEsDeportivo() {
+		if (rbSiEsDeportivo == null) {
+			rbSiEsDeportivo = new JRadioButton("Si");
+			rbSiEsDeportivo.setSelected(true);
+			rbSiEsDeportivo.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					mostrarPuestos();
+				}
+
+			});
+			rbSiEsDeportivo.setFont(new Font("Arial", Font.PLAIN, 10));
+			rbSiEsDeportivo.setBackground(Color.WHITE);
+			buttonGroup.add(rbSiEsDeportivo);
+		}
+		return rbSiEsDeportivo;
+	}
+
+	private void mostrarPuestos() {
+		activarPuestosTrabajo(getRbSiEsDeportivo().isSelected());
+	}
+
+	private JRadioButton getRbNoEsDeportivo() {
+		if (rbNoEsDeportivo == null) {
+			rbNoEsDeportivo = new JRadioButton("No");
+			rbNoEsDeportivo.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					mostrarPuestos();
+				}
+			});
+			rbNoEsDeportivo.setFont(new Font("Arial", Font.PLAIN, 10));
+			rbNoEsDeportivo.setBackground(Color.WHITE);
+			buttonGroup.add(rbNoEsDeportivo);
+		}
+		return rbNoEsDeportivo;
+	}
+
+	private JLabel getLabel() {
+		if (label == null) {
+			label = new JLabel("");
+		}
+		return label;
+	}
+
+	private JLabel getLabel_1() {
+		if (label_1 == null) {
+			label_1 = new JLabel("");
+		}
+		return label_1;
+	}
+
+	private JLabel getLabel_2() {
+		if (label_2 == null) {
+			label_2 = new JLabel("");
+		}
+		return label_2;
+	}
+
+	private JLabel getLabel_4() {
+		if (label_4 == null) {
+			label_4 = new JLabel("");
+		}
+		return label_4;
+	}
+
+	private JLabel getLabel_5() {
+		if (label_5 == null) {
+			label_5 = new JLabel("");
+		}
+		return label_5;
+	}
+
+	private JLabel getLabel_6() {
+		if (label_6 == null) {
+			label_6 = new JLabel("");
+		}
+		return label_6;
+	}
+
+	private JLabel getLabel_7() {
+		if (label_7 == null) {
+			label_7 = new JLabel("");
+		}
+		return label_7;
+	}
+
+	private JLabel getLabel_8() {
+		if (label_8 == null) {
+			label_8 = new JLabel("");
+		}
+		return label_8;
+	}
+
+	private JLabel getLabel_9() {
+		if (label_9 == null) {
+			label_9 = new JLabel("");
+		}
+		return label_9;
+	}
+
+	private JLabel getLabel_10() {
+		if (label_10 == null) {
+			label_10 = new JLabel("");
+		}
+		return label_10;
+	}
+
+	private JLabel getLabel_11() {
+		if (label_11 == null) {
+			label_11 = new JLabel("");
+		}
+		return label_11;
+	}
+
+	private JLabel getLabel_12() {
+		if (label_12 == null) {
+			label_12 = new JLabel("");
+		}
+		return label_12;
+	}
+
+	private JLabel getLabel_13() {
+		if (label_13 == null) {
+			label_13 = new JLabel("");
+		}
+		return label_13;
+	}
+
+	private JLabel getLabel_14() {
+		if (label_14 == null) {
+			label_14 = new JLabel("");
+		}
+		return label_14;
+	}
+
+	private JLabel getLabel_15() {
+		if (label_15 == null) {
+			label_15 = new JLabel("");
+		}
+		return label_15;
+	}
+
+	private JLabel getLabel_16() {
+		if (label_16 == null) {
+			label_16 = new JLabel("");
+		}
+		return label_16;
+	}
+
+	private JLabel getLabel_17() {
+		if (label_17 == null) {
+			label_17 = new JLabel("");
+		}
+		return label_17;
+	}
+
+	private JLabel getLabel_18() {
+		if (label_18 == null) {
+			label_18 = new JLabel("");
+		}
+		return label_18;
+	}
+
+	private JLabel getLabel_22() {
+		if (label_22 == null) {
+			label_22 = new JLabel("");
+		}
+		return label_22;
+	}
+
+	private JLabel getLabel_23() {
+		if (label_23 == null) {
+			label_23 = new JLabel("");
+		}
+		return label_23;
+	}
+
+	private JLabel getLabel_24() {
+		if (label_24 == null) {
+			label_24 = new JLabel("");
+		}
+		return label_24;
+	}
+
+	private JLabel getLabel_25() {
+		if (label_25 == null) {
+			label_25 = new JLabel("");
+		}
+		return label_25;
+	}
+
+	private JLabel getLabel_26() {
+		if (label_26 == null) {
+			label_26 = new JLabel("");
+		}
+		return label_26;
+	}
+
+	private JLabel getLabel_27() {
+		if (label_27 == null) {
+			label_27 = new JLabel("");
+		}
+		return label_27;
+	}
+
+	private JLabel getLabel_28() {
+		if (label_28 == null) {
+			label_28 = new JLabel("");
+		}
+		return label_28;
+	}
+
+	private JLabel getLabel_31() {
+		if (label_31 == null) {
+			label_31 = new JLabel("");
+		}
+		return label_31;
+	}
+
+	private JLabel getLbPuesto() {
+		if (lbPuesto == null) {
+			lbPuesto = new JLabel("Puesto de trabajo:");
+			lbPuesto.setFont(new Font("Arial", Font.PLAIN, 10));
+		}
+		return lbPuesto;
 	}
 
 	private JComboBox<String> getCbPosicion() {
@@ -265,16 +617,10 @@ public class SwingAniadirEmpleados extends JDialog {
 		return cbPosicion;
 	}
 
-	private JLabel getLbPosicion() {
-		if (lbPosicion == null) {
-			lbPosicion = new JLabel("Posicion");
-		}
-		return lbPosicion;
-	}
-
-	private JLabel getLbSalario() {
+	private JLabel getLabel_32_1() {
 		if (lbSalario == null) {
-			lbSalario = new JLabel("Salario bruto anual (€)");
+			lbSalario = new JLabel("Salario:");
+			lbSalario.setFont(new Font("Arial", Font.PLAIN, 10));
 		}
 		return lbSalario;
 	}
@@ -287,105 +633,27 @@ public class SwingAniadirEmpleados extends JDialog {
 		return txSalario;
 	}
 
-	private JButton getBtAniadir() {
-		if (btAniadir == null) {
-			btAniadir = new JButton("Añadir");
-			btAniadir.addActionListener(new ActionListener() {
+	private JButton getBtSalir() {
+		if (btSalir == null) {
+			btSalir = new JButton("Salir");
+			btSalir.setForeground(Color.WHITE);
+			btSalir.setBackground(new Color(255, 68, 68));
+			btSalir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					if(salarioCorrecto()) {
-						if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), getTxFechaNacimiento().getText(), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
-							JOptionPane.showMessageDialog(contentPane, "AÑADIDO CON EXITO");
-							dispose();
-						}
-						else {
-							JOptionPane.showMessageDialog(contentPane, "ERROR\n");
-						}
-					}
-					else {
-						JOptionPane.showMessageDialog(contentPane, "ERROR\nSalario incorrecto. Introduzca un número en formato correcto (si contiene decimales, usar el punto)");
-					}
+					salir();
 				}
+
 			});
 		}
-		return btAniadir;
-	}
-	
-	/**
-	 * Comprueba que el salario es correcto (es un numero)
-	 * @return
-	 */
-	private boolean salarioCorrecto() {
-		try {
-			Double.parseDouble(getTxSalario().getText());
-			return true;
-		} catch(NumberFormatException e) {
-			return false;
-		}
+		return btSalir;
 	}
 
-	private JButton getBtAtras1() {
-		if (btAtras1 == null) {
-			btAtras1 = new JButton("Atrás");
-			btAtras1.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					layout.show(contentPane, "Panel1");
-				}
-			});
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane,
+				"¿Estás seguro de salir?\nSe perderán todos los datos no guardados");
+		if (value == JOptionPane.OK_OPTION) {
+			dispose();
 		}
-		return btAtras1;
-	}
 
-	/**
-	 * Comprueba que todos los campos de la seccion de datos personales están
-	 * rellenados, comprueba la que fecha es correcta y comprueba que esta
-	 * selecciondo si es deportivo o no.
-	 * 
-	 * @return true si lo cumple todo o false en caso contrario
-	 */
-	private boolean comprobarCampos() {
-		if (getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
-			if (!(Util.vacioOBlanco(getTxNombre().getText()) && Util.vacioOBlanco(getTxApellidos().getText())
-					&& Util.vacioOBlanco(getTxTlf().getText())
-					&& Util.vacioOBlanco(getTxFechaNacimiento().getText()))) {
-				if(Util.vacioOBlanco(getTxDni().getText())) {
-					if(Util.compruebaFechaYDni(getTxFechaNacimiento().getText())) {
-						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado mayor de 14 años ha de tener DNI asignado", "ERROR", JOptionPane.ERROR_MESSAGE);
-						return false;
-					}
-				}
-				if (Util.fechaCorrecta(getTxFechaNacimiento().getText())) {
-					if(getRbNoEsDeportivo().isSelected() && !Util.esMayorDeEdad(Util.deStringAFecha(getTxFechaNacimiento().getText()))) {
-						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado no deportivo debe ser mayor de edad", "ERROR", JOptionPane.ERROR_MESSAGE);
-						return false;
-					}
-					else {
-						return true;
-					}
-				} else {
-					JOptionPane.showMessageDialog(getPanel1(), "ERROR\nCompruebe el formato de fecha y que el año no supere al actual");
-					return false;
-				}
-			}
-		}
-		JOptionPane.showMessageDialog(getPanel1(), "ERROR\nRellene todos los datos correctamente");
-		return false;
-	}
-	
-
-
-	private JRadioButton getRbSiEsDeportivo() {
-		if (rbSiEsDeportivo == null) {
-			rbSiEsDeportivo = new JRadioButton("Si");
-			buttonGroup.add(rbSiEsDeportivo);
-		}
-		return rbSiEsDeportivo;
-	}
-
-	private JRadioButton getRbNoEsDeportivo() {
-		if (rbNoEsDeportivo == null) {
-			rbNoEsDeportivo = new JRadioButton("No");
-			buttonGroup.add(rbNoEsDeportivo);
-		}
-		return rbNoEsDeportivo;
 	}
 }

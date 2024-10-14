@@ -7,8 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-import ips.service.IPSPL3EQ2;
-
+import ips.service.EmpleadosService;
 import java.awt.Dialog.ModalExclusionType;
 import java.util.List;
 import java.awt.BorderLayout;
@@ -41,7 +40,7 @@ public class SwingSeleccionEntrenador extends JFrame {
 	private JTextField tfEntrenador;
 	private JScrollPane scrollPane;
 	private JTable table;
-	IPSPL3EQ2 serviceManager;
+	EmpleadosService serviceManager;
 	SwingCreacionFranjas swingCreacionFranjas;
 	
 	private boolean seleccionado = false;
@@ -53,7 +52,7 @@ public class SwingSeleccionEntrenador extends JFrame {
 	 * Create the frame.
 	 * @param swingCreacionFranjas 
 	 */
-	public SwingSeleccionEntrenador(IPSPL3EQ2 serviceManager, SwingCreacionFranjas swingCreacionFranjas) {
+	public SwingSeleccionEntrenador(EmpleadosService serviceManager, SwingCreacionFranjas swingCreacionFranjas) {
 		this.serviceManager = serviceManager;
 		this.swingCreacionFranjas = swingCreacionFranjas;
 		setTitle("Seleccion de Entrenador");

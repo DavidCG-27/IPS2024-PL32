@@ -26,9 +26,12 @@ import javax.swing.ListSelectionModel;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.List;
 import java.awt.FlowLayout;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.JComboBox;
+import javax.swing.DefaultComboBoxModel;
 
 public class SwingTienda extends JFrame {
 
@@ -67,6 +70,7 @@ public class SwingTienda extends JFrame {
 	private JSpinner spnUnidades;
 	private JPanel panel_2;
 	private JLabel lblDolar;
+	private JComboBox<String> comboBox;
 	
 
 	/**
@@ -88,17 +92,19 @@ public class SwingTienda extends JFrame {
 		contentPane.add(getPanelProductos(), BorderLayout.WEST);
 		contentPane.add(getPanelAction(), BorderLayout.CENTER);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		rellenarTablaProductos();
+		rellenarTablaProductos(tiendaService.getMerchandising());
 	}
 	
-	private void rellenarTablaProductos() {
+	private void rellenarTablaProductos(List<Merchandising> lista) {
 		DefaultTableModel tableModel = (DefaultTableModel) tableProductos.getModel();
+		String precio;
 		tableModel.setRowCount(0);
-		for (Merchandising producto : tiendaService.getMerchandising()) {
+		for (Merchandising producto : lista) {
+			precio = String.format("%.2f", producto.getPrecio());
             Object[] rowData = {
                 producto.getNombre(), 
-                producto.getTipo().toString(),  
-                producto.getPrecio()
+                producto.getTipo(),  
+                precio
             };
             tableModel.addRow(rowData);  
         }
@@ -147,8 +153,10 @@ public class SwingTienda extends JFrame {
 		double precioTotal = tiendaService.getPrecioTotal();
 		double precioProducto = tiendaService.getPrecioProducto(id);
 		int fila = tiendaService.getIndexFilaCesta(id);
-		tableCesta.getModel().setValueAt(String.format("%.2f",precioProducto), fila, 3);
-		lbPrecioReal.setText(String.format("%.2f", precioTotal));
+		String precioCesta = String.format("%.2f",precioProducto);
+		String precioTotalForm = String.format("%.2f", precioTotal);
+		tableCesta.getModel().setValueAt(precioCesta, fila, 3);
+		lbPrecioReal.setText(precioTotalForm);
 	}
 
 	private void crearFilaProducto(DefaultTableModel tableModel, Merchandising producto) {
@@ -156,7 +164,7 @@ public class SwingTienda extends JFrame {
 		String tipo = producto.getTipo().toString();
 		double numPrecio = tiendaService.calculaPrecio(producto.getId(), 
 				(int) getSpnUnidades().getValue());
-		String precio = String.valueOf(numPrecio);
+		String precio = String.format("%.2f", numPrecio);
 		String unidades = getSpnUnidades().getValue().toString();
 		Object[] rowData = {
 				nombre, 
@@ -193,7 +201,7 @@ public class SwingTienda extends JFrame {
 	}
 	private JLabel getLblProductos() {
 		if (lblProductos == null) {
-			lblProductos = new JLabel("Productos:");
+			lblProductos = new JLabel("Tipo de Productos:");
 			lblProductos.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return lblProductos;
@@ -256,9 +264,11 @@ public class SwingTienda extends JFrame {
 					if(value==JOptionPane.OK_OPTION) {
 						int id = facturaService.finalizarCompra(tiendaService.getPrecioTotal());
 						tiendaService.facturaMerch(id);
-						inicializarInterfaz();
 						JOptionPane.showMessageDialog(contentPane, "La compra se ha realizado con éxito \n"
 								+ tiendaService.getCompraString());
+						inicializarInterfaz();
+						inicializarLogica();
+						
 					}
 				}
 			});
@@ -268,10 +278,17 @@ public class SwingTienda extends JFrame {
 		return btnFinalizar;
 	}
 	
+	private void inicializarLogica() {
+		tiendaService.inicializarListas();
+	}
+	
 	private void inicializarInterfaz() {
 		getBtnFinalizar().setEnabled(false);
 		((DefaultTableModel)getTableCesta().getModel()).setRowCount(0);
+		comboBox.setSelectedIndex(0);
+		rellenarTablaProductos(tiendaService.getMerchandising());
 		getLbPrecioReal().setText("0");
+		getSpnUnidades().setValue(1);
 	}
 	
 	private JButton getBtnSalir() {
@@ -280,6 +297,7 @@ public class SwingTienda extends JFrame {
 			btnSalir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					salir();
+					inicializarLogica();
 				}
 			});
 			btnSalir.setFont(new Font("Tahoma", Font.PLAIN, 12));
@@ -307,6 +325,7 @@ public class SwingTienda extends JFrame {
 			panelProducto = new JPanel();
 			panelProducto.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
 			panelProducto.add(getLblProductos());
+			panelProducto.add(getComboBox());
 		}
 		return panelProducto;
 	}
@@ -360,7 +379,7 @@ public class SwingTienda extends JFrame {
 	}
 	private JLabel getLblCesta() {
 		if (lblCesta == null) {
-			lblCesta = new JLabel("Cesta:");
+			lblCesta = new JLabel("Cesta");
 			lblCesta.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return lblCesta;
@@ -522,9 +541,11 @@ public class SwingTienda extends JFrame {
 		tiendaService.actualizarVenta(id, -((int) getSpnUnidades().getValue()));
 		double precioTotal = tiendaService.getPrecioTotal();
 		double precioProducto = tiendaService.getPrecioProducto(id);
-		tableCesta.getModel().setValueAt(String.format("%.2f",precioProducto), filaSeleccionada, 3);
-		tableCesta.getModel().setValueAt(tiendaService.getUnidades(id), filaSeleccionada, 2);
-		lbPrecioReal.setText(String.format("%.2f", precioTotal));
+		String precioCesta = String.format("%.2f",precioProducto);
+		String precioTotalForm = String.format("%.2f", precioTotal);
+		getTableCesta().getModel().setValueAt(precioCesta, filaSeleccionada, 3);
+		getTableCesta().getModel().setValueAt(tiendaService.getUnidades(id), filaSeleccionada, 2);
+		lbPrecioReal.setText(precioTotalForm);
 	}
 
 	private void eliminarFila(int filaSeleccionada, int id) {
@@ -533,7 +554,8 @@ public class SwingTienda extends JFrame {
 	}
 
 	private void eliminarFilaInterfaz(int filaSeleccionada) {
-		getLbPrecioReal().setText(String.format("%.2f", tiendaService.getPrecioTotal()));
+		String precioTotal = String.format("%.2f", tiendaService.getPrecioTotal());
+		getLbPrecioReal().setText(precioTotal);
 		DefaultTableModel model = (DefaultTableModel) tableCesta.getModel();
 		model.removeRow(filaSeleccionada);
 		getBtnEliminar().setEnabled(false);
@@ -577,5 +599,25 @@ public class SwingTienda extends JFrame {
 			lblDolar.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
 		return lblDolar;
+	}
+	private JComboBox<String> getComboBox() {
+		if (comboBox == null) {
+			comboBox = new JComboBox<String>();
+			comboBox.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					filtrarProductos();
+				}
+			});
+			comboBox.setModel(new DefaultComboBoxModel<String>(new String[] {"Todos", "Camisetas", "Pantalones", "Medias", "Mochilas", "Bufandas"}));
+		}
+		return comboBox;
+	}
+	
+	private void filtrarProductos() {
+		
+		rellenarTablaProductos(tiendaService
+				.filtro(getComboBox()
+						.getSelectedItem()
+						.toString()));
 	}
 }

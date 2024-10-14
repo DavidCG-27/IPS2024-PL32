@@ -4,7 +4,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import ips.service.FacturaService;
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 import ips.service.TiendaService;
 import ips.ui.SwingAnadirEquipos;
 import ips.ui.SwingAniadirEmpleados;
@@ -37,7 +37,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JButton btAniadirEmpleados;
 	private JButton btCompraEntradas;
 	private JButton btAniadirEquipos;
-	private IPSPL3EQ2 serviceManager;
+	private EmpleadosService serviceManager;
 	private JLabel lbTitulo_1;  
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
@@ -52,7 +52,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	 * Create the frame.
 	 */
 	public SwingVentanaPrincipal() {
-		serviceManager = new IPSPL3EQ2();
+		serviceManager = new EmpleadosService();
 		tiendaService = new TiendaService();
 		facturaService = new FacturaService();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

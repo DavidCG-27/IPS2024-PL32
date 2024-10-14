@@ -6,7 +6,7 @@ import javax.swing.border.EmptyBorder;
 
 import com.toedter.calendar.JCalendar;
 
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 
 import java.awt.BorderLayout;
 import javax.swing.JLabel;
@@ -39,7 +39,7 @@ public class SwingCreacionFranjas extends JFrame {
 	
 	private static final long serialVersionUID = 1L;
 
-	private IPSPL3EQ2 serviceManager;
+	private EmpleadosService serviceManager;
 	
 	private JPanel contentPane;
 	private JPanel panel;
@@ -72,7 +72,7 @@ public class SwingCreacionFranjas extends JFrame {
 	 * Create the frame.
 	 * @param serviceManager 
 	 */
-	public SwingCreacionFranjas(IPSPL3EQ2 serviceManager) {
+	public SwingCreacionFranjas(EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
 		setTitle("Creacion de Franjas para Entrevistas");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

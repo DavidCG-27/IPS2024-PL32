@@ -1,9 +1,5 @@
 package ips.model;
 
-import java.util.Date;
-
-import ips.util.Util;
-
 public class Empleado {
 	
 	private String id;
