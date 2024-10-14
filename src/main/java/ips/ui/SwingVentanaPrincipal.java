@@ -1,4 +1,3 @@
-package ips.ui;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -7,6 +6,14 @@ import javax.swing.border.EmptyBorder;
 import ips.service.FacturaService;
 import ips.service.IPSPL3EQ2;
 import ips.service.TiendaService;
+import ips.ui.SwingAnadirEquipos;
+import ips.ui.SwingAniadirEmpleados;
+import ips.ui.SwingCompraEntradas;
+import ips.ui.SwingEditarEmpleados;
+import ips.ui.SwingGestionarInstalaciones;
+import ips.ui.SwingHistorialVentas;
+import ips.ui.SwingHorarioEmpleados;
+import ips.ui.SwingTienda;
 
 import java.awt.BorderLayout;
 import javax.swing.JLabel;
@@ -191,31 +198,8 @@ public class SwingVentanaPrincipal extends JFrame {
 		return btnGestInstalaciones;
 	}
 	
-	private JButton getBtHistorialVentas() {
-		if (btHistorialVentas == null) {
-			btHistorialVentas = new JButton("Historial de ventas");
-			btHistorialVentas.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					SwingHistorialVentas sh = new SwingHistorialVentas(facturaService);
-					sh.setVisible(true);
-				}
-			});
-		}
-		return btHistorialVentas;
-	}
 	
-	private JButton getBtnGestInstalaciones() {
-		if (btnGestInstalaciones == null) {
-			btnGestInstalaciones = new JButton("Gestionar Reservas Instalaciones");
-			btnGestInstalaciones.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(serviceManager);
-					sw.setVisible(true);
-				}
-			});
-		}
-		return btnGestInstalaciones;
-	}
+	
 	private JButton getBtnFranjasEntrevistas() {
 		if (btnFranjasEntrevistas == null) {
 			btnFranjasEntrevistas = new JButton("Crear Franjas");
