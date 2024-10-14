@@ -6,9 +6,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import javax.swing.plaf.synth.SynthOptionPaneUI;
-
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 import ips.util.Util;
 
 import java.awt.CardLayout;
@@ -39,16 +37,12 @@ import java.awt.FlowLayout;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
 import javax.swing.JSpinner;
-import javax.swing.JComboBox;
-import javax.swing.DefaultComboBoxModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.LineBorder;
 import java.awt.Color;
 import javax.swing.ListSelectionModel;
 import javax.swing.event.ChangeListener;
 import javax.swing.JSeparator;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeEvent;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o
@@ -69,7 +63,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private String id_horario_semanal;
 	private String id_horario_diario;
 
-	private IPSPL3EQ2 service;
+	private EmpleadosService service;
 	private JPanel panelPrincipal;
 	private JPanel contentPane;
 	private JPanel panelEscoger;
@@ -193,7 +187,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	/**
 	 * Create the frame.
 	 */
-	public SwingHorarioEmpleados(IPSPL3EQ2 service) {
+	public SwingHorarioEmpleados(EmpleadosService service) {
 		id_empleado = "";
 		this.service = service;
 		setModal(true);

@@ -1,7 +1,5 @@
 package ips.model;
 
-import java.util.Date;
-
 public class Factura {
 	private int id;
 	private double importe;

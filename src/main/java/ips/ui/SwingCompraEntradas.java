@@ -6,7 +6,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 
 import java.awt.BorderLayout;
 import javax.swing.JLabel;
@@ -38,7 +38,7 @@ public class SwingCompraEntradas extends JFrame {
 	private JLabel lblNumeroDeAsientos;
 	private JSpinner spinnerNumeroDeAsientos;
 
-	private IPSPL3EQ2 serviceManage;
+	private EmpleadosService serviceManage;
 	private JPanel panelOpciones;
 	private JButton btnCancelar;
 	private JButton btnConfirmar;
@@ -46,7 +46,7 @@ public class SwingCompraEntradas extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public SwingCompraEntradas(IPSPL3EQ2 serviceManage) {
+	public SwingCompraEntradas(EmpleadosService serviceManage) {
 		setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
 		this.serviceManage = serviceManage;
 		setResizable(false);

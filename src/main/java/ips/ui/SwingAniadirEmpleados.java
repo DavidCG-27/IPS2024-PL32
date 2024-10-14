@@ -4,7 +4,7 @@ package ips.ui;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 import ips.util.Util;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
@@ -55,14 +55,14 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JRadioButton rbSiEsDeportivo;
 	private JRadioButton rbNoEsDeportivo;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
-	private IPSPL3EQ2 serviceManager;
+	private EmpleadosService serviceManager;
 
 	/**
 	 * Create the frame.
 	 * 
 	 * @param serviceManager
 	 */
-	public SwingAniadirEmpleados(IPSPL3EQ2 serviceManager) {
+	public SwingAniadirEmpleados(EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
 		setBounds(100, 100, 725, 331);
 		contentPane = new JPanel();
@@ -344,9 +344,12 @@ public class SwingAniadirEmpleados extends JDialog {
 	 */
 	private boolean comprobarCampos() {
 		if (getRbSiEsDeportivo().isSelected() || getRbNoEsDeportivo().isSelected()) {
-			if (!(Util.vacioOBlanco(getTxNombre().getText()) && Util.vacioOBlanco(getTxApellidos().getText())
-					&& Util.vacioOBlanco(getTxTlf().getText())
-					&& Util.vacioOBlanco(getTxFechaNacimiento().getText()))) {
+			if (!camposBlancos()) {
+				if(!telefonoEsNumero()) {
+					JOptionPane.showMessageDialog(contentPane, "Error\nEl teléfono debe ser un número", "Error",
+							JOptionPane.ERROR_MESSAGE);
+					return false;
+				}
 				if(Util.vacioOBlanco(getTxDni().getText())) {
 					if(Util.compruebaFechaYDni(getTxFechaNacimiento().getText())) {
 						JOptionPane.showMessageDialog(getPanel1(), "ERROR\nUn empleado mayor de 14 años ha de tener DNI asignado", "ERROR", JOptionPane.ERROR_MESSAGE);
@@ -369,6 +372,21 @@ public class SwingAniadirEmpleados extends JDialog {
 		}
 		JOptionPane.showMessageDialog(getPanel1(), "ERROR\nRellene todos los datos correctamente");
 		return false;
+	}
+
+	private boolean telefonoEsNumero() {
+		try {
+			Integer.parseInt(getTxTlf().getText());
+			return true;
+		} catch (NumberFormatException e) {
+			return false;
+		}
+	}
+
+	private boolean camposBlancos() {
+		return (Util.vacioOBlanco(getTxNombre().getText()) && Util.vacioOBlanco(getTxApellidos().getText())
+				&& Util.vacioOBlanco(getTxTlf().getText())
+				&& Util.vacioOBlanco(getTxFechaNacimiento().getText()));
 	}
 	
 

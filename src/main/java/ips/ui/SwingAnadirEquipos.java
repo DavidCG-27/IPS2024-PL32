@@ -5,7 +5,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
@@ -58,7 +58,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private String[] equiposProfesionales = new String[2];
 	private String[] equiposFormacion = new String[6];
 	private JLabel lblSegundoEntrenador;
-	IPSPL3EQ2 serviceManager;
+	EmpleadosService serviceManager;
 	private JScrollPane scrollPaneListaEntrenadores;
 	private JButton btnAnadirJugador;
 	private JButton btnContinuarDatos;
@@ -87,7 +87,7 @@ public class SwingAnadirEquipos extends JDialog {
 	 * 
 	 * @param serviceManager
 	 */
-	public SwingAnadirEquipos(IPSPL3EQ2 serviceManager) {
+	public SwingAnadirEquipos(EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
 		crearCategorias();
 		setBounds(100, 100, 1000, 350);
