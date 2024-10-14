@@ -332,5 +332,9 @@ public class IPSPL3EQ2 {
 		
 	}
 
+	public List<String[]> getEntrevistasNoAsignadas() {
+		return gestFranjas.getEntrevistasNoAsignadas();
+	}
+
 	
 }

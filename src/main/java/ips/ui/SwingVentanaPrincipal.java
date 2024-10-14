@@ -1,4 +1,4 @@
-
+package ips.ui;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -9,6 +9,7 @@ import ips.service.TiendaService;
 import ips.ui.SwingAnadirEquipos;
 import ips.ui.SwingAniadirEmpleados;
 import ips.ui.SwingCompraEntradas;
+import ips.ui.SwingCreacionFranjas;
 import ips.ui.SwingEditarEmpleados;
 import ips.ui.SwingGestionarInstalaciones;
 import ips.ui.SwingHistorialVentas;

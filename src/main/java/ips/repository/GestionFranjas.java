@@ -24,17 +24,27 @@ public class GestionFranjas {
             "WHERE e.dni = ? AND h.fecha = ?";
 
 
-	private static final String INSERTAR_NUEVA_FRANJA_HORARIOS = "INSERT INTO horarios(id,h_inicio,h_fin,fecha) values (?,?,?,?)";
+	private static final String INSERTAR_NUEVA_FRANJA_HORARIOS = "INSERT INTO horarios(h_inicio,h_fin,fecha) values (?,?,?)";
 
 	private static final String ASIGNAR_NUEVA_FRANJA = "INSERT INTO Asignacion_empleados(empleado_id,horario_id,tipo_reserva) values (?,?,'ENTREVISTA')";
+	
+	private static final String ASIGNAR_NUEVA_ENTREVISTA = "INSERT INTO ENTREVISTAS(id,empleado_id,horario_id,tipo_reserva) values (?,?,'ENTREVISTA')";
 
 	private static final String TABLA_MOSTRAR = "SELECT * FROM ASIGNACION_EMPLEADOS"; //"select * from horarios";
 
 	private static final String TABLA_MOSTRAR2 = "SELECT * FROM Horarios";
 
+	private static final String JUGADORES_CON_FRANJAS = "SELECT e.dni, e.nombre, e.apellido, h.fecha, h.h_inicio, h.h_fin " +
+	        "FROM Entrevistas ent " +
+	        "JOIN Empleados e ON ent.empleado_id = e.dni " +
+	        "JOIN Horarios h ON ent.horario_id = h.id " +
+	        "WHERE ent.asignada = 0";
+
 	private static Database db = new Database();
 	SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
-	
+	SimpleDateFormat formatHora = new SimpleDateFormat("HH:mm");
+    
+    
 	private String selectedEntrenadorDni;
 	private String selectedEntrenadorNombre;
 	private String selectedEntrenadorApellido;
@@ -64,7 +74,7 @@ public class GestionFranjas {
 
 	public void setSelectedEntrenadorNombre(String selectedEntrenadorNombre) {
 		this.selectedEntrenadorNombre = selectedEntrenadorNombre;
-		mostrarTabla();
+		//mostrarTabla();
 	}
 
 	public String getSelectedEntrenadorApellido() {
@@ -89,7 +99,7 @@ public class GestionFranjas {
 	}
 
 	public boolean checkData(Date dia, Date horaInicio, Date horaFinal) {
-		return (comprobarEntrenamientosyPartidos(dia,horaInicio,horaFinal) && comprobarFranjas());
+		return (comprobarEntrenamientosyPartidos(dia,horaInicio,horaFinal) && comprobarFranjas(dia));
 	}
 
 	private boolean comprobarEntrenamientosyPartidos(Date dia, Date horaInicio, Date horaFinal) {
@@ -103,7 +113,7 @@ public class GestionFranjas {
 		return false;
 	}
 
-	private boolean comprobarFranjas() {
+	private boolean comprobarFranjas(Date dia) {
 		// TODO Auto-generated method stub
 		return false;
 	}
@@ -165,8 +175,15 @@ public class GestionFranjas {
 
 	public void nuevaFranja(Date fecha, Date hora_inicio, Date hora_fin) {
 		try (Connection con = db.getConnection()){
-	        PreparedStatement pst = con.prepareStatement(INSERTAR_NUEVA_FRANJA_HORARIOS);
-	   
+	        PreparedStatement pst = con.prepareStatement(INSERTAR_NUEVA_FRANJA_HORARIOS);//INSERT INTO horarios(h_inicio,h_fin,fecha) values (?,?,?)
+	        String fechaF = formatter.format(fecha);
+	     
+	        String h_inicio = formatHora.format(hora_inicio);	
+	        String h_final = formatHora.format(hora_fin);
+	        
+	        pst.setString(1, fechaF);
+	        pst.setString(2, h_inicio);
+	        pst.setString(3, h_final);
 	               
 	        pst.executeQuery();
 	        
@@ -227,4 +244,37 @@ public class GestionFranjas {
             System.out.println();
         }
     }
+
+	public List<String[]> getEntrevistasNoAsignadas() {
+	        
+	    
+	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(JUGADORES_CON_FRANJAS);) {
+	        ResultSet rs = pst.executeQuery();
+	        List<String[]> result = new ArrayList<>();
+	        
+	        while (rs.next()) {
+	            String dni = rs.getString(1);
+	            String nombre = rs.getString(2);
+	            String apellido = rs.getString(3);
+	            String fecha = rs.getString(4);
+	            String horaInicio = rs.getString(5);
+	            String horaFin = rs.getString(6);
+	            
+	            String[] item = new String[6];
+	            item[0] = dni;
+	            item[1] = nombre;
+	            item[2] = apellido;
+	            item[3] = fecha;
+	            item[4] = horaInicio;
+	            item[5] = horaFin;
+	            
+	            result.add(item);
+	        }
+	        return result;
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	    }
+	    return null;
+	}
 }

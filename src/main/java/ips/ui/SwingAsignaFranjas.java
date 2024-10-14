@@ -55,7 +55,7 @@ public class SwingAsignaFranjas extends JFrame {
 	private JPanel panel_3;
 	private JLabel lblNewLabel;
 	private JLabel lblJugador;
-	private JPanel panelMedioCom;
+	private JScrollPane scrollFranjas;
 
 	
 
@@ -77,9 +77,9 @@ public class SwingAsignaFranjas extends JFrame {
 		JPanel panelEntrenador = new JPanel();
 		contentPane.add(panelEntrenador, BorderLayout.CENTER);
 		panelEntrenador.setLayout(new BorderLayout(0, 0));
-		panelEntrenador.add(getPanel_3(), BorderLayout.NORTH);
-		panelEntrenador.add(getScrollPaneJugadores_1());
-		panelEntrenador.add(getPanel_1_1(), BorderLayout.SOUTH);
+		panelEntrenador.add(getScrollPaneJugadores_1(), BorderLayout.NORTH);
+		panelEntrenador.add(getPanel_3_1(), BorderLayout.CENTER);
+		panelEntrenador.add(getScrollPaneFranjas(), BorderLayout.SOUTH);
 		contentPane.add(getPanel(), BorderLayout.SOUTH);
 		contentPane.add(getLblTitulo(), BorderLayout.NORTH);
 		getSpinnerInicio();
@@ -208,13 +208,13 @@ public class SwingAsignaFranjas extends JFrame {
 	   
 	}
 	
-	void cargarJugadores(String entrenadorDNI) {
+	void cargarJugadores() {
 			DefaultTableModel model = new DefaultTableModel();
 			String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Fecha Nacimiento", "Salario" };
 			for (String col : columnas) {
 				model.addColumn(col);
 			}
-			List<String[]> jugadores = serviceManager.getJugadoresDeEntrenador(entrenadorDNI);
+			List<String[]> jugadores = serviceManager.getEntrevistasNoAsignadas();
 			if (jugadores.isEmpty()) {
 				JOptionPane.showMessageDialog(this, "No se encontraron jugadores para el entrenador seleccionado.");
 			} else {
@@ -250,34 +250,43 @@ public class SwingAsignaFranjas extends JFrame {
 	
 	private void updateSelectedJugador(String dni,String nombre, String apellido) {
 		serviceManager.setSelectedPlayer(dni,nombre,apellido);
-		getLblJugador().setText(nombre + " " + apellido + " - DNI: " + dni);
+		getLblJugador_1().setText(nombre + " " + apellido + " - DNI: " + dni);
 		
 	}
-	private JPanel getPanel_3() {
+	private JPanel getPanel_3_1() {
 		if (panel_3 == null) {
 			panel_3 = new JPanel();
 			panel_3.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
-			panel_3.add(getLblNewLabel());
-			panel_3.add(getLblJugador());
+			panel_3.add(getLblNewLabel_1());
+			panel_3.add(getLblJugador_1());
 		}
 		return panel_3;
 	}
-	private JLabel getLblNewLabel() {
+	private JLabel getLblNewLabel_1() {
 		if (lblNewLabel == null) {
 			lblNewLabel = new JLabel("Jugador Seleccionado: ");
 		}
 		return lblNewLabel;
 	}
-	private JLabel getLblJugador() {
+	private JLabel getLblJugador_1() {
 		if (lblJugador == null) {
 			lblJugador = new JLabel("-");
 		}
 		return lblJugador;
 	}
-	private JPanel getPanel_1_1() {
-		if (panelMedioCom == null) {
-			panelMedioCom = new JPanel();
+	private JScrollPane getScrollPaneFranjas() {
+		if (scrollFranjas == null) {
+			scrollFranjas = new JScrollPane();
+			scrollFranjas.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 		}
-		return panelMedioCom;
+		return scrollFranjas;
+	}
+	
+	private JTable getTableFranjas() {
+		if (table == null) {
+			table = new JTable();
+			
+		}
+		return table;
 	}
 }
