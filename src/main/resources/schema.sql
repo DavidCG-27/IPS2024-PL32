@@ -10,6 +10,7 @@ DROP TABLE IF EXISTS Facturas;
 DROP TABLE IF EXISTS Entradas;
 DROP TABLE IF EXISTS Merchandising;
 DROP TABLE IF EXISTS VentasMerchandising;
+DROP TABLE IF EXISTS Entrevistas;
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -126,3 +127,11 @@ CREATE TABLE VentasMerchandising (
     FOREIGN KEY (merch_id) REFERENCES Merchandising(id) 
 );
 
+CREATE TABLE Entrevistas (
+    id integer PRIMARY KEY AUTOINCREMENT,
+    empleado_id TEXT NOT NULL,
+    horario_id INTEGER NOT NULL,
+    asignada integer not null DEFAULT 0,
+    medio_de_comunicacion TEXT,
+    FOREIGN KEY (empleado_id, horario_id) REFERENCES Asignacion_Empleados(empleado_id, horario_id)
+);

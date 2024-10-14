@@ -1,5 +1,4 @@
 package ips.ui;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -7,6 +6,15 @@ import javax.swing.border.EmptyBorder;
 import ips.service.FacturaService;
 import ips.service.EmpleadosService;
 import ips.service.TiendaService;
+import ips.ui.SwingAnadirEquipos;
+import ips.ui.SwingAniadirEmpleados;
+import ips.ui.SwingCompraEntradas;
+import ips.ui.SwingCreacionFranjas;
+import ips.ui.SwingEditarEmpleados;
+import ips.ui.SwingGestionarInstalaciones;
+import ips.ui.SwingHistorialVentas;
+import ips.ui.SwingHorarioEmpleados;
+import ips.ui.SwingTienda;
 
 import java.awt.BorderLayout;
 import javax.swing.JLabel;
@@ -34,9 +42,12 @@ public class SwingVentanaPrincipal extends JFrame {
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
 	private JButton btTienda;
+	private JButton lbHorarios;
+	private JButton btnFranjasEntrevistas;
 	private JButton btnHorarios;
 	private JButton btnGestInstalaciones;
 	private JButton btHistorialVentas;
+	private JButton btnEntrevista;
 
 	/**
 	 * Create the frame.
@@ -69,9 +80,11 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtCompraEntradas());
 			panel.add(getBtAniadirEquipos());
 			panel.add(getBtTienda());
+			panel.add(getBtnFranjasEntrevistas());
 			panel.add(getBtHistorialVentas());
 			panel.add(getBtnHorarios());
 			panel.add(getBtnGestInstalaciones());
+			panel.add(getBtnEntrevista());
 		}
 		return panel;
 	}
@@ -162,7 +175,6 @@ public class SwingVentanaPrincipal extends JFrame {
 		}
 		return btnHorarios;
 	}
-	
 	private JButton getBtHistorialVentas() {
 		if (btHistorialVentas == null) {
 			btHistorialVentas = new JButton("Historial de ventas");
@@ -187,5 +199,32 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return btnGestInstalaciones;
+	}
+	
+	
+	
+	private JButton getBtnFranjasEntrevistas() {
+		if (btnFranjasEntrevistas == null) {
+			btnFranjasEntrevistas = new JButton("Crear Franjas");
+			btnFranjasEntrevistas.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingCreacionFranjas sw = new SwingCreacionFranjas(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btnFranjasEntrevistas;
+	}
+	private JButton getBtnEntrevista() {
+		if (btnEntrevista == null) {
+			btnEntrevista = new JButton("Asignar entrevistas");
+			btnEntrevista.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingAsignaFranjas sa = new SwingAsignaFranjas(serviceManager);
+					sa.setVisible(true);
+				}
+			});
+		}
+		return btnEntrevista;
 	}
 }
