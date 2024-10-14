@@ -114,7 +114,7 @@ public class GestionFranjas {
 	}
 
 	private boolean comprobarFranjas(Date dia) {
-		// TODO Auto-generated method stub
+		
 		return false;
 	}
 

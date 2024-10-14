@@ -112,7 +112,7 @@ public class SwingAsignaFranjas extends JFrame {
 			btnConfirmar = new JButton("Confirmar");
 			btnConfirmar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					intentoDeAgregarFranja();
+					seleccionarFranja();
 				}
 
 			});
@@ -120,15 +120,8 @@ public class SwingAsignaFranjas extends JFrame {
 		}
 		return btnConfirmar;
 	}
-	
 
-	private void intentoDeAgregarFranja() {
-		if(checkData(getCalendario().getDate(),(Date)getSpinnerInicio().getValue(),(Date)getSpinnerInicio().getValue())) {
-			agregarFranja();
-		}else {
-			JOptionPane.showMessageDialog(this, serviceManager.getCurrentErrorFranjas(), "Error", JOptionPane.ERROR_MESSAGE);
-		}
-		
+	private void seleccionarFranja() {
 		
 	}
 
@@ -288,5 +281,21 @@ public class SwingAsignaFranjas extends JFrame {
 			
 		}
 		return table;
+	}
+	
+	void cargarFranjas() {
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Fecha Nacimiento", "Salario" };
+		for (String col : columnas) {
+			model.addColumn(col);
+		}
+		List<String[]> jugadores = serviceManager.getEntrevistasNoAsignadas();
+		if (jugadores.isEmpty()) {
+			JOptionPane.showMessageDialog(this, "No se encontraron jugadores para el entrenador seleccionado.");
+		} else {
+		for (String[] jugador : jugadores)
+			model.addRow(jugador);
+			getTableFranjas().setModel(model);
+		}
 	}
 }
