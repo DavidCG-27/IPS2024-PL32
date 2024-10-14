@@ -523,6 +523,9 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (spHoraIni == null) {
 			spHoraIni = new JSpinner();
 			spHoraIni.setModel(new SpinnerNumberModel(8, 8, 21, 1));
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraIni.getEditor();
+            editor.getTextField().setEditable(false);
+            spHoraIni.setEditor(editor);
 		}
 		return spHoraIni;
 	}
@@ -538,6 +541,9 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (spMinIni == null) {
 			spMinIni = new JSpinner();
 			spMinIni.setModel(new SpinnerNumberModel(0, 0, 59, 1));
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinIni.getEditor();
+            editor.getTextField().setEditable(false);
+            spMinIni.setEditor(editor);
 		}
 		return spMinIni;
 	}
@@ -573,6 +579,9 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
 			spHoraFin.setModel(new SpinnerNumberModel(9, 9, 21, 1));
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraFin.getEditor();
+            editor.getTextField().setEditable(false);
+            spHoraFin.setEditor(editor);
 		}
 		return spHoraFin;
 	}
@@ -588,6 +597,9 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (spMinFin == null) {
 			spMinFin = new JSpinner();
 			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinFin.getEditor();
+            editor.getTextField().setEditable(false);
+            spMinFin.setEditor(editor);
 		}
 		return spMinFin;
 	}
