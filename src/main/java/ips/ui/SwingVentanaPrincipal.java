@@ -34,6 +34,8 @@ public class SwingVentanaPrincipal extends JFrame {
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
 	private JButton btTienda;
+	private JButton lbHorarios;
+	private JButton btnFranjasEntrevistas;
 	private JButton btnHorarios;
 	private JButton btnGestInstalaciones;
 	private JButton btHistorialVentas;
@@ -69,6 +71,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtCompraEntradas());
 			panel.add(getBtAniadirEquipos());
 			panel.add(getBtTienda());
+			panel.add(getBtnFranjasEntrevistas());
 			panel.add(getBtHistorialVentas());
 			panel.add(getBtnHorarios());
 			panel.add(getBtnGestInstalaciones());
@@ -162,6 +165,31 @@ public class SwingVentanaPrincipal extends JFrame {
 		}
 		return btnHorarios;
 	}
+	private JButton getBtHistorialVentas() {
+		if (btHistorialVentas == null) {
+			btHistorialVentas = new JButton("Historial de ventas");
+			btHistorialVentas.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingHistorialVentas sh = new SwingHistorialVentas(facturaService);
+					sh.setVisible(true);
+				}
+			});
+		}
+		return btHistorialVentas;
+	}
+	
+	private JButton getBtnGestInstalaciones() {
+		if (btnGestInstalaciones == null) {
+			btnGestInstalaciones = new JButton("Gestionar Reservas Instalaciones");
+			btnGestInstalaciones.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btnGestInstalaciones;
+	}
 	
 	private JButton getBtHistorialVentas() {
 		if (btHistorialVentas == null) {
@@ -187,5 +215,17 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return btnGestInstalaciones;
+	}
+	private JButton getBtnFranjasEntrevistas() {
+		if (btnFranjasEntrevistas == null) {
+			btnFranjasEntrevistas = new JButton("Crear Franjas");
+			btnFranjasEntrevistas.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingCreacionFranjas sw = new SwingCreacionFranjas(serviceManager);
+					sw.setVisible(true);
+				}
+			});
+		}
+		return btnFranjasEntrevistas;
 	}
 }
