@@ -1454,11 +1454,10 @@ public class SwingHorarioEmpleados extends JDialog {
 
 				int totalMinIniSemanal = (horaIniSemanal * 60) + minIniSemanal;
 				int totalMinFinSemanal = (horaFinSemanal * 60) + minFinSemanal;
-
-				int diferenciaMinutosSemanales = totalMinFinSemanal - totalMinIniSemanal;
-
+				
+				int diferenciaMinutosSemanales = (totalMinFinSemanal - totalMinIniSemanal)*7;
 				if (!(diferenciaMinutosSemanales * 5 <= 2400 && diferenciaMinutosSemanales >= 0)
-						|| ((diferenciaMinutosSemanales + diferenciaMinutosDiarios) > 2400)) {
+						&& ((diferenciaMinutosSemanales + diferenciaMinutosDiarios) > 2400)) {
 					JOptionPane.showMessageDialog(contentPane,
 							"El total de horas semanales no puede superar las 40 horas\nPor favor, modifique su horario",
 							"ERROR", JOptionPane.ERROR_MESSAGE);
