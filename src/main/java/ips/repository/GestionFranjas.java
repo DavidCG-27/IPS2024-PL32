@@ -99,6 +99,30 @@ public class GestionFranjas {
 	}
 
 	public boolean checkData(Date dia, Date horaInicio, Date horaFinal) {
+		if(selectedEntrenadorDni == null) {
+			currentError = "No hay entrenador seleccionado.";
+			return false;
+		}
+		if(selectedJugadorDni == null) {
+			currentError = "No hay jugador seleccionado.";
+			return false;
+		}
+		
+		if(dia == null) {
+			currentError = "Dia invalido";
+			return false;
+		}
+		
+		if(horaInicio == null) {
+			currentError = "Hora inicial invalida";
+			return false;
+		}
+		
+		if(horaFinal == null) {
+			currentError = "Hora final invalida";
+			return false;
+		}
+		
 		return (comprobarEntrenamientosyPartidos(dia,horaInicio,horaFinal) && comprobarFranjas(dia));
 	}
 
@@ -108,13 +132,15 @@ public class GestionFranjas {
 			System.out.println(string);
 		}
 		if(horarioOcupado == null) {
-			return true; // El horario de ese dia esta vacio
+			return true; 
 		}
+		currentError = "Existe un entrenamiento o partido coincidente";
 		return false;
 	}
 
 	private boolean comprobarFranjas(Date dia) {
-		// TODO Auto-generated method stub
+		
+		currentError = "Existe otra franja para entrevistas a ese jugador ese dia.";
 		return false;
 	}
 
