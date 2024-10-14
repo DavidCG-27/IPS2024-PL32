@@ -128,7 +128,7 @@ CREATE TABLE VentasMerchandising (
 );
 
 CREATE TABLE Entrevistas (
-    id TEXT PRIMARY KEY,
+    id integer PRIMARY KEY AUTOINCREMENT,
     empleado_id TEXT NOT NULL,
     horario_id INTEGER NOT NULL,
     asignada integer not null DEFAULT 0,

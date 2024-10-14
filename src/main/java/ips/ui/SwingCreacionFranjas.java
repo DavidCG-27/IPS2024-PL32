@@ -135,6 +135,7 @@ public class SwingCreacionFranjas extends JFrame {
 	private void intentoDeAgregarFranja() {
 		if(checkData(getCalendario().getDate(),(Date)getSpinnerInicio().getValue(),(Date)getSpinnerInicio().getValue())) {
 			agregarFranja();
+			JOptionPane.showMessageDialog(this, "Se ha añadido la entrevista", "Operacion correcta", JOptionPane.PLAIN_MESSAGE);
 		}else {
 			JOptionPane.showMessageDialog(this, serviceManager.getCurrentErrorFranjas(), "Error", JOptionPane.ERROR_MESSAGE);
 		}
@@ -143,7 +144,7 @@ public class SwingCreacionFranjas extends JFrame {
 	}
 
 	private void agregarFranja() {
-		serviceManager.agregarFranjaEntrevistas(getCalendario().getDate(),(Date)getSpinnerInicio().getValue(),(Date)getSpinnerInicio().getValue());
+		serviceManager.agregarFranjaEntrevistas(getCalendario().getDate(),(Date)getSpinnerInicio().getValue(),(Date)getSpinnerFinal().getValue());
 		
 	}
 

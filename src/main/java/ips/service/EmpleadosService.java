@@ -657,7 +657,7 @@ public class EmpleadosService {
 
 	public void agregarFranjaEntrevistas(Date date, Date value, Date value2) {
 
-		gestFranjas.nuevaFranja(date,value,value);
+		gestFranjas.nuevaFranja(date,value,value2);
 
 
 
@@ -667,8 +667,22 @@ public class EmpleadosService {
 
 	public List<String[]> getEntrevistasNoAsignadas() {
 
-		return gestFranjas.getEntrevistasNoAsignadas();
+		return gestFranjas.obtenerEntrevistasNoAsignadas();
 
+	}
+
+
+
+	public void setEntrevistaCurrent(String dniJugadorEntrevista, String fecha) {
+		gestFranjas.setEntrevistaCurrent(dniJugadorEntrevista,fecha);
+		
+	}
+
+
+
+	public void actualizaEntrevistaAsignada(String medioComunicacion) {
+		gestFranjas.asignarEntrevista(medioComunicacion);
+		
 	}
 
 

@@ -48,14 +48,14 @@ public class SwingAsignaFranjas extends JFrame {
 	private JSpinner spinnerInicio;
 	private JSpinner spinnerFinal;
 
-	private SpinnerListener spinnerListener =  new SpinnerListener();
 	private JScrollPane scrollPaneJugadores;
 
 	private JTable table;
 	private JPanel panel_3;
 	private JLabel lblNewLabel;
 	private JLabel lblJugador;
-	private JScrollPane scrollFranjas;
+	private JLabel labelMedioCom;
+	private JTextField textField;
 
 	
 
@@ -79,11 +79,10 @@ public class SwingAsignaFranjas extends JFrame {
 		panelEntrenador.setLayout(new BorderLayout(0, 0));
 		panelEntrenador.add(getScrollPaneJugadores_1(), BorderLayout.NORTH);
 		panelEntrenador.add(getPanel_3_1(), BorderLayout.CENTER);
-		panelEntrenador.add(getScrollPaneFranjas(), BorderLayout.SOUTH);
 		contentPane.add(getPanel(), BorderLayout.SOUTH);
 		contentPane.add(getLblTitulo(), BorderLayout.NORTH);
-		getSpinnerInicio();
-		getSpinnerFinal();
+		
+		cargarEntrevistas();
 	}
 
 	private JPanel getPanel() {
@@ -122,16 +121,13 @@ public class SwingAsignaFranjas extends JFrame {
 	}
 
 	private void seleccionarFranja() {
-		
-	}
-
-	private void agregarFranja() {
-		serviceManager.agregarFranjaEntrevistas(getCalendario().getDate(),(Date)getSpinnerInicio().getValue(),(Date)getSpinnerInicio().getValue());
-		
-	}
-
-	private boolean checkData(Date dia, Date horaInicio, Date horaFinal) {
-		return serviceManager.checkDataFranjas(dia,horaInicio,horaFinal);
+		if(!getTextField_1().getText().isEmpty()) {
+			serviceManager.actualizaEntrevistaAsignada(getTextField_1().getText());
+			JOptionPane.showMessageDialog(this, "Entrevista asignada", "Operación correcta", JOptionPane.PLAIN_MESSAGE);
+			dispose();
+		}else {
+			JOptionPane.showMessageDialog(this, "Medio de comunicacion vacio", "Error", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 
 	
@@ -143,76 +139,20 @@ public class SwingAsignaFranjas extends JFrame {
 		}
 		return lblTitulo;
 	}
-	
-	private JCalendar getCalendario() {
-		if (calendario == null) {
-			calendario = new JCalendar();
-		}
-		return calendario;
-	}
-	private JSpinner getSpinnerInicio() {
-		if (spinnerInicio == null) {
-			SpinnerDateModel timeModel = new SpinnerDateModel();
-	        timeModel.setCalendarField(Calendar.MINUTE); 
-	        timeModel.setValue(new Date());
-			spinnerInicio = new JSpinner(timeModel);
-			spinnerInicio.addChangeListener(spinnerListener);
-			JSpinner.DateEditor timeEditor = new JSpinner.DateEditor(spinnerInicio, "HH:mm");
-	        spinnerInicio.setEditor(timeEditor);
-	        spinnerInicio.setValue(new Date());
-			
-		}
-		return spinnerInicio;
-	}
-	private JSpinner getSpinnerFinal() {
-		if (spinnerFinal == null) {
-			SpinnerDateModel timeModel = new SpinnerDateModel();
-	        timeModel.setCalendarField(Calendar.MINUTE); 
-	        timeModel.setValue(new Date());
-			spinnerFinal = new JSpinner(timeModel);
-			spinnerFinal.addChangeListener(spinnerListener);
-			JSpinner.DateEditor timeEditor = new JSpinner.DateEditor(spinnerFinal, "HH:mm");
-	        spinnerFinal.setEditor(timeEditor);
-	        spinnerFinal.setValue(new Date());
-			
-		}
-		return spinnerFinal;
-	}
-	
-	private class SpinnerListener implements ChangeListener{
 
-		@Override
-		public void stateChanged(ChangeEvent e) {
-			validarHoras();
-		}
-		
-	}
 	
-	private void validarHoras() {
-		getSpinnerInicio();
-		getSpinnerFinal();
-		Date horaInicio = (Date) spinnerInicio.getValue();
-		Date horaFinal = (Date) spinnerFinal.getValue();
-		if (horaFinal.before(horaInicio)) {
-			JOptionPane.showMessageDialog(this, "La hora final no puede ser antes que la hora inicial.");
-	 	    spinnerFinal.setValue(horaInicio);  
-	 	}
-	    
-	   
-	}
-	
-	void cargarJugadores() {
+	void cargarEntrevistas() {
 			DefaultTableModel model = new DefaultTableModel();
-			String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Fecha Nacimiento", "Salario" };
+			String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Fecha", "Hora inicio","Hora fin" };
 			for (String col : columnas) {
 				model.addColumn(col);
 			}
-			List<String[]> jugadores = serviceManager.getEntrevistasNoAsignadas();
-			if (jugadores.isEmpty()) {
-				JOptionPane.showMessageDialog(this, "No se encontraron jugadores para el entrenador seleccionado.");
+			List<String[]> entrevistas = serviceManager.getEntrevistasNoAsignadas();
+			if (entrevistas.isEmpty()) {
+				JOptionPane.showMessageDialog(this, "No se encontraron entrevistas sin asignar.");
 			} else {
-			for (String[] jugador : jugadores)
-				model.addRow(jugador);
+			for (String[] entrevista : entrevistas)
+				model.addRow(entrevista);
 				getTable().setModel(model);
 			}
 		}
@@ -234,45 +174,43 @@ public class SwingAsignaFranjas extends JFrame {
 				@Override
 				public void mouseClicked(MouseEvent e) {
 					int selectedRow = table.getSelectedRow();
-					updateSelectedJugador((String)table.getValueAt(selectedRow, 0), (String)table.getValueAt(selectedRow, 1), (String)table.getValueAt(selectedRow, 2));
+					updateSelectedJugador((String)table.getValueAt(selectedRow, 0), (String)table.getValueAt(selectedRow, 1), (String)table.getValueAt(selectedRow, 2),(String)table.getValueAt(selectedRow, 3),(String)table.getValueAt(selectedRow, 4),(String)table.getValueAt(selectedRow, 5));
+					serviceManager.setEntrevistaCurrent((String)table.getValueAt(selectedRow, 0),(String)table.getValueAt(selectedRow, 3));
 				}
 			});
 		}
 		return table;
 	}
 	
-	private void updateSelectedJugador(String dni,String nombre, String apellido) {
+	private void updateSelectedJugador(String dni,String nombre, String apellido,String fecha,String hora_i,String hora_f) {
 		serviceManager.setSelectedPlayer(dni,nombre,apellido);
-		getLblJugador_1().setText(nombre + " " + apellido + " - DNI: " + dni);
+		getLblJugador_1().setText(nombre + " " + apellido + " - DNI: " + dni + ". Fecha: " + fecha + ". Horario: " + hora_i + "-" + hora_f);
 		
 	}
 	private JPanel getPanel_3_1() {
 		if (panel_3 == null) {
 			panel_3 = new JPanel();
-			panel_3.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+			panel_3.setLayout(new GridLayout(0, 2, 0, 0));
 			panel_3.add(getLblNewLabel_1());
 			panel_3.add(getLblJugador_1());
+			panel_3.add(getLabelMedioCom());
+			panel_3.add(getTextField_1());
 		}
 		return panel_3;
 	}
 	private JLabel getLblNewLabel_1() {
 		if (lblNewLabel == null) {
 			lblNewLabel = new JLabel("Jugador Seleccionado: ");
+			lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		}
 		return lblNewLabel;
 	}
 	private JLabel getLblJugador_1() {
 		if (lblJugador == null) {
 			lblJugador = new JLabel("-");
+			lblJugador.setHorizontalAlignment(SwingConstants.CENTER);
 		}
 		return lblJugador;
-	}
-	private JScrollPane getScrollPaneFranjas() {
-		if (scrollFranjas == null) {
-			scrollFranjas = new JScrollPane();
-			scrollFranjas.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-		}
-		return scrollFranjas;
 	}
 	
 	private JTable getTableFranjas() {
@@ -283,19 +221,19 @@ public class SwingAsignaFranjas extends JFrame {
 		return table;
 	}
 	
-	void cargarFranjas() {
-		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Fecha Nacimiento", "Salario" };
-		for (String col : columnas) {
-			model.addColumn(col);
+
+	private JLabel getLabelMedioCom() {
+		if (labelMedioCom == null) {
+			labelMedioCom = new JLabel("Nombre del medio de comunicacion al que se le asigna: ");
+			labelMedioCom.setHorizontalAlignment(SwingConstants.CENTER);
 		}
-		List<String[]> jugadores = serviceManager.getEntrevistasNoAsignadas();
-		if (jugadores.isEmpty()) {
-			JOptionPane.showMessageDialog(this, "No se encontraron jugadores para el entrenador seleccionado.");
-		} else {
-		for (String[] jugador : jugadores)
-			model.addRow(jugador);
-			getTableFranjas().setModel(model);
+		return labelMedioCom;
+	}
+	private JTextField getTextField_1() {
+		if (textField == null) {
+			textField = new JTextField();
+			textField.setColumns(10);
 		}
+		return textField;
 	}
 }

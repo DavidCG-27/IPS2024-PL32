@@ -47,6 +47,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JButton btnHorarios;
 	private JButton btnGestInstalaciones;
 	private JButton btHistorialVentas;
+	private JButton btnEntrevista;
 
 	/**
 	 * Create the frame.
@@ -83,6 +84,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtHistorialVentas());
 			panel.add(getBtnHorarios());
 			panel.add(getBtnGestInstalaciones());
+			panel.add(getBtnEntrevista());
 		}
 		return panel;
 	}
@@ -212,5 +214,17 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return btnFranjasEntrevistas;
+	}
+	private JButton getBtnEntrevista() {
+		if (btnEntrevista == null) {
+			btnEntrevista = new JButton("Asignar entrevistas");
+			btnEntrevista.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingAsignaFranjas sa = new SwingAsignaFranjas(serviceManager);
+					sa.setVisible(true);
+				}
+			});
+		}
+		return btnEntrevista;
 	}
 }
