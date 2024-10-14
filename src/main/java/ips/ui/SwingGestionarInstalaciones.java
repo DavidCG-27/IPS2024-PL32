@@ -130,14 +130,21 @@ public class SwingGestionarInstalaciones extends JDialog {
 			nuevosMinFin -= 60;
 		}
 
-		spHoraFin.setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, 21, 1));
-		spMinFin.setModel(new SpinnerNumberModel(nuevosMinFin, nuevosMinFin, 59, 1));
+		getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, 21, 1));
+		JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
+        editor1.getTextField().setEditable(false);
+        getSpHoraFin().setEditor(editor1);
+        /////////////////////////////////////////////////////////////////////////
+		getSpMinFin().setModel(new SpinnerNumberModel(nuevosMinFin, nuevosMinFin, 59, 1));
+        JSpinner.DefaultEditor editor2 = (JSpinner.DefaultEditor) getSpMinFin().getEditor();
+        editor2.getTextField().setEditable(false);
+        getSpMinFin().setEditor(editor2);
 
-		int horaFinActual = (Integer) spHoraFin.getValue();
+		int horaFinActual = (Integer) getSpHoraFin().getValue();
 		if (horaFinActual < nuevaHoraFin
-				|| (horaFinActual == nuevaHoraFin && (Integer) spMinFin.getValue() < nuevosMinFin)) {
-			spHoraFin.setValue(nuevaHoraFin);
-			spMinFin.setValue(nuevosMinFin);
+				|| (horaFinActual == nuevaHoraFin && (Integer) getSpMinFin().getValue() < nuevosMinFin)) {
+			getSpHoraFin().setValue(nuevaHoraFin);
+			getSpMinFin().setValue(nuevosMinFin);
 		}
 	}
 
@@ -433,20 +440,22 @@ public class SwingGestionarInstalaciones extends JDialog {
 	}
 
 	private JDateChooser getDcFechaInicio() {
-		if (dcFechaInicio == null) {
-			dcFechaInicio = new JDateChooser();
-			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
-			dcFechaInicio.addPropertyChangeListener("date", evt -> {
-				if (campoElegido) {
-					actualizaListaHorariosMixta();
-				} else {
-					actualizaListaHorariosFecha();
-				}
-			});
+	    if (dcFechaInicio == null) {
+	        dcFechaInicio = new JDateChooser();
+	        dcFechaInicio.setDateFormatString("dd/MM/yyyy");
+	        dcFechaInicio.setMinSelectableDate(new Date());
 
-		}
-		return dcFechaInicio;
+	        dcFechaInicio.addPropertyChangeListener("date", evt -> {
+	            if (campoElegido) {
+	                actualizaListaHorariosMixta();
+	            } else {
+	                actualizaListaHorariosFecha();
+	            }
+	        });
+	    }
+	    return dcFechaInicio;
 	}
+
 
 	private void actualizaListaHorariosCampo() {
 		String datosInstalacion = getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1];
@@ -596,7 +605,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JSpinner getSpMinFin() {
 		if (spMinFin == null) {
 			spMinFin = new JSpinner();
-			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));
+			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));	
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinFin.getEditor();
             editor.getTextField().setEditable(false);
             spMinFin.setEditor(editor);
