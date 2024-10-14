@@ -211,6 +211,8 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JButton getBtAniadir() {
 		if (btAniadir == null) {
 			btAniadir = new JButton("Añadir");
+			btAniadir.setForeground(Color.WHITE);
+			btAniadir.setBackground(new Color(0, 225, 56));
 			btAniadir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					aniadir();
@@ -634,6 +636,8 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JButton getBtSalir() {
 		if (btSalir == null) {
 			btSalir = new JButton("Salir");
+			btSalir.setForeground(Color.WHITE);
+			btSalir.setBackground(new Color(255, 68, 68));
 			btSalir.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					salir();

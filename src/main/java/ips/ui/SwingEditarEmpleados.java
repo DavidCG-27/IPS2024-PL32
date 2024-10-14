@@ -28,6 +28,7 @@ import java.awt.GridLayout;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.Color;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o eliminarlos
@@ -94,6 +95,7 @@ public class SwingEditarEmpleados extends JDialog {
 	private JPanel getPanelPrincipal() {
 		if (panelPrincipal == null) {
 			panelPrincipal = new JPanel();
+			panelPrincipal.setBackground(Color.WHITE);
 			panelPrincipal.setLayout(new BorderLayout(0, 0));
 			panelPrincipal.add(getScrollPane(), BorderLayout.WEST);
 			panelPrincipal.add(getPanelEscoger(), BorderLayout.CENTER);
@@ -106,6 +108,7 @@ public class SwingEditarEmpleados extends JDialog {
 	private JPanel getPanelEscoger() {
 		if (panelEscoger == null) {
 			panelEscoger = new JPanel();
+			panelEscoger.setBackground(Color.WHITE);
 			panelEscoger.setLayout(new GridLayout(0, 2, 5, 20));
 			panelEscoger.add(getLbDni());
 			panelEscoger.add(getTxDni());
@@ -134,6 +137,7 @@ public class SwingEditarEmpleados extends JDialog {
 	private JTable getTable() {
 		if (table == null) {
 			table = new JTable();
+			table.setBackground(Color.WHITE);
 			table.getTableHeader().setReorderingAllowed(false);
 			table.setDefaultEditor(Object.class, null);
 			table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
@@ -153,8 +157,10 @@ public class SwingEditarEmpleados extends JDialog {
 	private void comprobarFilaSeleccionada(ListSelectionEvent event) {
 		if (!event.getValueIsAdjusting()) {
             int filaSeleccionada = getTable().getSelectedRow();
-            if (filaSeleccionada != -1) { // Verificamos que hay una fila seleccionada
-                String id = (String) getTable().getValueAt(filaSeleccionada, 0); // Obtener el primer elemento
+            if (filaSeleccionada != -1) { 
+                String id = (String) getTable().getValueAt(filaSeleccionada, 0); 
+                getBtEliminar().setEnabled(true);
+        		getBtnActualizar().setEnabled(true);
                 mostrarDatos(id);
             }
         }
@@ -211,6 +217,7 @@ public class SwingEditarEmpleados extends JDialog {
 	private JPanel getPnTitulos() {
 		if (pnTitulos == null) {
 			pnTitulos = new JPanel();
+			pnTitulos.setBackground(Color.WHITE);
 			pnTitulos.setLayout(new GridLayout(0, 2, 0, 0));
 			pnTitulos.add(getLbEmpleados_1());
 			pnTitulos.add(getLbEmpleados_1_1());
@@ -353,6 +360,9 @@ public class SwingEditarEmpleados extends JDialog {
 	private JButton getBtEliminar() {
 		if (btEliminar == null) {
 			btEliminar = new JButton("Eliminar Empleado");
+			btEliminar.setEnabled(false);
+			btEliminar.setForeground(Color.WHITE);
+			btEliminar.setBackground(new Color(255, 68, 68));
 			btEliminar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					eliminar();
@@ -377,6 +387,9 @@ public class SwingEditarEmpleados extends JDialog {
 	private JButton getBtnActualizar() {
 		if (btnActualizar == null) {
 			btnActualizar = new JButton("Actualizar");
+			btnActualizar.setEnabled(false);
+			btnActualizar.setForeground(Color.WHITE);
+			btnActualizar.setBackground(new Color(0, 225, 56));
 			btnActualizar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					if(comprobarDatos()) {
@@ -475,6 +488,7 @@ public class SwingEditarEmpleados extends JDialog {
 	private JPanel getPanel() {
 		if (panel == null) {
 			panel = new JPanel();
+			panel.setBackground(Color.WHITE);
 			panel.setLayout(new BorderLayout(0, 0));
 			panel.add(getBtSalir(), BorderLayout.EAST);
 		}

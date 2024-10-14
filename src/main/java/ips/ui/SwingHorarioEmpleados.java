@@ -1033,7 +1033,8 @@ public class SwingHorarioEmpleados extends JDialog {
 
 	private JLabel getLbDatosEmpleadoSeleccionado() {
 		if (lbDatosEmpleadoSeleccionado == null) {
-			lbDatosEmpleadoSeleccionado = new JLabel("Datos del empleado seleccionado");
+			lbDatosEmpleadoSeleccionado = new JLabel("Datos del empleado seleccionado:  ");
+			lbDatosEmpleadoSeleccionado.setHorizontalAlignment(SwingConstants.LEFT);
 			lbDatosEmpleadoSeleccionado.setFont(new Font("Arial", Font.ITALIC, 13));
 		}
 		return lbDatosEmpleadoSeleccionado;
@@ -1499,6 +1500,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JButton getBtReiniciar() {
 		if (btReiniciar == null) {
 			btReiniciar = new JButton("Reiniciar");
+			btReiniciar.setBackground(Color.YELLOW);
 			btReiniciar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					reiniciar();
@@ -1511,6 +1513,8 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JButton getBtConfirmar() {
 		if (btConfirmar == null) {
 			btConfirmar = new JButton("Confirmar");
+			btConfirmar.setForeground(new Color(255, 255, 255));
+			btConfirmar.setBackground(new Color(0, 225, 56));
 			btConfirmar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					confirmar();
@@ -1673,6 +1677,8 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (btEliminar == null) {
 			btEliminar = new JButton("Eliminar");
 			btEliminar.setEnabled(false);
+			btEliminar.setForeground(new Color(255, 255, 255));
+			btEliminar.setBackground(new Color(255, 68, 68));
 			btEliminar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					eliminar();
@@ -1747,6 +1753,8 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JButton getBtActualizarVista() {
 		if (btActualizarVista == null) {
 			btActualizarVista = new JButton("Actualizar Vista");
+			btActualizarVista.setForeground(Color.WHITE);
+			btActualizarVista.setBackground(Color.GRAY);
 			btActualizarVista.setEnabled(false);
 			btActualizarVista.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
