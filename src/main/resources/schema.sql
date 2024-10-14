@@ -113,7 +113,8 @@ CREATE TABLE Merchandising (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT,
     tipo TEXT,
-    precio REAL
+    precio REAL,
+    CHECK (tipo IN ('CAMISETAS', 'PANTALONES', 'MEDIAS', 'MOCHILAS', 'BUFANDAS'))
 );
 
 CREATE TABLE VentasMerchandising (

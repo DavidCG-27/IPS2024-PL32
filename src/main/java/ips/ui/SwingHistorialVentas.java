@@ -23,7 +23,6 @@ import javax.swing.JButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.JTextPane;
 import javax.swing.ListSelectionModel;
 import java.awt.Dimension;
 import java.awt.event.ActionListener;

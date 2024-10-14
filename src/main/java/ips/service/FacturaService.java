@@ -20,7 +20,7 @@ public class FacturaService {
 
 	public int finalizarCompra(double precio) {
 		LocalDate fechaHoy = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String fechaFormateada = fechaHoy.format(formatter);
         return gestVentas.insertFactura(precio, fechaFormateada, "MERCHANDISING");
         
@@ -28,7 +28,7 @@ public class FacturaService {
 	
 	public int finalizarReserva(double precio) {
 		LocalDate fechaHoy = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String fechaFormateada = fechaHoy.format(formatter);
         return gestVentas.insertFactura(precio, fechaFormateada, "INSTALACION");
         

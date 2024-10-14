@@ -125,11 +125,11 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('ENT010', 'Claudia', 'Salazar', '123456830', '30/10/1992', 'Entrenador', 3000, 1);
 
 INSERT INTO Merchandising (nombre, tipo, precio) VALUES
-('Camiseta Roja', 'camisetas', 18.50),
-('Pantalón Vaquero', 'pantalones', 49.99),
-('Medias de Lana', 'medias', 7.25),
-('Mochila Deportiva', 'mochilas', 29.99),
-('Bufanda de Seda', 'bufandas', 22.80);
+('Camiseta Roja', 'CAMISETAS', 18.50),
+('Pantalón Vaquero', 'PANTALONES', 49.99),
+('Medias de Lana', 'MEDIAS', 7.25),
+('Mochila Deportiva', 'MOCHILAS', 29.99),
+('Bufanda de Seda', 'BUFANDAS', 22.80);
 
 INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES 
 ('09:00', '17:00', '15/10/2024'), 
