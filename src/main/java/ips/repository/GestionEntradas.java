@@ -2,7 +2,6 @@
 package ips.repository;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
@@ -84,6 +83,8 @@ public class GestionEntradas {
 	private void guardarFactura(PedidoEntradas pedido) {
 		if (pedido.isFull()) {
 			try(Connection con = db.getConnection();
+					
+					
 					PreparedStatement pst = con.prepareStatement(GUARDAR_FACTURA);){ 
 					pst.setInt(1, generateID(pedido));
 					pst.setFloat(2, pedido.getPrecio());
