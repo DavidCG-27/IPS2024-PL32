@@ -2,6 +2,7 @@
 
 package ips.service;
 
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -11,6 +12,7 @@ import ips.repository.GestionEmpleados;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionEntradas;
 import ips.repository.GestionEquipos;
+import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
 import ips.util.Database;
 
@@ -28,6 +30,7 @@ public class IPSPL3EQ2 {
 	private GestionMerchandising gestMerch;
 	private Database db;
 	private GestionEntradas gestEntr;
+	private GestionFranjas gestFranjas;
 	private GestionInstalaciones gestInstalaciones;
 	
 	public IPSPL3EQ2() { 
@@ -38,8 +41,8 @@ public class IPSPL3EQ2 {
 		this.db.loadDatabase();
 		this.gestEntr = new GestionEntradas();
 		this.gestMerch = new GestionMerchandising();
+		this.gestFranjas = new GestionFranjas();
 		this.gestInstalaciones = new GestionInstalaciones();
-		
 	}
 
 	/**
@@ -253,8 +256,6 @@ public class IPSPL3EQ2 {
 		gestEntr.mostrarTabla();
 		
 	}
-
-
 	public List<String> getHorarioSemanal(String id) {
 		return gestEmpl.getHorarioSemanal(id);
 	}
@@ -293,6 +294,43 @@ public class IPSPL3EQ2 {
 		return gestEmpl.aniadirHorarioSemanal(id_empleado, h_inicio, h_fin);
 		
 	}
+	
+	public void setSelectedTrainer(String dni, String nombre, String apellido) {
+		gestFranjas.setEntrenadorDni(dni);
+		gestFranjas.setSelectedEntrenadorNombre(nombre);
+		gestFranjas.setSelectedEntrenadorApellido(apellido);
+		
+	}
 
+	public String getEntrenadorSeleccionado() {
+		return gestFranjas.getSelectedEntrenador();
+	}
 
+	public List<String[]> getJugadoresDeEntrenador(String entrenadorDNI) {
+		return gestFranjas.getJugadoresDeEntrenador(entrenadorDNI);
+	}
+
+	public String getEntrenadorSeleccionadoDni() {
+		return gestFranjas.getEntrenadorDni();
+	}
+
+	public void setSelectedPlayer(String dni, String nombre, String apellido) {
+		gestFranjas.setSelectedPlayer(dni,nombre,apellido);
+		
+	}
+
+	public String getCurrentErrorFranjas() {
+		return gestFranjas.getCurrentError();
+	}
+
+	public boolean checkDataFranjas(Date dia, Date horaInicio, Date horaFinal) {
+		return gestFranjas.checkData(dia,horaInicio,horaFinal);
+	}
+
+	public void agregarFranjaEntrevistas(Date date, Date value, Date value2) {
+		gestFranjas.nuevaFranja(date,value,value);
+		
+	}
+
+	
 }

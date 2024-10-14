@@ -2,144 +2,212 @@
 package ips.repository;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.LocalDate;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
-import ips.model.PedidoEntradas;
 import ips.util.Database;
 
 public class GestionFranjas {
+	public static final String JUGADORES_DE_UN_ENTRENADOR = "SELECT e.dni, e.nombre, e.apellido, e.fecha_nacimiento, e.salario FROM Empleados e JOIN Es_Jugador ej ON e.dni = ej.id_jugador JOIN Equipos eq ON ej.id_equipo = eq.id_equipo WHERE eq.id_primer_entrenador = ? OR eq.id_segundo_entrenador = ?";
+
+	private static final String HORARIO_DE_JUGADOR = "SELECT h.h_inicio, h.h_fin " +
+            "FROM Empleados e " +
+            "JOIN Asignacion_Empleados ae ON e.dni = ae.empleado_id " +
+            "JOIN Horarios h ON ae.horario_id = h.id " +
+            "WHERE e.dni = ? AND h.fecha = ?";
+
+
+	private static final String INSERTAR_NUEVA_FRANJA_HORARIOS = "INSERT INTO horarios(id,h_inicio,h_fin,fecha) values (?,?,?,?)";
+
+	private static final String ASIGNAR_NUEVA_FRANJA = "INSERT INTO Asignacion_empleados(empleado_id,horario_id,tipo_reserva) values (?,?,'ENTREVISTA')";
+
+	private static final String TABLA_MOSTRAR = "SELECT * FROM ASIGNACION_EMPLEADOS"; //"select * from horarios";
+
+	private static final String TABLA_MOSTRAR2 = "SELECT * FROM Horarios";
+
 	private static Database db = new Database();
+	SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
 	
-	private final String[] tribunas = new String[] {"A","B","C","D"};
-	private final String[] secciones = new String[] {"A","B","C","D","E","F"};
-	private final int maxFilas = 10;
-	private final int maxAsientosFila = 15;
-	public static final int PRECIO_UNIDAD = 30; 
+	private String selectedEntrenadorDni;
+	private String selectedEntrenadorNombre;
+	private String selectedEntrenadorApellido;
 	
-	private static final String ASIENTOS_LIBRES_EN_FILA = "Select sum(asientos) from entradas where tribuna = ? and seccion = ? and fila = ?";
+	private String currentError;
+	
+	private String selectedJugadorDni;
+	private String selectedJugadorNombre;
+	private String selectedJugadorApellido;
+	
+	public void setEntrenadorDni(String dni) {
+		selectedEntrenadorDni = dni;
+	}
+	
+	public String getEntrenadorDni() {
+		return selectedEntrenadorDni;
+	}
 
-	private static final String GUARDAR_ASIENTOS = "INSERT INTO Entradas (id,tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio) values (?,?,?,?,?,?,?,?)";
-	
-	private static final String GUARDAR_FACTURA = "INSERT INTO Facturas (id,importe,fecha_venta,concepto) values (?,?,?,'ENTRADA')";
-	
-	private static final String TABLA_MOSTRAR = "Select * from entradas";
-	
-	private static final String TABLA_MOSTRAR2 = "Select * from facturas";
+	public String getSelectedEntrenador() {
+		return selectedEntrenadorNombre + " " + selectedEntrenadorApellido + " - " + selectedEntrenadorDni;
 		
+	}
+
+	public String getSelectedEntrenadorNombre() {
+		return selectedEntrenadorNombre;
+	}
+
+	public void setSelectedEntrenadorNombre(String selectedEntrenadorNombre) {
+		this.selectedEntrenadorNombre = selectedEntrenadorNombre;
+		mostrarTabla();
+	}
+
+	public String getSelectedEntrenadorApellido() {
+		return selectedEntrenadorDni;
+	}
+
+	public void setSelectedEntrenadorApellido(String selectedEntrenadorApellido) {
+		this.selectedEntrenadorApellido = selectedEntrenadorApellido;
+	}
+
 	
-	public String[] getTribunas() {
-		return tribunas;
-	}
-	
-	public String[] getSecciones() {
-		return secciones;
+
+	public void setSelectedPlayer(String dni, String nombre, String apellido) {
+		selectedJugadorDni = dni;
+		selectedJugadorApellido = apellido;
+		selectedJugadorNombre = nombre;
+		
 	}
 
-	public int getMaxFilas() {
-		return maxFilas;
+	public String getCurrentError() {
+		return currentError;
 	}
 
-	public int getMaxAsientosFila() {
-		return maxAsientosFila;
+	public boolean checkData(Date dia, Date horaInicio, Date horaFinal) {
+		return (comprobarEntrenamientosyPartidos(dia,horaInicio,horaFinal) && comprobarFranjas());
 	}
 
-	public boolean compra(String tribuna, String seccion, int asientos) {
-		PedidoEntradas pedido = getFila(tribuna,seccion,asientos);
-		if(pedido == null) {
-			return false;
+	private boolean comprobarEntrenamientosyPartidos(Date dia, Date horaInicio, Date horaFinal) {
+		String[] horarioOcupado = getHorarioDeJugadorPorFecha(selectedJugadorDni, dia);
+		for (String string : horarioOcupado) {
+			System.out.println(string);
 		}
-		guardarPedido(pedido);
-		guardarFactura(pedido);
-		return true;
-		
+		if(horarioOcupado == null) {
+			return true; // El horario de ese dia esta vacio
+		}
+		return false;
 	}
 
-	private void guardarPedido(PedidoEntradas pedido) {
-		if (pedido.isFull()) {
-			try(Connection con = db.getConnection();
-					PreparedStatement pst = con.prepareStatement(GUARDAR_ASIENTOS);){ //INSERT INTO Entradas (id,tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio) values (?,?,?,?,?,?,?,?)
-					pst.setInt(1, generateID(pedido));
-					pst.setString(2, pedido.getTribuna());
-					pst.setString(3, pedido.getSeccion());
-					pst.setInt(4, pedido.getFila());
-					pst.setInt(5, pedido.getAsientos());
-					pst.setInt(6, pedido.getAsientoInicial());
-					pst.setInt(7, pedido.getAsientoFinal());
-					pst.setInt(8, pedido.getPrecio());
-					
-					pst.execute();
-				} catch (SQLException e) {
-					e.printStackTrace();
+	private boolean comprobarFranjas() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+
+	
+	public List<String[]> getJugadoresDeEntrenador(String entrenadorDNI) {
+		
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(JUGADORES_DE_UN_ENTRENADOR);) {
+			pst.setString(1, entrenadorDNI);
+			pst.setString(2, entrenadorDNI);
+			ResultSet rs = pst.executeQuery();
+			List<String[]> result = new ArrayList<>();
+			while (rs.next()) {
+				String dni = rs.getString(1);
+				String nombre = rs.getString(2);
+				String apellido = rs.getString(3);
+				String fecha_nacimiento = rs.getString(4);
+				int salario = rs.getInt(5);
+				// ---------------------------------------
+				String[] item = new String[5];
+				item[0] = dni;
+				item[1] = nombre;
+				item[2] = apellido;
+				item[3] = fecha_nacimiento;
+				item[4] = String.valueOf(salario);
+				result.add(item);
 			}
+			return result;
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
 		}
-		
-	}
-
-	private void guardarFactura(PedidoEntradas pedido) {
-		if (pedido.isFull()) {
-			try(Connection con = db.getConnection();
-					PreparedStatement pst = con.prepareStatement(GUARDAR_FACTURA);){ 
-					pst.setInt(1, generateID(pedido));
-					pst.setFloat(2, pedido.getPrecio());
-					pst.setString(3, LocalDate.now().toString());
-					
-					pst.execute();
-				} catch (SQLException e) {
-					e.printStackTrace();
-			}
-		}
-		
-	}
-
-	private int generateID(PedidoEntradas pedido) {
-		return (pedido.getTribuna() + pedido.getSeccion() + pedido.getFila() + pedido.getAsientoInicial()).hashCode();
+		return null;
 	}
 	
-	
-
-	private PedidoEntradas getFila(String tribuna, String seccion, int asientos) {
-	    int fila = -1;  
-	    int asientoInicial = -1;
-	    int asientoFinal = -1;
-
-	    try (Connection con = db.getConnection()) {
-	        for (int i = 1; i <= 15; i++) {
-	            PreparedStatement pst = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA);
-	            pst.setString(1, tribuna);
-	            pst.setString(2, seccion);
-	            pst.setInt(3, i); // fila
-	            ResultSet rs = pst.executeQuery();
-
-	            int asientosOcupados = 0;
-	            if (rs.next()) {
-	                asientosOcupados = rs.getInt(1); // Obtener la suma de asientos
-	            }
-
-	            int asientosDisponibles = maxAsientosFila - asientosOcupados;
-
-	            if (asientosDisponibles >= asientos) {
-	                fila = i;
-	                asientoInicial = asientosOcupados + 1;
-	                asientoFinal = asientoInicial + asientos - 1;
-	                return new PedidoEntradas(tribuna, seccion, fila, asientos, asientoInicial, asientoFinal);
-	            }
-
-	            rs.close();
-	            pst.close();
-	        }
+	public String[] getHorarioDeJugadorPorFecha(String jugadorDNI, Date fecha) {
+	    try (Connection con = db.getConnection()){
+	         PreparedStatement pst = con.prepareStatement(HORARIO_DE_JUGADOR);
+	        String fechaFormateada = formatter.format(fecha);
+	        System.out.println(fechaFormateada);
+	        pst.setString(1, jugadorDNI); 
+	        pst.setString(2, fechaFormateada);          
+	        ResultSet rs = pst.executeQuery();
+	        rs.next();
+	        String hInicio = rs.getString(1);
+            String hFin = rs.getString(2);
+            
+	        String[] result = new String[2];
+            result[0] = hInicio;
+            result[1] = hFin;
+            return result;
 	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
 	        e.printStackTrace();
 	    }
-
 	    return null;
 	}
+
+	public void nuevaFranja(Date fecha, Date hora_inicio, Date hora_fin) {
+		try (Connection con = db.getConnection()){
+	        PreparedStatement pst = con.prepareStatement(INSERTAR_NUEVA_FRANJA_HORARIOS);
+	   
+	               
+	        pst.executeQuery();
+	        
 	
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	    }
+		
+		try (Connection con = db.getConnection()){
+	        PreparedStatement pst = con.prepareStatement(ASIGNAR_NUEVA_FRANJA);
+	   
+	               
+	        pst.executeQuery();
+	        
+	
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	    }
+	}
+	public void mostrarTabla() {
+		try(Connection con = db.getConnection()){
+				Statement st = con.createStatement();
+				ResultSet rs = st.executeQuery(TABLA_MOSTRAR2);
+				printResultSet(rs);
+			
+			} catch (SQLException e) {
+				e.printStackTrace();
+		}
+		
+		try(Connection con = db.getConnection()){
+			Statement st = con.createStatement();
+			ResultSet rs = st.executeQuery(TABLA_MOSTRAR);
+			printResultSet(rs);
+		
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+	}
+	}
 	public static void printResultSet(ResultSet resultSet) throws SQLException {
         // Obtiene los metadatos del ResultSet para obtener el número de columnas
         ResultSetMetaData metaData = resultSet.getMetaData();
@@ -159,30 +227,4 @@ public class GestionFranjas {
             System.out.println();
         }
     }
-	
-	public void mostrarTabla() {
-		try(Connection con = db.getConnection()){
-				Statement st = con.createStatement();
-				ResultSet rs = st.executeQuery(TABLA_MOSTRAR);
-				printResultSet(rs);
-			
-				
-			} catch (SQLException e) {
-				e.printStackTrace();
-		}
-		
-		try(Connection con = db.getConnection()){
-			Statement st = con.createStatement();
-			ResultSet rs = st.executeQuery(TABLA_MOSTRAR2);
-			printResultSet(rs);
-		
-			
-		} catch (SQLException e) {
-			e.printStackTrace();
-	}
-	}
-	
-
 }
-	
-
