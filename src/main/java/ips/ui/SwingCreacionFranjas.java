@@ -75,7 +75,6 @@ public class SwingCreacionFranjas extends JFrame {
 	public SwingCreacionFranjas(EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
 		setTitle("Creacion de Franjas para Entrevistas");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 972, 681);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -266,6 +265,8 @@ public class SwingCreacionFranjas extends JFrame {
 	        timeModel.setValue(new Date());
 			spinnerInicio = new JSpinner(timeModel);
 			spinnerInicio.addChangeListener(spinnerListener);
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spinnerInicio.getEditor();
+            editor.getTextField().setEditable(false);
 			JSpinner.DateEditor timeEditor = new JSpinner.DateEditor(spinnerInicio, "HH:mm");
 	        spinnerInicio.setEditor(timeEditor);
 	        spinnerInicio.setValue(new Date());
@@ -280,6 +281,8 @@ public class SwingCreacionFranjas extends JFrame {
 	        timeModel.setValue(new Date());
 			spinnerFinal = new JSpinner(timeModel);
 			spinnerFinal.addChangeListener(spinnerListener);
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spinnerFinal.getEditor();
+            editor.getTextField().setEditable(false);
 			JSpinner.DateEditor timeEditor = new JSpinner.DateEditor(spinnerFinal, "HH:mm");
 	        spinnerFinal.setEditor(timeEditor);
 	        spinnerFinal.setValue(new Date());
@@ -392,7 +395,7 @@ public class SwingCreacionFranjas extends JFrame {
 	}
 	
 	private void updateSelectedJugador(String dni,String nombre, String apellido) {
-		serviceManager.setSelectedPlayer(dni,nombre,apellido);
+		serviceManager.setSelectedPlayer(dni);
 		getLblJugador().setText(nombre + " " + apellido + " - DNI: " + dni);
 		
 	}

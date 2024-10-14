@@ -4,8 +4,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import com.toedter.calendar.JCalendar;
-
 import ips.service.EmpleadosService;
 
 import java.awt.BorderLayout;
@@ -14,22 +12,15 @@ import javax.swing.JOptionPane;
 import javax.swing.JButton;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.FlowLayout;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.ActionEvent;
-import javax.swing.JSpinner;
 import javax.swing.JTable;
-import javax.swing.SpinnerDateModel;
-import java.util.Date;
 import java.util.List;
-import java.util.Calendar;
-import javax.swing.event.ChangeListener;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.event.ChangeEvent;
 import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 
@@ -44,9 +35,6 @@ public class SwingAsignaFranjas extends JFrame {
 	private JButton btnCerrar;
 	private JButton btnConfirmar;
 	private JLabel lblTitulo;
-	private JCalendar calendario;
-	private JSpinner spinnerInicio;
-	private JSpinner spinnerFinal;
 
 	private JScrollPane scrollPaneJugadores;
 
@@ -66,7 +54,6 @@ public class SwingAsignaFranjas extends JFrame {
 	public SwingAsignaFranjas(EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
 		setTitle("Asignacion de Franjas para Entrevistas");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 972, 681);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -183,7 +170,7 @@ public class SwingAsignaFranjas extends JFrame {
 	}
 	
 	private void updateSelectedJugador(String dni,String nombre, String apellido,String fecha,String hora_i,String hora_f) {
-		serviceManager.setSelectedPlayer(dni,nombre,apellido);
+		serviceManager.setSelectedPlayer(dni);
 		getLblJugador_1().setText(nombre + " " + apellido + " - DNI: " + dni + ". Fecha: " + fecha + ". Horario: " + hora_i + "-" + hora_f);
 		
 	}
@@ -212,16 +199,6 @@ public class SwingAsignaFranjas extends JFrame {
 		}
 		return lblJugador;
 	}
-	
-	private JTable getTableFranjas() {
-		if (table == null) {
-			table = new JTable();
-			
-		}
-		return table;
-	}
-	
-
 	private JLabel getLabelMedioCom() {
 		if (labelMedioCom == null) {
 			labelMedioCom = new JLabel("Nombre del medio de comunicacion al que se le asigna: ");
