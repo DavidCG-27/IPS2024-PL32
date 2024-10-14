@@ -7,9 +7,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 import ips.util.Util;
-import net.miginfocom.swing.MigLayout;
 import java.awt.CardLayout;
 
 import javax.swing.JLabel;
@@ -23,12 +22,7 @@ import javax.swing.JTable;
 import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridBagLayout;
-import java.awt.GridBagConstraints;
 import javax.swing.JTextField;
-import java.awt.Insets;
-import javax.swing.BoxLayout;
 import java.awt.Component;
 import java.awt.GridLayout;
 import javax.swing.JButton;
@@ -47,7 +41,7 @@ public class SwingEditarEmpleados extends JDialog {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private IPSPL3EQ2 service;
+	private EmpleadosService service;
 	private JPanel panelPrincipal;
 	private JPanel contentPane;
 	private JPanel panelEscoger;
@@ -80,7 +74,7 @@ public class SwingEditarEmpleados extends JDialog {
 	/**
 	 * Create the frame.
 	 */
-	public SwingEditarEmpleados(IPSPL3EQ2 service) {
+	public SwingEditarEmpleados(EmpleadosService service) {
 		dni_empleado="";
 		this.service=service;
 		setModal(true);

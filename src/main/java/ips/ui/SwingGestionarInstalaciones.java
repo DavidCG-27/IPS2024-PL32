@@ -6,7 +6,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import ips.service.FacturaService;
-import ips.service.IPSPL3EQ2;
+import ips.service.EmpleadosService;
 import javax.swing.JDialog;
 import java.awt.CardLayout;
 import java.util.Date;
@@ -37,7 +37,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	/**
 	 * 
 	 */
-	private IPSPL3EQ2 service;
+	private EmpleadosService service;
 	private int importe;
 	private boolean campoElegido;
 	private static final long serialVersionUID = 1L;
@@ -82,7 +82,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	 * 
 	 * @param serviceManager
 	 */
-	public SwingGestionarInstalaciones(IPSPL3EQ2 serviceManager) {
+	public SwingGestionarInstalaciones(EmpleadosService serviceManager) {
 		this.service = serviceManager;
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));

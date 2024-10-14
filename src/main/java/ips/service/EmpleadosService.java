@@ -21,7 +21,7 @@ import ips.util.Database;
  * @author David
  *
  */
-public class IPSPL3EQ2 {
+public class EmpleadosService {
 
 	private GestionEquipos gestEquipos;
 	private GestionEmpleados gestEmpl;
@@ -30,7 +30,7 @@ public class IPSPL3EQ2 {
 	private GestionEntradas gestEntr;
 	private GestionInstalaciones gestInstalaciones;
 	
-	public IPSPL3EQ2() { 
+	public EmpleadosService() { 
 		this.gestEquipos = new GestionEquipos();
 		this.gestEmpl = new GestionEmpleados();
 		this.db = new Database();
