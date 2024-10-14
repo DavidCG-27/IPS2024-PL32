@@ -32,7 +32,10 @@ public class GestionEmpleados {
 			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
 			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
 			+ "  AND ae.tipo_horario = 'DIARIO'";
-
+	private static final String SELECT_HORARIO_DIARIO_ANADIR = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
+			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
+			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
+			+ "  AND ae.tipo_horario = 'DIARIO' AND h.fecha = ?";
 	private static final String DELETE_HORARIO = "DELETE FROM Asignacion_Empleados WHERE empleado_id = ? AND horario_id = ?";
 
 	/**
@@ -69,17 +72,14 @@ public class GestionEmpleados {
 	 * @throws SQLException
 	 */
 	public static void printResultSet(ResultSet resultSet) throws SQLException {
-		// Obtiene los metadatos del ResultSet para obtener el número de columnas
 		ResultSetMetaData metaData = resultSet.getMetaData();
 		int columnCount = metaData.getColumnCount();
 
-		// Imprime los nombres de las columnas
 		for (int i = 1; i <= columnCount; i++) {
 			System.out.print(metaData.getColumnName(i) + "\t");
 		}
 		System.out.println();
 
-		// Recorre el ResultSet e imprime cada fila
 		while (resultSet.next()) {
 			for (int i = 1; i <= columnCount; i++) {
 				System.out.print(resultSet.getObject(i) + "\t");
@@ -127,7 +127,6 @@ public class GestionEmpleados {
 			}
 			return result;
 		} catch (SQLException e) {
-			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
 		}
 		return null;
@@ -307,8 +306,9 @@ public class GestionEmpleados {
 		try (Connection con = db.getConnection();) {
 			con.setAutoCommit(false);
 
-			psSelect = con.prepareStatement(SELECT_HORARIO_DIARIO);
+			psSelect = con.prepareStatement(SELECT_HORARIO_DIARIO_ANADIR);
 			psSelect.setInt(1, Integer.parseInt(id_empleado));
+			psSelect.setString(2, fecha);
 			rs = psSelect.executeQuery();
 
 			if (rs.next()) {
