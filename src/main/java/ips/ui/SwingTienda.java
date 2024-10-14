@@ -540,7 +540,7 @@ public class SwingTienda extends JFrame {
 	private void cambiarPrecio(int id, int filaSeleccionada) {
 		tiendaService.actualizarVenta(id, -((int) getSpnUnidades().getValue()));
 		double precioTotal = tiendaService.getPrecioTotal();
-		double precioProducto = tiendaService.getPrecioProducto(id);
+		double precioProducto = tiendaService.getPrecioProductoCesta(id);
 		String precioCesta = String.format("%.2f",precioProducto);
 		String precioTotalForm = String.format("%.2f", precioTotal);
 		getTableCesta().getModel().setValueAt(precioCesta, filaSeleccionada, 3);
