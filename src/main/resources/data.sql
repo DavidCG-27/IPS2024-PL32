@@ -256,3 +256,130 @@ VALUES
     (5, 60.00, '05/10/2024', 'ENTRADA'),
     (6, 150.00, '06/10/2024', 'INSTALACION'),
     (7, 45.00, '07/10/2024', 'ENTRADA');
+
+INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES 
+('09:00', '17:00', '15/10/2024'), 
+('10:00', '16:00', '16/10/2024'), 
+('11:00', '19:00', '17/10/2024'), 
+('08:00', '16:00', '18/10/2024'), 
+('14:00', '20:00', '19/10/2024'), 
+('10:00', '14:00', '20/10/2024'), 
+('09:00', '15:00', '21/10/2024'), 
+('12:00', '18:00', '22/10/2024'), 
+('08:00', '12:00', '23/10/2024'), 
+('10:00', '18:00', '24/10/2024'), 
+('08:00', '14:00', '25/10/2024'), 
+('10:00', '16:00', '26/10/2024'), 
+('11:00', '15:00', '27/10/2024'), 
+('09:00', '17:00', '28/10/2024'), 
+('14:00', '20:00', '29/10/2024'), 
+('08:00', '16:00', '30/10/2024'); 
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
+(1, 1, 'TRABAJO', 'SEMANAL'),
+(2, 2, 'TRABAJO', 'DIARIO'),
+(3, 3, 'TRABAJO', 'DIARIO'),
+(4, 4, 'TRABAJO', 'SEMANAL'),
+(5, 5, 'TRABAJO', 'DIARIO'),
+(6, 6, 'TRABAJO', 'DIARIO'),
+(7, 7, 'TRABAJO', 'SEMANAL'),
+(8, 8, 'TRABAJO', 'DIARIO'),
+(9, 9, 'TRABAJO', 'DIARIO'),
+(10, 10, 'TRABAJO', 'SEMANAL'),
+(11, 11, 'TRABAJO', 'DIARIO'),
+(12, 12, 'TRABAJO', 'DIARIO'),
+(13, 13, 'TRABAJO', 'SEMANAL'),
+(2, 14, 'TRABAJO', 'DIARIO'),
+(14, 15, 'TRABAJO', 'SEMANAL'),
+(22, 1, 'TRABAJO', 'DIARIO'),
+(23, 2, 'TRABAJO', 'DIARIO'),
+(24, 3, 'TRABAJO', 'SEMANAL'),
+(25, 4, 'TRABAJO', 'DIARIO'),
+(26, 5, 'TRABAJO', 'DIARIO'),
+(27, 6, 'TRABAJO', 'SEMANAL'),
+(28, 7, 'TRABAJO', 'DIARIO'),
+(29, 8, 'TRABAJO', 'DIARIO'),
+(30, 9, 'TRABAJO', 'SEMANAL'),
+(31, 10, 'TRABAJO', 'DIARIO'),
+(32, 11, 'TRABAJO', 'DIARIO'),
+(33, 12, 'TRABAJO', 'SEMANAL'),
+(34, 13, 'TRABAJO', 'DIARIO'),
+(35, 14, 'TRABAJO', 'DIARIO'),
+(36, 15, 'TRABAJO', 'SEMANAL'),
+(37, 1, 'TRABAJO', 'DIARIO');
+
+
+INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
+('08:00', '09:00', '10/10/2024'),
+('09:00', '10:00', '10/10/2024'),
+('10:00', '11:00', '10/10/2024'),
+('11:00', '12:00', '10/10/2024'),
+
+('08:00', '09:00', '11/10/2024'),
+('09:00', '10:00', '11/10/2024'),
+('10:00', '11:00', '11/10/2024'),
+('11:00', '12:00', '11/10/2024'),
+
+('08:00', '09:00', '12/10/2024'),
+('09:00', '10:00', '12/10/2024'),
+('10:00', '11:00', '12/10/2024'),
+('11:00', '12:00', '12/10/2024'),
+
+('08:00', '09:00', '13/10/2024'),
+('09:00', '10:00', '13/10/2024'),
+('10:00', '11:00', '13/10/2024'),
+('11:00', '12:00', '13/10/2024'),
+
+('08:00', '09:00', '14/10/2024'),
+('09:00', '10:00', '14/10/2024'),
+('10:00', '11:00', '14/10/2024'),
+('11:00', '12:00', '14/10/2024');
+
+
+INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUES
+(1, 20, 'EQU001'),
+(1, 21, 'EQU001'),
+(1, 22, 'EQU001'),
+(1, 23, 'EQU002'),
+(1, 24, 'EQU002'),
+(1, 25, 'EQU003'),
+(1, 26, 'EQU003'),
+(1, 27, 'EQU004'),
+(2, 28, 'EQU002'),
+(2, 29, 'EQU003'),
+(2, 30, 'EQU005'),
+(2, 31, 'EQU004'),
+(3, 32, 'EQU001'),
+(3, 33, 'EQU002'),
+(3, 34, 'EQU005'),
+(3, 35, 'EQU003'),
+(4, 36, 'EQU001'),
+(4, 37, 'EQU004'),
+(4, 38, 'EQU005'),
+(4, 39, 'EQU002');
+
+
+INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
+('EQU001', 'Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
+('EQU002', 'Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
+('EQU003', 'Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
+('EQU004', 'Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
+('EQU005', 'Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006');
+
+
+INSERT INTO Instalaciones ( nombre_instalacion) VALUES
+( 'Campo principal'),
+( 'Campo filial'),
+( 'Campo de entrenamiento 1'),
+( 'Campo de entrenamiento 2');
+
+INSERT INTO Facturas (id, importe, fecha_venta, concepto)
+VALUES
+    (1, 50.00, '01/10/2024', 'ENTRADA'),
+    (2, 120.00, '02/10/2024', 'INSTALACION'),
+    (3, 35.00, '03/10/2024', 'ENTRADA'),
+    (4, 200.00, '04/10/2024', 'INSTALACION'),
+    (5, 60.00, '05/10/2024', 'ENTRADA'),
+    (6, 150.00, '06/10/2024', 'INSTALACION'),
+    (7, 45.00, '07/10/2024', 'ENTRADA');
+

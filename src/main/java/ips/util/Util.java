@@ -6,6 +6,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.text.Format;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -34,6 +37,23 @@ public class Util {
 	public static boolean vacioOBlanco(String value) {
 		return value.isBlank() || value.isEmpty();
 	}
+	
+	/**
+	 * Compara la fecha de dos objetos Date (el equals no se puede usar ya que compara tambien los minutos y demás datos)
+	 * @param date1
+	 * @param date2
+	 * @return true si son iguales o false en caso contrario
+	 */
+	public static boolean compareDates(Date date1, Date date2) {
+		if(date1==null || date2==null) return false;
+		
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+
+        String formattedDate1 = sdf.format(date1);
+        String formattedDate2 = sdf.format(date2);
+
+        return formattedDate1.equals(formattedDate2);
+    }
 	
 	/**
 	 * Comprueba si un String se puede convertir en un numero
@@ -246,6 +266,28 @@ public class Util {
 	public static String dateToIsoString(Date javaDate) {
 		Format formatter = new SimpleDateFormat("dd/MM/yyyy");
 		return formatter.format(javaDate);
+	}
+
+	/**
+	 * Comprueba que la fecha introducida puede NO tener dni (ha de ser mayor de 14 años)
+	 * @return true si es mayor y puede no tener dni o false en caso contrario
+	 */
+	public static boolean compruebaFechaYDni(String fechaNacimiento) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate fechaNac = LocalDate.parse(fechaNacimiento, formatter);
+        LocalDate fechaActual = LocalDate.now();
+        long edad = ChronoUnit.YEARS.between(fechaNac, fechaActual);
+        return edad >= 14;
+	}
+
+	/**
+	 * Pasamos un objeto Date a String
+	 * @param date Fecha
+	 * @return fecha en formato dd/MM/yyyy
+	 */
+	public static String deFechaAString(Date date) {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+        return formatter.format(date);
 	}
 
 }

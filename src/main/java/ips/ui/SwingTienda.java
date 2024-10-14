@@ -6,6 +6,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import ips.model.Merchandising;
+import ips.service.FacturaService;
 import ips.service.TiendaService;
 
 import javax.swing.JLabel;
@@ -33,7 +34,8 @@ public class SwingTienda extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private TiendaService service;
+	private TiendaService tiendaService;
+	private FacturaService facturaService;
 	private JPanel panelEtiquetas;
 	private JLabel lblProductos;
 	private JPanel panelCesta;
@@ -68,11 +70,12 @@ public class SwingTienda extends JFrame {
 	
 
 	/**
-	 * Create the frame.
+	 * Create the frame
 	 */
-	public SwingTienda(TiendaService service) {
+	public SwingTienda(TiendaService service, FacturaService facturaService) {
 		setMinimumSize(new Dimension(1300, 400));
-		this.service = service;
+		this.tiendaService = service;
+		this.facturaService = facturaService;
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 553);
 		contentPane = new JPanel();
@@ -91,7 +94,7 @@ public class SwingTienda extends JFrame {
 	private void rellenarTablaProductos() {
 		DefaultTableModel tableModel = (DefaultTableModel) tableProductos.getModel();
 		tableModel.setRowCount(0);
-		for (Merchandising producto : service.getMerchandising()) {
+		for (Merchandising producto : tiendaService.getMerchandising()) {
             Object[] rowData = {
                 producto.getNombre(), 
                 producto.getTipo().toString(),  
@@ -105,7 +108,7 @@ public class SwingTienda extends JFrame {
 	private void anadirCesta() {
 		int filaSeleccionada = tableProductos.getSelectedRow();
 		if (filaSeleccionada != -1) {
-			Merchandising producto = service.getProductosFila(filaSeleccionada);
+			Merchandising producto = tiendaService.getProductosFila(filaSeleccionada);
 			contieneProducto(producto);
             cambioInterfaz();
 		}
@@ -118,7 +121,7 @@ public class SwingTienda extends JFrame {
 
 	private void contieneProducto(Merchandising producto) {
 		int id = producto.getId();
-		if (service.contieneId(id)) {
+		if (tiendaService.contieneId(id)) {
 			actualizarPrecio(id);
 			actualizarInterfazPrecio(id);
 			actualizarInterfazUnidades(id);
@@ -126,24 +129,24 @@ public class SwingTienda extends JFrame {
 		else {
 			DefaultTableModel tableModel = (DefaultTableModel) tableCesta.getModel();
 			crearFilaProducto(tableModel, producto); 
-			service.nuevaVenta(id, (int) getSpnUnidades().getValue());
+			tiendaService.nuevaVenta(id, (int) getSpnUnidades().getValue());
 			actualizarInterfazPrecio(id);
 		}
 	}
 	
 	private void actualizarInterfazUnidades(int id) {
-		int fila = service.getIndexFilaCesta(id);
-		tableCesta.getModel().setValueAt(service.getUnidades(id), fila, 2);
+		int fila = tiendaService.getIndexFilaCesta(id);
+		tableCesta.getModel().setValueAt(tiendaService.getUnidades(id), fila, 2);
 	}
 
 	private void actualizarPrecio(int id) {
-		service.actualizarVenta(id, (int) getSpnUnidades().getValue());
+		tiendaService.actualizarVenta(id, (int) getSpnUnidades().getValue());
 	}
 
 	private void actualizarInterfazPrecio(int id) {
-		double precioTotal = service.getPrecioTotal();
-		double precioProducto = service.getPrecioProducto(id);
-		int fila = service.getIndexFilaCesta(id);
+		double precioTotal = tiendaService.getPrecioTotal();
+		double precioProducto = tiendaService.getPrecioProducto(id);
+		int fila = tiendaService.getIndexFilaCesta(id);
 		tableCesta.getModel().setValueAt(String.format("%.2f",precioProducto), fila, 3);
 		lbPrecioReal.setText(String.format("%.2f", precioTotal));
 	}
@@ -151,7 +154,7 @@ public class SwingTienda extends JFrame {
 	private void crearFilaProducto(DefaultTableModel tableModel, Merchandising producto) {
 		String nombre = producto.getNombre();
 		String tipo = producto.getTipo().toString();
-		double numPrecio = service.calculaPrecio(producto.getId(), 
+		double numPrecio = tiendaService.calculaPrecio(producto.getId(), 
 				(int) getSpnUnidades().getValue());
 		String precio = String.valueOf(numPrecio);
 		String unidades = getSpnUnidades().getValue().toString();
@@ -249,8 +252,14 @@ public class SwingTienda extends JFrame {
 			btnFinalizar = new JButton("Finalizar");
 			btnFinalizar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					service.finalizarCompra();
-					inicializarInterfaz();
+					int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de finalizar la compra?");
+					if(value==JOptionPane.OK_OPTION) {
+						int id = facturaService.finalizarCompra(tiendaService.getPrecioTotal());
+						tiendaService.facturaMerch(id);
+						inicializarInterfaz();
+						JOptionPane.showMessageDialog(contentPane, "La compra se ha realizado con éxito \n"
+								+ tiendaService.getCompraString());
+					}
 				}
 			});
 			btnFinalizar.setEnabled(false);
@@ -478,8 +487,8 @@ public class SwingTienda extends JFrame {
 	
 	private void eliminarCesta() {
 		int filaSeleccionada = getTableCesta().getSelectedRow();
-		int id = service.getCestasFila(filaSeleccionada).getId();
-		int unidades = service.getUnidades(id);
+		int id = tiendaService.getCestasFila(filaSeleccionada).getId();
+		int unidades = tiendaService.getUnidades(id);
 		if (filaSeleccionada != -1) {
 			if ((int)getSpnUnidades().getValue() == unidades) {
 				eliminarFila(filaSeleccionada, id);
@@ -510,21 +519,21 @@ public class SwingTienda extends JFrame {
 	}
 
 	private void cambiarPrecio(int id, int filaSeleccionada) {
-		service.actualizarVenta(id, -((int) getSpnUnidades().getValue()));
-		double precioTotal = service.getPrecioTotal();
-		double precioProducto = service.getPrecioProducto(id);
+		tiendaService.actualizarVenta(id, -((int) getSpnUnidades().getValue()));
+		double precioTotal = tiendaService.getPrecioTotal();
+		double precioProducto = tiendaService.getPrecioProducto(id);
 		tableCesta.getModel().setValueAt(String.format("%.2f",precioProducto), filaSeleccionada, 3);
-		tableCesta.getModel().setValueAt(service.getUnidades(id), filaSeleccionada, 2);
+		tableCesta.getModel().setValueAt(tiendaService.getUnidades(id), filaSeleccionada, 2);
 		lbPrecioReal.setText(String.format("%.2f", precioTotal));
 	}
 
 	private void eliminarFila(int filaSeleccionada, int id) {
-		service.eliminarVenta(id);
+		tiendaService.eliminarVenta(id);
 		eliminarFilaInterfaz(filaSeleccionada);
 	}
 
 	private void eliminarFilaInterfaz(int filaSeleccionada) {
-		getLbPrecioReal().setText(String.format("%.2f", service.getPrecioTotal()));
+		getLbPrecioReal().setText(String.format("%.2f", tiendaService.getPrecioTotal()));
 		DefaultTableModel model = (DefaultTableModel) tableCesta.getModel();
 		model.removeRow(filaSeleccionada);
 		getBtnEliminar().setEnabled(false);
@@ -564,7 +573,7 @@ public class SwingTienda extends JFrame {
 	}
 	private JLabel getLblDolar() {
 		if (lblDolar == null) {
-			lblDolar = new JLabel("$");
+			lblDolar = new JLabel("€");
 			lblDolar.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
 		return lblDolar;

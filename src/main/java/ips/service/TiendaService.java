@@ -1,7 +1,5 @@
 package ips.service;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -123,16 +121,21 @@ public class TiendaService {
 		ventas.remove(id);
 	}
 
-	public void finalizarCompra() {
-		LocalDate fechaHoy = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        String fechaFormateada = fechaHoy.format(formatter);
-		int id_factura = gestMerch.insertFactura(getPrecioTotal(), fechaFormateada, "MERCHANDISING");
-		facturaMerch(id_factura);
+
+	public void facturaMerch(int id_factura) {
+		if (id_factura != -1) {
+			gestMerch.insertVentasMerch(ventas, id_factura);
+		}
 	}
 
-	private void facturaMerch(int id_factura) {
-		gestMerch.insertVentasMerch(ventas, id_factura);
+	public String getCompraString() {
+		String cadena = "Resumen de la compra: \n";
+		for (Merchandising m: cesta) {
+			cadena += "Producto: " + m.getNombre() + " > Unidades: " + ventas.get(m.getId())
+			+ " > Precio: " + m.getPrecio() + "\n";
+		}
+		cadena += "Precio total: " + String.format("%.2f", getPrecioTotal());
+		return cadena;
 	}
 
 	

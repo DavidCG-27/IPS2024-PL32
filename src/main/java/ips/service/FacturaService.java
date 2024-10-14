@@ -1,0 +1,61 @@
+package ips.service;
+
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
+import java.util.List;
+
+import ips.model.Factura;
+import ips.repository.GestionVentas;
+
+public class FacturaService {
+	private GestionVentas gestVentas;
+	private List<Factura> facturas;
+	
+	public FacturaService() {
+		this.gestVentas = new GestionVentas();
+		
+	}
+
+	public int finalizarCompra(double precio) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        String fechaFormateada = fechaHoy.format(formatter);
+        return gestVentas.insertFactura(precio, fechaFormateada, "MERCHANDISING");
+        
+	}
+	
+	public int finalizarReserva(double precio) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        String fechaFormateada = fechaHoy.format(formatter);
+        return gestVentas.insertFactura(precio, fechaFormateada, "INSTALACION");
+        
+	}
+
+	public List<Factura> getFacturas() {
+		facturas = gestVentas.getFacturas();
+		return facturas;
+	}
+
+	public List<Factura> getFacturas(Date inicio, Date fin) {
+		SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
+        String fechaIncio = dateFormat.format(inicio);
+        String fechaFin = dateFormat.format(fin);
+        facturas = gestVentas.getFacturas(fechaIncio, fechaFin);
+        return facturas;
+	}
+	
+	
+	public List<Object[]> getVentasMerch(int row) {
+		List<Object[]> lista = gestVentas.getVentasMerch(
+				facturas.get(row).getId());
+		for (Object[] o: lista) {
+			o[2] = String.format("%.2f",o[2]);
+			o[3] = String.format("%.2f",o[3]);
+		}
+		return lista;
+	}
+
+}

@@ -28,6 +28,8 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Color;
+import javax.swing.ListSelectionModel;
 
 public class SwingAnadirEquipos extends JDialog {
 
@@ -41,7 +43,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel lblNombreEquipo;
 	private JTextField txtNombreEquipo;
 	private JLabel lblEsProfesional;
-	private JLabel lblTipoDeEquipo; 
+	private JLabel lblTipoDeEquipo;
 	private JLabel lblDatosEquipo;
 	private JLabel lblPrimerEntrenador;
 	private JPanel panelDatosEquipo;
@@ -78,6 +80,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel lblTablaElegir;
 	private JLabel lblTableElegido;
 	private JTable tableEntrenadores;
+	private JButton btnSalir;
 
 	/**
 	 * Create the frame.
@@ -90,6 +93,7 @@ public class SwingAnadirEquipos extends JDialog {
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
@@ -131,6 +135,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtIDEquipo() {
 		if (txtIDEquipo == null) {
 			txtIDEquipo = new JTextField();
+			txtIDEquipo.setBackground(Color.WHITE);
 			txtIDEquipo.setEditable(false);
 			txtIDEquipo.setColumns(10);
 		}
@@ -147,6 +152,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtNombreEquipo() {
 		if (txtNombreEquipo == null) {
 			txtNombreEquipo = new JTextField();
+			txtNombreEquipo.setBackground(Color.WHITE);
 			txtNombreEquipo.setColumns(10);
 		}
 		return txtNombreEquipo;
@@ -184,6 +190,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelDatosEquipo() {
 		if (panelDatosEquipo == null) {
 			panelDatosEquipo = new JPanel();
+			panelDatosEquipo.setBackground(Color.WHITE);
 			panelDatosEquipo.setLayout(new MigLayout("", "[80,grow][130,grow][100,grow][grow]",
 					"[][][grow][grow][][][][][][][][][][][][][][][][][][][][][]"));
 			panelDatosEquipo.add(getLblDatosEquipo(), "cell 1 2,alignx center");
@@ -203,6 +210,7 @@ public class SwingAnadirEquipos extends JDialog {
 			panelDatosEquipo.add(getTxtSegundoEntrenador(), "cell 1 8,growx");
 			panelDatosEquipo.add(getBtnAñadirPrimerEntrenador(), "flowx,cell 2 9,grow");
 			panelDatosEquipo.add(getBtnAñadirSegundoEntrenador(), "cell 2 9,grow");
+			panelDatosEquipo.add(getBtnSalir(), "cell 0 15,alignx right,growy");
 			panelDatosEquipo.add(getBtnContinuarDatos(), "cell 2 15,grow");
 		}
 		return panelDatosEquipo;
@@ -211,6 +219,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelJugadoresEquipo() {
 		if (panelJugadoresEquipo == null) {
 			panelJugadoresEquipo = new JPanel();
+			panelJugadoresEquipo.setBackground(Color.WHITE);
 			panelJugadoresEquipo.setLayout(new BorderLayout(0, 0));
 			panelJugadoresEquipo.add(getScrollPaneJugadoresAElegir(), BorderLayout.WEST);
 			panelJugadoresEquipo.add(getScrollPaneJugadoresElegidos(), BorderLayout.EAST);
@@ -245,6 +254,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelBotonesSINO() {
 		if (panelBotonesSINO == null) {
 			panelBotonesSINO = new JPanel();
+			panelBotonesSINO.setBackground(Color.WHITE);
 			panelBotonesSINO.add(getRbEsProfesionalSi());
 			panelBotonesSINO.add(getRbEsProfesionalNo());
 		}
@@ -254,6 +264,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JRadioButton getRbEsProfesionalSi() {
 		if (rbEsProfesionalSi == null) {
 			rbEsProfesionalSi = new JRadioButton("Profesional");
+			rbEsProfesionalSi.setBackground(Color.WHITE);
 			rbEsProfesionalSi.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					getCbCategoria().setModel(new DefaultComboBoxModel<String>(equiposProfesionales));
@@ -268,6 +279,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JRadioButton getRbEsProfesionalNo() {
 		if (rbEsProfesionalNo == null) {
 			rbEsProfesionalNo = new JRadioButton("Formacion");
+			rbEsProfesionalNo.setBackground(Color.WHITE);
 			rbEsProfesionalNo.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					getCbCategoria().setModel(new DefaultComboBoxModel<String>(equiposFormacion));
@@ -281,6 +293,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JComboBox<String> getCbCategoria() {
 		if (cbCategoria == null) {
 			cbCategoria = new JComboBox<String>();
+			cbCategoria.setBackground(Color.WHITE);
 			cbCategoria.setModel(new DefaultComboBoxModel<String>(equiposProfesionales));
 		}
 		return cbCategoria;
@@ -296,6 +309,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JScrollPane getScrollPaneListaEntrenadores() {
 		if (scrollPaneListaEntrenadores == null) {
 			scrollPaneListaEntrenadores = new JScrollPane();
+			scrollPaneListaEntrenadores.setBackground(Color.WHITE);
 			scrollPaneListaEntrenadores.setViewportView(getTableEntrenadores());
 		}
 		return scrollPaneListaEntrenadores;
@@ -306,7 +320,7 @@ public class SwingAnadirEquipos extends JDialog {
 			btnAnadirJugador = new JButton("Añadir Jugador");
 			btnAnadirJugador.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					anadirJugador(); 
+					anadirJugadores();
 					getBtnBorrarJugador().setEnabled(true);
 				}
 			});
@@ -315,63 +329,64 @@ public class SwingAnadirEquipos extends JDialog {
 	}
 
 	/**
-	 * Añade un jugador a la tabla de jugadores convocados para el equipo.
+	 * Añade jugadores a la tabla de jugadores convocados para el equipo.
 	 */
-	protected void anadirJugador() {
-	    // RECOGE DATOS JUGADOR A AÑADIR
-	    int filaSeleccionada = getTableJugadoresAElegir().getSelectedRow();
-	    if (filaSeleccionada != -1) {
-	        DefaultTableModel modeloOrigen = (DefaultTableModel) getTableJugadoresAElegir().getModel();
-	        String[] datosJugador = new String[modeloOrigen.getColumnCount()];
-	        for (int i = 0; i < modeloOrigen.getColumnCount(); i++) {
-	            datosJugador[i] = (String) modeloOrigen.getValueAt(filaSeleccionada, i);
-	        }
-	        // RECOGE DATOS TABLA A LA QUE SE VA A MOVER
-	        DefaultTableModel modeloDestino = (DefaultTableModel) getTableJugadoresElegidos().getModel();
+	protected void anadirJugadores() {
+		// RECOGE DATOS JUGADORES A AÑADIR
+		int[] filasSeleccionadas = getTableJugadoresAElegir().getSelectedRows();
+		if (filasSeleccionadas.length > 0) {
+			DefaultTableModel modeloOrigen = (DefaultTableModel) getTableJugadoresAElegir().getModel();
+			DefaultTableModel modeloDestino = (DefaultTableModel) getTableJugadoresElegidos().getModel();
+			for (int i = filasSeleccionadas.length - 1; i >= 0; i--) {
+				int filaSeleccionada = filasSeleccionadas[i];
+				String[] datosJugador = new String[modeloOrigen.getColumnCount()];
+				for (int j = 0; j < modeloOrigen.getColumnCount(); j++) {
+					datosJugador[j] = (String) modeloOrigen.getValueAt(filaSeleccionada, j);
+				}
 
-	        // AÑADIR JUGADOR A LA TABLA CONVOCADOS
-	        modeloDestino.addRow(datosJugador);
-	        modeloOrigen.removeRow(filaSeleccionada); // Eliminar el jugador de la tabla de origen
+				// AÑADIR JUGADOR A LA TABLA CONVOCADOS
+				modeloDestino.addRow(datosJugador);
+				modeloOrigen.removeRow(filaSeleccionada); // Eliminar el jugador de la tabla de origen
+			}
 
-	        // Habilitar el botón de continuar si hay al menos 7 jugadores
-	        if (modeloDestino.getRowCount() >= 7) {
-	            getBtnContinuar().setEnabled(true);
-	        }
-	    } else {
-	        JOptionPane.showMessageDialog(null, "Por favor, selecciona un jugador para añadir.");
-	    }
+			// Habilitar el botón de continuar si hay al menos 7 jugadores para asegurarnos
+			// que cumpla la norma
+			if (modeloDestino.getRowCount() >= 7) {
+				getBtnContinuar().setEnabled(true);
+			}
+		} else {
+			JOptionPane.showMessageDialog(null, "Por favor, selecciona al menos un jugador para añadir.");
+		}
 	}
 
-
-	
 	/**
 	 * Borra jugadores de la tabla de jugadores convocados.
 	 */
-	protected void eliminarJugador() {
-	    int filaSeleccionada = getTableJugadoresElegidos().getSelectedRow();
-	    if (filaSeleccionada != -1) {
-	        DefaultTableModel modeloDestino = (DefaultTableModel) getTableJugadoresElegidos().getModel();
-	        String[] datosJugador = new String[modeloDestino.getColumnCount()];
+	protected void eliminarJugadores() {
+		// COJE LOS JUGADORES
+		int[] filasSeleccionadas = getTableJugadoresElegidos().getSelectedRows();
+		if (filasSeleccionadas.length > 0) {
+			DefaultTableModel modeloDestino = (DefaultTableModel) getTableJugadoresElegidos().getModel();
+			DefaultTableModel modeloOrigen = (DefaultTableModel) getTableJugadoresAElegir().getModel();
+			for (int i = filasSeleccionadas.length - 1; i >= 0; i--) {
+				int filaSeleccionada = filasSeleccionadas[i];
+				String[] datosJugador = new String[modeloDestino.getColumnCount()];
+				for (int j = 0; j < modeloDestino.getColumnCount(); j++) {
+					datosJugador[j] = (String) modeloDestino.getValueAt(filaSeleccionada, j);
+				}
 
-	        // Obtener los datos del jugador a eliminar
-	        for (int i = 0; i < modeloDestino.getColumnCount(); i++) {
-	            datosJugador[i] = (String) modeloDestino.getValueAt(filaSeleccionada, i);
-	        }
+				modeloDestino.removeRow(filaSeleccionada);
+				modeloOrigen.addRow(datosJugador);
+			}
 
-	        // Eliminar el jugador de la tabla de seleccionados
-	        modeloDestino.removeRow(filaSeleccionada);
-
-	        // Volver a añadir el jugador a la tabla de jugadores a elegir
-	        DefaultTableModel modeloOrigen = (DefaultTableModel) getTableJugadoresAElegir().getModel();
-	        modeloOrigen.addRow(datosJugador);
-
-	        // Deshabilitar el botón de continuar si hay menos de 7 jugadores
-	        if (modeloDestino.getRowCount() < 7) {
-	            getBtnContinuar().setEnabled(false);
-	        }
-	    } else {
-	        JOptionPane.showMessageDialog(null, "Por favor, selecciona un jugador para eliminar.");
-	    }
+			// Deshabilitar el botón de continuar si hay menos de 7 jugadores para seguir
+			// compliendo la norma
+			if (modeloDestino.getRowCount() < 7) {
+				getBtnContinuar().setEnabled(false);
+			}
+		} else {
+			JOptionPane.showMessageDialog(null, "Por favor, selecciona al menos un jugador para eliminar.");
+		}
 	}
 
 	/**
@@ -390,25 +405,26 @@ public class SwingAnadirEquipos extends JDialog {
 					JOptionPane.ERROR_MESSAGE);
 		}
 	}
-	
+
 	/**
 	 * Metodo creado para recoger los jugadores elegidos para el equipo
+	 * 
 	 * @return
 	 */
 	private List<String> obtenerDatosJugadoresElegidos() {
-	    List<String> listaJugadores = new ArrayList<>();
-	    
-	    DefaultTableModel modelo = (DefaultTableModel) getTableJugadoresElegidos().getModel();
-	    
-	    for (int i = 0; i < modelo.getRowCount(); i++) {
-	        String[] datosJugador = new String[modelo.getColumnCount()];
-	        for (int j = 0; j < modelo.getColumnCount(); j++) {
-	            datosJugador[j] = (String) modelo.getValueAt(i, j);
-	        }
-	        listaJugadores.add(datosJugador[0]);
-	    }
-	    
-	    return listaJugadores;
+		List<String> listaJugadores = new ArrayList<>();
+
+		DefaultTableModel modelo = (DefaultTableModel) getTableJugadoresElegidos().getModel();
+
+		for (int i = 0; i < modelo.getRowCount(); i++) {
+			String[] datosJugador = new String[modelo.getColumnCount()];
+			for (int j = 0; j < modelo.getColumnCount(); j++) {
+				datosJugador[j] = (String) modelo.getValueAt(i, j);
+			}
+			listaJugadores.add(datosJugador[0]);
+		}
+
+		return listaJugadores;
 	}
 
 	private JButton getBtnContinuarDatos() {
@@ -480,6 +496,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JScrollPane getScrollPaneJugadoresAElegir() {
 		if (scrollPaneJugadoresAElegir == null) {
 			scrollPaneJugadoresAElegir = new JScrollPane();
+			scrollPaneJugadoresAElegir.setBackground(Color.WHITE);
 			scrollPaneJugadoresAElegir.setViewportView(getTableJugadoresAElegir());
 		}
 		return scrollPaneJugadoresAElegir;
@@ -488,6 +505,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JScrollPane getScrollPaneJugadoresElegidos() {
 		if (scrollPaneJugadoresElegidos == null) {
 			scrollPaneJugadoresElegidos = new JScrollPane();
+			scrollPaneJugadoresElegidos.setBackground(Color.WHITE);
 			scrollPaneJugadoresElegidos.setViewportView(getTableJugadoresElegidos());
 		}
 		return scrollPaneJugadoresElegidos;
@@ -496,6 +514,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtPrimerEntrenador() {
 		if (txtPrimerEntrenador == null) {
 			txtPrimerEntrenador = new JTextField();
+			txtPrimerEntrenador.setBackground(Color.WHITE);
 			txtPrimerEntrenador.setEditable(false);
 			txtPrimerEntrenador.setColumns(10);
 		}
@@ -505,6 +524,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField getTxtSegundoEntrenador() {
 		if (txtSegundoEntrenador == null) {
 			txtSegundoEntrenador = new JTextField();
+			txtSegundoEntrenador.setBackground(Color.WHITE);
 			txtSegundoEntrenador.setEditable(false);
 			txtSegundoEntrenador.setColumns(10);
 		}
@@ -512,55 +532,53 @@ public class SwingAnadirEquipos extends JDialog {
 	}
 
 	private JButton getBtnAñadirPrimerEntrenador() {
-	    if (btnAñadirPrimerEntrenador == null) {
-	        btnAñadirPrimerEntrenador = new JButton("Añadir 1er Entrenador");
-	        btnAñadirPrimerEntrenador.addActionListener(new ActionListener() {
-	            public void actionPerformed(ActionEvent e) {
-	                anadirPrimerEntrenadorTXT();
-	            }
-	        });
-	    }
-	    return btnAñadirPrimerEntrenador;
+		if (btnAñadirPrimerEntrenador == null) {
+			btnAñadirPrimerEntrenador = new JButton("Añadir 1er Entrenador");
+			btnAñadirPrimerEntrenador.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					anadirPrimerEntrenadorTXT();
+				}
+			});
+		}
+		return btnAñadirPrimerEntrenador;
 	}
-	
+
 	private void anadirPrimerEntrenadorTXT() {
-	    int filaSeleccionada = getTableEntrenadores().getSelectedRow();
-	    if (filaSeleccionada != -1) {
-	        String dni = getTableEntrenadores().getValueAt(filaSeleccionada, 0).toString();
-	        String nombre = getTableEntrenadores().getValueAt(filaSeleccionada, 1).toString();
-	        String apellido = getTableEntrenadores().getValueAt(filaSeleccionada, 2).toString();
-	        String datosEntrenador = dni + "- " + nombre + " " + apellido;
-	        getTxtPrimerEntrenador().setText(datosEntrenador);
-	    } else {
-	        JOptionPane.showMessageDialog(null, "Por favor, selecciona un entrenador de la tabla.");
-	    }
+		int filaSeleccionada = getTableEntrenadores().getSelectedRow();
+		if (filaSeleccionada != -1) {
+			String dni = getTableEntrenadores().getValueAt(filaSeleccionada, 0).toString();
+			String nombre = getTableEntrenadores().getValueAt(filaSeleccionada, 1).toString();
+			String apellido = getTableEntrenadores().getValueAt(filaSeleccionada, 2).toString();
+			String datosEntrenador = dni + "- " + nombre + " " + apellido;
+			getTxtPrimerEntrenador().setText(datosEntrenador);
+		} else {
+			JOptionPane.showMessageDialog(null, "Por favor, selecciona un entrenador de la tabla.");
+		}
 	}
-
-
 
 	private JButton getBtnAñadirSegundoEntrenador() {
-	    if (btnAñadirSegundoEntrenador == null) {
-	        btnAñadirSegundoEntrenador = new JButton("Añadir 2do Entrenador");
-	        btnAñadirSegundoEntrenador.addActionListener(new ActionListener() {
-	            public void actionPerformed(ActionEvent e) {
-	                anadirSegundoEntrenadorTXT();
-	            }
-	        });
-	    }
-	    return btnAñadirSegundoEntrenador;
+		if (btnAñadirSegundoEntrenador == null) {
+			btnAñadirSegundoEntrenador = new JButton("Añadir 2do Entrenador");
+			btnAñadirSegundoEntrenador.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					anadirSegundoEntrenadorTXT();
+				}
+			});
+		}
+		return btnAñadirSegundoEntrenador;
 	}
 
 	private void anadirSegundoEntrenadorTXT() {
-        int filaSeleccionada = getTableEntrenadores().getSelectedRow();
-        if (filaSeleccionada != -1) {
-            String dni = getTableEntrenadores().getValueAt(filaSeleccionada, 0).toString();
-	        String nombre = getTableEntrenadores().getValueAt(filaSeleccionada, 1).toString();
-	        String apellido = getTableEntrenadores().getValueAt(filaSeleccionada, 2).toString();
-	        String datosEntrenador = dni + "- " + nombre + " " + apellido;
-            getTxtSegundoEntrenador().setText(datosEntrenador);
-        } else {
-            JOptionPane.showMessageDialog(null, "Por favor, selecciona un entrenador de la tabla.");
-        }
+		int filaSeleccionada = getTableEntrenadores().getSelectedRow();
+		if (filaSeleccionada != -1) {
+			String dni = getTableEntrenadores().getValueAt(filaSeleccionada, 0).toString();
+			String nombre = getTableEntrenadores().getValueAt(filaSeleccionada, 1).toString();
+			String apellido = getTableEntrenadores().getValueAt(filaSeleccionada, 2).toString();
+			String datosEntrenador = dni + "- " + nombre + " " + apellido;
+			getTxtSegundoEntrenador().setText(datosEntrenador);
+		} else {
+			JOptionPane.showMessageDialog(null, "Por favor, selecciona un entrenador de la tabla.");
+		}
 	}
 
 	/**
@@ -574,7 +592,7 @@ public class SwingAnadirEquipos extends JDialog {
 			model.addColumn(col);
 		}
 		List<String[]> entrenadores = serviceManager.getEntrenadores();
-		for (String[] entrenador : entrenadores) 
+		for (String[] entrenador : entrenadores)
 			model.addRow(entrenador);
 		getTableEntrenadores().setModel(model);
 	}
@@ -606,6 +624,10 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTable getTableJugadoresAElegir() {
 		if (tableJugadoresAElegir == null) {
 			tableJugadoresAElegir = new JTable();
+			tableJugadoresAElegir.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+			tableJugadoresAElegir.setBackground(Color.WHITE);
+			tableJugadoresAElegir.getTableHeader().setReorderingAllowed(false);
+			tableJugadoresAElegir.setDefaultEditor(Object.class, null);
 		}
 		return tableJugadoresAElegir;
 	}
@@ -613,6 +635,10 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTable getTableJugadoresElegidos() {
 		if (tableJugadoresElegidos == null) {
 			tableJugadoresElegidos = new JTable();
+			tableJugadoresElegidos.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+			tableJugadoresElegidos.setBackground(Color.WHITE);
+			tableJugadoresElegidos.getTableHeader().setReorderingAllowed(false);
+			tableJugadoresElegidos.setDefaultEditor(Object.class, null);
 		}
 		return tableJugadoresElegidos;
 	}
@@ -620,6 +646,7 @@ public class SwingAnadirEquipos extends JDialog {
 	private JPanel getPanelBotones() {
 		if (panelBotones == null) {
 			panelBotones = new JPanel();
+			panelBotones.setBackground(Color.WHITE);
 			panelBotones.setAlignmentX(Component.LEFT_ALIGNMENT);
 			panelBotones.setLayout(new BorderLayout(0, 0));
 			panelBotones.add(getBtAtras1(), BorderLayout.WEST);
@@ -636,37 +663,41 @@ public class SwingAnadirEquipos extends JDialog {
 		}
 		return lblEntrenadoresAElegir;
 	}
+
 	private JButton getBtnBorrarJugador() {
 		if (btnBorrarJugador == null) {
 			btnBorrarJugador = new JButton("Borrar Jugador");
 			btnBorrarJugador.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					eliminarJugador();
+					eliminarJugadores();
 				}
 			});
 		}
 		return btnBorrarJugador;
 	}
-	
 
 	private JPanel getPanelAnadirBorrar() {
 		if (panelAnadirBorrar == null) {
 			panelAnadirBorrar = new JPanel();
+			panelAnadirBorrar.setBackground(Color.WHITE);
 			panelAnadirBorrar.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
 			panelAnadirBorrar.add(getBtnAnadirJugador());
 			panelAnadirBorrar.add(getBtnBorrarJugador());
 		}
 		return panelAnadirBorrar;
 	}
+
 	private JPanel getPanelCabecera() {
 		if (panelCabecera == null) {
 			panelCabecera = new JPanel();
+			panelCabecera.setBackground(Color.WHITE);
 			panelCabecera.setLayout(new BorderLayout(0, 0));
-			panelCabecera.add(getLblTablaElegir(),BorderLayout.WEST);
-			panelCabecera.add(getLblTableElegido(),BorderLayout.EAST);
+			panelCabecera.add(getLblTablaElegir(), BorderLayout.WEST);
+			panelCabecera.add(getLblTableElegido(), BorderLayout.EAST);
 		}
 		return panelCabecera;
 	}
+
 	private JLabel getLblTablaElegir() {
 		if (lblTablaElegir == null) {
 			lblTablaElegir = new JLabel("Jugadores disponibles:");
@@ -675,6 +706,7 @@ public class SwingAnadirEquipos extends JDialog {
 		}
 		return lblTablaElegir;
 	}
+
 	private JLabel getLblTableElegido() {
 		if (lblTableElegido == null) {
 			lblTableElegido = new JLabel("Jugadores convocados:");
@@ -683,10 +715,31 @@ public class SwingAnadirEquipos extends JDialog {
 		}
 		return lblTableElegido;
 	}
+
 	private JTable getTableEntrenadores() {
 		if (tableEntrenadores == null) {
 			tableEntrenadores = new JTable();
+			tableEntrenadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableEntrenadores.setBackground(Color.WHITE);
+			tableEntrenadores.getTableHeader().setReorderingAllowed(false);
+			tableEntrenadores.setDefaultEditor(Object.class, null);
 		}
 		return tableEntrenadores;
+	}
+
+	private JButton getBtnSalir() {
+		if (btnSalir == null) {
+			btnSalir = new JButton("Salir");
+			btnSalir.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					cerrar();
+				}
+			});
+		}
+		return btnSalir;
+	}
+
+	private void cerrar() {
+		this.dispose();
 	}
 }

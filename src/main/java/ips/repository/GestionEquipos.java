@@ -24,19 +24,19 @@ public class GestionEquipos {
 	public List<String[]> getEntrenadores() {
 		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
 			List<String[]> result = new ArrayList<>();
-			ResultSet rs = st.executeQuery("SELECT * FROM Empleados WHERE posicion = 'Entrenador'");
+			ResultSet rs = st
+					.executeQuery("SELECT dni,nombre,apellido,salario FROM Empleados WHERE posicion = 'Entrenador'");
 			while (rs.next()) {
 				String dni = rs.getString(1);
 				String nombre = rs.getString(2);
 				String apellido = rs.getString(3);
-				rs.getString(5);
-				int salario = rs.getInt(7);
+				int salario = rs.getInt(4);
 				// ---------------------------------------
 				String[] item = new String[4];
 				item[0] = dni;
 				item[1] = nombre;
 				item[2] = apellido;
-				item[3] = String.valueOf(salario);
+				item[3] = String.valueOf(salario)+"€";
 				result.add(item);
 			}
 			rs.close();
@@ -55,7 +55,7 @@ public class GestionEquipos {
 	 * @return
 	 */
 	public List<String[]> getJugadores(int edadMin, int edadMax) {
-		String sentencia = "SELECT * FROM Empleados WHERE posicion = 'Jugador' AND "
+		String sentencia = "SELECT dni,nombre,apellido,fecha_nacimiento,salario FROM Empleados WHERE posicion = 'Jugador' AND "
 				+ "DATE(substr(fecha_nacimiento, 7, 4) || '-' || substr(fecha_nacimiento, 4, 2) || '-' || substr(fecha_nacimiento, 1, 2)) "
 				+ "BETWEEN DATE('now', '-' || ? || ' years') AND DATE('now', '-' || ? || ' years');";
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia);) {
@@ -67,15 +67,15 @@ public class GestionEquipos {
 				String dni = rs.getString(1);
 				String nombre = rs.getString(2);
 				String apellido = rs.getString(3);
-				String fecha_nacimiento = (rs.getString(5));
-				int salario = rs.getInt(7);
+				String fecha_nacimiento = (rs.getString(4));
+				int salario = rs.getInt(5);
 				// ---------------------------------------
 				String[] item = new String[5];
 				item[0] = dni;
 				item[1] = nombre;
 				item[2] = apellido;
 				item[3] = (fecha_nacimiento);
-				item[4] = String.valueOf(salario);
+				item[4] = String.valueOf(salario)+"€";
 				result.add(item);
 			}
 			return result;
@@ -155,14 +155,14 @@ public class GestionEquipos {
 			if (exito) {
 				con.commit();
 			} else {
-				con.rollback(); 
+				con.rollback();
 			}
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
 			try {
 				if (con != null) {
-					con.rollback(); 
+					con.rollback();
 				}
 			} catch (SQLException rollbackEx) {
 				rollbackEx.printStackTrace();

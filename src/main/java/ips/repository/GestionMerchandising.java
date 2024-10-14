@@ -17,8 +17,6 @@ import ips.util.Database;
 public class GestionMerchandising {
 	private static Database db = new Database();
 	private static final String SQL_SELECT = "Select * from Merchandising";
-	private static final String SQL_INSERT_FACTURAS = "INSERT INTO Facturas "
-			+ "(importe, fecha_venta, concepto) VALUES (?, ?, ?)";
 	private static final String SQL_INSERT_VENTAS_MERCH = "INSERT INTO "
 			+ "VentasMerchandising (factura_id, merch_id, cantidad) VALUES (?, ?, ?)";
 	
@@ -41,26 +39,7 @@ public class GestionMerchandising {
 		return productos;
 	}
 
-	public int insertFactura(double precioTotal, String fechaFormateada, String concepto) {
-		try (Connection con = DriverManager.getConnection(db.getUrl());){
-            PreparedStatement pstmtFactura = con.prepareStatement(
-            		SQL_INSERT_FACTURAS, PreparedStatement.RETURN_GENERATED_KEYS);
-            pstmtFactura.setDouble(1, precioTotal);
-            pstmtFactura.setString(2, fechaFormateada);
-            pstmtFactura.setString(3, concepto);
-            pstmtFactura.executeUpdate();
-            
-            ResultSet generatedKeys = pstmtFactura.getGeneratedKeys();
-            if (generatedKeys.next()) {
-                return generatedKeys.getInt(1);
-                 
-            }
-
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return -1;
-	}
+	
 
 	public void insertVentasMerch(Map<Integer, Integer> ventas, int id_factura) {
 		try (Connection con = DriverManager.getConnection(db.getUrl());){

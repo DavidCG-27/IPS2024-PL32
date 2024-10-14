@@ -6,6 +6,7 @@ import ips.util.Util;
 
 public class Empleado {
 	
+	private String id;
 	private String nombre;
 	private String apellido;
 	private String dni;
@@ -15,6 +16,19 @@ public class Empleado {
 	private int salario;
 	private boolean esDeportivo;
 
+	public Empleado(String id, String dni, String nombre, String apellido, String telefono, String fecha_nacimiento,
+			String posicion, int salario, boolean esDeportivo) {
+		setId(id);
+		setNombre(nombre);
+		setApellido(apellido);
+		setDni(dni);
+		setFechaNacimiento(fecha_nacimiento);
+		setPosicion(posicion);
+		setSalario(salario);
+		setEsDeportivo(esDeportivo);
+		setTelefono(telefono);
+	}
+	
 	public Empleado(String dni, String nombre, String apellido, String telefono, String fecha_nacimiento,
 			String posicion, int salario, boolean esDeportivo) {
 		setNombre(nombre);
@@ -27,6 +41,15 @@ public class Empleado {
 		setTelefono(telefono);
 	}
 
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	
 	public String getNombre() {
 		return nombre;
 	}
@@ -92,13 +115,14 @@ public class Empleado {
 	}
 	
 	public String[] formateaEmpleado() {
-		String[] result  = new String[6];
-		result[0]=dni;
-		result[1]=nombre;
-		result[2]=apellido;
-		result[3]=telefono;
-		result[4]=(fecha_nacimiento);
-		result[5]=salario+"";
+		String[] result  = new String[7];
+		result[0]=id;
+		result[1]=dni;
+		result[2]=nombre;
+		result[3]=apellido;
+		result[4]=telefono;
+		result[5]=(fecha_nacimiento);
+		result[6]=salario+"";
 		return result;
 	}
 
