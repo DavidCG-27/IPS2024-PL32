@@ -116,7 +116,7 @@ public class GestionEntradas {
 	    int asientoFinal = -1;
 
 	    try (Connection con = db.getConnection()) {
-	        for (int i = 1; i <= 15; i++) {
+	        for (int i = 1; i <= maxFilas; i++) {
 	            PreparedStatement pst = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA);
 	            pst.setString(1, tribuna);
 	            pst.setString(2, seccion);

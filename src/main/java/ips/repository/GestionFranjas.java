@@ -127,7 +127,7 @@ public class GestionFranjas {
 	}
 
 	private boolean comprobarEntrenamientosyPartidos(Date dia, Date horaInicio, Date horaFinal) {
-		mostrarTabla();
+		//mostrarTabla();
 		String[] horarioOcupado = getHorarioDeJugadorPorFecha(selectedJugadorDni, dia);
 		String[] horarioFranja = new String[] {formatHora.format(horaInicio),formatHora.format(horaFinal)};
 		if(horarioOcupado[0] == null || horarioOcupado[1] == null) {
@@ -346,7 +346,7 @@ public class GestionFranjas {
 			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
 		}
-		mostrarTabla();
+		//mostrarTabla();
 	}
 	public void mostrarTabla() {
 		try(Connection con = db.getConnection()){
@@ -420,8 +420,9 @@ public class GestionFranjas {
 			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
 		}
-
+		
 		return entrevistasList;
+		
 	}
 
 	public void setEntrevistaCurrent(String dniJugadorEntrevista, String fecha) {
