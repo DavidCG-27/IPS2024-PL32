@@ -629,9 +629,9 @@ public class EmpleadosService {
 
 
 
-	public void setSelectedPlayer(String dni, String nombre, String apellido) {
+	public void setSelectedPlayer(String dni) {
 
-		gestFranjas.setSelectedPlayer(dni,nombre,apellido);
+		gestFranjas.setSelectedPlayer(dni);
 
 
 

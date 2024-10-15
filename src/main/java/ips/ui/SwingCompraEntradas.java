@@ -22,17 +22,19 @@ import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.Dialog.ModalExclusionType;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
 
 public class SwingCompraEntradas extends JFrame {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
 	private JPanel contentPane;
 	private JLabel lblCompra;
 	private Panel panel;
-	private JComboBox cBTribuna;
-	private JComboBox cBSeccion;
+	private JComboBox<?> cBTribuna;
+	private JComboBox<?> cBSeccion;
 	private JLabel lblNewLabel;
 	private JLabel lblSeccion;
 	private JLabel lblNumeroDeAsientos;
@@ -51,7 +53,6 @@ public class SwingCompraEntradas extends JFrame {
 		this.serviceManage = serviceManage;
 		setResizable(false);
 		setAlwaysOnTop(true);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 876, 406);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -84,16 +85,16 @@ public class SwingCompraEntradas extends JFrame {
 		}
 		return panel;
 	}
-	private JComboBox getCBTribuna() {
+	private JComboBox<?> getCBTribuna() {
 		if (cBTribuna == null) {
-			cBTribuna = new JComboBox(serviceManage.getTribunas());
+			cBTribuna = new JComboBox<Object>(serviceManage.getTribunas());
 			cBTribuna.setSelectedIndex(0);
 		}
 		return cBTribuna;
 	}
-	private JComboBox getCBSeccion() {
+	private JComboBox<?> getCBSeccion() {
 		if (cBSeccion == null) {
-			cBSeccion = new JComboBox(serviceManage.getSecciones());
+			cBSeccion = new JComboBox<Object>(serviceManage.getSecciones());
 			cBSeccion.setSelectedIndex(0);
 		}
 		return cBSeccion;

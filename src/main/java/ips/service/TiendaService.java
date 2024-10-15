@@ -91,6 +91,11 @@ public class TiendaService {
 		return ventas.get(m.getId()) * m.getPrecio();
 	}
 	
+	public double getPrecioProductoCesta(int id) {
+		Merchandising m = buscarCesta(id);
+		return ventas.get(id) * m.getPrecio();
+	}
+	
 	public void actualizarVenta(int id, int unidades) {
 		ventas.put(id, ventas.get(id) + unidades);
 	}
@@ -126,7 +131,7 @@ public class TiendaService {
 	}
 	
 	public void eliminarVenta(int id) {
-		cesta.remove(buscarProducto(id));
+		cesta.remove(buscarCesta(id));
 		ventas.remove(id);
 	}
 
@@ -145,10 +150,10 @@ public class TiendaService {
 			precioTotalProducto = String.format("%.2f", ventas.get(m.getId()) * m.getPrecio());
 			precioProducto = String.format("%.2f", m.getPrecio());
 			cadena += "Producto: " + m.getNombre() + " > Unidades: " + ventas.get(m.getId())
-			+ " > Precio: " + precioProducto + " > Precio total: " + precioTotalProducto +"\n";
+			+ " > Precio individual: " + precioProducto + " > Precio total: " + precioTotalProducto +"\n";
 		}
 		String precioTotal = String.format("%.2f", getPrecioTotal());
-		cadena += "Precio total: " + precioTotal;
+		cadena += "Precio Factura total: " + precioTotal;
 		return cadena;
 	}
 

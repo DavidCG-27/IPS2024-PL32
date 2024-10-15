@@ -130,14 +130,21 @@ public class SwingGestionarInstalaciones extends JDialog {
 			nuevosMinFin -= 60;
 		}
 
-		spHoraFin.setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, 21, 1));
-		spMinFin.setModel(new SpinnerNumberModel(nuevosMinFin, nuevosMinFin, 59, 1));
+		getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, 21, 1));
+		JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
+        editor1.getTextField().setEditable(false);
+        getSpHoraFin().setEditor(editor1);
+        /////////////////////////////////////////////////////////////////////////
+		getSpMinFin().setModel(new SpinnerNumberModel(nuevosMinFin, nuevosMinFin, 59, 1));
+        JSpinner.DefaultEditor editor2 = (JSpinner.DefaultEditor) getSpMinFin().getEditor();
+        editor2.getTextField().setEditable(false);
+        getSpMinFin().setEditor(editor2);
 
-		int horaFinActual = (Integer) spHoraFin.getValue();
+		int horaFinActual = (Integer) getSpHoraFin().getValue();
 		if (horaFinActual < nuevaHoraFin
-				|| (horaFinActual == nuevaHoraFin && (Integer) spMinFin.getValue() < nuevosMinFin)) {
-			spHoraFin.setValue(nuevaHoraFin);
-			spMinFin.setValue(nuevosMinFin);
+				|| (horaFinActual == nuevaHoraFin && (Integer) getSpMinFin().getValue() < nuevosMinFin)) {
+			getSpHoraFin().setValue(nuevaHoraFin);
+			getSpMinFin().setValue(nuevosMinFin);
 		}
 	}
 
@@ -433,20 +440,22 @@ public class SwingGestionarInstalaciones extends JDialog {
 	}
 
 	private JDateChooser getDcFechaInicio() {
-		if (dcFechaInicio == null) {
-			dcFechaInicio = new JDateChooser();
-			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
-			dcFechaInicio.addPropertyChangeListener("date", evt -> {
-				if (campoElegido) {
-					actualizaListaHorariosMixta();
-				} else {
-					actualizaListaHorariosFecha();
-				}
-			});
+	    if (dcFechaInicio == null) {
+	        dcFechaInicio = new JDateChooser();
+	        dcFechaInicio.setDateFormatString("dd/MM/yyyy");
+	        dcFechaInicio.setMinSelectableDate(new Date());
 
-		}
-		return dcFechaInicio;
+	        dcFechaInicio.addPropertyChangeListener("date", evt -> {
+	            if (campoElegido) {
+	                actualizaListaHorariosMixta();
+	            } else {
+	                actualizaListaHorariosFecha();
+	            }
+	        });
+	    }
+	    return dcFechaInicio;
 	}
+
 
 	private void actualizaListaHorariosCampo() {
 		String datosInstalacion = getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1];
@@ -523,6 +532,9 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (spHoraIni == null) {
 			spHoraIni = new JSpinner();
 			spHoraIni.setModel(new SpinnerNumberModel(8, 8, 21, 1));
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraIni.getEditor();
+            editor.getTextField().setEditable(false);
+            spHoraIni.setEditor(editor);
 		}
 		return spHoraIni;
 	}
@@ -538,6 +550,9 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (spMinIni == null) {
 			spMinIni = new JSpinner();
 			spMinIni.setModel(new SpinnerNumberModel(0, 0, 59, 1));
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinIni.getEditor();
+            editor.getTextField().setEditable(false);
+            spMinIni.setEditor(editor);
 		}
 		return spMinIni;
 	}
@@ -573,6 +588,9 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
 			spHoraFin.setModel(new SpinnerNumberModel(9, 9, 21, 1));
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraFin.getEditor();
+            editor.getTextField().setEditable(false);
+            spHoraFin.setEditor(editor);
 		}
 		return spHoraFin;
 	}
@@ -587,7 +605,10 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JSpinner getSpMinFin() {
 		if (spMinFin == null) {
 			spMinFin = new JSpinner();
-			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));
+			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));	
+			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinFin.getEditor();
+            editor.getTextField().setEditable(false);
+            spMinFin.setEditor(editor);
 		}
 		return spMinFin;
 	}

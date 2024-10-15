@@ -19,26 +19,12 @@ import ips.util.Database;
 public class GestionFranjas {
 	private static final String JUGADORES_DE_UN_ENTRENADOR = "SELECT e.dni, e.nombre, e.apellido, e.fecha_nacimiento, e.salario FROM Empleados e JOIN Es_Jugador ej ON e.dni = ej.id_jugador JOIN Equipos eq ON ej.id_equipo = eq.id_equipo WHERE eq.id_primer_entrenador = ? OR eq.id_segundo_entrenador = ?";
 
-	private static final String HORARIO_DE_JUGADOR = "SELECT h.h_inicio, h.h_fin " +
-			"FROM Empleados e " +
-			"JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id " +
-			"JOIN Horarios h ON ae.horario_id = h.id " +
-			"WHERE e.id = ? AND h.fecha = ?";
-
-
-
-
 	private static final String ASIGNAR_NUEVA_FRANJA = "INSERT INTO Asignacion_empleados(empleado_id,horario_id,tipo_reserva) values (?,?,'ENTREVISTA')";
 
-	private static final String TABLA_MOSTRAR = "SELECT * FROM HORARIOs"; //"select * from horarios";
+	private static final String TABLA_MOSTRAR = "SELECT * FROM HORARIOs";
 
 	private static final String TABLA_MOSTRAR2 = "SELECT * FROM ENTREVISTAS";
 
-	private static final String JUGADORES_CON_FRANJAS = "SELECT e.dni, e.nombre, e.apellido, h.fecha, h.h_inicio, h.h_fin " +
-			"FROM Entrevistas ent " +
-			"JOIN Empleados e ON ent.empleado_id = e.dni " +
-			"JOIN Horarios h ON ent.horario_id = h.id " +
-			"WHERE ent.asignada = 0";
 
 	private static Database db = new Database();
 	SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
@@ -52,9 +38,6 @@ public class GestionFranjas {
 	private String currentError;
 
 	private String selectedJugadorDni;
-	private String selectedJugadorNombre;
-	private String selectedJugadorApellido;
-	private String selectedJugadorId;
 
 	private String currentDniEntrevista;
 	private String currentFechaEntrevista;
@@ -91,10 +74,8 @@ public class GestionFranjas {
 
 
 
-	public void setSelectedPlayer(String dni, String nombre, String apellido) {
+	public void setSelectedPlayer(String dni) {
 		selectedJugadorDni = dni;
-		selectedJugadorApellido = apellido;
-		selectedJugadorNombre = nombre;
 
 	}
 
@@ -127,7 +108,6 @@ public class GestionFranjas {
 	}
 
 	private boolean comprobarEntrenamientosyPartidos(Date dia, Date horaInicio, Date horaFinal) {
-		//mostrarTabla();
 		String[] horarioOcupado = getHorarioDeJugadorPorFecha(selectedJugadorDni, dia);
 		String[] horarioFranja = new String[] {formatHora.format(horaInicio),formatHora.format(horaFinal)};
 		if(horarioOcupado[0] == null || horarioOcupado[1] == null) {
@@ -209,7 +189,6 @@ public class GestionFranjas {
 			pst.setInt(1, empleadoId);
 			ResultSet rs = pst.executeQuery();
 
-			// 3. Almacenar las fechas en una lista
 			while (rs.next()) {
 				String fecha = rs.getString("fecha");
 				fechas.add(fecha);
@@ -220,7 +199,6 @@ public class GestionFranjas {
 			e.printStackTrace();
 		}
 
-		// Convertir la lista de fechas a un array y retornarlo
 		return fechas.toArray(new String[0]);
 	}
 
@@ -346,7 +324,6 @@ public class GestionFranjas {
 			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
 		}
-		//mostrarTabla();
 	}
 	public void mostrarTabla() {
 		try(Connection con = db.getConnection()){
@@ -369,17 +346,15 @@ public class GestionFranjas {
 		}
 	}
 	public static void printResultSet(ResultSet resultSet) throws SQLException {
-		// Obtiene los metadatos del ResultSet para obtener el número de columnas
+		
 		ResultSetMetaData metaData = resultSet.getMetaData();
 		int columnCount = metaData.getColumnCount();
 
-		// Imprime los nombres de las columnas
 		for (int i = 1; i <= columnCount; i++) {
 			System.out.print(metaData.getColumnName(i) + "\t");
 		}
 		System.out.println();
 
-		// Recorre el ResultSet e imprime cada fila
 		while (resultSet.next()) {
 			for (int i = 1; i <= columnCount; i++) {
 				System.out.print(resultSet.getObject(i) + "\t");
@@ -392,7 +367,6 @@ public class GestionFranjas {
 		List<String[]> entrevistasList = new ArrayList<>();
 
 		try (Connection con = db.getConnection()) {
-			// Consulta SQL para obtener todas las entrevistas no asignadas
 			String query = "SELECT e.dni, e.nombre, e.apellido, h.fecha, h.h_inicio, h.h_fin " +
 					"FROM Entrevistas ent " +
 					"JOIN Empleados e ON ent.empleado_id = e.id " +
@@ -402,7 +376,7 @@ public class GestionFranjas {
 			PreparedStatement pst = con.prepareStatement(query);
 			ResultSet rs = pst.executeQuery();
 
-			// Recorrer los resultados de la consulta y almacenarlos en la lista
+			
 			while (rs.next()) {
 				String dni = rs.getString("dni");
 				String nombre = rs.getString("nombre");
@@ -411,7 +385,7 @@ public class GestionFranjas {
 				String horaInicio = rs.getString("h_inicio");
 				String horaFin = rs.getString("h_fin");
 
-				// Crear un array de String con los valores y añadirlo a la lista
+				
 				String[] entrevistaInfo = {dni, nombre, apellido, fecha, horaInicio, horaFin};
 				entrevistasList.add(entrevistaInfo);
 			}
@@ -435,7 +409,7 @@ public class GestionFranjas {
 	    String empleadoId;
 	    int horarioId;
 
-	    // Paso 1: Obtener el id del empleado basado en el dni
+	    
 	    try (Connection con = db.getConnection()) {
 	        String empleadoQuery = "SELECT id FROM Empleados WHERE dni = ?";
 	        
@@ -480,18 +454,16 @@ public class GestionFranjas {
 	        return; 
 	    }
 
-	    // Paso 3: Actualizar la entrevista
+	   
 	    try (Connection con = db.getConnection()) {
 	        String updateQuery = "UPDATE Entrevistas " +
 	                             "SET asignada = 1, medio_de_comunicacion = ? " +
 	                             "WHERE empleado_id = ? AND horario_id = ?";
 	        
 	        PreparedStatement updatePst = con.prepareStatement(updateQuery);
-	        updatePst.setString(1, nuevoMedio);  // Establecer el nuevo medio de comunicación
-	        updatePst.setString(2, empleadoId);  // Establecer el dni del empleado
-	        updatePst.setInt(3, horarioId);  // Usar el horario_id obtenido
-
-	        int filasActualizadas = updatePst.executeUpdate();
+	        updatePst.setString(1, nuevoMedio);  
+	        updatePst.setString(2, empleadoId);  
+	        updatePst.setInt(3, horarioId);  
 
 	    } catch (SQLException e) {
 	        System.out.println("ERROR al acceder a la base de datos al actualizar la entrevista");
