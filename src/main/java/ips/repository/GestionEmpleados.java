@@ -11,13 +11,14 @@ import java.util.*;
 
 import ips.model.Empleado;
 import ips.util.Database;
+import ips.util.Util;
 
 public class GestionEmpleados {
 	private static final String UPDATE_HORARIO = "UPDATE Horarios SET h_inicio = ?, h_fin = ? WHERE id = ?";
 	private static final String INSERT_ASIGNACION_EMPLEADOS = "INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES (?, ?, ?, ?)";
 	private static final String INSERT_HORARIO = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
 	private static Database db = new Database();
-	private static final String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id" + " FROM Empleados e"
+	private static final String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id, h.fecha" + " FROM Empleados e"
 			+ " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id" + " JOIN Horarios h ON ae.horario_id = h.id"
 			+ " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'" + "  AND ae.tipo_horario = 'SEMANAL'";
 	private static final String SELECT_DNI = "SELECT nombre FROM Empleados WHERE dni = ?";
@@ -225,29 +226,53 @@ public class GestionEmpleados {
 		}
 	}
 
-	public List<String> getHorarioSemanal(String id) {
-		List<String> result = new ArrayList<>();
-		try (Connection con = db.getConnection();
-				PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
-			pst.setString(1, id);
-			ResultSet rs = pst.executeQuery();
-			if (rs.next()) {
-				result.add(rs.getString(1));
-				result.add(rs.getString(2));
-				result.add(rs.getString(3));
-			} else {
-				result.add("Sin horario");
-				result.add("Sin horario");
-				result.add("");
-			}
-			return result;
-		} catch (SQLException e) {
-			result.add("Sin horario");
-			result.add("Sin horario");
-			result.add("");
-			return result;
-		}
+	public List<List<String>> getHorarioSemanal(String id) {
+	    List<List<String>> result = new ArrayList<>();
+	    
+	    for (int i = 0; i < 7; i++) {
+	        result.add(new ArrayList<>(List.of("Sin horario", "Sin horario", "Sin horario"))); // h_inicio, h_fin por defecto
+	    }
+
+	    try (Connection con = db.getConnection();
+	         PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
+	        pst.setString(1, id);
+	        ResultSet rs = pst.executeQuery();
+
+	        while (rs.next()) {
+	            String hInicio = rs.getString("h_inicio");
+	            String hFin = rs.getString("h_fin");
+	            String dia = rs.getString("fecha");
+
+	            switch (dia.toLowerCase()) {
+	                case "lunes":
+	                    result.set(0, new ArrayList<>(List.of(hInicio, hFin, dia)));
+	                    break;
+	                case "martes":
+	                    result.set(1, new ArrayList<>(List.of(hInicio, hFin, dia)));
+	                    break;
+	                case "miércoles":
+	                    result.set(2, new ArrayList<>(List.of(hInicio, hFin, dia)));
+	                    break;
+	                case "jueves":
+	                    result.set(3, new ArrayList<>(List.of(hInicio, hFin, dia)));
+	                    break;
+	                case "viernes":
+	                    result.set(4, new ArrayList<>(List.of(hInicio, hFin, dia)));
+	                    break;
+	                case "sábado":
+	                    result.set(5, new ArrayList<>(List.of(hInicio, hFin, dia)));
+	                    break;
+	                case "domingo":
+	                    result.set(6, new ArrayList<>(List.of(hInicio, hFin, dia)));
+	                    break;
+	            }
+	        }
+	        return result;
+	    } catch (SQLException e) {
+	        return result;
+	    }
 	}
+
 
 	public List<List<String>> getHorarioDiario(String id) {
 		List<List<String>> result = new ArrayList<>();
@@ -351,13 +376,15 @@ public class GestionEmpleados {
 		}
 	}
 
-	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin) {
+	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin, String diaSemana) {
 		PreparedStatement psHorario = null;
 		PreparedStatement psAsignacion = null;
 		PreparedStatement psSelect = null;
 		PreparedStatement psUpdate = null;
 		ResultSet rs = null;
 		ResultSet generatedKeys = null;
+		if((Util.vacioOBlanco(h_inicio) && Util.vacioOBlanco(h_fin)) || h_inicio.equals("Sin horario") && h_fin.equals("Sin horario"))
+			return true;
 		try (Connection con = db.getConnection();) {
 			con.setAutoCommit(false);
 			psSelect = con.prepareStatement(SELECT_HORARIO_SEMANAL);
@@ -375,7 +402,7 @@ public class GestionEmpleados {
 				psHorario = con.prepareStatement(INSERT_HORARIO, Statement.RETURN_GENERATED_KEYS);
 				psHorario.setString(1, h_inicio);
 				psHorario.setString(2, h_fin);
-				psHorario.setString(3, null);
+				psHorario.setString(3, diaSemana);
 				psHorario.executeUpdate();
 
 				generatedKeys = psHorario.getGeneratedKeys();
