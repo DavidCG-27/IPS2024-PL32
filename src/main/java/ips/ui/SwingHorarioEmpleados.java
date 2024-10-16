@@ -296,11 +296,31 @@ public class SwingHorarioEmpleados extends JDialog {
 		getTxNombre().setText(nombre);
 		getTxApellidos().setText(apellido);
 
-		if (getRdHorarioSemanal().isSelected())
+		if (getRdHorarioSemanal().isSelected()) {
 			mostrarSemanal();
+			permitirEditar(true);
+		}
 		else
 			mostrarDiario();
 		getBtEliminar().setEnabled(true);
+	}
+
+	private void permitirEditar(boolean cond) {
+		getTxHIniLunes().setEditable(cond);
+		getTxHIniMartes().setEditable(cond);
+		getTxHIniMiercoles().setEditable(cond);
+		getTxHIniJueves().setEditable(cond);
+		getTxHIniViernes().setEditable(cond);
+		getTxHIniSabado().setEditable(cond);
+		getTxHIniDomingo().setEditable(cond);
+		
+		getTxHFinLunes().setEditable(cond);
+		getTxHFinMartes().setEditable(cond);
+		getTxHFinMiercoles().setEditable(cond);
+		getTxHFinJueves().setEditable(cond);
+		getTxHFinViernes().setEditable(cond);
+		getTxHFinSabado().setEditable(cond);
+		getTxHFinDomingo().setEditable(cond);
 	}
 
 	/**
@@ -1225,7 +1245,7 @@ public class SwingHorarioEmpleados extends JDialog {
 
 	private void activarYDesactivar(boolean cond) {
 		getDcFecha().setVisible(cond);
-		getPanelDia1().setVisible(cond);
+		getPanelHoraIniFin().setVisible(cond);
 		getBtActualizarVista().setVisible(cond);
 		
 		if (cond)
@@ -1421,6 +1441,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * @return true si son correctas o false en caso contrario
 	 */
 	private boolean validarHoras() {
+		
 		// Primero comprobamos el horario diario
 		int horaIniDiario = (Integer) getSpHoraIni().getValue();
 		int minIniDiario = (Integer) getSpMinIni().getValue();
@@ -1534,9 +1555,16 @@ public class SwingHorarioEmpleados extends JDialog {
 							"Error al confirmar", JOptionPane.ERROR_MESSAGE);
 			}
 			
-		} else if (validarHoras()) {
-			anadirHorario();
+		} else if (comprobarFormatoValido()) {
+			if(validarHoras())
+				anadirHorario();
 		}
+	}
+
+	// SIN TERMINAR
+	private boolean comprobarFormatoValido() {
+		// TODO Auto-generated method stub
+		return false;
 	}
 
 	private boolean validarEmpleado() {
