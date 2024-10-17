@@ -87,6 +87,7 @@ public class GestionEmpleados {
 			}
 			System.out.println();
 		}
+		System.out.println("----------------------");
 	}
 
 	/**
@@ -237,7 +238,10 @@ public class GestionEmpleados {
 	         PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
 	        pst.setString(1, id);
 	        ResultSet rs = pst.executeQuery();
-
+	        
+	        printResultSet(rs);
+	        rs = pst.executeQuery();
+	        
 	        while (rs.next()) {
 	            String hInicio = rs.getString("h_inicio");
 	            String hFin = rs.getString("h_fin");
@@ -250,7 +254,7 @@ public class GestionEmpleados {
 	                case "martes":
 	                    result.set(1, new ArrayList<>(List.of(hInicio, hFin, dia)));
 	                    break;
-	                case "miércoles":
+	                case "miercoles":
 	                    result.set(2, new ArrayList<>(List.of(hInicio, hFin, dia)));
 	                    break;
 	                case "jueves":
@@ -259,7 +263,7 @@ public class GestionEmpleados {
 	                case "viernes":
 	                    result.set(4, new ArrayList<>(List.of(hInicio, hFin, dia)));
 	                    break;
-	                case "sábado":
+	                case "sabado":
 	                    result.set(5, new ArrayList<>(List.of(hInicio, hFin, dia)));
 	                    break;
 	                case "domingo":
@@ -267,6 +271,7 @@ public class GestionEmpleados {
 	                    break;
 	            }
 	        }
+	        
 	        return result;
 	    } catch (SQLException e) {
 	        return result;
@@ -383,8 +388,7 @@ public class GestionEmpleados {
 		PreparedStatement psUpdate = null;
 		ResultSet rs = null;
 		ResultSet generatedKeys = null;
-		if((Util.vacioOBlanco(h_inicio) && Util.vacioOBlanco(h_fin)) || h_inicio.equals("Sin horario") && h_fin.equals("Sin horario"))
-			return true;
+		
 		try (Connection con = db.getConnection();) {
 			con.setAutoCommit(false);
 			psSelect = con.prepareStatement(SELECT_HORARIO_SEMANAL);
@@ -392,6 +396,7 @@ public class GestionEmpleados {
 			rs = psSelect.executeQuery();
 
 			if (rs.next()) {
+				System.out.println("EXISTE");
 				int horarioId = rs.getInt("id");
 				psUpdate = con.prepareStatement(UPDATE_HORARIO);
 				psUpdate.setString(1, h_inicio);
