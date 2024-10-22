@@ -5,10 +5,15 @@ package ips.ui;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.TableColumnModel;
 
 import ips.service.EmpleadosService;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -17,11 +22,16 @@ import java.awt.Panel;
 import java.awt.GridLayout;
 import javax.swing.JComboBox;
 import javax.swing.JSpinner;
+import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.Iterator;
 import java.awt.event.ActionEvent;
 import java.awt.Dialog.ModalExclusionType;
+import javax.swing.JScrollPane;
 
 public class SwingCompraEntradas extends JFrame {
 
@@ -44,6 +54,11 @@ public class SwingCompraEntradas extends JFrame {
 	private JPanel panelOpciones;
 	private JButton btnCancelar;
 	private JButton btnConfirmar;
+	private JPanel panel_1;
+	private JScrollPane scrollPane;
+
+	
+	boolean[][] asientos;
 
 	/**
 	 * Create the frame.
@@ -53,7 +68,7 @@ public class SwingCompraEntradas extends JFrame {
 		this.serviceManage = serviceManage;
 		setResizable(false);
 		setAlwaysOnTop(true);
-		setBounds(100, 100, 876, 406);
+		setBounds(100, 100, 944, 530);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
@@ -62,7 +77,12 @@ public class SwingCompraEntradas extends JFrame {
 		contentPane.add(getLblCompra(), BorderLayout.NORTH);
 		contentPane.add(getPanel(), BorderLayout.CENTER);
 		contentPane.add(getPanelOpciones(), BorderLayout.SOUTH);
+		contentPane.add(getPanel_1(), BorderLayout.EAST);
+		
+		updateAsientos();
 	}
+
+	
 
 	private JLabel getLblCompra() {
 		if (lblCompra == null) {
@@ -88,6 +108,11 @@ public class SwingCompraEntradas extends JFrame {
 	private JComboBox<?> getCBTribuna() {
 		if (cBTribuna == null) {
 			cBTribuna = new JComboBox<Object>(serviceManage.getTribunas());
+			cBTribuna.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					updateAsientos();
+				}
+			});
 			cBTribuna.setSelectedIndex(0);
 		}
 		return cBTribuna;
@@ -95,6 +120,11 @@ public class SwingCompraEntradas extends JFrame {
 	private JComboBox<?> getCBSeccion() {
 		if (cBSeccion == null) {
 			cBSeccion = new JComboBox<Object>(serviceManage.getSecciones());
+			cBSeccion.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					updateAsientos();
+				}
+			});
 			cBSeccion.setSelectedIndex(0);
 		}
 		return cBSeccion;
@@ -160,6 +190,7 @@ public class SwingCompraEntradas extends JFrame {
 				public void actionPerformed(ActionEvent e) {
 					if(serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue())) {
 						JOptionPane.showMessageDialog(getPanel(), "Entradas compradas", "Compra realizada.",JOptionPane.PLAIN_MESSAGE);
+						updateAsientos();
 						
 					}else {
 						JOptionPane.showMessageDialog(getPanel(), "No hay tantos asientos contiguos disponibles en esta sección", "Compra no realizada.", JOptionPane.PLAIN_MESSAGE);
@@ -169,5 +200,89 @@ public class SwingCompraEntradas extends JFrame {
 			});
 		}
 		return btnConfirmar;
+	}
+	private JPanel getPanel_1() {
+		if (panel_1 == null) {
+			panel_1 = new JPanel();
+			panel_1.add(getScrollPane());
+		}
+		return panel_1;
+	}
+	
+	private boolean[][] getMatrizEntradas(String tribuna,String seccion){
+		return serviceManage.getMatrizEntradas(tribuna,seccion);
+	}
+	
+	
+	
+	
+	
+	private void mostrarAsientos(String tribuna,String seccion) {
+        asientos = getMatrizEntradas(tribuna, seccion);
+        String[][] matrizStr = new String[asientos.length][asientos[0].length];
+        for (int i = 0; i < asientos.length; i++) {
+            for (int j = 0; j < asientos[i].length; j++) {
+                matrizStr[i][j] = asientos[i][j] ? "true" : "false";
+            }
+        }
+        
+        String[] columnNames = new String[asientos[0].length];
+        for (int i = 0; i < columnNames.length; i++) {
+            columnNames[i] = "";  
+        }
+		JTable table = new JTable(matrizStr,columnNames);
+
+        table.setDefaultRenderer(Object.class, new CustomCellRenderer());
+
+        scrollPane.setViewportView(table);
+
+	}
+	
+	 static class CustomCellRenderer extends DefaultTableCellRenderer{
+		private static final long serialVersionUID = 1L;
+
+			@Override
+	        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+	            Component cell = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+
+	            boolean cellValue = Boolean.getBoolean(value.toString());
+
+	           
+	            if (cellValue) {
+	                cell.setBackground(Color.RED); 
+	                cell.setForeground(Color.RED); 
+	            } else {
+	                cell.setForeground(Color.GREEN); 
+	                cell.setBackground(Color.GREEN); 
+	            }
+
+	            return cell;
+	        }
+	    }
+	private JScrollPane getScrollPane() {
+		if (scrollPane == null) {
+			scrollPane = new JScrollPane();
+		}
+		return scrollPane;
+	}
+	
+	private void updateAsientos() {
+		getScrollPane();
+		String tribuna, seccion;
+		tribuna = (String)getCBTribuna().getSelectedItem();
+		seccion = (String)getCBSeccion().getSelectedItem();
+		mostrarAsientos(tribuna, seccion);
+		mostrarArray();
+		repaint();
+		revalidate();
+	}
+	
+	void mostrarArray() {
+		for (int i = 0; i < asientos.length; i++) {
+			for (int j = 0; j < asientos[0].length; j++) {
+				System.out.print(asientos[i][j] + " ");
+			}
+			System.out.println();
+		}
 	}
 }

@@ -394,7 +394,7 @@ public class GestionFranjas {
 			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
 		}
-		
+		mostrarTabla();
 		return entrevistasList;
 		
 	}

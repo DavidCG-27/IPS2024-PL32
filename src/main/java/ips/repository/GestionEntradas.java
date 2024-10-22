@@ -189,6 +189,35 @@ public class GestionEntradas {
 	}
 	}
 	
+	public boolean[][] generarMatrizAsientosSeccion(String tribuna,String seccion){
+		boolean[][] res = new boolean[maxFilas][maxAsientosFila]; //False = libre true = ocupado
+		try (Connection con = db.getConnection()) {
+			String query = "select * from entradas where tribuna = ? and seccion = ?";
+	            PreparedStatement pst = con.prepareStatement(query);
+	            pst.setString(1, tribuna);
+	            pst.setString(2, seccion);
+	            ResultSet rs = pst.executeQuery();
+	            int com = 0;
+	            while (rs.next()) {
+	            	System.out.println(++com);
+	                int fila = rs.getInt("fila") - 1;
+	                int asientoI = rs.getInt("asientoInicial") - 1;
+	                int asientoF = rs.getInt("asientoFinal") - 1;
+	                for(int i = asientoI;i <=asientoF;i++) {
+	                	res[fila][i] = true;
+	                }
+	            }
+	            rs.close();
+	            pst.close();
+	        
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+		mostrarTabla();
+		
+		return res;
+	}
+	
 
 }
 	

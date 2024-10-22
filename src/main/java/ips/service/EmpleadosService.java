@@ -687,6 +687,12 @@ public class EmpleadosService {
 
 
 
+	public boolean[][] getMatrizEntradas(String tribuna, String seccion) {
+		return gestEntr.generarMatrizAsientosSeccion(tribuna, seccion);
+	}
+
+
+
 
 
 }

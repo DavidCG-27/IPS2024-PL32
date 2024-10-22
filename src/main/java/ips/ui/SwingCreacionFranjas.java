@@ -134,7 +134,7 @@ public class SwingCreacionFranjas extends JFrame {
 	private void intentoDeAgregarFranja() {
 		if(checkData(getCalendario().getDate(),(Date)getSpinnerInicio().getValue(),(Date)getSpinnerInicio().getValue())) {
 			agregarFranja();
-			JOptionPane.showMessageDialog(this, "Se ha añadido la entrevista", "Operacion correcta", JOptionPane.PLAIN_MESSAGE);
+			JOptionPane.showMessageDialog(this, "Se ha creado la franja para entrevistas.", "Operacion correcta", JOptionPane.PLAIN_MESSAGE);
 		}else {
 			JOptionPane.showMessageDialog(this, serviceManager.getCurrentErrorFranjas(), "Error", JOptionPane.ERROR_MESSAGE);
 		}
