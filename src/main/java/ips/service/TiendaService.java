@@ -180,8 +180,6 @@ public class TiendaService {
 	public boolean sendEmail(String to) {
 		if(!to.contains("@")) {
 			to+="@uniovi.es";
-			System.out.println(to);
-			System.out.println(to.equals("uo295168@uniovi.es"));
 		}
 	    String subject = "Tienda Deportes IPS"+"\n"+"Resumen Compra:";
 	    String body = getCompraString();
