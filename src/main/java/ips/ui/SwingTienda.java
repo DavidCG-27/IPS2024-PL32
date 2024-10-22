@@ -1,37 +1,35 @@
 package ips.ui;
 
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.List;
+
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import javax.swing.SpinnerNumberModel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 import ips.model.Merchandising;
 import ips.service.FacturaService;
 import ips.service.TiendaService;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Font;
-
-import javax.swing.JButton;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerNumberModel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.ListSelectionModel;
-import java.awt.GridLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.List;
-import java.awt.FlowLayout;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.JComboBox;
-import javax.swing.DefaultComboBoxModel;
 
 public class SwingTienda extends JFrame {
 
@@ -259,13 +257,22 @@ public class SwingTienda extends JFrame {
 		if (btnFinalizar == null) {
 			btnFinalizar = new JButton("Finalizar");
 			btnFinalizar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de finalizar la compra?");
 					if(value==JOptionPane.OK_OPTION) {
 						int id = facturaService.finalizarCompra(tiendaService.getPrecioTotal());
 						tiendaService.facturaMerch(id);
-						JOptionPane.showMessageDialog(contentPane, "La compra se ha realizado con éxito \n"
-								+ tiendaService.getCompraString());
+						value = JOptionPane.showConfirmDialog(contentPane, "¡Ha completado la compra con exito! \n"
+						+ "¿Desea recibir un correo con el resumen de la compra?");
+						String correo;
+						if(value==JOptionPane.OK_OPTION) {
+							correo = JOptionPane.showInputDialog(null, "Ingresa tu correo electronico:",
+									"Tienda > recibir resumen compra", JOptionPane.PLAIN_MESSAGE);
+							if(tiendaService.sendEmail(correo)) {
+								JOptionPane.showMessageDialog(null, "Se ha enviado el correo");
+							}
+						}
 						inicializarInterfaz();
 						inicializarLogica();
 						
@@ -295,6 +302,7 @@ public class SwingTienda extends JFrame {
 		if (btnSalir == null) {
 			btnSalir = new JButton("Salir");
 			btnSalir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					salir();
 					inicializarLogica();
@@ -307,8 +315,9 @@ public class SwingTienda extends JFrame {
 	
 	private void salir() {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
-		if(value==JOptionPane.OK_OPTION)
+		if(value==JOptionPane.OK_OPTION) {
 			dispose();
+		}
 	}
 	
 	private JPanel getPanelProductos() {
@@ -480,6 +489,7 @@ public class SwingTienda extends JFrame {
 		if (btnAñadir == null) {
 			btnAñadir = new JButton("Añadir");
 			btnAñadir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					anadirCesta();
 				}
@@ -495,6 +505,7 @@ public class SwingTienda extends JFrame {
 		if (btnEliminar == null) {
 			btnEliminar = new JButton("Eliminar");
 			btnEliminar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					eliminarCesta();
 				}
@@ -604,6 +615,7 @@ public class SwingTienda extends JFrame {
 		if (comboBox == null) {
 			comboBox = new JComboBox<String>();
 			comboBox.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					filtrarProductos();
 				}
