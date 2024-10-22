@@ -1,5 +1,6 @@
 package ips.model;
 
+
 public class Factura {
 	private int id;
 	private double importe;

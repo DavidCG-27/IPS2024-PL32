@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
-
 import ips.model.Factura;
 import ips.repository.GestionVentas;
 
@@ -20,7 +19,7 @@ public class FacturaService {
 
 	public int finalizarCompra(double precio) {
 		LocalDate fechaHoy = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         String fechaFormateada = fechaHoy.format(formatter);
         return gestVentas.insertFactura(precio, fechaFormateada, "MERCHANDISING");
         
@@ -28,10 +27,17 @@ public class FacturaService {
 	
 	public int finalizarReserva(double precio) {
 		LocalDate fechaHoy = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         String fechaFormateada = fechaHoy.format(formatter);
         return gestVentas.insertFactura(precio, fechaFormateada, "INSTALACION");
         
+	}
+	
+	public int finalizarCompraEntradas(int precio) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String fechaFormateada = fechaHoy.format(formatter);
+        return gestVentas.insertFactura(precio, fechaFormateada, "ENTRADA");
 	}
 
 	public List<Factura> getFacturas() {
@@ -40,7 +46,8 @@ public class FacturaService {
 	}
 
 	public List<Factura> getFacturas(Date inicio, Date fin) {
-		SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
+		
+		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
         String fechaIncio = dateFormat.format(inicio);
         String fechaFin = dateFormat.format(fin);
         facturas = gestVentas.getFacturas(fechaIncio, fechaFin);
@@ -57,5 +64,7 @@ public class FacturaService {
 		}
 		return lista;
 	}
+
+	
 
 }

@@ -275,11 +275,12 @@ INSERT INTO Instalaciones ( nombre_instalacion) VALUES
 
 INSERT INTO Facturas (id, importe, fecha_venta, concepto)
 VALUES
-    (1, 50.00, '01/10/2024', 'ENTRADA'),
-    (2, 120.00, '02/10/2024', 'INSTALACION'),
-    (3, 35.00, '03/10/2024', 'ENTRADA'),
-    (4, 200.00, '04/10/2024', 'INSTALACION'),
-    (5, 60.00, '05/10/2024', 'ENTRADA'),
-    (6, 150.00, '06/10/2024', 'INSTALACION'),
-    (7, 45.00, '07/10/2024', 'ENTRADA');
+    (1, 50.00, '2024-10-01', 'ENTRADA'),
+	(2, 120.00, '2024-10-02', 'INSTALACION'),
+	(3, 35.00, '2024-10-03', 'ENTRADA'),
+	(4, 200.00, '2024-10-04', 'INSTALACION'),
+	(5, 60.00, '2024-10-05', 'ENTRADA'),
+	(6, 150.00, '2024-10-06', 'INSTALACION'),
+	(7, 45.00, '2024-10-07', 'ENTRADA');
+
 

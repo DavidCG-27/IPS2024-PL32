@@ -190,7 +190,7 @@ public class SwingHistorialVentas extends JFrame {
 	private JDateChooser getDcFechaInicio() {
 		if (dcFechaInicio == null) {
 			dcFechaInicio = new JDateChooser();
-			dcFechaInicio.setDateFormatString("dd-MM-yyyy");
+			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
 			dcFechaInicio.setPreferredSize(new Dimension(90, 19));
 		}
 		return dcFechaInicio;
@@ -205,7 +205,7 @@ public class SwingHistorialVentas extends JFrame {
 	private JDateChooser getDcFechaFinal() {
 		if (dcFechaFinal == null) {
 			dcFechaFinal = new JDateChooser();
-			dcFechaFinal.setDateFormatString("dd-MM-yyyy");
+			dcFechaFinal.setDateFormatString("dd/MM/yyyy");
 			dcFechaFinal.setPreferredSize(new Dimension(90, 19));
 		}
 		return dcFechaFinal;

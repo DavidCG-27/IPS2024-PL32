@@ -5,7 +5,10 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import ips.model.Factura;
@@ -60,10 +63,9 @@ public class GestionVentas {
             List<Factura> facturas = new ArrayList<Factura>();
             while(rs.next()) {
             	int id = rs.getInt("id");
-		        double importe = rs.getDouble("importe");
-		        String fecha = rs.getString("fecha_venta");
+		        double importe = rs.getDouble("importe");                
 		        Concepto concepto = Concepto.valueOf(rs.getString("concepto").toUpperCase());
-		        facturas.add(new Factura(id, importe, fecha, concepto));
+		        facturas.add(new Factura(id, importe, convertirFecha(rs.getString("fecha_venta")), concepto));
             }
             return facturas;
 		} catch (SQLException e) {
@@ -86,9 +88,8 @@ public class GestionVentas {
 	        while(rs.next()) {
             	int id = rs.getInt("id");
 		        double importe = rs.getDouble("importe");
-		        String fecha = rs.getString("fecha_venta");
 		        Concepto concepto = Concepto.valueOf(rs.getString("concepto").toUpperCase());
-		        facturas.add(new Factura(id, importe, fecha, concepto));
+		        facturas.add(new Factura(id, importe, convertirFecha(rs.getString("fecha_venta")), concepto));
             }
             return facturas;
 		} catch (SQLException e) {
@@ -139,5 +140,17 @@ public class GestionVentas {
 		return null;		
 	}
 	
+	private String convertirFecha(String fecha) {
+		SimpleDateFormat isoFormat = new SimpleDateFormat("yyyy-MM-dd"); // Formato ISO sin hora
+        SimpleDateFormat desiredFormat = new SimpleDateFormat("dd/MM/yyyy");
+        String fechaFormateada = ""; 
+        try {
+			Date fechaDate = isoFormat.parse(fecha);
+            fechaFormateada = desiredFormat.format(fechaDate); 
+		} catch (ParseException e) {
+			e.printStackTrace();
+		} 
+        return fechaFormateada;
+	}
 	
 }
