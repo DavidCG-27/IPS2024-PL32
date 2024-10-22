@@ -231,7 +231,7 @@ public class GestionEmpleados {
 	    List<List<String>> result = new ArrayList<>();
 	    
 	    for (int i = 0; i < 7; i++) {
-	        result.add(new ArrayList<>(List.of("Sin horario", "Sin horario", "Sin horario"))); // h_inicio, h_fin por defecto
+	        result.add(new ArrayList<>(List.of("", "", ""))); // h_inicio, h_fin por defecto
 	    }
 
 	    try (Connection con = db.getConnection();
@@ -239,7 +239,6 @@ public class GestionEmpleados {
 	        pst.setString(1, id);
 	        ResultSet rs = pst.executeQuery();
 	        
-	        printResultSet(rs);
 	        rs = pst.executeQuery();
 	        
 	        while (rs.next()) {
@@ -271,7 +270,6 @@ public class GestionEmpleados {
 	                    break;
 	            }
 	        }
-	        
 	        return result;
 	    } catch (SQLException e) {
 	        return result;
@@ -396,13 +394,12 @@ public class GestionEmpleados {
 			rs = psSelect.executeQuery();
 
 			if (rs.next()) {
-				System.out.println("EXISTE");
 				int horarioId = rs.getInt("id");
 				psUpdate = con.prepareStatement(UPDATE_HORARIO);
 				psUpdate.setString(1, h_inicio);
 				psUpdate.setString(2, h_fin);
 				psUpdate.setInt(3, horarioId);
-				psUpdate.executeUpdate();
+				System.out.println(psUpdate.executeUpdate());
 			} else {
 				psHorario = con.prepareStatement(INSERT_HORARIO, Statement.RETURN_GENERATED_KEYS);
 				psHorario.setString(1, h_inicio);

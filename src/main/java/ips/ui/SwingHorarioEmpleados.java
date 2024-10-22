@@ -1604,11 +1604,6 @@ public class SwingHorarioEmpleados extends JDialog {
 		String hIniSabado = getTxHIniSabado().getText();
 		String hIniDomingo = getTxHIniDomingo().getText();
 		
-		boolean h_ini = Util.esHoraValida(hIniLunes) && Util.esHoraValida(hIniMartes)
-				&& Util.esHoraValida(hIniMiercoles) && Util.esHoraValida(hIniJueves)
-				&& Util.esHoraValida(hIniViernes) && Util.esHoraValida(hIniSabado)
-				&& Util.esHoraValida(hIniDomingo);
-
 		String hFinLunes = getTxHFinLunes().getText();
 		String hFinMartes = getTxHFinMartes().getText();
 		String hFinMiercoles = getTxHFinMiercoles().getText();
@@ -1617,13 +1612,13 @@ public class SwingHorarioEmpleados extends JDialog {
 		String hFinSabado = getTxHFinSabado().getText();
 		String hFinDomingo = getTxHFinDomingo().getText();
 		
-		boolean h_fin = Util.esHoraValida(hFinLunes) && Util.esHoraValida(hFinMartes)
-				&& Util.esHoraValida(hFinMiercoles) && Util.esHoraValida(hFinJueves)
-				&& Util.esHoraValida(hFinViernes) && Util.esHoraValida(hFinSabado)
-				&& Util.esHoraValida(hFinDomingo);
+		boolean horas = Util.esHoraValida(hIniLunes,hFinLunes ) && Util.esHoraValida(hIniMartes, hFinMartes)
+				&& Util.esHoraValida(hIniMiercoles, hFinMiercoles) && Util.esHoraValida(hIniJueves, hFinJueves)
+				&& Util.esHoraValida(hIniViernes, hFinViernes) && Util.esHoraValida(hIniSabado, hFinSabado)
+				&& Util.esHoraValida(hIniDomingo, hFinDomingo);
 		
-		if(!h_ini || !h_fin) {
-			JOptionPane.showMessageDialog(contentPane, "ERROR\nFormato de hora incorrecto. Escriba la hora en formato HH:mm", "ERROR", JOptionPane.ERROR_MESSAGE);
+		if(!horas) {
+			JOptionPane.showMessageDialog(contentPane, "ERROR\nFormato de hora incorrecto. Escriba la hora en formato HH:mm\nSi no quiere asignar horario, deje el campo en blanco", "ERROR", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		
@@ -1724,10 +1719,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	}
 
 	private boolean comprobarValidez(String hIniLunes, String hFinLunes) {
-		return (Util.vacioOBlanco(hIniLunes) && Util.vacioOBlanco(hFinLunes)) 
-				|| (hIniLunes.equals("Sin horario") && hFinLunes.equals("Sin horario")) 
-				|| (Util.vacioOBlanco(hIniLunes) && hFinLunes.equals("Sin horario"))
-				|| (hIniLunes.equals("Sin horario") && Util.vacioOBlanco(hFinLunes));
+		return (Util.vacioOBlanco(hIniLunes) && Util.vacioOBlanco(hFinLunes));
 	}
 
 	private JDateChooser getDcFecha() {
