@@ -6,16 +6,6 @@ import javax.swing.border.EmptyBorder;
 import ips.service.FacturaService;
 import ips.service.EmpleadosService;
 import ips.service.TiendaService;
-import ips.ui.SwingAnadirEquipos;
-import ips.ui.SwingAniadirEmpleados;
-import ips.ui.SwingCompraEntradas;
-import ips.ui.SwingCreacionFranjas;
-import ips.ui.SwingEditarEmpleados;
-import ips.ui.SwingGestionarInstalaciones;
-import ips.ui.SwingHistorialVentas;
-import ips.ui.SwingHorarioEmpleados;
-import ips.ui.SwingTienda;
-
 import java.awt.BorderLayout;
 import javax.swing.JLabel;
 import java.awt.Font;
@@ -42,7 +32,6 @@ public class SwingVentanaPrincipal extends JFrame {
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
 	private JButton btTienda;
-	private JButton lbHorarios;
 	private JButton btnFranjasEntrevistas;
 	private JButton btnHorarios;
 	private JButton btnGestInstalaciones;

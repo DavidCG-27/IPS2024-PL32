@@ -4,6 +4,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
+
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeMessage;
 
 import ips.model.Merchandising;
 import ips.model.Merchandising.TipoProducto;
@@ -20,7 +29,7 @@ public class TiendaService {
 	
 	public TiendaService() {
 		this.db=new Database();
-		this.db.createDatabase(false);
+		this.db.createDatabase(false); 
 		db.loadDatabase();
 		this.gestMerch = new GestionMerchandising();
 		productos = gestMerch.getMerchandising();
@@ -143,18 +152,67 @@ public class TiendaService {
 	}
 
 	public String getCompraString() {
-		String cadena = "Resumen de la compra: \n";
-		String precioTotalProducto;
-		String precioProducto;
-		for (Merchandising m: cesta) {
-			precioTotalProducto = String.format("%.2f", ventas.get(m.getId()) * m.getPrecio());
-			precioProducto = String.format("%.2f", m.getPrecio());
-			cadena += "Producto: " + m.getNombre() + " > Unidades: " + ventas.get(m.getId())
-			+ " > Precio individual: " + precioProducto + " > Precio total: " + precioTotalProducto +"\n";
+	    StringBuilder cadena = new StringBuilder();
+	    cadena.append(String.format("%-20s %-10s %-20s %-20s%n", "Producto", "Unidades", "Precio individual", "Precio total"));
+	    cadena.append("-------------------------------------------------------------------------------\n");
+
+	    String precioTotalProducto;
+	    String precioProducto;
+
+	    for (Merchandising m : cesta) {
+	        precioTotalProducto = String.format("%.2f", ventas.get(m.getId()) * m.getPrecio());
+	        precioProducto = String.format("%.2f", m.getPrecio());
+	        cadena.append(String.format("%-20s %-10d %-20s %-20s%n", 
+	                                     m.getNombre(), 
+	                                     ventas.get(m.getId()), 
+	                                     precioProducto, 
+	                                     precioTotalProducto));
+	    }
+
+	    String precioTotal = String.format("%.2f", getPrecioTotal());
+	    cadena.append("-------------------------------------------------------------------------------\n");
+	    cadena.append(String.format("%-20s %-10s %-20s %-20s%n", "Total:", "", "", precioTotal));
+
+	    return cadena.toString();
+	}
+
+	
+	public boolean sendEmail(String to) {
+		if(!to.contains("@")) {
+			to+="@uniovi.es";
 		}
-		String precioTotal = String.format("%.2f", getPrecioTotal());
-		cadena += "Precio Factura total: " + precioTotal;
-		return cadena;
+	    String subject = "Tienda Deportes IPS"+"\n"+"Resumen Compra:";
+	    String body = getCompraString();
+	    final String username = "ipseq2pl3@gmail.com"; 
+	    final String password = "uwod xxbq lkcy fkzy"; 
+	    
+	    Properties props = new Properties();
+	    props.put("mail.smtp.auth", "true");
+	    props.put("mail.smtp.starttls.enable", "true");
+	    props.put("mail.smtp.host", "smtp.gmail.com");
+	    props.put("mail.smtp.port", "587");
+	    props.put("mail.smtp.localhost", "localhost");
+	    
+	    Session session = Session.getInstance(props, new javax.mail.Authenticator() {
+	        @Override
+	        protected PasswordAuthentication getPasswordAuthentication() {
+	            return new PasswordAuthentication(username, password);
+	        }
+	    });
+
+	    try {
+	        Message message = new MimeMessage(session);
+	        message.setFrom(new InternetAddress(username));
+	        message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+	        message.setSubject(subject);
+	        message.setText(body);
+
+	        Transport.send(message);
+	        return true;
+	    } catch (MessagingException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
 	}
 
 	public List<Merchandising> filtro(String filtro) {

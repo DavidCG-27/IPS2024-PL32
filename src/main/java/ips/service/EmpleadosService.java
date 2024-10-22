@@ -513,7 +513,7 @@ public class EmpleadosService {
 
 
 
-	public List<String> getHorarioSemanal(String id) {
+	public List<List<String>> getHorarioSemanal(String id) {
 
 		return gestEmpl.getHorarioSemanal(id);
 
@@ -581,9 +581,9 @@ public class EmpleadosService {
 
 	 */
 
-	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin) {
+	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin, String diaSemana) {
 
-		return gestEmpl.aniadirHorarioSemanal(id_empleado, h_inicio, h_fin);
+		return gestEmpl.aniadirHorarioSemanal(id_empleado, h_inicio, h_fin, diaSemana);
 
 
 
@@ -629,9 +629,9 @@ public class EmpleadosService {
 
 
 
-	public void setSelectedPlayer(String dni, String nombre, String apellido) {
+	public void setSelectedPlayer(String dni) {
 
-		gestFranjas.setSelectedPlayer(dni,nombre,apellido);
+		gestFranjas.setSelectedPlayer(dni);
 
 
 

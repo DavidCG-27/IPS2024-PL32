@@ -1,6 +1,5 @@
 package ips.ui;
 
-import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -11,7 +10,6 @@ import ips.service.EmpleadosService;
 import java.awt.Dialog.ModalExclusionType;
 import java.util.List;
 import java.awt.BorderLayout;
-import java.awt.Component;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -29,6 +27,10 @@ import java.awt.event.ActionEvent;
 
 public class SwingSeleccionEntrenador extends JFrame {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JLabel lblSeleccioneEnt;
 	private JPanel panel;
