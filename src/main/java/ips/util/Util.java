@@ -292,13 +292,14 @@ public class Util {
 	 * @param hora
 	 * @return true si es correcto o false en caso contrario
 	 */
-	public static boolean esHoraValida(String hora) {
+	public static boolean esHoraValida(String horaIni, String horaFin) {
         DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
         try {
-            LocalTime.parse(hora, formatoHora);
+            LocalTime.parse(horaIni, formatoHora);
+            LocalTime.parse(horaFin, formatoHora);
             return true;
         } catch (DateTimeParseException e) {
-        	return vacioOBlanco(hora) || hora.equals("Sin horario");
+        	return vacioOBlanco(horaIni) && vacioOBlanco(horaFin);
         }
     }
 

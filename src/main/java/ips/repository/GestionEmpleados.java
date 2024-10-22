@@ -231,7 +231,7 @@ public class GestionEmpleados {
 	    List<List<String>> result = new ArrayList<>();
 	    
 	    for (int i = 0; i < 7; i++) {
-	        result.add(new ArrayList<>(List.of("Sin horario", "Sin horario", "Sin horario"))); // h_inicio, h_fin por defecto
+	        result.add(new ArrayList<>(List.of("", "", ""))); // h_inicio, h_fin por defecto
 	    }
 
 	    try (Connection con = db.getConnection();
@@ -240,8 +240,8 @@ public class GestionEmpleados {
 	        ResultSet rs = pst.executeQuery();
 	        
 	        printResultSet(rs);
-	        rs = pst.executeQuery();
-	        
+			rs = pst.executeQuery();
+			
 	        while (rs.next()) {
 	            String hInicio = rs.getString("h_inicio");
 	            String hFin = rs.getString("h_fin");
@@ -269,9 +269,10 @@ public class GestionEmpleados {
 	                case "domingo":
 	                    result.set(6, new ArrayList<>(List.of(hInicio, hFin, dia)));
 	                    break;
+	                default:
+	                	break;
 	            }
 	        }
-	        
 	        return result;
 	    } catch (SQLException e) {
 	        return result;
@@ -390,44 +391,53 @@ public class GestionEmpleados {
 		ResultSet generatedKeys = null;
 		
 		try (Connection con = db.getConnection();) {
-			con.setAutoCommit(false);
 			psSelect = con.prepareStatement(SELECT_HORARIO_SEMANAL);
 			psSelect.setInt(1, Integer.parseInt(id_empleado));
 			rs = psSelect.executeQuery();
 
 			if (rs.next()) {
-				System.out.println("EXISTE");
-				int horarioId = rs.getInt("id");
-				psUpdate = con.prepareStatement(UPDATE_HORARIO);
-				psUpdate.setString(1, h_inicio);
-				psUpdate.setString(2, h_fin);
-				psUpdate.setInt(3, horarioId);
-				psUpdate.executeUpdate();
-			} else {
-				psHorario = con.prepareStatement(INSERT_HORARIO, Statement.RETURN_GENERATED_KEYS);
-				psHorario.setString(1, h_inicio);
-				psHorario.setString(2, h_fin);
-				psHorario.setString(3, diaSemana);
-				psHorario.executeUpdate();
-
-				generatedKeys = psHorario.getGeneratedKeys();
-				int horarioId = 0;
-				if (generatedKeys.next()) {
-					horarioId = generatedKeys.getInt(1);
+				int horarioId = -1;
+				while(rs.next()) {
+					if((rs.getString("fecha")).compareToIgnoreCase(diaSemana)==0) {
+						horarioId = rs.getInt("id");
+						break;
+					}
 				}
-
-				psAsignacion = con.prepareStatement(INSERT_ASIGNACION_EMPLEADOS);
-				psAsignacion.setInt(1, Integer.parseInt(id_empleado));
-				psAsignacion.setInt(2, horarioId);
-				psAsignacion.setString(3, "TRABAJO");
-				psAsignacion.setString(4, "SEMANAL");
-				psAsignacion.executeUpdate();
-				
-				generatedKeys.close();
-				psHorario.close();
-				psAsignacion.close();
+				if(horarioId!=-1) {
+					psUpdate = con.prepareStatement(UPDATE_HORARIO);
+					psUpdate.setString(1, h_inicio);
+					psUpdate.setString(2, h_fin);
+					psUpdate.setInt(3, horarioId);
+					psUpdate.executeUpdate();
+					rs.close();
+					psUpdate.close();
+					psSelect.close();
+					con.close();
+					return true;
+				}
 			}
-			con.commit();
+			psHorario = con.prepareStatement(INSERT_HORARIO, Statement.RETURN_GENERATED_KEYS);
+			psHorario.setString(1, h_inicio);
+			psHorario.setString(2, h_fin);
+			psHorario.setString(3, diaSemana);
+			psHorario.executeUpdate();
+
+			generatedKeys = psHorario.getGeneratedKeys();
+			int horarioId = 0;
+			if (generatedKeys.next()) {
+				horarioId = generatedKeys.getInt(1);
+			}
+
+			psAsignacion = con.prepareStatement(INSERT_ASIGNACION_EMPLEADOS);
+			psAsignacion.setInt(1, Integer.parseInt(id_empleado));
+			psAsignacion.setInt(2, horarioId);
+			psAsignacion.setString(3, "TRABAJO");
+			psAsignacion.setString(4, "SEMANAL");
+			psAsignacion.executeUpdate();
+			
+			generatedKeys.close();
+			psHorario.close();
+			psAsignacion.close();
 			con.close();
 			return true;
 		} catch (SQLException e) {
