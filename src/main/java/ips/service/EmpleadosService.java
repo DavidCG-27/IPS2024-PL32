@@ -4,25 +4,16 @@ package ips.service;
 
 import java.util.Date;
 import java.util.List;
-
 import java.util.UUID;
 
-
-
 import ips.model.Empleado;
-
 import ips.model.Merchandising;
-
 import ips.repository.GestionEmpleados;
-
-import ips.repository.GestionMerchandising;
-
 import ips.repository.GestionEntradas;
-
 import ips.repository.GestionEquipos;
 import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
-
+import ips.repository.GestionMerchandising;
 import ips.util.Database;
 
 
@@ -288,6 +279,20 @@ public class EmpleadosService {
 		return gestEquipos.getEntrenadores();
 
 	}
+	
+	/**
+
+	 * Busca a los equipos registrados.
+
+	 * @return
+
+	 */
+
+	public List<String[]> getEquipos(){ 
+
+		return gestEquipos.getEquipos();
+
+	}
 
 
 
@@ -354,6 +359,20 @@ public class EmpleadosService {
 	public List<String> obtenerInstalaciones() {
 
 		return gestInstalaciones.getInstalaciones();
+
+	}
+	
+	/**
+
+	 * Devuelve las instalaciones disponibles para el entrenamiento
+
+	 * @return
+
+	 */
+
+	public List<String[]> obtenerInstalacionesTable() {
+
+		return gestInstalaciones.getInstalacionesArray();
 
 	}
 
@@ -469,7 +488,9 @@ public class EmpleadosService {
 
 	public boolean compruebaDni(String dni) {
 
-		if(dni.isBlank() || dni.isEmpty()) return true;
+		if(dni.isBlank() || dni.isEmpty()) {
+			return true;
+		}
 
 		return gestEmpl.compruebaDni(dni);
 
