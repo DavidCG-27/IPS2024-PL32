@@ -5,12 +5,14 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -47,8 +49,9 @@ public class SwingCrearNoticias extends JDialog {
 	/**
 	 * Create the frame.
 	 */
-	public SwingCrearNoticias() {
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	public SwingCrearNoticias(NoticiasService ns) {
+		setModal(true);
+		service = ns == null ? new NoticiasService() : ns;
 		setBounds(100, 100, 818, 502);
 		contentPane = new JPanel();
 		contentPane.setBackground(new Color(255, 255, 255));
@@ -190,8 +193,23 @@ public class SwingCrearNoticias extends JDialog {
 	private JButton getBtSalir() {
 		if (btSalir == null) {
 			btSalir = new JButton("Salir");
+			btSalir.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					salir();
+				}
+			});
 		}
 		return btSalir;
+	}
+
+	/**
+	 * Cierra la ventana para volver a la principal
+	 */
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
+		if (value == JOptionPane.OK_OPTION)
+			dispose();
 	}
 	private JPanel getPnPrincipal() {
 		if (pnPrincipal == null) {
