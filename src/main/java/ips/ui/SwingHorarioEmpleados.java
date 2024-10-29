@@ -286,7 +286,6 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * @param dni
 	 */
 	private void mostrarDatos() {
-
 		int filaSeleccionada = getTable().getSelectedRow();
 		id_empleado = Integer.parseInt((String) table.getValueAt(filaSeleccionada, 0));
 		String dni = (String) table.getValueAt(filaSeleccionada, 1);
@@ -417,6 +416,8 @@ public class SwingHorarioEmpleados extends JDialog {
 
 		activarYDesactivar(false);
 
+		permitirEditar(false);
+		
 		layoutHorario.show(getPanelHorarioCard(), "HorarioSemanal");
 
 	}
@@ -1162,6 +1163,7 @@ public class SwingHorarioEmpleados extends JDialog {
 
 	private void mostrarSemanal() {
 		reiniciarTextArea();
+		permitirEditar(true);
 		List<List<String>> horarioSemanal = service.getHorarioSemanal(id_empleado);
 
 		List<String> hLunes = horarioSemanal.get(0);
