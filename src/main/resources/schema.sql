@@ -11,6 +11,7 @@ DROP TABLE IF EXISTS Entradas;
 DROP TABLE IF EXISTS Merchandising;
 DROP TABLE IF EXISTS VentasMerchandising;
 DROP TABLE IF EXISTS Entrevistas;
+DROP TABLE IF EXISTS Asignacion_entrenamiento;
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -66,6 +67,26 @@ CREATE TABLE Asignacion_reserva_instalacion (
     PRIMARY KEY (instalacion_id, horario_id),
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id)
+);
+
+CREATE TABLE Asignacion_entrenamiento (
+    horario_id TEXT,
+    equipo_id TEXT,
+    entrenamiento_id TEXT,
+    PRIMARY KEY (equipo_id, horario_id,entrenamiento_id),
+    FOREIGN KEY (horario_id) REFERENCES Horarios(id),
+    FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
+    FOREIGN KEY (entrenamiento_id) REFERENCES Entrenamientos(id)
+);
+
+CREATE TABLE Asignacion_entrenamiento (
+    horario_id TEXT,
+    equipo_id TEXT,
+    instalacion_id TEXT,
+    PRIMARY KEY (equipo_id, horario_id,entrenamiento_id),
+    FOREIGN KEY (horario_id) REFERENCES Horarios(id),
+    FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
+    FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
 );
 
 CREATE TABLE Equipos (

@@ -272,6 +272,37 @@ public class GestionInstalaciones {
 
 		return result;
 	}
+	
+	/**
+	 * Obtiene una lista de las instalaciones desde la base de datos.
+	 * 
+	 * @return List<String> con la representación en cadena de cada objeto
+	 *         Instalacion.
+	 */
+	public List<String[]> getInstalacionesArray() {
+		List<String[]> result = new ArrayList<>();
+
+		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
+			ResultSet rs = st.executeQuery("SELECT i.id AS instalacion_id, i.nombre_instalacion FROM Instalaciones i;");
+
+			while (rs.next()) {
+				int instalacionId = rs.getInt(1);
+				String nombreInstalacion = rs.getString(2);
+
+				InstalacionDeportiva instalacion = new InstalacionDeportiva(instalacionId, nombreInstalacion);
+				String[] item = new String[2];
+				item[0] = instalacion.getId_instalacion()+"";
+				item[1] = instalacion.getNombre_instalacion();
+				result.add(item);
+			}
+			rs.close();
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+		}
+
+		return result;
+	}
 
 	/**
 	 * Registra la reserva en la tabla de reservas y introduce los datos en el

@@ -36,7 +36,7 @@ public class GestionEquipos {
 				item[0] = dni;
 				item[1] = nombre;
 				item[2] = apellido;
-				item[3] = String.valueOf(salario)+"€";
+				item[3] = String.valueOf(salario) + "€";
 				result.add(item);
 			}
 			rs.close();
@@ -75,7 +75,7 @@ public class GestionEquipos {
 				item[1] = nombre;
 				item[2] = apellido;
 				item[3] = (fecha_nacimiento);
-				item[4] = String.valueOf(salario)+"€";
+				item[4] = String.valueOf(salario) + "€";
 				result.add(item);
 			}
 			return result;
@@ -178,4 +178,47 @@ public class GestionEquipos {
 		}
 		return exito;
 	}
+
+	/**
+	 * Devuelve todos los equipos locales para poder ser seleccionados a la hora de
+	 * asignar entrenamientos.
+	 * 
+	 * @return
+	 */
+	public List<String[]> getEquipos() {
+		String sentencia = "SELECT * FROM Equipos";
+		List<String[]> result = new ArrayList<>();
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia);) {
+			ResultSet rs = pst.executeQuery();
+			while (rs.next()) {
+				String idEquipo = rs.getString("id_equipo");
+				String nombre = rs.getString("nombre");
+				int esProfesional = rs.getInt("es_profesional");
+				Integer esPrimerEquipo = rs.getObject("es_primer_equipo") != null ? rs.getInt("es_primer_equipo")
+						: null;
+				String categoria = rs.getString("categoria");
+				// ---------------------------------------
+				String[] item = new String[5];
+				item[0] = idEquipo;
+				item[1] = nombre;
+				if (esProfesional == 1) {
+					if (esPrimerEquipo == 1) {
+						item[2] = "Primer Equipo";
+					} else {
+						item[2] = "Equipo Filial";
+					}
+				} else {
+					item[2] = categoria;
+				}
+
+				result.add(item);
+			}
+			return result;
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+		}
+		return result;
+	}
+
 }
