@@ -394,9 +394,8 @@ public class GestionFranjas {
 			System.out.println("ERROR al acceder a la base de datos");
 			e.printStackTrace();
 		}
-		mostrarTabla();
+
 		return entrevistasList;
-		
 	}
 
 	public void setEntrevistaCurrent(String dniJugadorEntrevista, String fecha) {
@@ -462,8 +461,10 @@ public class GestionFranjas {
 	        
 	        PreparedStatement updatePst = con.prepareStatement(updateQuery);
 	        updatePst.setString(1, nuevoMedio);  
-	        updatePst.setString(2, empleadoId);  
+	        updatePst.setString(2, empleadoId);
 	        updatePst.setInt(3, horarioId);  
+	        updatePst.executeUpdate();
+	        mostrarTabla();
 
 	    } catch (SQLException e) {
 	        System.out.println("ERROR al acceder a la base de datos al actualizar la entrevista");

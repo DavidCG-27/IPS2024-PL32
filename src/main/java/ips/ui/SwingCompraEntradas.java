@@ -199,6 +199,7 @@ public class SwingCompraEntradas extends JFrame {
 	private JPanel getPanel_1() {
 		if (panel_1 == null) {
 			panel_1 = new JPanel();
+			panel_1.setLayout(new BorderLayout(0, 0));
 			panel_1.add(getScrollPane());
 		}
 		return panel_1;
@@ -214,10 +215,10 @@ public class SwingCompraEntradas extends JFrame {
 	
 	private void mostrarAsientos(String tribuna,String seccion) {
         asientos = getMatrizEntradas(tribuna, seccion);
-        String[][] matrizStr = new String[asientos.length][asientos[0].length];
+        Object[][] matrizObj = new Object[asientos.length][asientos[0].length];
         for (int i = 0; i < asientos.length; i++) {
             for (int j = 0; j < asientos[i].length; j++) {
-                matrizStr[i][j] = asientos[i][j] ? "true" : "false";
+                matrizObj[i][j] = asientos[i][j];  // Asignar valores booleanos como Object
             }
         }
         
@@ -225,11 +226,18 @@ public class SwingCompraEntradas extends JFrame {
         for (int i = 0; i < columnNames.length; i++) {
             columnNames[i] = "";  
         }
-		JTable table = new JTable(matrizStr,columnNames);
+		JTable table = new JTable(matrizObj,columnNames);
 
         table.setDefaultRenderer(Object.class, new CustomCellRenderer());
-
+        table.setFillsViewportHeight(true);
         scrollPane.setViewportView(table);
+
+        // Actualiza visualización
+        table.revalidate();
+        table.repaint();
+        scrollPane.revalidate();
+        scrollPane.repaint();
+       
 
 	}
 	
@@ -239,8 +247,7 @@ public class SwingCompraEntradas extends JFrame {
 			@Override
 	        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
 	            Component cell = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-
-	            boolean cellValue = Boolean.getBoolean(value.toString());
+	            boolean cellValue = (boolean)value;
 
 	           
 	            if (cellValue) {
@@ -257,6 +264,7 @@ public class SwingCompraEntradas extends JFrame {
 	private JScrollPane getScrollPane() {
 		if (scrollPane == null) {
 			scrollPane = new JScrollPane();
+			scrollPane.setPreferredSize(null);
 		}
 		return scrollPane;
 	}
