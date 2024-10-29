@@ -1,8 +1,10 @@
 package ips.ui.noticias;
 
-import javax.swing.JPanel;
+import java.awt.BorderLayout;
 
-public class SwingModificaNoticia extends JPanel {
+import javax.swing.JFrame;
+
+public class SwingModificaNoticia extends JFrame {
 
 	/**
 	 * 
@@ -13,6 +15,8 @@ public class SwingModificaNoticia extends JPanel {
 	 * Create the panel.
 	 */
 	public SwingModificaNoticia() {
+		BorderLayout borderLayout = (BorderLayout) getContentPane().getLayout();
+		borderLayout.setHgap(1);
 
 	}
 
