@@ -200,7 +200,7 @@ public class GestionEntradas {
 	    } catch (SQLException e) {
 	        e.printStackTrace();
 	    }
-		mostrarTabla();
+		//mostrarTabla();
 		
 		return res;
 	}

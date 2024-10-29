@@ -276,7 +276,7 @@ public class SwingCompraEntradas extends JFrame {
 		tribuna = (String)getCBTribuna().getSelectedItem();
 		seccion = (String)getCBSeccion().getSelectedItem();
 		mostrarAsientos(tribuna, seccion);
-		mostrarArray();
+		//mostrarArray();
 		repaint();
 		revalidate();
 	}
