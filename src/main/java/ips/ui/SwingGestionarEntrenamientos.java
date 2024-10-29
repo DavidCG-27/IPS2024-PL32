@@ -547,7 +547,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			txtEquipoElegido.setBackground(new Color(255, 255, 255));
 			txtEquipoElegido.setEditable(false);
 			txtEquipoElegido.setText("Ninguno");
-			txtEquipoElegido.setColumns(10);
+			txtEquipoElegido.setColumns(20);
 		}
 		return txtEquipoElegido;
 	}
