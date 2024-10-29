@@ -14,7 +14,7 @@ DROP TABLE IF EXISTS Entrevistas;
 DROP TABLE IF EXISTS Asignacion_entrenamiento;
 
 CREATE TABLE Empleados (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     dni TEXT,
     nombre TEXT NOT NULL,
     apellido TEXT NOT NULL,
@@ -26,14 +26,14 @@ CREATE TABLE Empleados (
 );
 
 CREATE TABLE Horarios (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     h_inicio TEXT NOT NULL,
     h_fin TEXT NOT NULL,
     fecha DATE NOT NULL
 );
 
 CREATE TABLE Instalaciones (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre_instalacion TEXT NOT NULL
 );
 
@@ -80,7 +80,7 @@ CREATE TABLE Asignacion_entrenamiento (
 );
 
 CREATE TABLE Equipos (
-    id_equipo INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id_equipo INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
     es_profesional INTEGER NOT NULL,        
     es_primer_equipo INTEGER,              
@@ -102,7 +102,7 @@ CREATE TABLE Es_Jugador (
 );
 
 CREATE TABLE Facturas (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     importe REAL NOT NULL,
     fecha_venta TEXT NOT NULL,
     concepto TEXT,
@@ -110,7 +110,7 @@ CREATE TABLE Facturas (
 );
 
 CREATE TABLE Entradas (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     tribuna TEXT NOT NULL,
     seccion TEXT NOT NULL,
     fila INTEGER NOT NULL,
@@ -122,7 +122,7 @@ CREATE TABLE Entradas (
 );
 
 CREATE TABLE Merchandising (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT,
     tipo TEXT,
     precio REAL,
@@ -130,7 +130,7 @@ CREATE TABLE Merchandising (
 );
 
 CREATE TABLE VentasMerchandising (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     factura_id TEXT NOT NULL,          
     merch_id TEXT NOT NULL,            
     cantidad INTEGER NOT NULL,            
@@ -139,7 +139,7 @@ CREATE TABLE VentasMerchandising (
 );
 
 CREATE TABLE Entrevistas (
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     empleado_id TEXT NOT NULL,
     horario_id TEXT NOT NULL,
     asignada integer not null DEFAULT 0,
