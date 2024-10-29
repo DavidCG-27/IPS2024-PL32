@@ -12,6 +12,7 @@ DROP TABLE IF EXISTS Merchandising;
 DROP TABLE IF EXISTS VentasMerchandising;
 DROP TABLE IF EXISTS Entrevistas;
 DROP TABLE IF EXISTS Asignacion_entrenamiento;
+DROP TABLE IF EXISTS Noticias;
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
