@@ -1457,21 +1457,25 @@ public class SwingHorarioEmpleados extends JDialog {
 	 */
 	private boolean validarHoras() {
 		totalMinutosSemanal = 0;
-		int horaIniDiario = (Integer) getSpHoraIni().getValue();
-		int minIniDiario = (Integer) getSpMinIni().getValue();
-		int horaFinDiario = (Integer) getSpHoraFin().getValue();
-		int minFinDiario = (Integer) getSpMinFin().getValue();
-
-		int totalMinIni = (horaIniDiario * 60) + minIniDiario;
-		int totalMinFin = (horaFinDiario * 60) + minFinDiario;
-
-		int diferenciaMinutosDiarios = totalMinFin - totalMinIni;
-
-		if (!(diferenciaMinutosDiarios <= 480 && diferenciaMinutosDiarios >= 0)) {
-			JOptionPane.showMessageDialog(contentPane,
-					"Las horas seleccionadas no pueden superar las 8 horas diarias\nPor favor, modifique su horario",
-					"ERROR", JOptionPane.ERROR_MESSAGE);
-			return false;
+		String diaSemanaHDiario = "";
+			if(getRdHorarioDiario().isSelected()) {
+				int horaIniDiario = (Integer) getSpHoraIni().getValue();
+				int minIniDiario = (Integer) getSpMinIni().getValue();
+				int horaFinDiario = (Integer) getSpHoraFin().getValue();
+				int minFinDiario = (Integer) getSpMinFin().getValue();
+		
+				int totalMinIni = (horaIniDiario * 60) + minIniDiario;
+				int totalMinFin = (horaFinDiario * 60) + minFinDiario;
+		
+				int diferenciaMinutosDiarios = totalMinFin - totalMinIni;
+		
+				if (!(diferenciaMinutosDiarios <= 480 && diferenciaMinutosDiarios >= 0)) {
+					JOptionPane.showMessageDialog(contentPane,
+							"Las horas seleccionadas no pueden superar las 8 horas diarias\nPor favor, modifique su horario",
+							"ERROR", JOptionPane.ERROR_MESSAGE);
+					return false;
+			}
+			diaSemanaHDiario = getDayOfWeek(getDcFecha().getCalendar().get(Calendar.DAY_OF_WEEK));
 		}
 		
 		if(!validarHoraSemanalUsuario()) {
@@ -1483,6 +1487,9 @@ public class SwingHorarioEmpleados extends JDialog {
 			int diferenciaMinutosSemanales = 0;
 			for(List<String> h : result) {
 				try {
+					if(h.get(2).equals(diaSemanaHDiario)) {
+						continue;
+					}
 					String[] partesIni = h.get(0).split(":");
 					int horaIniSemanal = Integer.parseInt(partesIni[0]);
 					int minIniSemanal = Integer.parseInt(partesIni[1]);
@@ -1515,6 +1522,27 @@ public class SwingHorarioEmpleados extends JDialog {
 		}
 		return true;
 
+	}
+	
+	private String getDayOfWeek(int i) {
+		switch(i) {
+			case Calendar.MONDAY:
+				return "Lunes";
+			case Calendar.TUESDAY:
+				return "Martes";
+			case Calendar.WEDNESDAY:
+				return "Miercoles";
+			case Calendar.THURSDAY:
+				return "Jueves";
+			case Calendar.FRIDAY:
+				return "Viernes";
+			case Calendar.SATURDAY:
+				return "Sabado";
+			case Calendar.SUNDAY:
+				return "Domingo";
+			default:
+				return null;
+		}
 	}
 
 	/**
@@ -1591,13 +1619,13 @@ public class SwingHorarioEmpleados extends JDialog {
             return Calendar.MONDAY;
         case "martes":
             return Calendar.TUESDAY;
-        case "miércoles":
+        case "miercoles":
             return Calendar.WEDNESDAY;
         case "jueves":
             return Calendar.THURSDAY;
         case "viernes":
             return Calendar.FRIDAY;
-        case "sábado":
+        case "sabado":
             return Calendar.SATURDAY;
         default:
             throw new IllegalArgumentException("Día de la semana no válido: " + fecha);
