@@ -22,6 +22,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
+import javax.swing.table.TableRowSorter;
 
 import ips.service.NoticiasService;
 
@@ -31,6 +33,7 @@ public class SwingCrearNoticias extends JDialog {
 	 * 
 	 */
 	
+	private int id_noticia;
 	private NoticiasService service;
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
@@ -51,6 +54,7 @@ public class SwingCrearNoticias extends JDialog {
 	 */
 	public SwingCrearNoticias(NoticiasService ns) {
 		setModal(true);
+		id_noticia = -1;
 		service = ns == null ? new NoticiasService() : ns;
 		setBounds(100, 100, 818, 502);
 		contentPane = new JPanel();
@@ -66,19 +70,26 @@ public class SwingCrearNoticias extends JDialog {
 	}
 
 	private void configurarTabla() {
-		DefaultTableModel model = new DefaultTableModel();
 		String[] columnas = new String[] { "ID", "Titulo", "Contenido", "Imagen"};
-		for (String col : columnas) {
-			model.addColumn(col);
-		}
 		
 		List<String[]> noticias = service.getNoticias();
 		
-		for (String[] noticia : noticias) {
-			model.addRow(noticia);
-		}
+		String[][] datos = new String[noticias.size()][];
+		
+		for (int i = 0; i < noticias.size(); i++) {
+            datos[i] = noticias.get(i); 
+        }
+		
+		DefaultTableModel model = new DefaultTableModel(datos, columnas);
+		TableRowSorter<TableModel> sorter = new TableRowSorter<>(model);
+		sorter.setComparator(0, (String s1, String s2) -> {
+		    int num1 = Integer.parseInt(s1);
+		    int num2 = Integer.parseInt(s2);
+		    return Integer.compare(num1, num2);
+		}); 
 		
 		getTable().setModel(model);
+		getTable().setRowSorter(sorter);
 		
 	}
 

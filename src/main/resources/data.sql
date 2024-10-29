@@ -295,4 +295,27 @@ VALUES
 	(6, 150.00, '2024-10-06', 'INSTALACION'),
 	(7, 45.00, '2024-10-07', 'ENTRADA');
 
+-- Noticias
+
+INSERT INTO Noticias (titulo, contenido, imagen) VALUES
+('Nuevas medidas en educación', 'El gobierno ha propuesto una serie de reformas educativas que prometen mejorar el sistema de enseñanza a nivel nacional.', NULL),
+('Exposición de arte moderno', 'La galería de arte local albergará una exposición de arte moderno hasta el próximo mes.', NULL),
+('Avances en tecnología médica', 'Una nueva técnica permite mejorar la precisión de los diagnósticos a través de la inteligencia artificial.', NULL),
+('Clima extremo en el norte', 'Las condiciones meteorológicas en el norte del país han empeorado, provocando fuertes lluvias y vientos.', NULL),
+('Festival de música anual', 'El festival de música anual ha comenzado y cuenta con artistas de todo el mundo en una celebración de la diversidad cultural.', NULL),
+('Nueva serie en plataforma de streaming', 'La plataforma ha lanzado una nueva serie que se ha vuelto popular en pocos días.', NULL),
+('Conferencia sobre cambio climático', 'Expertos en cambio climático se reúnen para debatir sobre los efectos y soluciones a la crisis ambiental.', NULL),
+('Torneo de ajedrez mundial', 'El campeonato mundial de ajedrez está en su fase final y los mejores jugadores se disputan el título.', NULL),
+('Novedades en el mundo del automovilismo', 'Las últimas novedades en automóviles eléctricos están revolucionando el mercado.', NULL),
+('Investigación sobre energías renovables', 'Se ha publicado un estudio detallado sobre la eficiencia de las energías renovables en el sector industrial.', NULL),
+('Competición internacional de videojuegos', 'Gamers de todo el mundo se han reunido para la competición más esperada del año.', NULL),
+('Subida en el precio del petróleo', 'El precio del petróleo ha experimentado un aumento significativo debido a factores internacionales.', NULL),
+('Campaña de reforestación', 'Una organización ha lanzado una campaña para plantar árboles en zonas afectadas por la deforestación.', NULL),
+('Descubrimientos en arqueología', 'Un equipo de arqueólogos ha hecho hallazgos que podrían cambiar la historia conocida de la región.', NULL),
+('Incremento en el turismo local', 'Las cifras de turismo local han aumentado en el último año, fortaleciendo la economía de la región.', NULL),
+('Nuevo programa de reciclaje', 'El municipio ha implementado un nuevo programa para incentivar el reciclaje en las comunidades.', NULL),
+('Jornada de donación de sangre', 'Hospitales y centros de salud organizan una jornada para incentivar la donación de sangre y salvar vidas.', NULL),
+('Desarrollo de una vacuna innovadora', 'Científicos anuncian avances en una nueva vacuna que podría mejorar la inmunización contra diversas enfermedades.', NULL),
+('Aumento de empleos en tecnología', 'La industria tecnológica experimenta un crecimiento que ha generado más empleos y nuevas oportunidades laborales.', NULL),
+('Festival de cine internacional', 'El festival reúne a cineastas de todo el mundo y presenta estrenos exclusivos.', NULL);
 
