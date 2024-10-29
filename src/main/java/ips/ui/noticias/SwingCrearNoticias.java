@@ -1,25 +1,35 @@
-package ips.ui;
+package ips.ui.noticias;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Color;
-import java.awt.EventQueue;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.util.List;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableModel;
 
-public class SwingCrearNoticias extends JFrame {
+import ips.service.NoticiasService;
+
+public class SwingCrearNoticias extends JDialog {
 
 	/**
 	 * 
 	 */
+	
+	private NoticiasService service;
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JScrollPane scrollPane;
@@ -32,23 +42,7 @@ public class SwingCrearNoticias extends JFrame {
 	private JButton btEliminar;
 	private JLabel lblNewLabel;
 	private JButton btSalir;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			@Override
-			public void run() {
-				try {
-					SwingCrearNoticias frame = new SwingCrearNoticias();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+	private JPanel pnPrincipal;
 
 	/**
 	 * Create the frame.
@@ -61,10 +55,28 @@ public class SwingCrearNoticias extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
-		contentPane.setLayout(new BorderLayout(0, 0));
-		contentPane.add(getScrollPane(), BorderLayout.CENTER);
-		contentPane.add(getPnTitulo(), BorderLayout.NORTH);
-		contentPane.add(getPnBotonera(), BorderLayout.SOUTH);
+		contentPane.setLayout(new CardLayout(0, 0));
+		
+		contentPane.add(getPnPrincipal(), "panelPrincipal");
+		
+		configurarTabla();
+	}
+
+	private void configurarTabla() {
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "ID", "Titulo", "Contenido", "Imagen"};
+		for (String col : columnas) {
+			model.addColumn(col);
+		}
+		
+		List<String[]> noticias = service.getNoticias();
+		
+		for (String[] noticia : noticias) {
+			model.addRow(noticia);
+		}
+		
+		getTable().setModel(model);
+		
 	}
 
 	private JScrollPane getScrollPane() {
@@ -77,10 +89,46 @@ public class SwingCrearNoticias extends JFrame {
 	private JTable getTable() {
 		if (table == null) {
 			table = new JTable();
-			table.setBackground(new Color(255, 255, 255));
+			table.setBackground(Color.WHITE);
+			table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			table.getTableHeader().setReorderingAllowed(false);
+			table.setDefaultEditor(Object.class, null);
+			table.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+				@Override
+				public void valueChanged(ListSelectionEvent event) {
+					comprobarFilaSeleccionada(event);
+				}
+			});
 		}
 		return table;
 	}
+	
+	/**
+	 * Comprueba la fila seleccionada por el usuario y muestra los datos en el
+	 * formulario
+	 * 
+	 * @param event
+	 */
+	private void comprobarFilaSeleccionada(ListSelectionEvent event) {
+		if (!event.getValueIsAdjusting()) {
+			int filaSeleccionada = table.getSelectedRow();
+			if (filaSeleccionada != -1) {
+				activarBotones(true);
+				mostrarDatos();
+			}
+		}
+	}
+	
+	private void mostrarDatos() {
+		
+	}
+
+	private void activarBotones(boolean b) {
+		getBtAniadir().setEnabled(b);
+		getBtEliminar().setEnabled(b);
+		getBtModificar().setEnabled(b);
+	}
+
 	private JPanel getPnTitulo() {
 		if (pnTitulo == null) {
 			pnTitulo = new JPanel();
@@ -115,18 +163,21 @@ public class SwingCrearNoticias extends JFrame {
 	private JButton getBtAniadir() {
 		if (btAniadir == null) {
 			btAniadir = new JButton("Añadir");
+			btAniadir.setEnabled(false);
 		}
 		return btAniadir;
 	}
 	private JButton getBtModificar() {
 		if (btModificar == null) {
 			btModificar = new JButton("Modificar");
+			btModificar.setEnabled(false);
 		}
 		return btModificar;
 	}
 	private JButton getBtEliminar() {
 		if (btEliminar == null) {
 			btEliminar = new JButton("Eliminar");
+			btEliminar.setEnabled(false);
 		}
 		return btEliminar;
 	}
@@ -141,5 +192,15 @@ public class SwingCrearNoticias extends JFrame {
 			btSalir = new JButton("Salir");
 		}
 		return btSalir;
+	}
+	private JPanel getPnPrincipal() {
+		if (pnPrincipal == null) {
+			pnPrincipal = new JPanel();
+			pnPrincipal.setLayout(new BorderLayout(0, 0));
+			pnPrincipal.add(getScrollPane(), BorderLayout.CENTER);
+			pnPrincipal.add(getPnTitulo(), BorderLayout.NORTH);
+			pnPrincipal.add(getPnBotonera(), BorderLayout.SOUTH);
+		}
+		return pnPrincipal;
 	}
 }
