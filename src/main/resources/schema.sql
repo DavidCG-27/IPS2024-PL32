@@ -72,18 +72,8 @@ CREATE TABLE Asignacion_reserva_instalacion (
 CREATE TABLE Asignacion_entrenamiento (
     horario_id TEXT,
     equipo_id TEXT,
-    entrenamiento_id TEXT,
-    PRIMARY KEY (equipo_id, horario_id,entrenamiento_id),
-    FOREIGN KEY (horario_id) REFERENCES Horarios(id),
-    FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
-    FOREIGN KEY (entrenamiento_id) REFERENCES Entrenamientos(id)
-);
-
-CREATE TABLE Asignacion_entrenamiento (
-    horario_id TEXT,
-    equipo_id TEXT,
     instalacion_id TEXT,
-    PRIMARY KEY (equipo_id, horario_id,entrenamiento_id),
+    PRIMARY KEY (equipo_id, horario_id,instalacion_id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id),
     FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
