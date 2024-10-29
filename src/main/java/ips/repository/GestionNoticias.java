@@ -1,6 +1,7 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -13,14 +14,18 @@ import ips.util.Database;
 public class GestionNoticias {
 
 	private static Database db = new Database();
-	private static final String SELECT_ALL = "SELECT * FROM Noticias";
+	private static final String FINDALL = "SELECT * FROM Noticias";
+	private static final String UPDATE = "UPDATE Noticias SET titulo = ?, contenido = ?, imagen = ? WHERE id = ?";
+	private static final String FINDBYID = "SELECT * FROM Noticias WHERE id = ?";
+	private static final String INSERT = "INSERT INTO Noticias(titulo,contenido,imagen) VALUES (?,?,?)";
 	
 	public List<Noticia> getNoticias(){
 		try (Connection con = db.getConnection();){
 			Statement st = con.createStatement();
-			ResultSet rs = st.executeQuery(SELECT_ALL);
+			ResultSet rs = st.executeQuery(FINDALL);
 			return toListNoticias(rs);
 		}catch(SQLException e) {
+			e.printStackTrace();
 			return new ArrayList<Noticia>();
 		}
 	}
@@ -40,6 +45,50 @@ public class GestionNoticias {
 		}while(rs.next());
 		
 		return result;
+	}
+
+	public void update(Noticia n) {
+		try (Connection con = db.getConnection();){
+			PreparedStatement pst = con.prepareStatement(UPDATE);
+			pst.setString(1,n.getTitulo());
+			pst.setString(2, n.getContenido());
+			pst.setString(3, n.getImagen()==Noticia.NOT_IMAGE ? null:n.getImagen());
+			pst.setInt(4, n.getId());
+			System.out.println(pst.executeUpdate());
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void add(Noticia n) {
+		try (Connection con = db.getConnection();){
+			PreparedStatement pst = con.prepareStatement("INSERT");
+			pst.setString(1,n.getTitulo());
+			pst.setString(2, n.getContenido());
+			pst.setString(3, n.getImagen()==Noticia.NOT_IMAGE ? null:n.getImagen());
+			pst.executeUpdate();
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public Noticia findNoticiaById(int id) {
+		try (Connection con = db.getConnection();){
+			PreparedStatement pst = con.prepareStatement(FINDBYID);
+			pst.setInt(1,id);
+			ResultSet rs = pst.executeQuery();
+			return toNoticia(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	private Noticia toNoticia(ResultSet rs) throws SQLException {
+		if(!rs.next()) {
+			return null;
+		}
+		return new Noticia(rs.getInt(1), rs.getString(2), rs.getString(3), rs.getString(4));
 	}
 	
 }

@@ -27,8 +27,8 @@ import javax.swing.table.TableRowSorter;
 
 import ips.service.NoticiasService;
 
-public class SwingCrearNoticias extends JDialog {
 
+public class SwingCrearNoticias extends JDialog {
 	/**
 	 * 
 	 */
@@ -69,6 +69,10 @@ public class SwingCrearNoticias extends JDialog {
 		configurarTabla();
 	}
 
+	public NoticiasService getService() {
+		return this.service;
+	}
+	
 	private void configurarTabla() {
 		String[] columnas = new String[] { "ID", "Titulo", "Contenido", "Imagen"};
 		
@@ -128,15 +132,11 @@ public class SwingCrearNoticias extends JDialog {
 			int filaSeleccionada = table.getSelectedRow();
 			if (filaSeleccionada != -1) {
 				activarBotones(true);
-				mostrarDatos();
+				id_noticia = Integer.parseInt((String)table.getValueAt(filaSeleccionada, 0));
 			}
 		}
 	}
 	
-	private void mostrarDatos() {
-		
-	}
-
 	private void activarBotones(boolean b) {
 		getBtAniadir().setEnabled(b);
 		getBtEliminar().setEnabled(b);
@@ -177,6 +177,11 @@ public class SwingCrearNoticias extends JDialog {
 	private JButton getBtAniadir() {
 		if (btAniadir == null) {
 			btAniadir = new JButton("Añadir");
+			btAniadir.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+				}
+			});
 			btAniadir.setEnabled(false);
 		}
 		return btAniadir;
@@ -184,10 +189,31 @@ public class SwingCrearNoticias extends JDialog {
 	private JButton getBtModificar() {
 		if (btModificar == null) {
 			btModificar = new JButton("Modificar");
+			btModificar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					if(id_noticia>0) {
+						modificarNoticia();
+					}
+				}
+			});
 			btModificar.setEnabled(false);
 		}
 		return btModificar;
 	}
+	
+	private void modificarNoticia() {
+		SwingModificaNoticias sw = new SwingModificaNoticias(service.findNoticiaById(id_noticia), this);
+		sw.setVisible(true);
+		
+	}
+	
+	public void inicializar() {
+		id_noticia = -1;
+		activarBotones(false);
+		configurarTabla();
+	}
+
 	private JButton getBtEliminar() {
 		if (btEliminar == null) {
 			btEliminar = new JButton("Eliminar");

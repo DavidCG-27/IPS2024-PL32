@@ -2,27 +2,41 @@ package ips.ui.noticias;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.io.File;
 
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
+import javax.swing.border.LineBorder;
+
+import ips.model.Noticia;
 
 public class SwingPanelNoticia extends JPanel {
 
 	private String titulo;
 	private String contenido;
 	private String imagen;
+	private boolean editable;
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 	private JPanel pnCentral;
 	private JPanel pnTitulo;
-	private JLabel lbTitulo;
+	private JTextField txTitulo;
 	private JScrollPane scrollPane;
 	private JTextArea txContenido;
 	private JPanel pnImagen;
@@ -31,22 +45,35 @@ public class SwingPanelNoticia extends JPanel {
 	/**
 	 * Create the panel.
 	 */
-	public SwingPanelNoticia(String titulo, String contenido, String imagen) {
+	public SwingPanelNoticia(String titulo, String contenido, String imagen, boolean editable) {
 		this.titulo = titulo;
 		this.contenido = contenido;
 		this.imagen = imagen;
+		this.editable=editable;
 		setBackground(Color.WHITE);
-		setLayout(new BorderLayout(0, 0));
+		setLayout(new BorderLayout(10, 10));
 		add(getPnCentral(), BorderLayout.CENTER);
 		add(getPnTitulo(), BorderLayout.NORTH);
 
 	}
-
+	
+	public String getTitulo() {
+		return getLbTitulo().getText();
+	}
+	
+	public String getContenido() {
+		return getTxContenido().getText();
+	}
+	
+	public String getImagen() {
+		return getLbImagen().getText();
+	}
+	
 	private JPanel getPnCentral() {
 		if (pnCentral == null) {
 			pnCentral = new JPanel();
 			pnCentral.setBackground(Color.WHITE);
-			pnCentral.setLayout(new GridLayout(0, 2, 0, 0));
+			pnCentral.setLayout(new GridLayout(0, 2, 10, 10));
 			pnCentral.add(getScrollPane());
 			pnCentral.add(getPnImagen());
 		}
@@ -60,16 +87,21 @@ public class SwingPanelNoticia extends JPanel {
 		}
 		return pnTitulo;
 	}
-	private JLabel getLbTitulo() {
-		if (lbTitulo == null) {
-			lbTitulo = new JLabel(this.titulo);
+	private JTextField getLbTitulo() {
+		if (txTitulo == null) {
+			txTitulo = new JTextField(this.titulo);
+			txTitulo.setFont(new Font("Arial Black", Font.BOLD, 15));
+			txTitulo.setBorder(new LineBorder(new Color(171, 173, 179)));
+			txTitulo.setEditable(editable);
 		}
-		return lbTitulo;
+		return txTitulo;
 	}
 
 	private JScrollPane getScrollPane() {
 		if (scrollPane == null) {
 			scrollPane = new JScrollPane();
+			scrollPane.setBorder(new LineBorder(Color.BLACK, 1, true));
+			scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 			scrollPane.setViewportView(getTxContenido());
 		}
 		return scrollPane;
@@ -77,6 +109,10 @@ public class SwingPanelNoticia extends JPanel {
 	private JTextArea getTxContenido() {
 		if (txContenido == null) {
 			txContenido = new JTextArea();
+			txContenido.setFont(new Font("Arial", Font.PLAIN, 14));
+			txContenido.setLineWrap(true);
+			txContenido.setText(contenido);
+			txContenido.setEditable(editable);
 		}
 		return txContenido;
 	}
@@ -89,11 +125,49 @@ public class SwingPanelNoticia extends JPanel {
 		}
 		return pnImagen;
 	}
+	
+	private void escogerImagen() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Image files", "jpg", "jpeg", "png", "gif"));
+
+        int returnValue = fileChooser.showOpenDialog(this);
+        if (returnValue == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            pintarImagen(selectedFile.getAbsolutePath());
+        }
+						
+	}
+	
+	public void pintarImagen(String imagePath) {
+        try {
+            BufferedImage originalImage = ImageIO.read(new File(imagePath));
+            Image scaledImage = originalImage.getScaledInstance(
+                getWidth(), getHeight(), Image.SCALE_SMOOTH
+            );
+            getLbImagen().setIcon(new ImageIcon(scaledImage));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 	private JLabel getLbImagen() {
 		if (lbImagen == null) {
 			lbImagen = new JLabel("");
-			if(imagen.equals("Not image"))
-				lbImagen.setText("Not Image");
+			lbImagen.setBorder(new LineBorder(new Color(0, 0, 0), 1, true));
+			lbImagen.setFont(new Font("Arial", Font.BOLD | Font.ITALIC, 16));
+			if(editable) {
+				lbImagen.addMouseListener(new MouseAdapter() {
+					@Override
+					public void mouseClicked(MouseEvent e) {
+						escogerImagen();
+					}
+				});
+				lbImagen.setToolTipText("Click para escoger una imagen");
+			}
+			if(imagen == null)
+				lbImagen.setText(Noticia.NOT_IMAGE);
+			else if(imagen.equals(Noticia.NOT_IMAGE))
+				lbImagen.setText(Noticia.NOT_IMAGE);
 			else
 				lbImagen.setIcon(new ImageIcon(imagen));
 			lbImagen.setHorizontalAlignment(SwingConstants.CENTER);
@@ -101,3 +175,4 @@ public class SwingPanelNoticia extends JPanel {
 		return lbImagen;
 	}
 }
+

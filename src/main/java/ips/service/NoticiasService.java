@@ -18,5 +18,14 @@ public class NoticiasService {
 		}
 		return result;
 	}
+
+	public void updateNoticia(Noticia n) {
+		gest.update(n);
+		
+	}
+
+	public Noticia findNoticiaById(int i) {
+		return gest.findNoticiaById(i);
+	}
 	
 }

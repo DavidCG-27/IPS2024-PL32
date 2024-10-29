@@ -4,14 +4,18 @@ import ips.util.Util;
 
 public class Noticia {
 	
+	public static final String NOT_IMAGE = "Not Image";
 	private int id;
 	private String titulo;
 	private String contenido;
 	private String imagen;
 	
 	public Noticia(int id, String titulo, String contenido, String imagen) {
-		if(Util.vacioOBlanco(imagen) || Util.vacioOBlanco(titulo) || Util.vacioOBlanco(contenido) || id<0)
+		if(Util.vacioOBlanco(titulo) || Util.vacioOBlanco(contenido) || id<0)
 			throw new IllegalArgumentException();
+		if(imagen==null) {
+			this.imagen=Noticia.NOT_IMAGE;
+		}
 		this.id = id;
 		this.titulo = titulo;
 		this.contenido = contenido;
@@ -19,22 +23,22 @@ public class Noticia {
 	}
 	
 	public Noticia(int id, String titulo, String contenido) {
-		this(id,titulo,contenido,"Not image");
+		this(id,titulo,contenido,NOT_IMAGE);
 	}
 	
-	private int getId() {
+	public int getId() {
 		return id;
 	}
 
-	private String getTitulo() {
+	public String getTitulo() {
 		return titulo;
 	}
 
-	private String getContenido() {
+	public String getContenido() {
 		return contenido;
 	}
 
-	private String getImagen() {
+	public String getImagen() {
 		return imagen;
 	}
 
