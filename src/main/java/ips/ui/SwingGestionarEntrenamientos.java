@@ -132,6 +132,14 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		for (String[] equipo : equipos) {
 			model.addRow(equipo);
 		}
+		
+		DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        
+		getTableEquipos().getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+		getTableEquipos().getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
+		getTableEquipos().getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
+
 		getTableEquipos().setModel(model);
 	}
 

@@ -400,7 +400,7 @@ public class EmpleadosService {
 
 	public boolean registrarEquipo(String id, boolean profesional, String categoria, String nombre, String primero, String segundo,List<String> datosJugadores) {
 
-		return gestEquipos.registrarEquipoYJugadores(id,nombre,profesional,categoria,primero,segundo,datosJugadores);
+		return gestEquipos.registrarEquipoYJugadores(nombre,profesional,categoria,primero,segundo,datosJugadores);
 
 	}
 

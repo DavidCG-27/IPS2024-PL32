@@ -156,32 +156,33 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Pantalon de Mezclilla', 'PANTALONES', 47.99),
 ('Bufanda de Terciopelo', 'BUFANDAS', 30.00);
 
-INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES
-(1, '09:00', '10:00', '10/10/2024'), 
-(2, '10:00', '11:00', '11/10/2024'),
-(3, '08:00', '10:00', '12/10/2024'), 
-(4, '11:00', '11:30', '13/10/2024'), 
-(5, '09:00', '10:00', 'Lunes'),     
-(6, '14:00', '14:15', 'Martes'),     
-(7, '08:00', '09:00', 'Miercoles'),  
-(8, '11:00', '12:00', 'Jueves'),     
-(9, '09:00', '11:00', 'Viernes'),    
-(10, '10:00', '12:00', 'Sabado'),    
-(11, '12:00', '13:00', 'Domingo'),
-(12, '09:00', '12:00', 'Lunes'), 
-(13, '10:00', '10:30', 'Martes'),  
-(14, '08:00', '09:00', 'Miercoles'),  
-(15, '11:00', '13:00', 'Jueves'),    
-(16, '09:00', '11:00', 'Viernes'),  
-(17, '10:00', '12:00', 'Sabado'),   
-(18, '12:00', '14:00', 'Domingo'),  
-(19, '07:00', '08:00', 'Lunes'),     
-(20, '13:00', '14:00', 'Martes'),    
-(21, '09:30', '10:30', 'Miercoles'), 
-(22, '14:00', '14:15', 'Jueves'),    
-(23, '10:00', '11:30', 'Viernes'),  
-(24, '08:30', '17:00', 'Sabado'),     
-(25, '11:00', '15:00', 'Domingo');  
+INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
+('09:00', '10:00', '30/10/2024'), 
+('10:00', '11:00', '31/10/2024'),
+('08:00', '10:00', '01/11/2024'), 
+('11:00', '11:30', '02/11/2024'), 
+('09:00', '10:00', '03/11/2024'),     
+('14:00', '14:15', '04/11/2024'),     
+('08:00', '09:00', '05/11/2024'),  
+('11:00', '12:00', '06/11/2024'),     
+('09:00', '11:00', '07/11/2024'),    
+('10:00', '12:00', '08/11/2024'),    
+('12:00', '13:00', '09/11/2024'),
+('09:00', '12:00', '10/11/2024'), 
+('10:00', '10:30', '11/11/2024'),  
+('08:00', '09:00', '12/11/2024'),  
+('11:00', '13:00', '13/11/2024'),    
+('09:00', '11:00', '14/11/2024'),  
+('10:00', '12:00', '15/11/2024'),   
+('12:00', '14:00', '16/11/2024'),  
+('07:00', '08:00', '17/11/2024'),     
+('13:00', '14:00', '18/11/2024'),    
+('09:30', '10:30', '19/11/2024'), 
+('14:00', '14:15', '20/11/2024'),    
+('10:00', '11:30', '21/11/2024'),  
+('08:30', '17:00', '22/11/2024'),     
+('11:00', '15:00', '23/11/2024');
+ 
 
 
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES
@@ -236,26 +237,26 @@ INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_ho
 
 
 INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUES
-(1, 20, 'EQU001'),
-(1, 21, 'EQU001'),
-(1, 22, 'EQU001'),
-(1, 23, 'EQU002'),
-(1, 24, 'EQU002'),
-(1, 25, 'EQU003'),
-(1, 26, 'EQU003'),
-(1, 27, 'EQU004'),
-(2, 28, 'EQU002'),
-(2, 29, 'EQU003'),
-(2, 30, 'EQU005'),
-(2, 31, 'EQU004'),
-(3, 32, 'EQU001'),
-(3, 33, 'EQU002'),
-(3, 34, 'EQU005'),
-(3, 35, 'EQU003'),
-(4, 36, 'EQU001'),
-(4, 37, 'EQU004'),
-(4, 38, 'EQU005'),
-(4, 39, 'EQU002');
+(1, 1, 3),
+(1, 4, 4),
+(2, 2, 5),
+(2, 5, 1),
+(3, 6, 2),
+(3, 7, 10),
+(4, 8, 15),
+(4, 9, 5),
+(5, 10, 3),
+(1, 11, 6),
+(1, 12, 7),
+(2, 13, 8),
+(2, 14, 9),
+(3, 15, 10),
+(4, 16, 11),
+(4, 17, 12),
+(5, 18, 13),
+(5, 19, 14),
+(5, 6, 4);
+
 
 
 INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
@@ -279,11 +280,12 @@ INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, categoria, id_pri
 ('Deportivo Infantil', 0, NULL, 'Infantil', 'ENT025', 'ENT026');
 
 
-INSERT INTO Instalaciones ( nombre_instalacion) VALUES
+INSERT INTO Instalaciones (nombre_instalacion) VALUES
 ( 'Campo principal'),
 ( 'Campo filial'),
 ( 'Campo de entrenamiento 1'),
-( 'Campo de entrenamiento 2');
+( 'Campo de entrenamiento 2'),
+( 'Campo del barrio literalmente');
 
 INSERT INTO Facturas (id, importe, fecha_venta, concepto)
 VALUES
