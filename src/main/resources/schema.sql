@@ -146,3 +146,10 @@ CREATE TABLE Entrevistas (
     medio_de_comunicacion TEXT,
     FOREIGN KEY (empleado_id, horario_id) REFERENCES Asignacion_Empleados(empleado_id, horario_id)
 );
+
+CREATE TABLE Noticias (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	titulo TEXT NOT NULL,
+	contenido TEXT NOT NULL,
+	imagen TEXT
+);
