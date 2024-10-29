@@ -258,26 +258,25 @@ INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUE
 (4, 39, 'EQU002');
 
 
-INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
-('EQU001', 'Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
-('EQU002', 'Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
-('EQU003', 'Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
-('EQU004', 'Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
-('EQU005', 'Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006'),
-('EQU006', 'Sporting Juvenil A', 0, NULL, 'Juvenil', 'ENT007', 'ENT008'),
-('EQU007', 'Sporting Juvenil B', 0, NULL, 'Juvenil', 'ENT009', 'ENT010'),
-('EQU008', 'Sporting Cadete B', 0, NULL, 'Cadete', 'ENT011', 'ENT012'),
-('EQU009', 'Sporting Infantil B', 0, NULL, 'Infantil', 'ENT013', 'ENT014'),
-('EQU010', 'Real Oviedo', 1, 1, NULL, '44556677M', '55667788N'),
-('EQU011', 'Oviedo Atletico', 1, 0, NULL, '66778899O', '77889900P'),
-('EQU012', 'Oviedo Juvenil', 0, NULL, 'Juvenil', 'ENT015', 'ENT016'),
-('EQU013', 'Oviedo Cadete', 0, NULL, 'Cadete', 'ENT017', 'ENT018'),
-('EQU014', 'Oviedo Infantil', 0, NULL, 'Infantil', 'ENT019', 'ENT020'),
-('EQU015', 'Deportivo La Coruña', 1, 1, NULL, '55667788Q', '66778899R'),
-('EQU016', 'Deportivo Juvenil', 0, NULL, 'Juvenil', 'ENT021', 'ENT022'),
-('EQU017', 'Deportivo Cadete', 0, NULL, 'Cadete', 'ENT023', 'ENT024'),
-('EQU018', 'Deportivo Infantil', 0, NULL, 'Infantil', 'ENT025', 'ENT026');
-
+INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
+('Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
+('Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
+('Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
+('Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
+('Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006'),
+('Sporting Juvenil A', 0, NULL, 'Juvenil', 'ENT007', 'ENT008'),
+('Sporting Juvenil B', 0, NULL, 'Juvenil', 'ENT009', 'ENT010'),
+('Sporting Cadete B', 0, NULL, 'Cadete', 'ENT011', 'ENT012'),
+('Sporting Infantil B', 0, NULL, 'Infantil', 'ENT013', 'ENT014'),
+('Real Oviedo', 1, 1, NULL, '44556677M', '55667788N'),
+('Oviedo Atletico', 1, 0, NULL, '66778899O', '77889900P'),
+('Oviedo Juvenil', 0, NULL, 'Juvenil', 'ENT015', 'ENT016'),
+('Oviedo Cadete', 0, NULL, 'Cadete', 'ENT017', 'ENT018'),
+('Oviedo Infantil', 0, NULL, 'Infantil', 'ENT019', 'ENT020'),
+('Deportivo La Coruña', 1, 1, NULL, '55667788Q', '66778899R'),
+('Deportivo Juvenil', 0, NULL, 'Juvenil', 'ENT021', 'ENT022'),
+('Deportivo Cadete', 0, NULL, 'Cadete', 'ENT023', 'ENT024'),
+('Deportivo Infantil', 0, NULL, 'Infantil', 'ENT025', 'ENT026');
 
 
 INSERT INTO Instalaciones ( nombre_instalacion) VALUES
