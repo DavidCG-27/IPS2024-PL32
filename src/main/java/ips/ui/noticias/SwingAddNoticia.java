@@ -5,7 +5,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-public class SwingAniadeNoticia extends JDialog {
+public class SwingAddNoticia extends JDialog {
 
 	/**
 	 * 
@@ -16,7 +16,7 @@ public class SwingAniadeNoticia extends JDialog {
 	/**
 	 * Create the frame.
 	 */
-	public SwingAniadeNoticia() {
+	public SwingAddNoticia() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
 		contentPane = new JPanel();
