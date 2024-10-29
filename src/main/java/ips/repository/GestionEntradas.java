@@ -2,16 +2,15 @@
 package ips.repository;
 
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
 
 import ips.model.PedidoEntradas;
+import ips.service.FacturaService;
 import ips.util.Database;
 
 public class GestionEntradas {
@@ -87,21 +86,9 @@ public class GestionEntradas {
 
 	private void guardarFactura(PedidoEntradas pedido) {
 		if (pedido.isFull()) {
-			try(Connection con = db.getConnection();
-					PreparedStatement pst = con.prepareStatement(GUARDAR_FACTURA);){
-					LocalDate localDate = LocalDate.now();
-					Date sqlDate = Date.valueOf(localDate);
-					String date = formatter.format(sqlDate);
-					pst.setInt(1, generateID(pedido));
-					pst.setFloat(2, pedido.getPrecio());
-					pst.setString(3, date);
-					
-					pst.execute();
-				} catch (SQLException e) {
-					e.printStackTrace();
-			}
+			FacturaService fs = new FacturaService();
+			fs.finalizarCompraEntradas(pedido.getPrecio());
 		}
-		
 	}
 
 	private int generateID(PedidoEntradas pedido) {

@@ -1,49 +1,48 @@
 
 package ips.ui;
 
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-import ips.service.EmpleadosService;
-import ips.util.Util;
-
+import java.awt.BorderLayout;
 import java.awt.CardLayout;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.SystemColor;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.Instant;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JTable;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
 import com.toedter.calendar.JDateChooser;
 
-import java.awt.BorderLayout;
-import javax.swing.JTextField;
-import java.awt.Component;
-import java.awt.GridLayout;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.time.Instant;
-import java.awt.event.ActionEvent;
-import java.awt.FlowLayout;
-import javax.swing.JRadioButton;
-import javax.swing.ButtonGroup;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerNumberModel;
-import javax.swing.border.LineBorder;
-import java.awt.Color;
-import javax.swing.ListSelectionModel;
-import javax.swing.event.ChangeListener;
-import javax.swing.JTextArea;
-import java.awt.SystemColor;
+import ips.service.EmpleadosService;
+import ips.util.Util;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o
@@ -185,7 +184,8 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JScrollPane scrollPane;
 	private JTextArea txHorariosDiariosDisponibles;
 	private JButton btActualizarVista;
-
+	
+	private int totalMinutosSemanal = 0;
 	/**
 	 * Create the frame.
 	 */
@@ -296,11 +296,30 @@ public class SwingHorarioEmpleados extends JDialog {
 		getTxNombre().setText(nombre);
 		getTxApellidos().setText(apellido);
 
-		if (getRdHorarioSemanal().isSelected())
+		if (getRdHorarioSemanal().isSelected()) {
 			mostrarSemanal();
-		else
+			permitirEditar(true);
+		} else
 			mostrarDiario();
 		getBtEliminar().setEnabled(true);
+	}
+
+	private void permitirEditar(boolean cond) {
+		getTxHIniLunes().setEditable(cond);
+		getTxHIniMartes().setEditable(cond);
+		getTxHIniMiercoles().setEditable(cond);
+		getTxHIniJueves().setEditable(cond);
+		getTxHIniViernes().setEditable(cond);
+		getTxHIniSabado().setEditable(cond);
+		getTxHIniDomingo().setEditable(cond);
+
+		getTxHFinLunes().setEditable(cond);
+		getTxHFinMartes().setEditable(cond);
+		getTxHFinMiercoles().setEditable(cond);
+		getTxHFinJueves().setEditable(cond);
+		getTxHFinViernes().setEditable(cond);
+		getTxHFinSabado().setEditable(cond);
+		getTxHFinDomingo().setEditable(cond);
 	}
 
 	/**
@@ -308,14 +327,17 @@ public class SwingHorarioEmpleados extends JDialog {
 	 */
 	private void mostrarEmpleados() {
 		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Tel\u00E9fono", "Fecha Nacimiento",
+		String[] columnas = new String[] { "ID", "DNI", "Nombre", "Apellido", "Tel\u00E9fono", "Fecha Nacimiento",
 				"Salario" };
 		for (String col : columnas) {
 			model.addColumn(col);
 		}
+		
 		List<String[]> empleados = service.getEmpleados();
-		for (String[] empleado : empleados)
+		
+		for (String[] empleado : empleados) {
 			model.addRow(empleado);
+		}
 		getTable().setModel(model);
 	}
 
@@ -412,6 +434,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (btSalir == null) {
 			btSalir = new JButton("Salir");
 			btSalir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					salir();
 				}
@@ -1124,6 +1147,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			rdHorarioSemanal = new JRadioButton("Horario Semanal");
 			rdHorarioSemanal.setBackground(Color.WHITE);
 			rdHorarioSemanal.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					activarYDesactivar(false);
 					layoutHorario.show(getPanelHorarioCard(), "HorarioSemanal");
@@ -1137,26 +1161,31 @@ public class SwingHorarioEmpleados extends JDialog {
 
 	private void mostrarSemanal() {
 		reiniciarTextArea();
-		List<String> horarioSemanal = service.getHorarioSemanal(id_empleado);
-		String h_ini = horarioSemanal.get(0);
-		String h_fin = horarioSemanal.get(1);
-		id_horario_semanal = horarioSemanal.get(2);
+		List<List<String>> horarioSemanal = service.getHorarioSemanal(id_empleado);
 
-		getTxHIniLunes().setText(h_ini);
-		getTxHIniMartes().setText(h_ini);
-		getTxHIniMiercoles().setText(h_ini);
-		getTxHIniJueves().setText(h_ini);
-		getTxHIniViernes().setText(h_ini);
-		getTxHIniSabado().setText(h_ini);
-		getTxHIniDomingo().setText(h_ini);
+		List<String> hLunes = horarioSemanal.get(0);
+		List<String> hMartes = horarioSemanal.get(1);
+		List<String> hMiercoles = horarioSemanal.get(2);
+		List<String> hJueves = horarioSemanal.get(3);
+		List<String> hViernes = horarioSemanal.get(4);
+		List<String> hSabado = horarioSemanal.get(5);
+		List<String> hDomingo = horarioSemanal.get(6);
 
-		getTxHFinLunes().setText(h_fin);
-		getTxHFinMartes().setText(h_fin);
-		getTxHFinMiercoles().setText(h_fin);
-		getTxHFinJueves().setText(h_fin);
-		getTxHFinViernes().setText(h_fin);
-		getTxHFinSabado().setText(h_fin);
-		getTxHFinDomingo().setText(h_fin);
+		getTxHIniLunes().setText(hLunes.get(0));
+		getTxHIniMartes().setText(hMartes.get(0));
+		getTxHIniMiercoles().setText(hMiercoles.get(0));
+		getTxHIniJueves().setText(hJueves.get(0));
+		getTxHIniViernes().setText(hViernes.get(0));
+		getTxHIniSabado().setText(hSabado.get(0));
+		getTxHIniDomingo().setText(hDomingo.get(0));
+
+		getTxHFinLunes().setText(hLunes.get(1));
+		getTxHFinMartes().setText(hMartes.get(1));
+		getTxHFinMiercoles().setText(hMiercoles.get(1));
+		getTxHFinJueves().setText(hJueves.get(1));
+		getTxHFinViernes().setText(hViernes.get(1));
+		getTxHFinSabado().setText(hSabado.get(1));
+		getTxHFinDomingo().setText(hDomingo.get(1));
 	}
 
 	private void reiniciarTextArea() {
@@ -1212,6 +1241,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			rdHorarioDiario.setBackground(Color.WHITE);
 			rdHorarioDiario.setSelected(true);
 			rdHorarioDiario.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					activarYDesactivar(true);
 					layoutHorario.show(getPanelHorarioCard(), "HorarioDiario");
@@ -1225,9 +1255,10 @@ public class SwingHorarioEmpleados extends JDialog {
 
 	private void activarYDesactivar(boolean cond) {
 		getDcFecha().setVisible(cond);
-		getPanelDia1().setVisible(cond);
+		getPanelHoraIniFin().setVisible(cond);
 		getBtActualizarVista().setVisible(cond);
-		
+		getBtEliminar().setVisible(cond);
+
 		if (cond)
 			((GridLayout) (getPanelHoraIniFin().getLayout())).setColumns(3);
 		else
@@ -1351,6 +1382,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (spHoraIni == null) {
 			spHoraIni = new JSpinner();
 			spHoraIni.addChangeListener(new ChangeListener() {
+				@Override
 				public void stateChanged(ChangeEvent e) {
 					delimitarHora(e);
 				}
@@ -1371,6 +1403,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (spMinIni == null) {
 			spMinIni = new JSpinner();
 			spMinIni.addChangeListener(new ChangeListener() {
+				@Override
 				public void stateChanged(ChangeEvent e) {
 					delimitarHora(e);
 				}
@@ -1384,6 +1417,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
 			spHoraFin.addChangeListener(new ChangeListener() {
+				@Override
 				public void stateChanged(ChangeEvent e) {
 					delimitarHora(e);
 				}
@@ -1404,6 +1438,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (spMinFin == null) {
 			spMinFin = new JSpinner();
 			spMinFin.addChangeListener(new ChangeListener() {
+				@Override
 				public void stateChanged(ChangeEvent e) {
 					delimitarHora(e);
 				}
@@ -1421,56 +1456,180 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * @return true si son correctas o false en caso contrario
 	 */
 	private boolean validarHoras() {
-		// Primero comprobamos el horario diario
-		int horaIniDiario = (Integer) getSpHoraIni().getValue();
-		int minIniDiario = (Integer) getSpMinIni().getValue();
-		int horaFinDiario = (Integer) getSpHoraFin().getValue();
-		int minFinDiario = (Integer) getSpMinFin().getValue();
+		totalMinutosSemanal = 0;
+		String diaSemanaHDiario = "";
+			if(getRdHorarioDiario().isSelected()) {
+				int horaIniDiario = (Integer) getSpHoraIni().getValue();
+				int minIniDiario = (Integer) getSpMinIni().getValue();
+				int horaFinDiario = (Integer) getSpHoraFin().getValue();
+				int minFinDiario = (Integer) getSpMinFin().getValue();
+		
+				int totalMinIni = (horaIniDiario * 60) + minIniDiario;
+				int totalMinFin = (horaFinDiario * 60) + minFinDiario;
+		
+				int diferenciaMinutosDiarios = totalMinFin - totalMinIni;
+		
+				if (!(diferenciaMinutosDiarios <= 480 && diferenciaMinutosDiarios >= 0)) {
+					JOptionPane.showMessageDialog(contentPane,
+							"Las horas seleccionadas no pueden superar las 8 horas diarias\nPor favor, modifique su horario",
+							"ERROR", JOptionPane.ERROR_MESSAGE);
+					return false;
+			}
+			diaSemanaHDiario = getDayOfWeek(getDcFecha().getCalendar().get(Calendar.DAY_OF_WEEK));
+		}
+		
+		if(!validarHoraSemanalUsuario()) {
+			return false;
+		}
+		
+		List<List<String>> result = service.getHorarioSemanal(id_empleado);
+		if (!result.isEmpty()) {
+			int diferenciaMinutosSemanales = 0;
+			for(List<String> h : result) {
+				try {
+					if(h.get(2).equals(diaSemanaHDiario)) {
+						continue;
+					}
+					String[] partesIni = h.get(0).split(":");
+					int horaIniSemanal = Integer.parseInt(partesIni[0]);
+					int minIniSemanal = Integer.parseInt(partesIni[1]);
+					
+					String[] partesFin = h.get(1).split(":");
+					int horaFinSemanal = Integer.parseInt(partesFin[0]);
+					int minFinSemanal = Integer.parseInt(partesFin[1]);
+					
+					int totalMinIniSemanal = (horaIniSemanal * 60) + minIniSemanal;
+					int totalMinFinSemanal = (horaFinSemanal * 60) + minFinSemanal;
+					if(getRdHorarioDiario().isSelected()) {
+						Calendar calendar = Calendar.getInstance();
+				        calendar.setTime(getDcFecha().getDate());
+				        if(calendar.get(Calendar.DAY_OF_WEEK)==(getDiaSemana(h.get(2)))) {
+				        	continue;
+				        }
+					}
+					diferenciaMinutosSemanales += (totalMinFinSemanal - totalMinIniSemanal);
+					totalMinutosSemanal+=diferenciaMinutosSemanales;
+				} catch (NumberFormatException e) {
+					continue;
+				}
+			}
+			if (!(totalMinutosSemanal <= 2400 && totalMinutosSemanal >= 0)) {
+				JOptionPane.showMessageDialog(contentPane,
+						"El total de horas semanales no puede superar las 40 horas\nPor favor, modifique su horario",
+						"ERROR", JOptionPane.ERROR_MESSAGE);
+				return false;
+			}
+		}
+		return true;
 
-		int totalMinIni = (horaIniDiario * 60) + minIniDiario;
-		int totalMinFin = (horaFinDiario * 60) + minFinDiario;
+	}
+	
+	private String getDayOfWeek(int i) {
+		switch(i) {
+			case Calendar.MONDAY:
+				return "Lunes";
+			case Calendar.TUESDAY:
+				return "Martes";
+			case Calendar.WEDNESDAY:
+				return "Miercoles";
+			case Calendar.THURSDAY:
+				return "Jueves";
+			case Calendar.FRIDAY:
+				return "Viernes";
+			case Calendar.SATURDAY:
+				return "Sabado";
+			case Calendar.SUNDAY:
+				return "Domingo";
+			default:
+				return null;
+		}
+	}
 
-		int diferenciaMinutosDiarios = totalMinFin - totalMinIni;
-
-		if (!(diferenciaMinutosDiarios <= 480 && diferenciaMinutosDiarios >= 0)) {
+	/**
+	 * Valida que todas las horas introducidas por el usuario en horario semanal no superen las 8 horas diarias
+	 * @return true si lo cumplen o false en caso contrario
+	 */
+	private boolean validarHoraSemanalUsuario() {
+		
+		String iniLunes = getTxHIniLunes().getText();
+		String iniMartes = getTxHIniMartes().getText();
+		String iniMiercoles = getTxHIniMiercoles().getText();
+		String iniJueves = getTxHIniJueves().getText();
+		String iniViernes = getTxHIniViernes().getText();
+		String iniSabado = getTxHIniSabado().getText();
+		String iniDomingo = getTxHIniDomingo().getText();
+		
+		String finLunes = getTxHFinLunes().getText();
+		String finMartes = getTxHFinMartes().getText();
+		String finMiercoles = getTxHFinMiercoles().getText();
+		String finJueves = getTxHFinJueves().getText();
+		String finViernes = getTxHFinViernes().getText();
+		String finSabado = getTxHFinSabado().getText();
+		String finDomingo = getTxHFinDomingo().getText();
+		
+		boolean result = validarHoraSemanal(iniLunes, finLunes) 
+				&& validarHoraSemanal(iniMartes, finMartes)
+				&& validarHoraSemanal(iniMiercoles, finMiercoles)
+				&& validarHoraSemanal(iniJueves, finJueves)
+				&& validarHoraSemanal(iniViernes, finViernes)
+				&& validarHoraSemanal(iniSabado, finSabado)
+				&& validarHoraSemanal(iniDomingo, finDomingo);
+		if(!result) {
 			JOptionPane.showMessageDialog(contentPane,
 					"Las horas seleccionadas no pueden superar las 8 horas diarias\nPor favor, modifique su horario",
 					"ERROR", JOptionPane.ERROR_MESSAGE);
-			return false;
 		}
-		// Ahora comprobamos el horario semanal
-		List<String> result = service.getHorarioSemanal(id_empleado);
-		if (!result.isEmpty()) {
-			String h_inicio = result.get(0);
-			String h_fin = result.get(1);
+		return result;
+		
+	}
 
-			String[] partesIni = h_inicio.split(":");
-			try {
-				int horaIniSemanal = Integer.parseInt(partesIni[0]);
-				int minIniSemanal = Integer.parseInt(partesIni[1]);
-				String[] partesFin = h_fin.split(":");
-
-				int horaFinSemanal = Integer.parseInt(partesFin[0]);
-				int minFinSemanal = Integer.parseInt(partesFin[1]);
-
-				int totalMinIniSemanal = (horaIniSemanal * 60) + minIniSemanal;
-				int totalMinFinSemanal = (horaFinSemanal * 60) + minFinSemanal;
-				
-				int diferenciaMinutosSemanales = (totalMinFinSemanal - totalMinIniSemanal)*7;
-				if (!(diferenciaMinutosSemanales * 5 <= 2400 && diferenciaMinutosSemanales >= 0)
-						&& ((diferenciaMinutosSemanales + diferenciaMinutosDiarios) > 2400)) {
-					JOptionPane.showMessageDialog(contentPane,
-							"El total de horas semanales no puede superar las 40 horas\nPor favor, modifique su horario",
-							"ERROR", JOptionPane.ERROR_MESSAGE);
-					return false;
-				}
-			} catch (NumberFormatException e) {
-				return true;
+	private boolean validarHoraSemanal(String horaIniSemanal, String horaFinSemanal) {
+		
+		try {
+			String[] partesIni = horaIniSemanal.split(":");
+			int horaIni = Integer.parseInt(partesIni[0]);
+			int minIni = Integer.parseInt(partesIni[1]);
+			
+			String[] partesFin = horaFinSemanal.split(":");
+			int horaFin = Integer.parseInt(partesFin[0]);
+			int minFin = Integer.parseInt(partesFin[1]);
+			
+			int totalMinIni = (horaIni * 60) + minIni;
+			int totalMinFin = (horaFin * 60) + minFin;
+	
+			int diferenciaMinutos = totalMinFin - totalMinIni;
+			System.out.println("Hora inicio: "+horaIni+":"+minIni);
+			System.out.println("Hora fin: "+horaFin+":"+minFin);
+			System.out.println(diferenciaMinutos);
+			if (!(diferenciaMinutos <= 480 && diferenciaMinutos >= 0)) {
+				return false;
 			}
+			totalMinutosSemanal+=diferenciaMinutos;
+			return true;
+		}catch(NumberFormatException e) {
+			return true;
 		}
+	}
 
-		return true;
-
+	private int getDiaSemana(String fecha) {
+		switch (fecha.toLowerCase()) {
+        case "domingo":
+            return Calendar.SUNDAY;
+        case "lunes":
+            return Calendar.MONDAY;
+        case "martes":
+            return Calendar.TUESDAY;
+        case "miercoles":
+            return Calendar.WEDNESDAY;
+        case "jueves":
+            return Calendar.THURSDAY;
+        case "viernes":
+            return Calendar.FRIDAY;
+        case "sabado":
+            return Calendar.SATURDAY;
+        default:
+            throw new IllegalArgumentException("Día de la semana no válido: " + fecha);
+		}
 	}
 
 	/**
@@ -1502,6 +1661,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			btReiniciar = new JButton("Reiniciar");
 			btReiniciar.setBackground(Color.YELLOW);
 			btReiniciar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					reiniciar();
 				}
@@ -1516,6 +1676,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			btConfirmar.setForeground(new Color(255, 255, 255));
 			btConfirmar.setBackground(new Color(0, 225, 56));
 			btConfirmar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					confirmar();
 				}
@@ -1527,20 +1688,64 @@ public class SwingHorarioEmpleados extends JDialog {
 	private void confirmar() {
 		if (getRdHorarioDiario().isSelected()) {
 			if (validarHoras() && validarEmpleado()) {
-				if(getDcFecha().getDate() != null)
+				if (getDcFecha().getDate() != null)
 					anadirHorario();
 				else
 					JOptionPane.showMessageDialog(contentPane, "Error\nSeleccione una fecha disponible",
 							"Error al confirmar", JOptionPane.ERROR_MESSAGE);
 			}
-			
-		} else if (validarHoras()) {
-			anadirHorario();
+
+		} else if (comprobarFormatoValido()) {
+			if (validarHoras()) {
+				anadirHorario();
+			}
 		}
 	}
 
+	private boolean comprobarFormatoValido() {
+		String hIniLunes = getTxHIniLunes().getText();
+		String hIniMartes = getTxHIniMartes().getText();
+		String hIniMiercoles = getTxHIniMiercoles().getText();
+		String hIniJueves = getTxHIniJueves().getText();
+		String hIniViernes = getTxHIniViernes().getText();
+		String hIniSabado = getTxHIniSabado().getText();
+		String hIniDomingo = getTxHIniDomingo().getText();
+		
+		String hFinLunes = getTxHFinLunes().getText();
+		String hFinMartes = getTxHFinMartes().getText();
+		String hFinMiercoles = getTxHFinMiercoles().getText();
+		String hFinJueves = getTxHFinJueves().getText();
+		String hFinViernes = getTxHFinViernes().getText();
+		String hFinSabado = getTxHFinSabado().getText();
+		String hFinDomingo = getTxHFinDomingo().getText();
+		
+		boolean horas = Util.esHoraValida(hIniLunes,hFinLunes ) && Util.esHoraValida(hIniMartes, hFinMartes)
+				&& Util.esHoraValida(hIniMiercoles, hFinMiercoles) && Util.esHoraValida(hIniJueves, hFinJueves)
+				&& Util.esHoraValida(hIniViernes, hFinViernes) && Util.esHoraValida(hIniSabado, hFinSabado)
+				&& Util.esHoraValida(hIniDomingo, hFinDomingo);
+		
+		if(!horas) {
+			JOptionPane.showMessageDialog(contentPane, "ERROR\nFormato de hora incorrecto. Escriba la hora en formato HH:mm\nSi no quiere asignar horario, deje el campo en blanco", "ERROR", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		
+		boolean horasCorrectas = Util.esAnterior(hIniLunes, hFinLunes) &&
+				Util.esAnterior(hIniMartes, hFinMartes) &&
+				Util.esAnterior(hIniMiercoles, hFinMiercoles) &&
+				Util.esAnterior(hIniJueves, hFinJueves) &&
+				Util.esAnterior(hIniViernes, hFinViernes) &&
+				Util.esAnterior(hIniSabado, hFinSabado) &&
+				Util.esAnterior(hIniDomingo, hFinDomingo);
+		
+		if(!horasCorrectas) {
+			JOptionPane.showMessageDialog(contentPane, "ERROR\nFormato de hora incorrecto. La hora inicial ha de ser anterior a la final", "ERROR", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		return true;
+	}
+
 	private boolean validarEmpleado() {
-		if(Util.vacioOBlanco(id_empleado)) {
+		if (Util.vacioOBlanco(id_empleado)) {
 			JOptionPane.showMessageDialog(contentPane, "Error\nSeleccione un empleado para añadirle un horario",
 					"Error al confirmar", JOptionPane.ERROR_MESSAGE);
 			return false;
@@ -1566,11 +1771,62 @@ public class SwingHorarioEmpleados extends JDialog {
 			result = service.aniadirHorarioDiario(id_empleado, h_inicio, h_fin,
 					Util.deFechaAString(getDcFecha().getDate()));
 		else
-			result = service.aniadirHorarioSemanal(id_empleado, h_inicio, h_fin);
+			result = aniadirHorariosSemanales();
 		if (result) {
 			JOptionPane.showMessageDialog(contentPane, "Horario añadido con éxito");
 			inicializar();
 		}
+		else {
+			JOptionPane.showMessageDialog(contentPane, "No se ha añadido ningún horario");
+		}
+	}
+
+	private boolean aniadirHorariosSemanales() {
+		
+		boolean lunes = false, martes = false, miercoles = false, jueves = false, viernes = false, sabado = false, domingo = false;
+		
+		String hIniLunes = getTxHIniLunes().getText();
+		String hIniMartes = getTxHIniMartes().getText();
+		String hIniMiercoles = getTxHIniMiercoles().getText();
+		String hIniJueves = getTxHIniJueves().getText();
+		String hIniViernes = getTxHIniViernes().getText();
+		String hIniSabado = getTxHIniSabado().getText();
+		String hIniDomingo = getTxHIniDomingo().getText();
+		
+		String hFinLunes = getTxHFinLunes().getText();
+		String hFinMartes = getTxHFinMartes().getText();
+		String hFinMiercoles = getTxHFinMiercoles().getText();
+		String hFinJueves = getTxHFinJueves().getText();
+		String hFinViernes = getTxHFinViernes().getText();
+		String hFinSabado = getTxHFinSabado().getText();
+		String hFinDomingo = getTxHFinDomingo().getText();
+		
+		if(!comprobarValidez(hIniLunes, hFinLunes))
+			lunes = service.aniadirHorarioSemanal(id_empleado, hIniLunes, hFinLunes, "Lunes");
+		
+		if(!comprobarValidez(hIniMartes, hFinMartes))
+			martes = service.aniadirHorarioSemanal(id_empleado, hIniMartes, hFinMartes, "Martes");
+		
+		if(!comprobarValidez(hIniMiercoles, hFinMiercoles))
+			miercoles = service.aniadirHorarioSemanal(id_empleado, hIniMiercoles, hFinMiercoles, "Miercoles");
+		
+		if(!comprobarValidez(hIniJueves, hFinJueves))
+			jueves = service.aniadirHorarioSemanal(id_empleado, hIniJueves, hFinJueves, "Jueves");
+		
+		if(!comprobarValidez(hIniViernes, hFinViernes))
+			viernes = service.aniadirHorarioSemanal(id_empleado, hIniViernes, hFinViernes, "Viernes");
+		
+		if(!comprobarValidez(hIniSabado, hFinSabado))
+			sabado = service.aniadirHorarioSemanal(id_empleado, hIniSabado, hFinSabado, "Sabado");
+		
+		if(!comprobarValidez(hIniDomingo, hFinDomingo))
+			domingo = service.aniadirHorarioSemanal(id_empleado, hIniDomingo, hFinDomingo, "Domingo");
+				
+		return (lunes || martes || miercoles || jueves || viernes || sabado || domingo);
+	}
+
+	private boolean comprobarValidez(String hIni, String hFin) {
+		return (Util.vacioOBlanco(hIni) && Util.vacioOBlanco(hFin));
 	}
 
 	private JDateChooser getDcFecha() {
@@ -1680,6 +1936,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			btEliminar.setForeground(new Color(255, 255, 255));
 			btEliminar.setBackground(new Color(255, 68, 68));
 			btEliminar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					eliminar();
 				}
@@ -1750,6 +2007,7 @@ public class SwingHorarioEmpleados extends JDialog {
 		}
 		return txHorariosDiariosDisponibles;
 	}
+
 	private JButton getBtActualizarVista() {
 		if (btActualizarVista == null) {
 			btActualizarVista = new JButton("Actualizar Vista");
@@ -1757,6 +2015,7 @@ public class SwingHorarioEmpleados extends JDialog {
 			btActualizarVista.setBackground(Color.GRAY);
 			btActualizarVista.setEnabled(false);
 			btActualizarVista.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					mostrarDatos();
 				}

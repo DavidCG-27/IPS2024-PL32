@@ -1,19 +1,20 @@
 package ips.ui;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import ips.service.FacturaService;
 import ips.service.EmpleadosService;
+import ips.service.FacturaService;
 import ips.service.TiendaService;
-import java.awt.BorderLayout;
-import javax.swing.JLabel;
-import java.awt.Font;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.SwingConstants;
-import java.awt.FlowLayout;
 
 public class SwingVentanaPrincipal extends JFrame {
 
@@ -37,6 +38,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JButton btnGestInstalaciones;
 	private JButton btHistorialVentas;
 	private JButton btnEntrevista;
+	private JButton btnEntrenamientos;
 
 	/**
 	 * Create the frame.
@@ -74,6 +76,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtnHorarios());
 			panel.add(getBtnGestInstalaciones());
 			panel.add(getBtnEntrevista());
+			panel.add(getBtnEntrenamientos());
 		}
 		return panel;
 	}
@@ -82,6 +85,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btModificarEmpleados == null) {
 			btModificarEmpleados = new JButton("Modificar Empleados");
 			btModificarEmpleados.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingEditarEmpleados sw = new SwingEditarEmpleados(serviceManager);
 					sw.setVisible(true);
@@ -97,6 +101,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btAniadirEmpleados == null) {
 			btAniadirEmpleados = new JButton("Añadir Empleados");
 			btAniadirEmpleados.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingAniadirEmpleados sw = new SwingAniadirEmpleados(serviceManager);
 					sw.setVisible(true);
@@ -110,6 +115,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btCompraEntradas == null) {
 			btCompraEntradas = new JButton("Comprar Entradas");
 			btCompraEntradas.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingCompraEntradas sw = new SwingCompraEntradas(serviceManager);
 					sw.setVisible(true);
@@ -123,6 +129,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btAniadirEquipos == null) { 
 			btAniadirEquipos = new JButton("Añadir Equipos");
 			btAniadirEquipos.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingAnadirEquipos sw = new SwingAnadirEquipos(serviceManager);
 					sw.setVisible(true);
@@ -144,6 +151,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btTienda == null) {
 			btTienda = new JButton("Tienda");
 			btTienda.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingTienda st = new SwingTienda(tiendaService, facturaService);
 					st.setVisible(true);
@@ -156,6 +164,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnHorarios == null) {
 			btnHorarios = new JButton("Añadir Horarios");
 			btnHorarios.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingHorarioEmpleados sw = new SwingHorarioEmpleados(serviceManager);
 					sw.setVisible(true);
@@ -168,6 +177,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btHistorialVentas == null) {
 			btHistorialVentas = new JButton("Historial de ventas");
 			btHistorialVentas.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingHistorialVentas sh = new SwingHistorialVentas(facturaService);
 					sh.setVisible(true);
@@ -181,6 +191,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnGestInstalaciones == null) {
 			btnGestInstalaciones = new JButton("Gestionar Reservas Instalaciones");
 			btnGestInstalaciones.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(serviceManager);
 					sw.setVisible(true);
@@ -196,6 +207,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnFranjasEntrevistas == null) {
 			btnFranjasEntrevistas = new JButton("Crear Franjas");
 			btnFranjasEntrevistas.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingCreacionFranjas sw = new SwingCreacionFranjas(serviceManager);
 					sw.setVisible(true);
@@ -208,6 +220,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnEntrevista == null) {
 			btnEntrevista = new JButton("Asignar entrevistas");
 			btnEntrevista.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingAsignaFranjas sa = new SwingAsignaFranjas(serviceManager);
 					sa.setVisible(true);
@@ -215,5 +228,18 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return btnEntrevista;
+	}
+	private JButton getBtnEntrenamientos() {
+		if (btnEntrenamientos == null) {
+			btnEntrenamientos = new JButton("Asignar horarios entrenamiento");
+			btnEntrenamientos.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					SwingGestionarEntrenamientos sa = new SwingGestionarEntrenamientos(serviceManager);
+					sa.setVisible(true);
+				}
+			});
+		}
+		return btnEntrenamientos;
 	}
 }

@@ -7,7 +7,9 @@ import java.text.Format;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.Date;
@@ -284,5 +286,31 @@ public class Util {
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
         return formatter.format(date);
 	}
+	
+	/**
+	 * Comprueba que una hora sigue el formato HH:mm
+	 * @param hora
+	 * @return true si es correcto o false en caso contrario
+	 */
+	public static boolean esHoraValida(String horaIni, String horaFin) {
+        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
+        try {
+            LocalTime.parse(horaIni, formatoHora);
+            LocalTime.parse(horaFin, formatoHora);
+            return true;
+        } catch (DateTimeParseException e) {
+        	return vacioOBlanco(horaIni) && vacioOBlanco(horaFin);
+        }
+    }
 
+	public static boolean esAnterior(String h1, String h2) {
+        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm");
+        try {
+            LocalTime hora1 = LocalTime.parse(h1, formatoHora);
+            LocalTime hora2 = LocalTime.parse(h2, formatoHora);
+            return hora1.isBefore(hora2);
+        } catch (DateTimeParseException e) {
+            return (h1.equals("Sin horario") || h2.equals("Sin horario")) || (vacioOBlanco(h1) || vacioOBlanco(h2)) ;
+        }
+    }
 }

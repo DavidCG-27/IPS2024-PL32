@@ -82,6 +82,12 @@
 			<artifactId>miglayout</artifactId>
 			<version>3.7.4</version>
 		</dependency>
+		<!-- Dependencia para lanzar correos electronicos -->
+				<dependency>
+    				<groupId>com.sun.mail</groupId>
+    				<artifactId>javax.mail</artifactId>
+    				<version>1.6.2</version>
+				</dependency>
 		<!-- utilidades varias para manejo de objetos y json -->
 		<dependency>
 			<groupId>commons-dbutils</groupId>
@@ -116,7 +122,8 @@
                 	<useSystemClassLoader>false</useSystemClassLoader>
 				</configuration>
 			</plugin>
-
+			
+			
 			<!-- jacoco plugin for code coverage, 
 			     Ver: https://www.petrikainulainen.net/programming/maven/creating-code-coverage-reports-for-unit-and-integration-tests-with-the-jacoco-maven-plugin/ -->
 			<plugin>
