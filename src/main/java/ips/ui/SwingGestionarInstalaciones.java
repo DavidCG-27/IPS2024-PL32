@@ -174,13 +174,13 @@ public class SwingGestionarInstalaciones extends JDialog {
 	 * @return
 	 */
 	private boolean comprobarFecha() {
-		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 		int horaIni = (Integer) getSpHoraIni().getValue();
 		int minIni = (Integer) getSpMinIni().getValue();
 		int horaFin = (Integer) getSpHoraFin().getValue();
 		int minFin = (Integer) getSpMinFin().getValue();
-
-		if (service.comprobarFecha(sdf.format(getDcFechaInicio().getDate()), horaIni, minIni, horaFin, minFin,
+		Date date = getDcFechaInicio().getDate();
+		String datosDia = obtenerDatosDelDia(date);
+		if (service.comprobarFecha(datosDia, horaIni, minIni, horaFin, minFin,
 				getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1])) {
 			JOptionPane.showMessageDialog(contentPane, "Se puede reservar el dia y hora seleccionados.", "Información",
 					JOptionPane.INFORMATION_MESSAGE);
@@ -288,12 +288,11 @@ public class SwingGestionarInstalaciones extends JDialog {
 	public void finalizarReserva() {
 		String[] parts = getCbInstalaciones().getSelectedItem().toString().split("\\[|\\]|,");
 		String idInstalacion = parts[1].trim();
-		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 		if (service.registrarHorariorReserva(Integer.parseInt(idInstalacion), getTxtNombreReservante().getText(),
 				Integer.parseInt(getTxtTarjeta().getText()),
 				String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue()),
 				String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue()),
-				sdf.format(getDcFechaInicio().getDate()))) {
+				this.obtenerDatosDelDia(getDcFechaInicio().getDate()))) {
 			FacturaService fs = new FacturaService();
 			fs.finalizarReserva(importe);
 			JOptionPane.showMessageDialog(contentPane, "Se ha añadido la reserva con exito", "Información",
@@ -477,6 +476,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 
 	private void actualizaListaHorariosFecha() {
 		Date selectedDate = dcFechaInicio.getDate();
+		
 		if (selectedDate != null) {
 			String datosDelDia = obtenerDatosDelDia(selectedDate);
 
@@ -512,7 +512,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	}
 
 	private String obtenerDatosDelDia(Date fecha) {
-		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		return sdf.format(fecha);
 	}
 

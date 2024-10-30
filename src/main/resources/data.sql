@@ -2,7 +2,7 @@
 --Datos para carga inicial de la base de datos
 -- Insertar empleados en la tabla Empleados
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES
-('12345678A', 'Juan', 'García', '555-1234', '15/07/1985', 'Gerente', 45000.00, 0),
+('12345678A', 'Tensi', 'García', '555-1234', '15/07/1985', 'Jugador', 45000.00, 0),
 ('87654321B', 'María', 'López', '555-5678', '22/05/1990', 'Secretaria', 30000.00, 0),
 ('11223344C', 'Carlos', 'Martínez', '555-9876', '30/11/1982', 'Entrenador', 40000.00, 1),
 ('99887766D', 'Laura', 'Sánchez', '555-4321', '10/02/1995', 'Desarrollador', 35000.00, 0),
@@ -186,16 +186,16 @@ INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
 
 
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES
-(1, 1, 'TRABAJO', 'DIARIO'),
-(1, 2, 'TRABAJO', 'DIARIO'),
-(1, 5, 'TRABAJO', 'SEMANAL'),
-(1, 6, 'TRABAJO', 'SEMANAL'),
-(1, 7, 'TRABAJO', 'SEMANAL'),
-(1, 8, 'TRABAJO', 'SEMANAL'),
-(1, 9, 'TRABAJO', 'SEMANAL'),
-(2, 3, 'TRABAJO', 'DIARIO'),
-(2, 9, 'TRABAJO', 'SEMANAL'),
-(3, 5, 'TRABAJO', 'SEMANAL'),
+(2, 1, 'TRABAJO', 'DIARIO'),
+(3, 2, 'TRABAJO', 'DIARIO'),
+(4, 5, 'TRABAJO', 'SEMANAL'),
+(5, 6, 'TRABAJO', 'SEMANAL'),
+(6, 7, 'TRABAJO', 'SEMANAL'),
+(7, 8, 'TRABAJO', 'SEMANAL'),
+(8, 9, 'TRABAJO', 'SEMANAL'),
+(9, 3, 'TRABAJO', 'DIARIO'),
+(10, 9, 'TRABAJO', 'SEMANAL'),
+(11, 5, 'TRABAJO', 'SEMANAL'),
 (3, 6, 'TRABAJO', 'SEMANAL'),
 (4, 7, 'TRABAJO', 'SEMANAL'),
 (4, 8, 'TRABAJO', 'SEMANAL'),
@@ -231,8 +231,16 @@ INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_ho
 (28, 8, 'TRABAJO', 'SEMANAL'),
 (29, 3, 'TRABAJO', 'DIARIO'),
 (30, 4, 'TRABAJO', 'DIARIO'),
-(31, 2, 'TRABAJO', 'DIARIO'),
-(32, 1, 'TRABAJO', 'DIARIO');
+(31, 2, 'TRABAJO', 'DIARIO');
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva) VALUES
+(1, 1, 'ENTREVISTA');
+
+INSERT INTO Entrevistas (empleado_id, horario_id) VALUES
+(1, 1);
+
+INSERT INTO Es_jugador (id_jugador, id_equipo) VALUES
+(1, 1);
 
 
 

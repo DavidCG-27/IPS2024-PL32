@@ -146,6 +146,7 @@ public class GestionInstalaciones {
 								+ "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id "
 								+ "INNER JOIN Horarios h ON ar.horario_id = h.id " + "WHERE h.fecha = ?")) {
 
+			System.out.println(date);
 			pst.setString(1, date);
 			pst.setString(2, date);
 
@@ -317,7 +318,7 @@ public class GestionInstalaciones {
 		String insertHorarioSql = "INSERT INTO Horarios (h_inicio, h_fin, fecha)  VALUES (?, ?, ?)";
 
 		try (Connection con = db.getConnection()) {
-			con.setAutoCommit(false);
+			con.setAutoCommit(false); 
 
 			int horarioId;
 			try (PreparedStatement pstmt = con.prepareStatement(insertHorarioSql, Statement.RETURN_GENERATED_KEYS)) {
@@ -407,7 +408,7 @@ public class GestionInstalaciones {
 			ResultSet rs = stmt.executeQuery();
 			int totalConflictos = 0;
 
-			while (rs.next()) {
+			while (rs.next()) { 
 				totalConflictos += rs.getInt(1); // Sumar el conteo de ambas consultas
 			}
 

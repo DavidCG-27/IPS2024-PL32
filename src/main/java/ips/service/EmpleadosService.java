@@ -596,9 +596,9 @@ public class EmpleadosService {
 
 	}
 
-	public List<String[]> obtenerInstalacionesParaHorario(Date selectedDate, int horaIni, int minIni, int horaFin,
+	public List<String[]> obtenerInstalacionesParaHorario(String fecha, int horaIni, int minIni, int horaFin,
 			int minFin) {
-		return gestEntrenamientos.getInstalacionesParaHorario(selectedDate, horaIni, minIni, horaFin, minFin);
+		return gestEntrenamientos.getInstalacionesParaHorario(fecha, horaIni, minIni, horaFin, minFin);
 	}
 
 	/**
@@ -611,7 +611,7 @@ public class EmpleadosService {
 	 * @param horaFinal          Hora de finalización del entrenamiento en formato "HH:mm".
 	 * @return true si el registro del entrenamiento fue exitoso; false en caso contrario.
 	 */
-	public boolean registrarEntrenamiento(int idEquipo, int idInstalacion, java.sql.Date fechaEntrenamiento,
+	public boolean registrarEntrenamiento(int idEquipo, int idInstalacion, String fechaEntrenamiento,
 	                                      String horaInicio, String horaFinal) {
 	    return gestEntrenamientos.registrarEntrenamiento(idEquipo, idInstalacion, fechaEntrenamiento, horaInicio, horaFinal);
 	}
