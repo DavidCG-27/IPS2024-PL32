@@ -9,13 +9,15 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.sql.Date;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
@@ -41,7 +43,6 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	 * 
 	 */
 	private EmpleadosService service;
-	private boolean campoElegido;
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private CardLayout layout;
@@ -73,6 +74,9 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	private JTable tableInstalaciones;
 	private JLabel lblEquiposDisponibles;
 	private JLabel lblInstalacionesDisponibles;
+	private JPanel panelInstalacionElegida;
+	private JLabel lblInstalacionElegida;
+	private JTextField txtInstalacionElegida;
 
 	/**
 	 * Create the frame.
@@ -81,8 +85,8 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	 */
 	public SwingGestionarEntrenamientos(EmpleadosService serviceManager) {
 		this.service = serviceManager;
-		setBounds(100, 100, 1000, 350);
-		setMinimumSize(new Dimension(1100, 300));
+		setBounds(100, 100, 900, 350);
+		setMinimumSize(new Dimension(900, 300));
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -96,14 +100,13 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		mostrarHorarios();
 		configurarSpinners();
 		this.rellenaEquiposDisponibles();
-		campoElegido = false;
 	}
 
 	/////////////////////////////////////////////////////////////////////////////
 
 	/**
-	 * Rellena para los datos de fecha elegidos, las instalacines deportivas disponibles
-	 * para asignar al entrenamiento.
+	 * Rellena para los datos de fecha elegidos, las instalacines deportivas
+	 * disponibles para asignar al entrenamiento.
 	 */
 	private void rellenaInstalacionesDisponibles() {
 		DefaultTableModel model = new DefaultTableModel();
@@ -117,11 +120,11 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		}
 		getTableInstalaciones().setModel(model);
 	}
-	
+
 	/**
 	 * Rellena la tabla de equipos disponibles con todos los equipos disponibles a
 	 * disposicion del entrenador para asignar los horarios.
-	 */	
+	 */
 	private void rellenaEquiposDisponibles() {
 		DefaultTableModel model = new DefaultTableModel();
 		String[] columnas = new String[] { "ID", "Nombre", "Categoría" };
@@ -132,15 +135,15 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		for (String[] equipo : equipos) {
 			model.addRow(equipo);
 		}
-		
+
+		getTableEquipos().setModel(model);
+
 		DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
-        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
-        
+		centerRenderer.setHorizontalAlignment(JLabel.CENTER);
 		getTableEquipos().getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
 		getTableEquipos().getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
 		getTableEquipos().getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
 
-		getTableEquipos().setModel(model);
 	}
 
 	private void configurarSpinners() {
@@ -178,22 +181,37 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		}
 	}
 
+	private void finalizarEntrenamiento() {
+		int id_equipo = Integer
+				.parseInt(getTableEquipos().getValueAt(getTableEquipos().getSelectedRow(), 0).toString());
+		int id_instalacion = Integer
+				.parseInt(getTableInstalaciones().getValueAt(getTableInstalaciones().getSelectedRow(), 0).toString());
+		LocalDate fechaEntrenamiento = dcFechaInicio.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		Date sqlFechaEntrenamiento = Date.valueOf(fechaEntrenamiento);
+		String horaInicio = String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue());
+		String horaFinal = String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue());
+		boolean result = this.service.registrarEntrenamiento(id_equipo, id_instalacion, sqlFechaEntrenamiento, horaInicio,
+				horaFinal);
+		if (result) {
+			JOptionPane.showMessageDialog(contentPane, "¡El entrenamiento se ha registrado con exito!", "Aviso",
+					JOptionPane.INFORMATION_MESSAGE);
+		} else {
+			JOptionPane.showMessageDialog(contentPane, "No se ha podido registrar el entrenamiento", "Error",
+					JOptionPane.ERROR_MESSAGE);
+		}
+
+	}
+
 	/**
-	 * Comprueba que los campos esten correctos en la seccion de datos de la reserva
-	 * 
-	 * @return
+	 * Comprueba si hay un equipo y una instalacion seleccionada para formalizar el
+	 * entrenamiento.
 	 */
-	private boolean comprobarCampos() {
-//		if (getDcFechaInicio().getDate() == null) {
-//			JOptionPane.showMessageDialog(contentPane, "No se ha seleccionado la fecha de la reserva", "Error",
-//					JOptionPane.ERROR_MESSAGE);
-//			return false;
-//		}
-//		if (getCbInstalaciones().getSelectedItem() == null) {
-//			JOptionPane.showMessageDialog(contentPane, "No se ha seleccionado una instalacion", "Error",
-//					JOptionPane.ERROR_MESSAGE);
-//		}
-		return true;
+	private void comprobarBotonContinuar() {
+		if (getTableEquipos().getSelectedRow() != -1 && getTableInstalaciones().getSelectedRow() != -1) {
+			getBtnContinuar().setEnabled(true);
+		} else {
+			getBtnContinuar().setEnabled(false);
+		}
 	}
 
 	/**
@@ -221,6 +239,33 @@ public class SwingGestionarEntrenamientos extends JDialog {
 //			return false;
 //		}
 		return true;
+	}
+
+	private void actualizaInstalacionesDisponibles() {
+		// -- PARTE DE LA VENTANA
+		getPanelInstalacionesDisponiblesHorario().setVisible(true);
+		setBounds(100, 100, 1250, 350);
+		setMinimumSize(new Dimension(1250, 300));
+		// -- PARTE LOGICA
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "ID", "Nombre" };
+		for (String col : columnas) {
+			model.addColumn(col);
+		}
+		//
+		LocalDate fechaEntrenamiento = dcFechaInicio.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+		Date sqlFechaEntrenamiento = Date.valueOf(fechaEntrenamiento);
+		int horaIni = (Integer) getSpHoraIni().getValue();
+		int minIni = (Integer) getSpMinIni().getValue();
+		int horaFin = (Integer) getSpHoraFin().getValue();
+		int minFin = (Integer) getSpMinFin().getValue();
+		//
+		List<String[]> instalaciones = service.obtenerInstalacionesParaHorario(sqlFechaEntrenamiento, horaIni, minIni, horaFin,
+				minFin);
+		for (String[] instalacion : instalaciones) {
+			model.addRow(instalacion);
+		}
+		getTableInstalaciones().setModel(model);
 	}
 
 	//////////////////////////////////////////////////////////////////////////////
@@ -270,14 +315,12 @@ public class SwingGestionarEntrenamientos extends JDialog {
 
 	private JButton getBtnContinuar() {
 		if (btnContinuar == null) {
-			btnContinuar = new JButton("Comprobar y añadir horario");
+			btnContinuar = new JButton("Asignar Entrenamiento");
+			btnContinuar.setEnabled(false);
 			btnContinuar.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
-//					if (comprobarCampos() && comprobarFecha()) {
-//					}
-					getPanelInstalacionesDisponiblesHorario().setVisible(true);
-					setBounds(100, 100, 1400, 350);
+					finalizarEntrenamiento();
 				}
 			});
 		}
@@ -285,30 +328,28 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	}
 
 	public JPanel getPanelInstalacionesDisponiblesHorario() {
-        if (panelInstalacionesDisponiblesHorario == null) {
-            panelInstalacionesDisponiblesHorario = new JPanel();
-            panelInstalacionesDisponiblesHorario.setBorder(null);
-            panelInstalacionesDisponiblesHorario.setBackground(Color.WHITE);
-            panelInstalacionesDisponiblesHorario.setLayout(new BorderLayout(0, 0));
-            panelInstalacionesDisponiblesHorario.add(getLblInstalacionesDisponibles(), BorderLayout.NORTH);
-            panelInstalacionesDisponiblesHorario.add(getPanelTablaInstalaciones(), BorderLayout.CENTER); // Cambiado a CENTER
-            panelInstalacionesDisponiblesHorario.setVisible(false);
-        }
-        return panelInstalacionesDisponiblesHorario;
-    }
+		if (panelInstalacionesDisponiblesHorario == null) {
+			panelInstalacionesDisponiblesHorario = new JPanel();
+			panelInstalacionesDisponiblesHorario.setBorder(null);
+			panelInstalacionesDisponiblesHorario.setBackground(Color.WHITE);
+			panelInstalacionesDisponiblesHorario.setLayout(new BorderLayout(0, 0));
+			panelInstalacionesDisponiblesHorario.add(getLblInstalacionesDisponibles(), BorderLayout.NORTH);
+			panelInstalacionesDisponiblesHorario.add(getPanelTablaInstalaciones(), BorderLayout.CENTER); // Cambiado a
+																											// CENTER
+			panelInstalacionesDisponiblesHorario.add(getPanelInstalacionElegida(), BorderLayout.SOUTH);
+			panelInstalacionesDisponiblesHorario.setVisible(false);
+		}
+		return panelInstalacionesDisponiblesHorario;
+	}
 
 	private JDateChooser getDcFechaInicio() {
 		if (dcFechaInicio == null) {
 			dcFechaInicio = new JDateChooser();
 			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
-			dcFechaInicio.setMinSelectableDate(new Date());
+			dcFechaInicio.setMinSelectableDate(new java.util.Date());
 
 			dcFechaInicio.addPropertyChangeListener("date", evt -> {
-				if (campoElegido) {
-//	                actualizaListaHorariosMixta();
-				} else {
-//	                actualizaListaHorariosFecha();
-				}
+				actualizaInstalacionesDisponibles();
 			});
 		}
 		return dcFechaInicio;
@@ -349,11 +390,6 @@ public class SwingGestionarEntrenamientos extends JDialog {
 //			getTableEquipos().setModel(model);
 //		}
 //	}
-
-	private String obtenerDatosDelDia(Date fecha) {
-		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-		return sdf.format(fecha);
-	}
 
 	private JLabel getLblSelecionarDiaReserva() {
 		if (lblSelecionarDiaReserva == null) {
@@ -507,25 +543,28 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	}
 
 	private JTable getTableEquipos() {
-		if (tableEquipos == null) { 
+		if (tableEquipos == null) {
 			tableEquipos = new JTable();
 			tableEquipos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			tableEquipos.setBackground(Color.WHITE);
 			tableEquipos.getTableHeader().setReorderingAllowed(false);
 			tableEquipos.setDefaultEditor(Object.class, null);
-			 tableEquipos.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
-	                @Override
-	                public void valueChanged(ListSelectionEvent event) {
-	                    if (!event.getValueIsAdjusting()) {
-	                        int selectedRow = tableEquipos.getSelectedRow();
-	                        if (selectedRow != -1) {
-	                            String nombreEquipo = (String) tableEquipos.getValueAt(selectedRow, 1);
-	                            
-	                            getTxtEquipoElegido().setText(nombreEquipo);
-	                        }
-	                    }
-	                }
-	            });
+			tableEquipos.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+				@Override
+				public void valueChanged(ListSelectionEvent event) {
+					if (!event.getValueIsAdjusting()) {
+						int selectedRow = tableEquipos.getSelectedRow();
+						if (selectedRow != -1) {
+							String nombreEquipo = (String) tableEquipos.getValueAt(selectedRow, 1);
+							getTxtEquipoElegido().setText(nombreEquipo);
+						} else {
+							getTxtEquipoElegido().setText("Ningun equipo seleccionado");
+						}
+					}
+
+					comprobarBotonContinuar();
+				}
+			});
 		}
 		return tableEquipos;
 	}
@@ -552,6 +591,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	private JTextField getTxtEquipoElegido() {
 		if (txtEquipoElegido == null) {
 			txtEquipoElegido = new JTextField();
+			txtEquipoElegido.setFocusable(false);
 			txtEquipoElegido.setBackground(new Color(255, 255, 255));
 			txtEquipoElegido.setEditable(false);
 			txtEquipoElegido.setText("Ninguno");
@@ -559,37 +599,51 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		}
 		return txtEquipoElegido;
 	}
-	private JScrollPane getPanelTablaInstalaciones() {
-        if (panelTablaInstalaciones == null) {
-            panelTablaInstalaciones = new JScrollPane(getTableInstalaciones());
-            panelTablaInstalaciones.setBorder(new LineBorder(new Color(0, 0, 0)));
-            panelTablaInstalaciones.setPreferredSize(new Dimension(282, 100)); 
-        }
-        return panelTablaInstalaciones;
-    }
-	
-	private JTable getTableInstalaciones() {
-        if (tableInstalaciones == null) {
-            tableInstalaciones = new JTable();
-            tableInstalaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-            tableInstalaciones.setBackground(Color.WHITE);
-            tableInstalaciones.getTableHeader().setReorderingAllowed(false);
-            tableInstalaciones.setDefaultEditor(Object.class, null);
-            this.rellenaInstalacionesDisponibles();
-            tableInstalaciones.setAutoResizeMode(JTable.AUTO_RESIZE_OFF); 
 
-            tableInstalaciones.getColumnModel().getColumn(0).setPreferredWidth(80);  
-            tableInstalaciones.getColumnModel().getColumn(1).setPreferredWidth(200); 
-            
-            DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
-            centerRenderer.setHorizontalAlignment(JLabel.CENTER);
-            
-            tableInstalaciones.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
-            tableInstalaciones.getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
-       
-        }
-        return tableInstalaciones;
-    }
+	private JScrollPane getPanelTablaInstalaciones() {
+		if (panelTablaInstalaciones == null) {
+			panelTablaInstalaciones = new JScrollPane(getTableInstalaciones());
+			panelTablaInstalaciones.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelTablaInstalaciones.setPreferredSize(new Dimension(282, 100));
+		}
+		return panelTablaInstalaciones;
+	}
+
+	private JTable getTableInstalaciones() {
+		if (tableInstalaciones == null) {
+			tableInstalaciones = new JTable();
+			tableInstalaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableInstalaciones.setBackground(Color.WHITE);
+			tableInstalaciones.getTableHeader().setReorderingAllowed(false);
+			tableInstalaciones.setDefaultEditor(Object.class, null);
+			this.rellenaInstalacionesDisponibles();
+
+			DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+			centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+
+			tableInstalaciones.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+			tableInstalaciones.getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
+
+			tableInstalaciones.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+				@Override
+				public void valueChanged(ListSelectionEvent event) {
+					if (!event.getValueIsAdjusting()) {
+						int selectedRow = tableInstalaciones.getSelectedRow();
+						if (selectedRow != -1) {
+							String nombreInstalacion = (String) tableInstalaciones.getValueAt(selectedRow, 1);
+							getTxtInstalacionElegida().setText(nombreInstalacion);
+							comprobarBotonContinuar();
+						} else {
+							getTxtInstalacionElegida().setText("Ninguna instalacion seleccionada");
+						}
+					}
+				}
+			});
+
+		}
+		return tableInstalaciones;
+	}
+
 	private JLabel getLblEquiposDisponibles_1() {
 		if (lblEquiposDisponibles == null) {
 			lblEquiposDisponibles = new JLabel("Equipos disponibles:");
@@ -597,7 +651,8 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			lblEquiposDisponibles.setBackground(Color.WHITE);
 		}
 		return lblEquiposDisponibles;
-	} 
+	}
+
 	private JLabel getLblInstalacionesDisponibles() {
 		if (lblInstalacionesDisponibles == null) {
 			lblInstalacionesDisponibles = new JLabel("Instalaciones Disponibles:");
@@ -605,5 +660,35 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			lblInstalacionesDisponibles.setBackground(new Color(255, 255, 255));
 		}
 		return lblInstalacionesDisponibles;
+	}
+
+	private JPanel getPanelInstalacionElegida() {
+		if (panelInstalacionElegida == null) {
+			panelInstalacionElegida = new JPanel();
+			panelInstalacionElegida.setBackground(Color.WHITE);
+			panelInstalacionElegida.add(getLblInstalacionElegida());
+			panelInstalacionElegida.add(getTxtInstalacionElegida());
+		}
+		return panelInstalacionElegida;
+	}
+
+	private JLabel getLblInstalacionElegida() {
+		if (lblInstalacionElegida == null) {
+			lblInstalacionElegida = new JLabel("Instalacion elegida: ");
+			lblInstalacionElegida.setBackground(Color.WHITE);
+		}
+		return lblInstalacionElegida;
+	}
+
+	private JTextField getTxtInstalacionElegida() {
+		if (txtInstalacionElegida == null) {
+			txtInstalacionElegida = new JTextField();
+			txtInstalacionElegida.setFocusable(false);
+			txtInstalacionElegida.setText("Ninguno");
+			txtInstalacionElegida.setEditable(false);
+			txtInstalacionElegida.setColumns(20);
+			txtInstalacionElegida.setBackground(Color.WHITE);
+		}
+		return txtInstalacionElegida;
 	}
 }

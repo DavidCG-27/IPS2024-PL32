@@ -1,7 +1,5 @@
 package ips.service;
 
-
-
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -10,33 +8,30 @@ import ips.model.Empleado;
 import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntradas;
+import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
 import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
 import ips.repository.GestionMerchandising;
 import ips.util.Database;
 
-
-
-
-
 /**
-
- * Clase servicio de la aplicación.
-
  * 
-
+ * Clase servicio de la aplicación.
+ * 
+ * 
+ * 
  * @author David
-
  *
-
+ * 
+ * 
  */
 
 public class EmpleadosService {
 
-
-
 	private GestionEquipos gestEquipos;
+
+	private GestionEntrenamientos gestEntrenamientos;
 
 	private GestionEmpleados gestEmpl;
 
@@ -50,9 +45,7 @@ public class EmpleadosService {
 
 	private GestionInstalaciones gestInstalaciones;
 
-
-
-	public EmpleadosService() { 
+	public EmpleadosService() {
 
 		this.gestEquipos = new GestionEquipos();
 
@@ -72,43 +65,39 @@ public class EmpleadosService {
 
 		this.gestInstalaciones = new GestionInstalaciones();
 
-
+		this.gestEntrenamientos = new GestionEntrenamientos();
 
 	}
 
-
-
 	/**
-
-	 * Crea un empleado y lo añade a la base de datos directamente.
-
 	 * 
-
+	 * Crea un empleado y lo añade a la base de datos directamente.
+	 * 
+	 * 
+	 * 
 	 * @param dni
-
+	 * 
 	 * @param nombre
-
+	 * 
 	 * @param apellido
-
+	 * 
 	 * @param telefono
-
+	 * 
 	 * @param fecha_nacimiento
-
+	 * 
 	 * @param posicion
-
+	 * 
 	 * @param salario
-
+	 * 
 	 * @param esDeportivo
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
 	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono,
 
 			String fecha_nacimiento, String posicion, int salario, boolean esDeportivo) {
-
-
 
 		return this.gestEmpl.aniadirEmpleados(
 
@@ -116,32 +105,30 @@ public class EmpleadosService {
 
 	}
 
-
-
 	/**
-
-	 * Dados unos parametros, crea un empleado y lo devuelve
-
 	 * 
-
+	 * Dados unos parametros, crea un empleado y lo devuelve
+	 * 
+	 * 
+	 * 
 	 * @param dni
-
+	 * 
 	 * @param nombre
-
+	 * 
 	 * @param apellido
-
+	 * 
 	 * @param telefono
-
+	 * 
 	 * @param fecha_nacimiento
-
+	 * 
 	 * @param posicion
-
+	 * 
 	 * @param salario
-
+	 * 
 	 * @param esDeportivo
-
+	 * 
 	 * @return Empleado creado
-
+	 * 
 	 */
 
 	public Empleado crearEmpleado(String dni, String nombre, String apellido, String telefono, String fecha_nacimiento,
@@ -152,18 +139,16 @@ public class EmpleadosService {
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Añade un empleado a la base de datos
-
-	 *  
-
+	 * 
+	 * 
+	 * 
 	 * @param emp Empleado a añadir
-
+	 * 
 	 * @return true si lo añadio y false en caso contrario
-
+	 * 
 	 */
 
 	public boolean aniadirEmpleado(Empleado emp) {
@@ -172,34 +157,26 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public String[] getPuestosTrabajo(boolean esDeportivo) {
 
 		return this.gestEmpl.puestosDisponibles(esDeportivo);
 
 	}
 
-
-
-	public List<Merchandising> getMerchandising(){
+	public List<Merchandising> getMerchandising() {
 
 		return gestMerch.getMerchandising();
 
 	}
 
-
-
-
-
 	/**
-
-	 * Devuelve una lista con el toString de todos los empleados disponibles
-
 	 * 
-
+	 * Devuelve una lista con el toString de todos los empleados disponibles
+	 * 
+	 * 
+	 * 
 	 * @return
-
+	 * 
 	 */
 
 	public List<String[]> getEmpleados() {
@@ -208,15 +185,11 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public String[] getSecciones() {
 
 		return gestEntr.getSecciones();
 
 	}
-
-
 
 	public String[] getTribunas() {
 
@@ -224,14 +197,12 @@ public class EmpleadosService {
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Devuelve los horarios de las instalaciones
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
 	public List<String[]> getHorariosInstalaciones() {
@@ -240,15 +211,11 @@ public class EmpleadosService {
 
 	}
 
+	public List<String[]> getHorariosInstalacionesMixta(String datosDelDia, String datosInstalaciones) {
 
-
-	public List<String[]> getHorariosInstalacionesMixta(String datosDelDia,String datosInstalaciones) {
-
-		return gestInstalaciones.getHorariosSeleccionMixta(datosDelDia,datosInstalaciones);
+		return gestInstalaciones.getHorariosSeleccionMixta(datosDelDia, datosInstalaciones);
 
 	}
-
-
 
 	public List<String[]> getHorariosInstalacionesFecha(String datosDelDia) {
 
@@ -256,104 +223,96 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public List<String[]> getHorariosInstalacionesCampo(String datosInstalaciones) {
 
 		return gestInstalaciones.getHorariosSeleccionCampo(datosInstalaciones);
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Busca a los entrenadores disponibles.
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
-	public List<String[]> getEntrenadores(){ 
+	public List<String[]> getEntrenadores() {
 
 		return gestEquipos.getEntrenadores();
 
 	}
-	
+
 	/**
-
+	 * 
 	 * Busca a los equipos registrados.
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
-	public List<String[]> getEquipos(){ 
+	public List<String[]> getEquipos() {
 
 		return gestEquipos.getEquipos();
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Busca a los jugadores dependiendo de la categoria para ser elegidos.
-
+	 * 
 	 * @param categoria
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
-	public List<String[]> getJugadores(String categoria){ 
+	public List<String[]> getJugadores(String categoria) {
 
 		switch (categoria) {
 
 		case "Pre-Benjamin":
 
-			return gestEquipos.getJugadores(6,8);
+			return gestEquipos.getJugadores(6, 8);
 
 		case "Benjamin":
 
-			return gestEquipos.getJugadores(9,10);
+			return gestEquipos.getJugadores(9, 10);
 
 		case "Alevin":
 
-			return gestEquipos.getJugadores(11,12);
+			return gestEquipos.getJugadores(11, 12);
 
 		case "Infantil":
 
-			return gestEquipos.getJugadores(13,14);
+			return gestEquipos.getJugadores(13, 14);
 
 		case "Cadete":
 
-			return gestEquipos.getJugadores(15,16);
+			return gestEquipos.getJugadores(15, 16);
 
 		case "Juvenil":
 
-			return gestEquipos.getJugadores(17,19);
+			return gestEquipos.getJugadores(17, 19);
 
 		case "Equipo Filial":
 
-			return gestEquipos.getJugadores(17,23);
+			return gestEquipos.getJugadores(17, 23);
 
-		default: //TANTO FILIAL COMO PRIMER EQUIPO
+		default: // TANTO FILIAL COMO PRIMER EQUIPO
 
-			return gestEquipos.getJugadores(17,100);
+			return gestEquipos.getJugadores(17, 100);
 
 		}
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Devuelve las instalaciones disponibles para la reserva
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
 	public List<String> obtenerInstalaciones() {
@@ -361,13 +320,13 @@ public class EmpleadosService {
 		return gestInstalaciones.getInstalaciones();
 
 	}
-	
+
 	/**
-
+	 * 
 	 * Devuelve las instalaciones disponibles para el entrenamiento
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
 	public List<String[]> obtenerInstalacionesTable() {
@@ -376,60 +335,56 @@ public class EmpleadosService {
 
 	}
 
-
-
 	/**
-
-	 * Registra el equipo en la base de datos, incluyendo a los jugadores que participaran en el equipo.
-
+	 * 
+	 * Registra el equipo en la base de datos, incluyendo a los jugadores que
+	 * participaran en el equipo.
+	 * 
 	 * @param id
-
+	 * 
 	 * @param profesional
-
+	 * 
 	 * @param categoria
-
+	 * 
 	 * @param nombre
-
+	 * 
 	 * @param primero
-
+	 * 
 	 * @param segundo
-
+	 * 
 	 * @return
-
+	 * 
 	 */
 
-	public boolean registrarEquipo(String id, boolean profesional, String categoria, String nombre, String primero, String segundo,List<String> datosJugadores) {
+	public boolean registrarEquipo(String id, boolean profesional, String categoria, String nombre, String primero,
+			String segundo, List<String> datosJugadores) {
 
-		return gestEquipos.registrarEquipoYJugadores(nombre,profesional,categoria,primero,segundo,datosJugadores);
+		return gestEquipos.registrarEquipoYJugadores(nombre, profesional, categoria, primero, segundo, datosJugadores);
 
 	}
 
-
-
-	public boolean registrarHorariorReserva(int instalacionId, String nombreUsuario, int tarjeta, String hInicio, String hFin, String fecha) {
+	public boolean registrarHorariorReserva(int instalacionId, String nombreUsuario, int tarjeta, String hInicio,
+			String hFin, String fecha) {
 
 		return gestInstalaciones.insertReservaYHorario(instalacionId, nombreUsuario, tarjeta, hInicio, hFin, fecha);
 
-	} 
-
-
+	}
 
 	public boolean comprobarFecha(String date, int horaIni, int minIni, int horaFin, int minFin, String instalacion) {
 
-		return gestInstalaciones.comprobarFecha(date,horaIni,minIni,horaFin,minFin,instalacion);
+		return gestInstalaciones.comprobarFecha(date, horaIni, minIni, horaFin, minFin, instalacion);
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Retorna los datos basicos de un empleado en un array de String
-
+	 * 
 	 * @param id DNI del empleado
-
-	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento y salario.
-
+	 * 
+	 * @return En un array, el nombre, apellido, telefono, fecha de nacimiento y
+	 *         salario.
+	 * 
 	 */
 
 	public String[] obtenerDatosEmpleado(String id) {
@@ -438,24 +393,18 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public void actualizarEmpleado(String[] datos, String dni_empleado) {
 
 		gestEmpl.actualizarEmpleado(datos, dni_empleado);
 
-
-
 	}
 
-
-
 	/**
-
+	 * 
 	 * Elimina al empleado con dni pasado como parametro
-
+	 * 
 	 * @param dni_empleado dni del empleado a eliminar
-
+	 * 
 	 */
 
 	public boolean eliminarEmpleado(String dni_empleado) {
@@ -464,39 +413,32 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public String generarIDEquipo() {
 
 		return UUID.randomUUID().toString();
 
-
-
 	}
 
-
-
 	/**
-
+	 * 
 	 * Comprueba que el DNI no este asociado a ningun empleado más
-
-	 * @param dni 
-
-	 * @return true si no existe el DNI en la base de datos o false en caso contrario
-
+	 * 
+	 * @param dni
+	 * 
+	 * @return true si no existe el DNI en la base de datos o false en caso
+	 *         contrario
+	 * 
 	 */
 
 	public boolean compruebaDni(String dni) {
 
-		if(dni.isBlank() || dni.isEmpty()) {
+		if (dni.isBlank() || dni.isEmpty()) {
 			return true;
 		}
 
 		return gestEmpl.compruebaDni(dni);
 
 	}
-
-
 
 	public int getMaxFila() {
 
@@ -510,29 +452,17 @@ public class EmpleadosService {
 
 	}
 
-
-
-	public boolean compraEntradas(String tribuna, String seccion,int asientos) {
+	public boolean compraEntradas(String tribuna, String seccion, int asientos) {
 
 		return gestEntr.compra(tribuna, seccion, asientos);
 
-
-
 	}
-
-
 
 	public void mostrarEntradas() {
 
 		gestEntr.mostrarTabla();
 
-
-
 	}
-
-
-
-
 
 	public List<List<String>> getHorarioSemanal(String id) {
 
@@ -540,24 +470,20 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public List<List<String>> getHorarioDiario(String id) {
 
 		return gestEmpl.getHorarioDiario(id);
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Elimina el horario
-
+	 * 
 	 * @param id_horario
-
-	 * @param id_empleado 
-
+	 * 
+	 * @param id_empleado
+	 * 
 	 */
 
 	public boolean eliminarHorario(String id_horario, String id_empleado) {
@@ -566,51 +492,41 @@ public class EmpleadosService {
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Añade un horario diario a la BD
-
-	 * @param h_inicio Hora de inicio
-
-	 * @param h_fin Hora de fin
-
+	 * 
+	 * @param h_inicio       Hora de inicio
+	 * 
+	 * @param h_fin          Hora de fin
+	 * 
 	 * @param deFechaAString Fecha del dia en concreto
-
-	 * @return 
-
+	 * 
+	 * @return
+	 * 
 	 */
 
 	public boolean aniadirHorarioDiario(String id_empleado, String h_inicio, String h_fin, String fecha) {
 
-		return gestEmpl.aniadirHorarioDiario(id_empleado, h_inicio,h_fin,fecha);
-
-
+		return gestEmpl.aniadirHorarioDiario(id_empleado, h_inicio, h_fin, fecha);
 
 	}
 
-
-
 	/**
-
+	 * 
 	 * Añade un horario semanal a la BD
-
+	 * 
 	 * @param h_inicio Hora de inicio
-
-	 * @param h_fin Hora de fin
-
+	 * 
+	 * @param h_fin    Hora de fin
+	 * 
 	 */
 
 	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin, String diaSemana) {
 
 		return gestEmpl.aniadirHorarioSemanal(id_empleado, h_inicio, h_fin, diaSemana);
 
-
-
 	}
-
-
 
 	public void setSelectedTrainer(String dni, String nombre, String apellido) {
 
@@ -620,11 +536,7 @@ public class EmpleadosService {
 
 		gestFranjas.setSelectedEntrenadorApellido(apellido);
 
-
-
 	}
-
-
 
 	public String getEntrenadorSeleccionado() {
 
@@ -632,15 +544,11 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public List<String[]> getJugadoresDeEntrenador(String entrenadorDNI) {
 
 		return gestFranjas.getJugadoresDeEntrenador(entrenadorDNI);
 
 	}
-
-
 
 	public String getEntrenadorSeleccionadoDni() {
 
@@ -648,17 +556,11 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public void setSelectedPlayer(String dni) {
 
 		gestFranjas.setSelectedPlayer(dni);
 
-
-
 	}
-
-
 
 	public String getCurrentErrorFranjas() {
 
@@ -666,25 +568,17 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public boolean checkDataFranjas(Date dia, Date horaInicio, Date horaFinal) {
 
-		return gestFranjas.checkData(dia,horaInicio,horaFinal);
+		return gestFranjas.checkData(dia, horaInicio, horaFinal);
 
 	}
-
-
 
 	public void agregarFranjaEntrevistas(Date date, Date value, Date value2) {
 
-		gestFranjas.nuevaFranja(date,value,value2);
-
-
+		gestFranjas.nuevaFranja(date, value, value2);
 
 	}
-
-
 
 	public List<String[]> getEntrevistasNoAsignadas() {
 
@@ -692,23 +586,34 @@ public class EmpleadosService {
 
 	}
 
-
-
 	public void setEntrevistaCurrent(String dniJugadorEntrevista, String fecha) {
-		gestFranjas.setEntrevistaCurrent(dniJugadorEntrevista,fecha);
-		
+		gestFranjas.setEntrevistaCurrent(dniJugadorEntrevista, fecha);
+
 	}
-
-
 
 	public void actualizaEntrevistaAsignada(String medioComunicacion) {
 		gestFranjas.asignarEntrevista(medioComunicacion);
-		
+
 	}
 
+	public List<String[]> obtenerInstalacionesParaHorario(Date selectedDate, int horaIni, int minIni, int horaFin,
+			int minFin) {
+		return gestEntrenamientos.getInstalacionesParaHorario(selectedDate, horaIni, minIni, horaFin, minFin);
+	}
 
-
-
+	/**
+	 * Registra un nuevo entrenamiento en la base de datos.
+	 *
+	 * @param idEquipo           Identificador único del equipo que realiza el entrenamiento.
+	 * @param idInstalacion      Identificador de la instalación donde se realizará el entrenamiento.
+	 * @param fechaEntrenamiento Fecha programada del entrenamiento.
+	 * @param horaInicio         Hora de inicio del entrenamiento en formato "HH:mm".
+	 * @param horaFinal          Hora de finalización del entrenamiento en formato "HH:mm".
+	 * @return true si el registro del entrenamiento fue exitoso; false en caso contrario.
+	 */
+	public boolean registrarEntrenamiento(int idEquipo, int idInstalacion, java.sql.Date fechaEntrenamiento,
+	                                      String horaInicio, String horaFinal) {
+	    return gestEntrenamientos.registrarEntrenamiento(idEquipo, idInstalacion, fechaEntrenamiento, horaInicio, horaFinal);
+	}
 
 }
-

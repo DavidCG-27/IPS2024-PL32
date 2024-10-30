@@ -395,7 +395,7 @@ public class GestionInstalaciones {
 
 		try (Connection conn = db.getConnection(); PreparedStatement stmt = conn.prepareStatement(query)) {
 
-			stmt.setString(1, date);
+			stmt.setString(1, date); 
 			stmt.setString(2, id_instalacion);
 			stmt.setString(3, horaFinal);
 			stmt.setString(4, horaLimite);

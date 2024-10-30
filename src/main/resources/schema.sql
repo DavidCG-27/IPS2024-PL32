@@ -62,9 +62,9 @@ CREATE TABLE Asignacion_Instalacion (
 CREATE TABLE Asignacion_reserva_instalacion (
     instalacion_id TEXT,
     horario_id TEXT,
-    nombre_usuario TEXT NOT NULL,
+    nombre_usuario TEXT,
     tarjeta INTEGER NOT NULL,
-    PRIMARY KEY (instalacion_id, horario_id),
+    PRIMARY KEY (instalacion_id, horario_id, nombre_usuario),
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id)
 );
