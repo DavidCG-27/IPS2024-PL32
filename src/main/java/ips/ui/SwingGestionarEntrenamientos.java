@@ -556,7 +556,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			txtEquipoElegido.setFocusable(false);
 			txtEquipoElegido.setBackground(new Color(255, 255, 255));
 			txtEquipoElegido.setEditable(false);
-			txtEquipoElegido.setText("Ninguno");
+			txtEquipoElegido.setText("Ningun equipo seleccionado");
 			txtEquipoElegido.setColumns(20);
 		}
 		return txtEquipoElegido;
@@ -646,7 +646,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		if (txtInstalacionElegida == null) {
 			txtInstalacionElegida = new JTextField();
 			txtInstalacionElegida.setFocusable(false);
-			txtInstalacionElegida.setText("Ninguno");
+			txtInstalacionElegida.setText("Ninguna instalacion seleccionada");
 			txtInstalacionElegida.setEditable(false);
 			txtInstalacionElegida.setColumns(20);
 			txtInstalacionElegida.setBackground(Color.WHITE);
