@@ -273,7 +273,7 @@ public class EmpleadosService {
 
 		case "Pre-Benjamin":
 
-			return gestEquipos.getJugadores(6, 8);
+			return gestEquipos.getJugadores(6, 8); 
 
 		case "Benjamin":
 
@@ -486,7 +486,7 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public boolean eliminarHorario(String id_horario, String id_empleado) {
+	public boolean eliminarHorario(int id_horario, int id_empleado) {
 
 		return gestEmpl.eliminarHorario(id_horario, id_empleado);
 
@@ -506,7 +506,7 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public boolean aniadirHorarioDiario(String id_empleado, String h_inicio, String h_fin, String fecha) {
+	public boolean aniadirHorarioDiario(int id_empleado, String h_inicio, String h_fin, String fecha) {
 
 		return gestEmpl.aniadirHorarioDiario(id_empleado, h_inicio, h_fin, fecha);
 
@@ -522,7 +522,7 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin, String diaSemana) {
+	public boolean aniadirHorarioSemanal(int id_empleado, String h_inicio, String h_fin, String diaSemana) {
 
 		return gestEmpl.aniadirHorarioSemanal(id_empleado, h_inicio, h_fin, diaSemana);
 
