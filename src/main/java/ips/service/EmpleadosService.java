@@ -464,13 +464,13 @@ public class EmpleadosService {
 
 	}
 
-	public List<List<String>> getHorarioSemanal(String id) {
+	public List<List<String>> getHorarioSemanal(int id) {
 
 		return gestEmpl.getHorarioSemanal(id);
 
 	}
 
-	public List<List<String>> getHorarioDiario(String id) {
+	public List<List<String>> getHorarioDiario(int id) {
 
 		return gestEmpl.getHorarioDiario(id);
 
