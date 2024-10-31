@@ -1,0 +1,228 @@
+package ips.ui;
+
+import javax.swing.*;
+import javax.swing.text.MaskFormatter;
+
+import com.toedter.calendar.JDateChooser;
+
+import ips.service.EntradasService;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+
+public class SwingNuevoAbono extends JFrame {
+
+    private static final long serialVersionUID = 1L;
+
+    private JPanel panelSesion;
+
+    private EntradasService serviceManager;
+    private JLabel lblNombre, lblApellidos, lblTelefono, lblDireccion, lblTribuna, lblSeccion;
+    private JTextField txtNombre, txtApellidos, txtTelefono, txtDireccion;
+    private JButton btnConfirmar;
+    private JLabel lblPrecio;
+    private JLabel lblFechaDeNacimiento;
+    private JComboBox<Object> cBTribuna;
+    private JComboBox<Object> cBSeccion;
+
+	private JDateChooser dcFecha;
+
+    public SwingNuevoAbono(EntradasService serviceManager) {
+        this.serviceManager = serviceManager;
+        setTitle("Gestión abonos");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 833, 539);
+        getContentPane().add(getPanelSesion(), BorderLayout.CENTER);
+    }
+
+    private JPanel getPanelSesion() {
+        if (panelSesion == null) {
+            panelSesion = new JPanel();
+            panelSesion.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+            panelSesion.setLayout(new GridLayout(0, 2, 10, 10));
+
+            panelSesion.add(getLblNombre());
+            panelSesion.add(getTxtNombre());
+
+            panelSesion.add(getLblApellidos());
+            panelSesion.add(getTxtApellidos());
+
+            panelSesion.add(getLblFechaDeNacimiento());
+            panelSesion.add(getDcFecha());
+
+            panelSesion.add(getLblTelefono());
+            panelSesion.add(getTxtTelefono());
+
+            panelSesion.add(getLblDireccion());
+            panelSesion.add(getTxtDireccion());
+
+            // Agrega un separador con el texto "Asiento"
+            panelSesion.add(new JSeparator(SwingConstants.HORIZONTAL));
+            panelSesion.add(new JLabel("Asiento", SwingConstants.CENTER));
+
+            panelSesion.add(getLblTribuna());
+            panelSesion.add(getCBTribuna());
+
+            panelSesion.add(getLblSeccion());
+            panelSesion.add(getCBSeccion());
+            panelSesion.add(getLblPrecio());
+            panelSesion.add(getBtnConfirmar());
+        }
+        return panelSesion;
+    }
+
+    private JLabel getLblNombre() {
+        if (lblNombre == null) {
+            lblNombre = new JLabel("Nombre:");
+        }
+        return lblNombre;
+    }
+
+    private JTextField getTxtNombre() {
+        if (txtNombre == null) {
+            txtNombre = new JTextField(20);
+        }
+        return txtNombre;
+    }
+
+    private JLabel getLblApellidos() {
+        if (lblApellidos == null) {
+            lblApellidos = new JLabel("Apellidos:");
+        }
+        return lblApellidos;
+    }
+
+    private JTextField getTxtApellidos() {
+        if (txtApellidos == null) {
+            txtApellidos = new JTextField(20);
+        }
+        return txtApellidos;
+    }
+
+    private JLabel getLblTelefono() {
+        if (lblTelefono == null) {
+            lblTelefono = new JLabel("Número de teléfono:");
+        }
+        return lblTelefono;
+    }
+
+    private JTextField getTxtTelefono() {
+        if (txtTelefono == null) {
+            txtTelefono = new JTextField(20);
+        }
+        return txtTelefono;
+    }
+
+    private JLabel getLblDireccion() {
+        if (lblDireccion == null) {
+            lblDireccion = new JLabel("Dirección:");
+        }
+        return lblDireccion;
+    }
+
+    private JTextField getTxtDireccion() {
+        if (txtDireccion == null) {
+            txtDireccion = new JTextField(20);
+        }
+        return txtDireccion;
+    }
+
+    private JLabel getLblTribuna() {
+        if (lblTribuna == null) {
+            lblTribuna = new JLabel("Tribuna:");
+        }
+        return lblTribuna;
+    }
+
+    private JLabel getLblSeccion() {
+        if (lblSeccion == null) {
+            lblSeccion = new JLabel("Sección:");
+        }
+        return lblSeccion;
+    }
+
+    private JButton getBtnConfirmar() {
+        if (btnConfirmar == null) {
+            btnConfirmar = new JButton("Confirmar");
+        }
+        return btnConfirmar;
+    }
+	private JLabel getLblPrecio() {
+		if (lblPrecio == null) {
+			lblPrecio = new JLabel("Precio: -");
+		}
+		return lblPrecio;
+	}
+	private JLabel getLblFechaDeNacimiento() {
+		if (lblFechaDeNacimiento == null) {
+			lblFechaDeNacimiento = new JLabel("Fecha de nacimiento: ");
+		}
+		return lblFechaDeNacimiento;
+	}
+	private JDateChooser getDcFecha() {
+		if (dcFecha == null) {
+			dcFecha = new JDateChooser();
+			dcFecha.setDateFormatString("dd/MM/yyyy");
+			dcFecha.setVisible(true);
+			dcFecha.setMaxSelectableDate(Date.from(Instant.now()));
+			
+			dcFecha.addPropertyChangeListener("date", new PropertyChangeListener() {
+				@Override
+				public void propertyChange(PropertyChangeEvent evt) {
+					updatePrecio();
+				}
+	        });
+			
+		}
+		return dcFecha;
+	}
+	private JComboBox<?> getCBTribuna() {
+		if (cBTribuna == null) {
+			cBTribuna = new JComboBox<Object>(serviceManager.getTribunas());
+			cBTribuna.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					updatePrecio();
+				}
+
+			});
+			cBTribuna.setSelectedIndex(0);
+		}
+		return cBTribuna;
+	}
+
+	private JComboBox<?> getCBSeccion() {
+		if (cBSeccion == null) {
+			cBSeccion = new JComboBox<Object>(serviceManager.getSecciones());
+			cBSeccion.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					updatePrecio();
+				}
+			});
+			cBSeccion.setSelectedIndex(0);
+		}
+		return cBSeccion;
+	}
+	
+	private void updatePrecio() {
+		getLblPrecio();
+		if((String)getCBTribuna().getSelectedItem() != null) {
+			lblPrecio.setText("Precio: " +  serviceManager.getPrecio(getDcFecha().getDate(),(String)getCBTribuna().getSelectedItem()));
+		}else {
+			lblPrecio.setText("Precio: -");
+		}
+		repaint();
+		revalidate();
+		
+	}
+
+	
+
+	}

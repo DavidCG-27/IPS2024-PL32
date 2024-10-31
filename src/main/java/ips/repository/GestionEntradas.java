@@ -8,6 +8,9 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 
 import ips.model.PedidoEntradas;
 import ips.service.FacturaService;
@@ -23,6 +26,7 @@ public class GestionEntradas {
 	SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
 	
 	public static final int PRECIO_UNIDAD = 30; 
+	private static final float DESCUENTO_EDAD = 0.33f;
 	
 	
 	private static final String ASIENTOS_LIBRES_EN_FILA = "Select sum(asientos) from entradas where tribuna = ? and seccion = ? and fila = ?";
@@ -34,6 +38,8 @@ public class GestionEntradas {
 	private static final String TABLA_MOSTRAR = "Select * from entradas";
 	
 	private static final String TABLA_MOSTRAR2 = "Select * from facturas";
+
+	
 		
 	
 	public String[] getTribunas() {
@@ -203,6 +209,48 @@ public class GestionEntradas {
 		//mostrarTabla();
 		
 		return res;
+	}
+	
+	//--------------------------ABONOS-------------------------------------
+
+	public float getPrecioAbono(Date date, String tribuna) {
+		float precio = 0;
+		switch(tribuna) {
+		case "A":
+			
+		case "D":
+			precio = 300;
+			break;
+		case "B":
+			precio = 400;
+			break;
+		case "C":
+			precio = 500;
+			break;
+		}
+		float descuento = calcularDescuentoPorEdad(date);
+		
+		return precio - precio*descuento;
+	}
+	
+	private float calcularDescuentoPorEdad(Date date) {
+		
+	    if (date == null) {
+	        return 0; 
+	    }
+	    
+	    LocalDate dateLocal = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+	    LocalDate fechaActual = LocalDate.now();
+	    
+	    int edad = fechaActual.getYear() - dateLocal.getYear();
+	    
+	    
+	    if (dateLocal.plusYears(edad).isAfter(fechaActual)) {
+	        edad--;
+	    }
+	    
+	    
+	    return (edad < 18 || edad >= 65) ? DESCUENTO_EDAD : 0;
 	}
 	
 

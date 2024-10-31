@@ -6,20 +6,23 @@ import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 
 import java.awt.*;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class SwingCompraAbonos extends JFrame {
     
     private static final long serialVersionUID = 1L;
 
     private JPanel panelSesion;
-    private JLabel lblNewLabel_1;
-    private JLabel lblNewLabel;
+    private JLabel lbltexto;
+    private JLabel lblDni;
     private JTextField textField;
-    private JButton btnNewButton;
+    private JButton btnSesion;
     
     private EntradasService serviceManager;
 
     public SwingCompraAbonos(EntradasService serviceManager) {
+    	this.serviceManager =serviceManager;
         setTitle("Gestión abonos");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 833, 539);
@@ -28,42 +31,33 @@ public class SwingCompraAbonos extends JFrame {
 
     private JPanel getPanelSesion() {
         if (panelSesion == null) {
-            panelSesion = new JPanel(new GridBagLayout());
-            panelSesion.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); // Espaciado alrededor
-            GridBagConstraints gbc = new GridBagConstraints();
-            gbc.insets = new Insets(10, 0, 10, 0); // Margen entre componentes
-            gbc.gridx = 0;
-            gbc.gridy = 0;
-            gbc.anchor = GridBagConstraints.WEST;
+            panelSesion = new JPanel();
+            panelSesion.setLayout(new BoxLayout(panelSesion, BoxLayout.Y_AXIS));
+            panelSesion.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); 
 
-            panelSesion.add(getLblNewLabel_1(), gbc);
             
-            gbc.gridy++;
-            panelSesion.add(getLblNewLabel(), gbc);
-            
-            gbc.gridy++;
-            gbc.fill = GridBagConstraints.HORIZONTAL;
-            panelSesion.add(getTextField(), gbc);
-
-            gbc.gridy++;
-            gbc.fill = GridBagConstraints.NONE;
-            panelSesion.add(getBtnNewButton(), gbc);
+            panelSesion.add(getLbltexto());
+            panelSesion.add(getLblDni());
+            panelSesion.add(getTextField());
+            panelSesion.add(getBtnSesion());
         }
         return panelSesion;
     }
 
-    private JLabel getLblNewLabel_1() {
-        if (lblNewLabel_1 == null) {
-            lblNewLabel_1 = new JLabel("Inicie sesión para obtener los datos de su abono o para comprar uno asignado a este DNI");
+
+
+    private JLabel getLbltexto() {
+        if (lbltexto == null) {
+            lbltexto = new JLabel("Inicie sesión para obtener los datos de su abono o para comprar uno asignado a este DNI");
         }
-        return lblNewLabel_1;
+        return lbltexto;
     }
 
-    private JLabel getLblNewLabel() {
-        if (lblNewLabel == null) {
-            lblNewLabel = new JLabel("Introduzca su DNI: ");
+    private JLabel getLblDni() {
+        if (lblDni == null) {
+            lblDni = new JLabel("Introduzca su DNI: ");
         }
-        return lblNewLabel;
+        return lblDni;
     }
 
     private JTextField getTextField() {
@@ -73,10 +67,16 @@ public class SwingCompraAbonos extends JFrame {
         return textField;
     }
 
-    private JButton getBtnNewButton() {
-        if (btnNewButton == null) {
-            btnNewButton = new JButton("Inicia sesión");
+    private JButton getBtnSesion() {
+        if (btnSesion == null) {
+            btnSesion = new JButton("Inicia sesión");
+            btnSesion.addActionListener(new ActionListener() {
+            	public void actionPerformed(ActionEvent e) {
+            		SwingNuevoAbono sna = new SwingNuevoAbono(serviceManager);
+            		sna.setVisible(true);
+            	}
+            });
         }
-        return btnNewButton;
+        return btnSesion;
     }
 }

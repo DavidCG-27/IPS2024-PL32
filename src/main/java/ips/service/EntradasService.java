@@ -1,5 +1,7 @@
 package ips.service;
 
+import java.util.Date;
+
 import ips.repository.GestionEntradas;
 
 public class EntradasService {
@@ -43,6 +45,11 @@ public class EntradasService {
 	}
 	public boolean[][] getMatrizEntradas(String tribuna, String seccion) {
 		return gestEntr.generarMatrizAsientosSeccion(tribuna, seccion);
+	}
+
+	public float getPrecio(Date date, String tribuna) {
+		return gestEntr.getPrecioAbono(date,tribuna);
+		
 	}
 
 }
