@@ -1,0 +1,48 @@
+package ips.service;
+
+import ips.repository.GestionEntradas;
+
+public class EntradasService {
+	private GestionEntradas gestEntr = new GestionEntradas();
+	
+
+	
+	public String[] getSecciones() {
+
+		return gestEntr.getSecciones();
+
+	}
+
+	public String[] getTribunas() {
+
+		return gestEntr.getTribunas();
+
+	}
+	
+	public int getMaxFila() {
+
+		return gestEntr.getMaxFilas();
+
+	}
+
+	public int getMaxAsientos() {
+
+		return gestEntr.getMaxAsientosFila();
+
+	}
+
+	public boolean compraEntradas(String tribuna, String seccion, int asientos) {
+
+		return gestEntr.compra(tribuna, seccion, asientos);
+
+	}
+
+	public void mostrarEntradas() {
+
+		gestEntr.mostrarTabla();
+	}
+	public boolean[][] getMatrizEntradas(String tribuna, String seccion) {
+		return gestEntr.generarMatrizAsientosSeccion(tribuna, seccion);
+	}
+
+}

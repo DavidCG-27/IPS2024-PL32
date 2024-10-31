@@ -227,7 +227,7 @@ public class GestionEmpleados {
 		}
 	}
 
-	public List<List<String>> getHorarioSemanal(String id) {
+	public List<List<String>> getHorarioSemanal(int id) {
 	    List<List<String>> result = new ArrayList<>();
 	    
 	    for (int i = 0; i < 7; i++) {
@@ -236,7 +236,7 @@ public class GestionEmpleados {
 
 	    try (Connection con = db.getConnection();
 	         PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
-	        pst.setString(1, id);
+	        pst.setInt(1, id);
 	        ResultSet rs = pst.executeQuery();
 	        
 	        printResultSet(rs);
@@ -280,11 +280,11 @@ public class GestionEmpleados {
 	}
 
 
-	public List<List<String>> getHorarioDiario(String id) {
+	public List<List<String>> getHorarioDiario(int id) {
 		List<List<String>> result = new ArrayList<>();
 		try (Connection con = db.getConnection();
 				PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_DIARIO);) {
-			pst.setString(1, id);
+			pst.setInt(1, id);
 			ResultSet rs = pst.executeQuery();
 			while (rs.next()) {
 				List<String> horario = new ArrayList<>();
@@ -301,10 +301,10 @@ public class GestionEmpleados {
 		}
 	}
 
-	public boolean eliminarHorario(String id_horario, String id_empleado) {
+	public boolean eliminarHorario(int id_horario, int id_empleado) {
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(DELETE_HORARIO);) {
-			pst.setString(1, id_horario);
-			pst.setString(2, id_empleado);
+			pst.setInt(1, id_horario);
+			pst.setInt(2, id_empleado);
 
 			int filasAfectadas = pst.executeUpdate();
 
@@ -326,7 +326,7 @@ public class GestionEmpleados {
 	 * @param h_fin          Hora de fin
 	 * @param deFechaAString Fecha del dia en concreto
 	 */
-	public boolean aniadirHorarioDiario(String id_empleado, String h_inicio, String h_fin, String fecha) {
+	public boolean aniadirHorarioDiario(int id_empleado, String h_inicio, String h_fin, String fecha) {
 		PreparedStatement psHorario = null;
 		PreparedStatement psAsignacion = null;
 		PreparedStatement psSelect = null;
@@ -338,7 +338,7 @@ public class GestionEmpleados {
 			con.setAutoCommit(false);
 
 			psSelect = con.prepareStatement(SELECT_HORARIO_DIARIO_ANADIR);
-			psSelect.setInt(1, Integer.parseInt(id_empleado));
+			psSelect.setInt(1, (id_empleado));
 			psSelect.setString(2, fecha);
 			rs = psSelect.executeQuery();
 
@@ -363,7 +363,7 @@ public class GestionEmpleados {
 				}
 
 				psAsignacion = con.prepareStatement(INSERT_ASIGNACION_EMPLEADOS);
-				psAsignacion.setInt(1, Integer.parseInt(id_empleado));
+				psAsignacion.setInt(1, (id_empleado));
 				psAsignacion.setInt(2, horarioId);
 				psAsignacion.setString(3, "TRABAJO");
 				psAsignacion.setString(4, "DIARIO");
@@ -382,7 +382,7 @@ public class GestionEmpleados {
 		}
 	}
 
-	public boolean aniadirHorarioSemanal(String id_empleado, String h_inicio, String h_fin, String diaSemana) {
+	public boolean aniadirHorarioSemanal(int id_empleado, String h_inicio, String h_fin, String diaSemana) {
 		PreparedStatement psHorario = null;
 		PreparedStatement psAsignacion = null;
 		PreparedStatement psSelect = null;
@@ -392,7 +392,7 @@ public class GestionEmpleados {
 		
 		try (Connection con = db.getConnection();) {
 			psSelect = con.prepareStatement(SELECT_HORARIO_SEMANAL);
-			psSelect.setInt(1, Integer.parseInt(id_empleado));
+			psSelect.setInt(1, (id_empleado));
 			rs = psSelect.executeQuery();
 
 			if (rs.next()) {
@@ -429,7 +429,7 @@ public class GestionEmpleados {
 			}
 
 			psAsignacion = con.prepareStatement(INSERT_ASIGNACION_EMPLEADOS);
-			psAsignacion.setInt(1, Integer.parseInt(id_empleado));
+			psAsignacion.setInt(1, (id_empleado));
 			psAsignacion.setInt(2, horarioId);
 			psAsignacion.setString(3, "TRABAJO");
 			psAsignacion.setString(4, "SEMANAL");

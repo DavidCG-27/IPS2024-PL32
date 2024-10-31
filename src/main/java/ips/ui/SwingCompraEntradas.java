@@ -7,6 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import ips.service.EmpleadosService;
+import ips.service.EntradasService;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -45,7 +46,7 @@ public class SwingCompraEntradas extends JFrame {
 	private JLabel lblNumeroDeAsientos;
 	private JSpinner spinnerNumeroDeAsientos;
 
-	private EmpleadosService serviceManage;
+	private EntradasService serviceManage;
 	private JPanel panelOpciones;
 	private JButton btnCancelar;
 	private JButton btnConfirmar;
@@ -58,7 +59,7 @@ public class SwingCompraEntradas extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public SwingCompraEntradas(EmpleadosService serviceManage) {
+	public SwingCompraEntradas(EntradasService serviceManage) {
 		setTitle("Entradas");
 		setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
 		this.serviceManage = serviceManage;

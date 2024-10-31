@@ -1,36 +1,37 @@
 
 package ips.ui;
 
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-import javax.swing.table.DefaultTableModel;
-
-import ips.service.FacturaService;
-import ips.service.EmpleadosService;
-import javax.swing.JDialog;
-import java.awt.CardLayout;
-import java.util.Date;
-import java.util.List;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
+import java.awt.CardLayout;
 import java.awt.Color;
-import javax.swing.border.LineBorder;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
+import java.awt.Dimension;
 import java.awt.Font;
-import javax.swing.JButton;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
-import java.awt.event.ActionEvent;
-import com.toedter.calendar.JDateChooser;
-import net.miginfocom.swing.MigLayout;
+import java.util.Date;
+import java.util.List;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
-import javax.swing.JSpinner;
-import javax.swing.JComboBox;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableModel;
+
+import com.toedter.calendar.JDateChooser;
+
+import ips.service.EmpleadosService;
+import ips.service.FacturaService;
+import net.miginfocom.swing.MigLayout;
 
 public class SwingGestionarInstalaciones extends JDialog {
 
@@ -45,7 +46,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private CardLayout layout;
 	private JPanel panelPrincipal;
 	private JScrollPane panelTabla;
-	private JTable table;
+	private JTable tableHorariosRegistrados;
 	private JPanel panelDatos;
 	private JPanel panelCabecera;
 	private JLabel lblHorariosRegistrados;
@@ -173,13 +174,13 @@ public class SwingGestionarInstalaciones extends JDialog {
 	 * @return
 	 */
 	private boolean comprobarFecha() {
-		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 		int horaIni = (Integer) getSpHoraIni().getValue();
 		int minIni = (Integer) getSpMinIni().getValue();
 		int horaFin = (Integer) getSpHoraFin().getValue();
 		int minFin = (Integer) getSpMinFin().getValue();
-
-		if (service.comprobarFecha(sdf.format(getDcFechaInicio().getDate()), horaIni, minIni, horaFin, minFin,
+		Date date = getDcFechaInicio().getDate();
+		String datosDia = obtenerDatosDelDia(date);
+		if (service.comprobarFecha(datosDia, horaIni, minIni, horaFin, minFin,
 				getCbInstalaciones().getSelectedItem().toString().split("[\\[\\]]")[1])) {
 			JOptionPane.showMessageDialog(contentPane, "Se puede reservar el dia y hora seleccionados.", "Información",
 					JOptionPane.INFORMATION_MESSAGE);
@@ -287,12 +288,11 @@ public class SwingGestionarInstalaciones extends JDialog {
 	public void finalizarReserva() {
 		String[] parts = getCbInstalaciones().getSelectedItem().toString().split("\\[|\\]|,");
 		String idInstalacion = parts[1].trim();
-		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 		if (service.registrarHorariorReserva(Integer.parseInt(idInstalacion), getTxtNombreReservante().getText(),
 				Integer.parseInt(getTxtTarjeta().getText()),
 				String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue()),
 				String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue()),
-				sdf.format(getDcFechaInicio().getDate()))) {
+				this.obtenerDatosDelDia(getDcFechaInicio().getDate()))) {
 			FacturaService fs = new FacturaService();
 			fs.finalizarReserva(importe);
 			JOptionPane.showMessageDialog(contentPane, "Se ha añadido la reserva con exito", "Información",
@@ -321,32 +321,33 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (panelTabla == null) {
 			panelTabla = new JScrollPane();
 			panelTabla.setBorder(new LineBorder(new Color(0, 0, 0)));
-			panelTabla.setViewportView(getTable());
+			panelTabla.setViewportView(getTableHorariosRegistrados());
 		}
 		return panelTabla;
 	}
 
-	private JTable getTable() {
-		if (table == null) {
-			table = new JTable();
-			table.setEnabled(false);
-			table.setBackground(Color.WHITE);
-			table.getTableHeader().setReorderingAllowed(false);
-			table.setDefaultEditor(Object.class, null);
+	private JTable getTableHorariosRegistrados() {
+		if (tableHorariosRegistrados == null) {
+			tableHorariosRegistrados = new JTable();
+			tableHorariosRegistrados.setEnabled(false);
+			tableHorariosRegistrados.setBackground(Color.WHITE);
+			tableHorariosRegistrados.getTableHeader().setReorderingAllowed(false);
+			tableHorariosRegistrados.setDefaultEditor(Object.class, null);
 		}
-		return table;
+		return tableHorariosRegistrados;
 	}
 
 	private void mostrarHorarios() {
 		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion", "ID" };
+		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion"};
 		for (String col : columnas) {
 			model.addColumn(col);
 		}
 		List<String[]> horarios = service.getHorariosInstalaciones();
-		for (String[] horario : horarios)
+		for (String[] horario : horarios) {
 			model.addRow(horario);
-		getTable().setModel(model);
+		}
+		getTableHorariosRegistrados().setModel(model);
 	}
 
 	private JPanel getPanelDatos() {
@@ -383,7 +384,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JLabel getLblHorariosRegistrados() {
 		if (lblHorariosRegistrados == null) {
 			lblHorariosRegistrados = new JLabel("Horarios registrados:");
-			lblHorariosRegistrados.setLabelFor(getTable());
+			lblHorariosRegistrados.setLabelFor(getTableHorariosRegistrados());
 			lblHorariosRegistrados.setFont(new Font("Arial Black", Font.BOLD, 12));
 			lblHorariosRegistrados.setBackground(Color.WHITE);
 		}
@@ -394,6 +395,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (btnContinuar == null) {
 			btnContinuar = new JButton("Comprobar y añadir horario");
 			btnContinuar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					if (comprobarCampos() && comprobarFecha()) {
 						confirmarHorario();
@@ -429,6 +431,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (btnAtras == null) {
 			btnAtras = new JButton("Atras");
 			btnAtras.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					habilitarDatos();
 					getPanelDatosReservante().setVisible(false);
@@ -465,13 +468,15 @@ public class SwingGestionarInstalaciones extends JDialog {
 			model.addColumn(col);
 		}
 		List<String[]> horarios = service.getHorariosInstalacionesCampo(datosInstalacion);
-		for (String[] horario : horarios)
+		for (String[] horario : horarios) {
 			model.addRow(horario);
-		getTable().setModel(model);
+		}
+		getTableHorariosRegistrados().setModel(model);
 	}
 
 	private void actualizaListaHorariosFecha() {
 		Date selectedDate = dcFechaInicio.getDate();
+		
 		if (selectedDate != null) {
 			String datosDelDia = obtenerDatosDelDia(selectedDate);
 
@@ -481,9 +486,10 @@ public class SwingGestionarInstalaciones extends JDialog {
 				model.addColumn(col);
 			}
 			List<String[]> horarios = service.getHorariosInstalacionesFecha(datosDelDia);
-			for (String[] horario : horarios)
+			for (String[] horario : horarios) {
 				model.addRow(horario);
-			getTable().setModel(model);
+			}
+			getTableHorariosRegistrados().setModel(model);
 		}
 	}
 
@@ -498,14 +504,15 @@ public class SwingGestionarInstalaciones extends JDialog {
 				model.addColumn(col);
 			}
 			List<String[]> horarios = service.getHorariosInstalacionesMixta(datosDelDia, datosInstalacion);
-			for (String[] horario : horarios)
+			for (String[] horario : horarios) {
 				model.addRow(horario);
-			getTable().setModel(model);
+			}
+			getTableHorariosRegistrados().setModel(model);
 		}
 	}
 
 	private String obtenerDatosDelDia(Date fecha) {
-		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		return sdf.format(fecha);
 	}
 
@@ -617,6 +624,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (btnAnadirReserva == null) {
 			btnAnadirReserva = new JButton("Añadir Reserva");
 			btnAnadirReserva.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					if (comprobarFinalizacion()) {
 						finalizarReserva();
@@ -720,6 +728,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		if (btnsalir == null) {
 			btnsalir = new JButton("Salir");
 			btnsalir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					cerrarVentana();
 				}

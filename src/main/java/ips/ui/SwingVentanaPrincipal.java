@@ -13,6 +13,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import ips.service.EmpleadosService;
+import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.TiendaService;
 
@@ -32,6 +33,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JLabel lbTitulo_1;  
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
+	private EntradasService entradasService;
 	private JButton btTienda;
 	private JButton btnFranjasEntrevistas;
 	private JButton btnHorarios;
@@ -39,6 +41,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JButton btHistorialVentas;
 	private JButton btnEntrevista;
 	private JButton btnEntrenamientos;
+	private JButton btnAbonos;
 
 	/**
 	 * Create the frame.
@@ -47,6 +50,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		serviceManager = new EmpleadosService();
 		tiendaService = new TiendaService();
 		facturaService = new FacturaService();
+		entradasService = new EntradasService();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 563, 336);
 		contentPane = new JPanel();
@@ -77,6 +81,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtnGestInstalaciones());
 			panel.add(getBtnEntrevista());
 			panel.add(getBtnEntrenamientos());
+			panel.add(getBtnAbonos());
 		}
 		return panel;
 	}
@@ -117,7 +122,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			btCompraEntradas.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingCompraEntradas sw = new SwingCompraEntradas(serviceManager);
+					SwingCompraEntradas sw = new SwingCompraEntradas(entradasService);
 					sw.setVisible(true);
 				}
 			});
@@ -241,5 +246,17 @@ public class SwingVentanaPrincipal extends JFrame {
 			});
 		}
 		return btnEntrenamientos;
+	}
+	private JButton getBtnAbonos() {
+		if (btnAbonos == null) {
+			btnAbonos = new JButton("Abonos");
+			btnAbonos.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingCompraAbonos sa = new SwingCompraAbonos(entradasService);
+					sa.setVisible(true);
+				}
+			});
+		}
+		return btnAbonos;
 	}
 }

@@ -1,6 +1,10 @@
 package ips.ui;
 
 import javax.swing.*;
+
+import ips.service.EmpleadosService;
+import ips.service.EntradasService;
+
 import java.awt.*;
 
 public class SwingCompraAbonos extends JFrame {
@@ -12,8 +16,10 @@ public class SwingCompraAbonos extends JFrame {
     private JLabel lblNewLabel;
     private JTextField textField;
     private JButton btnNewButton;
+    
+    private EntradasService serviceManager;
 
-    public SwingCompraAbonos() {
+    public SwingCompraAbonos(EntradasService serviceManager) {
         setTitle("Gestión abonos");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 833, 539);

@@ -12,6 +12,7 @@ DROP TABLE IF EXISTS Merchandising;
 DROP TABLE IF EXISTS VentasMerchandising;
 DROP TABLE IF EXISTS Entrevistas;
 DROP TABLE IF EXISTS Asignacion_entrenamiento;
+DROP TABLE IF EXISTS Noticias;
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -19,7 +20,7 @@ CREATE TABLE Empleados (
     nombre TEXT NOT NULL,
     apellido TEXT NOT NULL,
     telefono TEXT,
-    fecha_nacimiento TEXT NOT NULL,
+    fecha_nacimiento DATE NOT NULL,
     posicion TEXT,
     salario REAL NOT NULL,
     es_deportivo INTEGER DEFAULT 0
@@ -29,7 +30,7 @@ CREATE TABLE Horarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     h_inicio TEXT NOT NULL,
     h_fin TEXT NOT NULL,
-    fecha TEXT
+    fecha DATE NOT NULL
 );
 
 CREATE TABLE Instalaciones (
@@ -38,7 +39,7 @@ CREATE TABLE Instalaciones (
 );
 
 CREATE TABLE Asignacion_Empleados (
-    empleado_id TEXT,
+    empleado_id INTEGER,
     horario_id INTEGER,
     tipo_reserva TEXT,
     tipo_horario TEXT,
@@ -52,7 +53,7 @@ CREATE TABLE Asignacion_Empleados (
 CREATE TABLE Asignacion_Instalacion (
     instalacion_id INTEGER,
     horario_id INTEGER,
-    equipo_id TEXT,
+    equipo_id INTEGER,
     PRIMARY KEY (instalacion_id, horario_id, equipo_id),
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id)
@@ -62,17 +63,17 @@ CREATE TABLE Asignacion_Instalacion (
 CREATE TABLE Asignacion_reserva_instalacion (
     instalacion_id INTEGER,
     horario_id INTEGER,
-    nombre_usuario TEXT NOT NULL,
+    nombre_usuario TEXT,
     tarjeta INTEGER NOT NULL,
-    PRIMARY KEY (instalacion_id, horario_id),
+    PRIMARY KEY (instalacion_id, horario_id, nombre_usuario),
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id)
 );
 
 CREATE TABLE Asignacion_entrenamiento (
-    horario_id TEXT,
-    equipo_id TEXT,
-    instalacion_id TEXT,
+    horario_id INTEGER,
+    equipo_id INTEGER,
+    instalacion_id INTEGER,
     PRIMARY KEY (equipo_id, horario_id,instalacion_id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id),
     FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
@@ -80,7 +81,7 @@ CREATE TABLE Asignacion_entrenamiento (
 );
 
 CREATE TABLE Equipos (
-    id_equipo TEXT PRIMARY KEY ,
+    id_equipo INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
     es_profesional INTEGER NOT NULL,        
     es_primer_equipo INTEGER,              
@@ -94,7 +95,7 @@ CREATE TABLE Equipos (
 );
 
 CREATE TABLE Es_Jugador (
-    id_jugador TEXT,
+    id_jugador INTEGER,
     id_equipo INTEGER,
     PRIMARY KEY (id_jugador, id_equipo),
     FOREIGN KEY (id_jugador) REFERENCES Empleados(dni),
@@ -102,7 +103,7 @@ CREATE TABLE Es_Jugador (
 );
 
 CREATE TABLE Facturas (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     importe REAL NOT NULL,
     fecha_venta TEXT NOT NULL,
     concepto TEXT,
@@ -110,7 +111,7 @@ CREATE TABLE Facturas (
 );
 
 CREATE TABLE Entradas (
-    id TEXT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     tribuna TEXT NOT NULL,
     seccion TEXT NOT NULL,
     fila INTEGER NOT NULL,
@@ -139,10 +140,17 @@ CREATE TABLE VentasMerchandising (
 );
 
 CREATE TABLE Entrevistas (
-    id integer PRIMARY KEY AUTOINCREMENT,
-    empleado_id TEXT NOT NULL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    empleado_id INTEGER NOT NULL,
     horario_id INTEGER NOT NULL,
-    asignada integer not null DEFAULT 0,
+    asignada INTEGER not null DEFAULT 0,
     medio_de_comunicacion TEXT,
     FOREIGN KEY (empleado_id, horario_id) REFERENCES Asignacion_Empleados(empleado_id, horario_id)
+);
+
+CREATE TABLE Noticias (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	titulo TEXT NOT NULL,
+	contenido TEXT NOT NULL,
+	imagen TEXT
 );
