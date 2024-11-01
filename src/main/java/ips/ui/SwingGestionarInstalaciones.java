@@ -89,7 +89,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
-		setTitle("IPSportiva España : Gestion de reserva de instalaciones");
+		setTitle("Innovazione Progretti Sportiva España : Gestion de reserva de instalaciones");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

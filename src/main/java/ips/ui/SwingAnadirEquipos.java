@@ -95,7 +95,7 @@ public class SwingAnadirEquipos extends JDialog {
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
-		setTitle("IPSportiva España : Añadir equipos deportivos");
+		setTitle("Innovazione Progretti Sportiva España : Añadir equipos deportivos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -240,7 +240,7 @@ public class SwingAnadirEquipos extends JDialog {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					layout.show(contentPane, "panelDatosEquipo");
-					setTitle("IPSportiva España : Añadir equipos deportivos");
+					setTitle("Innovazione Progretti Sportiva España : Añadir equipos deportivos");
 				}
 			});
 		}
@@ -448,7 +448,7 @@ public class SwingAnadirEquipos extends JDialog {
 						rellenarTablaJugadoresE();
 						getBtnBorrarJugador().setEnabled(false);
 						getBtnContinuar().setEnabled(false);
-						setTitle("IPSportiva España : Añadir equipos deportivos : Asignar jugadores");
+						setTitle("Innovazione Progretti Sportiva España : Añadir equipos deportivos : Asignar jugadores");
 					}
 				}
 			});
