@@ -13,6 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 import ips.service.EmpleadosService;
 import ips.service.FacturaService;
@@ -68,26 +69,27 @@ public class SwingVentanaPrincipal extends JFrame {
 			panelBotones = new JPanel(new GridLayout(4, 3, 10, 10));
 			panelBotones.setBackground(Color.WHITE);
 			panelBotones.setBorder(new EmptyBorder(10, 10, 10, 10));
-			panelBotones.add(createButton("Añadir Empleados", e -> new SwingAniadirEmpleados(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Añadir Equipos", e -> new SwingAnadirEquipos(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Añadir Horarios", e -> new SwingHorarioEmpleados(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Asignar Entrevistas", e -> new SwingAsignaFranjas(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Crear Franjas Entrevista", e -> new SwingCreacionFranjas(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Crear Noticias", e -> new SwingCrearNoticias(noticiasService).setVisible(true)));
-			panelBotones.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService).setVisible(true)));
-			panelBotones.add(createButton("Historial de Ventas", e -> new SwingHistorialVentas(facturaService).setVisible(true)));
-			panelBotones.add(createButton("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true)));
-			panelBotones.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true)));
+			panelBotones.add(createButton("Añadir Empleados", e -> new SwingAniadirEmpleados(empleadosService).setVisible(true), Color.green));
+			panelBotones.add(createButton("Añadir Equipos", e -> new SwingAnadirEquipos(empleadosService).setVisible(true), Color.BLUE));
+			panelBotones.add(createButton("Añadir Horarios", e -> new SwingHorarioEmpleados(empleadosService).setVisible(true), Color.green));
+			panelBotones.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService).setVisible(true), Color.BLUE));
+			panelBotones.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService).setVisible(true), Color.BLUE));
+			panelBotones.add(createButton("Asignar Entrevistas", e -> new SwingAsignaFranjas(empleadosService).setVisible(true), Color.red));
+			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(empleadosService).setVisible(true), Color.red));
+			panelBotones.add(createButton("Crear Franjas Entrevista", e -> new SwingCreacionFranjas(empleadosService).setVisible(true), Color.red));
+			panelBotones.add(createButton("Crear Noticias", e -> new SwingCrearNoticias(noticiasService).setVisible(true), Color.green));
+			panelBotones.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService).setVisible(true), Color.BLUE));
+			panelBotones.add(createButton("Historial de Ventas", e -> new SwingHistorialVentas(facturaService).setVisible(true), Color.orange));
+			panelBotones.add(createButton("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
+			panelBotones.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
 		}
 		return panelBotones;
 	}
 
-	private JButton createButton(String text, ActionListener action) {
+	private JButton createButton(String text, ActionListener action,Color color) {
 		JButton button = new JButton(text);
-		button.setFont(new Font("Arial", Font.PLAIN, 14));
+		button.setFont(new Font("Arial Black", Font.BOLD, 12));
+		button.setBorder(new LineBorder(color, 2));
 		button.addActionListener(action);
 		return button;
 	}

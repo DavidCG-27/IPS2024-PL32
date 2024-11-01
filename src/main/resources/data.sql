@@ -263,6 +263,7 @@ INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUE
 (4, 17, 12),
 (5, 18, 13),
 (5, 19, 14),
+(1, 2, 1),
 (5, 6, 4);
 
 
