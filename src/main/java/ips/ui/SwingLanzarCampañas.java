@@ -20,7 +20,7 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import ips.service.CamapañaService;
+import ips.service.CampañaService;
 
 public class SwingLanzarCampañas extends JFrame {
 
@@ -68,7 +68,7 @@ public class SwingLanzarCampañas extends JFrame {
 	private JTextArea textArea_1_1;
 	private JPanel panelInferior4;
 	private JButton btnTerminarCampaña;
-	private CamapañaService service;
+	private CampañaService service;
 	private JPanel panel_4;
 	private JLabel lblAccionesDisp;
 	private JLabel lbAccionesDispReales;
@@ -79,7 +79,7 @@ public class SwingLanzarCampañas extends JFrame {
 	private JLabel lblAccionesDisponibles3;
 	private JLabel lblAccionesDispReales3;
 
-	public SwingLanzarCampañas(CamapañaService service) {
+	public SwingLanzarCampañas(CampañaService service) {
 		this.service = service;
 		setMinimumSize(new Dimension(300, 350));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

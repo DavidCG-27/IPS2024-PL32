@@ -1,0 +1,139 @@
+package ips.ui.noticias;
+
+
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import ips.model.Noticia;
+import ips.util.Util;
+
+public class SwingModificaNoticias extends JFrame {
+
+	private Noticia n;
+	private SwingCrearNoticias sw;
+	private SwingPanelNoticia panelNoticia;
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JPanel pnBotonera;
+	private JButton btGuardar;
+	private JButton btSalir;
+
+	/**
+	 * Create the frame.
+	 */
+	public SwingModificaNoticias(Noticia n, SwingCrearNoticias sw) {
+		addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				salir();
+			}
+		});
+		this.n=n;
+		this.sw=sw;
+		sw.setVisible(false);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 749, 401);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(new BorderLayout(0, 0));
+		
+		contentPane.add(getPanelNoticia(), BorderLayout.CENTER);
+		contentPane.add(getPnBotonera(), BorderLayout.SOUTH);
+	}
+
+	private SwingPanelNoticia getPanelNoticia() {
+		if(panelNoticia == null) {
+			panelNoticia = new SwingPanelNoticia(n.getTitulo(), n.getContenido(), n.getImagen(), true);
+		}
+		return panelNoticia;
+	}
+	
+	
+
+	private JPanel getPnBotonera() {
+		if (pnBotonera == null) {
+			pnBotonera = new JPanel();
+			pnBotonera.setLayout(new GridLayout(1, 0, 0, 0));
+			pnBotonera.add(getBtGuardar());
+			pnBotonera.add(getBtSalir());
+		}
+		return pnBotonera;
+	}
+	private JButton getBtGuardar() {
+		if (btGuardar == null) {
+			btGuardar = new JButton("Añadir");
+			btGuardar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					updateNoticia();
+				}
+
+				
+			});
+			
+		}
+		return btGuardar;
+	}
+	
+	private void updateNoticia() {
+		if(comprobarDatos()) {
+			sw.getService().updateNoticia(n);
+			JOptionPane.showMessageDialog(contentPane, "¡Noticia actualizada!");
+			sw.inicializar();
+			sw.setVisible(true);
+			dispose();
+		}
+	}
+	
+	private boolean comprobarDatos() {
+		if(Util.vacioOBlanco(getPanelNoticia().getTitulo())) {
+			JOptionPane.showMessageDialog(contentPane, "ERROR\nLa noticia debe de tener un titulo", "ËRROR" ,JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if(Util.vacioOBlanco(getPanelNoticia().getContenido())) {
+			JOptionPane.showMessageDialog(contentPane, "ERROR\nLa noticia debe de tener un contenido", "ËRROR" ,JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		return true;
+	}
+
+	private JButton getBtSalir() {
+		if (btSalir == null) {
+			btSalir = new JButton("Salir");
+			btSalir.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					salir();
+				}
+			});
+		}
+		return btSalir;
+	}
+
+	/**
+	 * Cierra la ventana para volver a la principal
+	 */
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
+		if (value == JOptionPane.OK_OPTION) {
+			sw.setVisible(true);
+			sw.inicializar();
+			dispose();
+		}
+	}
+}

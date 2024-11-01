@@ -5,14 +5,14 @@ import java.util.List;
 import ips.repository.GestionAcciones;
 import ips.repository.GestionCampañas;
 
-public class CamapañaService {
+public class CampañaService {
 	private int fase = 0;
 	private int accionesTotales;
 	private int accionesDisponibles;
 	private GestionCampañas gestCamapañas;
 	private GestionAcciones gestAcciones;
 	
-	public CamapañaService() {
+	public CampañaService() {
 		this.gestCamapañas = new GestionCampañas();
 		this.gestAcciones = new GestionAcciones();
 	}

@@ -2,7 +2,7 @@
 --Datos para carga inicial de la base de datos
 -- Insertar empleados en la tabla Empleados
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES
-('12345678A', 'Juan', 'García', '555-1234', '15/07/1985', 'Gerente', 45000.00, 0),
+('12345678A', 'Tensi', 'García', '555-1234', '15/07/1985', 'Jugador', 45000.00, 0),
 ('87654321B', 'María', 'López', '555-5678', '22/05/1990', 'Secretaria', 30000.00, 0),
 ('11223344C', 'Carlos', 'Martínez', '555-9876', '30/11/1982', 'Entrenador', 40000.00, 1),
 ('99887766D', 'Laura', 'Sánchez', '555-4321', '10/02/1995', 'Desarrollador', 35000.00, 0),
@@ -130,16 +130,16 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Camiseta Azul', 'CAMISETAS', 18.75),
 ('Camiseta Amarilla', 'CAMISETAS', 20.00),
 ('Camiseta Gris', 'CAMISETAS', 16.80),
-('Pantalón Deportivo', 'PANTALONES', 40.00),
-('Pantalón Cargo', 'PANTALONES', 45.99),
-('Pantalón de Vestir', 'PANTALONES', 55.50),
-('Pantalón Corto', 'PANTALONES', 25.75),
-('Pantalón Chino', 'PANTALONES', 48.99),
-('Medias de Algodón', 'MEDIAS', 6.50),
+('Pantalon Deportivo', 'PANTALONES', 40.00),
+('Pantalon Cargo', 'PANTALONES', 45.99),
+('Pantalon de Vestir', 'PANTALONES', 55.50),
+('Pantalon Corto', 'PANTALONES', 25.75),
+('Pantalon Chino', 'PANTALONES', 48.99),
+('Medias de Algodon', 'MEDIAS', 6.50),
 ('Medias Negras', 'MEDIAS', 8.00),
 ('Medias Deportivas', 'MEDIAS', 10.20),
 ('Medias de Rayas', 'MEDIAS', 7.75),
-('Medias Térmicas', 'MEDIAS', 9.50),
+('Medias Termicas', 'MEDIAS', 9.50),
 ('Mochila Escolar', 'MOCHILAS', 35.00),
 ('Mochila de Cuero', 'MOCHILAS', 70.00),
 ('Mochila Urbana', 'MOCHILAS', 45.99),
@@ -152,49 +152,50 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Bufanda Estampada', 'BUFANDAS', 22.00),
 ('Camiseta Manga Larga', 'CAMISETAS', 21.50),
 ('Camiseta sin Mangas', 'CAMISETAS', 15.75),
-('Pantalón Slim Fit', 'PANTALONES', 52.50),
-('Pantalón de Mezclilla', 'PANTALONES', 47.99),
+('Pantalon Slim Fit', 'PANTALONES', 52.50),
+('Pantalon de Mezclilla', 'PANTALONES', 47.99),
 ('Bufanda de Terciopelo', 'BUFANDAS', 30.00);
 
-INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES
-(1, '09:00', '10:00', '10/10/2024'), 
-(2, '10:00', '11:00', '11/10/2024'),
-(3, '08:00', '10:00', '12/10/2024'), 
-(4, '11:00', '11:30', '13/10/2024'), 
-(5, '09:00', '10:00', 'Lunes'),     
-(6, '14:00', '14:15', 'Martes'),     
-(7, '08:00', '09:00', 'Miercoles'),  
-(8, '11:00', '12:00', 'Jueves'),     
-(9, '09:00', '11:00', 'Viernes'),    
-(10, '10:00', '12:00', 'Sabado'),    
-(11, '12:00', '13:00', 'Domingo'),
-(12, '09:00', '12:00', 'Lunes'), 
-(13, '10:00', '10:30', 'Martes'),  
-(14, '08:00', '09:00', 'Miercoles'),  
-(15, '11:00', '13:00', 'Jueves'),    
-(16, '09:00', '11:00', 'Viernes'),  
-(17, '10:00', '12:00', 'Sabado'),   
-(18, '12:00', '14:00', 'Domingo'),  
-(19, '07:00', '08:00', 'Lunes'),     
-(20, '13:00', '14:00', 'Martes'),    
-(21, '09:30', '10:30', 'Miercoles'), 
-(22, '14:00', '14:15', 'Jueves'),    
-(23, '10:00', '11:30', 'Viernes'),  
-(24, '08:30', '17:00', 'Sabado'),     
-(25, '11:00', '15:00', 'Domingo');  
+INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
+('09:00', '10:00', '2024-10-30'), 
+('10:00', '11:00', '2024-10-31'),
+('08:00', '10:00', '2024-11-01'), 
+('11:00', '11:30', '2024-11-02'), 
+('09:00', '10:00', '2024-11-03'),     
+('14:00', '14:15', '2024-11-04'),     
+('08:00', '09:00', '2024-11-05'),  
+('11:00', '12:00', '2024-11-06'),     
+('09:00', '11:00', '2024-11-07'),    
+('10:00', '12:00', '2024-11-08'),    
+('12:00', '13:00', '2024-11-09'),
+('09:00', '12:00', '2024-11-10'), 
+('10:00', '10:30', '2024-11-11'),  
+('08:00', '09:00', '2024-11-12'),  
+('11:00', '13:00', '2024-11-13'),    
+('09:00', '11:00', '2024-11-14'),  
+('10:00', '12:00', '2024-11-15'),   
+('12:00', '14:00', '2024-11-16'),  
+('07:00', '08:00', '2024-11-17'),     
+('13:00', '14:00', '2024-11-18'),    
+('09:30', '10:30', '2024-11-19'), 
+('14:00', '14:15', '2024-11-20'),    
+('10:00', '11:30', '2024-11-21'),  
+('08:30', '17:00', '2024-11-22'),     
+('11:00', '15:00', '2024-11-23');
+ 
 
 
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES
-(1, 1, 'TRABAJO', 'DIARIO'),
-(1, 2, 'TRABAJO', 'DIARIO'),
-(1, 5, 'TRABAJO', 'SEMANAL'),
-(1, 6, 'TRABAJO', 'SEMANAL'),
-(1, 7, 'TRABAJO', 'SEMANAL'),
-(1, 8, 'TRABAJO', 'SEMANAL'),
-(1, 9, 'TRABAJO', 'SEMANAL'),
-(2, 3, 'TRABAJO', 'DIARIO'),
-(2, 9, 'TRABAJO', 'SEMANAL'),
-(3, 5, 'TRABAJO', 'SEMANAL'),
+(2, 1, 'TRABAJO', 'DIARIO'),
+(3, 2, 'TRABAJO', 'DIARIO'),
+(4, 5, 'TRABAJO', 'SEMANAL'),
+(5, 6, 'TRABAJO', 'SEMANAL'),
+(6, 7, 'TRABAJO', 'SEMANAL'),
+(7, 8, 'TRABAJO', 'SEMANAL'),
+(8, 9, 'TRABAJO', 'SEMANAL'),
+(9, 3, 'TRABAJO', 'DIARIO'),
+(10, 9, 'TRABAJO', 'SEMANAL'),
+(11, 5, 'TRABAJO', 'SEMANAL'),
 (3, 6, 'TRABAJO', 'SEMANAL'),
 (4, 7, 'TRABAJO', 'SEMANAL'),
 (4, 8, 'TRABAJO', 'SEMANAL'),
@@ -230,47 +231,69 @@ INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_ho
 (28, 8, 'TRABAJO', 'SEMANAL'),
 (29, 3, 'TRABAJO', 'DIARIO'),
 (30, 4, 'TRABAJO', 'DIARIO'),
-(31, 2, 'TRABAJO', 'DIARIO'),
-(32, 1, 'TRABAJO', 'DIARIO');
+(31, 2, 'TRABAJO', 'DIARIO');
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva) VALUES
+(1, 1, 'ENTREVISTA');
+
+INSERT INTO Entrevistas (empleado_id, horario_id) VALUES
+(1, 1);
+
+INSERT INTO Es_jugador (id_jugador, id_equipo) VALUES
+(1, 1);
 
 
 
 INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUES
-(1, 20, 'EQU001'),
-(1, 21, 'EQU001'),
-(1, 22, 'EQU001'),
-(1, 23, 'EQU002'),
-(1, 24, 'EQU002'),
-(1, 25, 'EQU003'),
-(1, 26, 'EQU003'),
-(1, 27, 'EQU004'),
-(2, 28, 'EQU002'),
-(2, 29, 'EQU003'),
-(2, 30, 'EQU005'),
-(2, 31, 'EQU004'),
-(3, 32, 'EQU001'),
-(3, 33, 'EQU002'),
-(3, 34, 'EQU005'),
-(3, 35, 'EQU003'),
-(4, 36, 'EQU001'),
-(4, 37, 'EQU004'),
-(4, 38, 'EQU005'),
-(4, 39, 'EQU002');
+(1, 1, 3),
+(1, 4, 4),
+(2, 2, 5),
+(2, 5, 1),
+(3, 6, 2),
+(3, 7, 10),
+(4, 8, 15),
+(4, 9, 5),
+(5, 10, 3),
+(1, 11, 6),
+(1, 12, 7),
+(2, 13, 8),
+(2, 14, 9),
+(3, 15, 10),
+(4, 16, 11),
+(4, 17, 12),
+(5, 18, 13),
+(5, 19, 14),
+(5, 6, 4);
 
 
-INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
-('EQU001', 'Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
-('EQU002', 'Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
-('EQU003', 'Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
-('EQU004', 'Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
-('EQU005', 'Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006');
+
+INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
+('Real Sporting Gijon', 1, 1, NULL, '11223344C', '33445566H'),
+('Sporting Atletico', 1, 0, NULL, '23456789J', '22334455G'),
+('Sporting C', 0, NULL, 'Juvenil', 'ENT001', 'ENT002'),
+('Sporting Cadete', 0, NULL, 'Cadete', 'ENT003', 'ENT004'),
+('Sporting Infantil', 0, NULL, 'Infantil', 'ENT005', 'ENT006'),
+('Sporting Juvenil A', 0, NULL, 'Juvenil', 'ENT007', 'ENT008'),
+('Sporting Juvenil B', 0, NULL, 'Juvenil', 'ENT009', 'ENT010'),
+('Sporting Cadete B', 0, NULL, 'Cadete', 'ENT011', 'ENT012'),
+('Sporting Infantil B', 0, NULL, 'Infantil', 'ENT013', 'ENT014'),
+('Real Oviedo', 1, 1, NULL, '44556677M', '55667788N'),
+('Oviedo Atletico', 1, 0, NULL, '66778899O', '77889900P'),
+('Oviedo Juvenil', 0, NULL, 'Juvenil', 'ENT015', 'ENT016'),
+('Oviedo Cadete', 0, NULL, 'Cadete', 'ENT017', 'ENT018'),
+('Oviedo Infantil', 0, NULL, 'Infantil', 'ENT019', 'ENT020'),
+('Deportivo La Coruña', 1, 1, NULL, '55667788Q', '66778899R'),
+('Deportivo Juvenil', 0, NULL, 'Juvenil', 'ENT021', 'ENT022'),
+('Deportivo Cadete', 0, NULL, 'Cadete', 'ENT023', 'ENT024'),
+('Deportivo Infantil', 0, NULL, 'Infantil', 'ENT025', 'ENT026');
 
 
-INSERT INTO Instalaciones ( nombre_instalacion) VALUES
+INSERT INTO Instalaciones (nombre_instalacion) VALUES
 ( 'Campo principal'),
 ( 'Campo filial'),
 ( 'Campo de entrenamiento 1'),
-( 'Campo de entrenamiento 2');
+( 'Campo de entrenamiento 2'),
+( 'Campo del barrio literalmente');
 
 INSERT INTO Facturas (id, importe, fecha_venta, concepto)
 VALUES
@@ -281,6 +304,7 @@ VALUES
 	(5, 60.00, '2024-10-05', 'ENTRADA'),
 	(6, 150.00, '2024-10-06', 'INSTALACION'),
 	(7, 45.00, '2024-10-07', 'ENTRADA');
+
 
 INSERT INTO usuarios (dni, nombre, apellido)
 VALUES ('12345678A', 'Admin', 'Del Sistema');
@@ -329,4 +353,28 @@ INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
+
+-- Noticias
+
+INSERT INTO Noticias (titulo, contenido, imagen) VALUES
+('Nuevas medidas en educación', 'El gobierno ha propuesto una serie de reformas educativas que prometen mejorar el sistema de enseñanza a nivel nacional.', NULL),
+('Exposición de arte moderno', 'La galería de arte local albergará una exposición de arte moderno hasta el próximo mes.', NULL),
+('Avances en tecnología médica', 'Una nueva técnica permite mejorar la precisión de los diagnósticos a través de la inteligencia artificial.', NULL),
+('Clima extremo en el norte', 'Las condiciones meteorológicas en el norte del país han empeorado, provocando fuertes lluvias y vientos.', NULL),
+('Festival de música anual', 'El festival de música anual ha comenzado y cuenta con artistas de todo el mundo en una celebración de la diversidad cultural.', NULL),
+('Nueva serie en plataforma de streaming', 'La plataforma ha lanzado una nueva serie que se ha vuelto popular en pocos días.', NULL),
+('Conferencia sobre cambio climático', 'Expertos en cambio climático se reúnen para debatir sobre los efectos y soluciones a la crisis ambiental.', NULL),
+('Torneo de ajedrez mundial', 'El campeonato mundial de ajedrez está en su fase final y los mejores jugadores se disputan el título.', NULL),
+('Novedades en el mundo del automovilismo', 'Las últimas novedades en automóviles eléctricos están revolucionando el mercado.', NULL),
+('Investigación sobre energías renovables', 'Se ha publicado un estudio detallado sobre la eficiencia de las energías renovables en el sector industrial.', NULL),
+('Competición internacional de videojuegos', 'Gamers de todo el mundo se han reunido para la competición más esperada del año.', NULL),
+('Subida en el precio del petróleo', 'El precio del petróleo ha experimentado un aumento significativo debido a factores internacionales.', NULL),
+('Campaña de reforestación', 'Una organización ha lanzado una campaña para plantar árboles en zonas afectadas por la deforestación.', NULL),
+('Descubrimientos en arqueología', 'Un equipo de arqueólogos ha hecho hallazgos que podrían cambiar la historia conocida de la región.', NULL),
+('Incremento en el turismo local', 'Las cifras de turismo local han aumentado en el último año, fortaleciendo la economía de la región.', NULL),
+('Nuevo programa de reciclaje', 'El municipio ha implementado un nuevo programa para incentivar el reciclaje en las comunidades.', NULL),
+('Jornada de donación de sangre', 'Hospitales y centros de salud organizan una jornada para incentivar la donación de sangre y salvar vidas.', NULL),
+('Desarrollo de una vacuna innovadora', 'Científicos anuncian avances en una nueva vacuna que podría mejorar la inmunización contra diversas enfermedades.', NULL),
+('Aumento de empleos en tecnología', 'La industria tecnológica experimenta un crecimiento que ha generado más empleos y nuevas oportunidades laborales.', NULL),
+('Festival de cine internacional', 'El festival reúne a cineastas de todo el mundo y presenta estrenos exclusivos.', NULL);
 

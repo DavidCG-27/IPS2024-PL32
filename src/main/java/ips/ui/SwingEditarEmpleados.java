@@ -2,34 +2,33 @@
 
 package ips.ui;
 
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.List;
+
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableModel;
 
 import ips.service.EmpleadosService;
 import ips.util.Util;
-import java.awt.CardLayout;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
-import java.awt.Font;
-import java.util.List;
-
-import javax.swing.JDialog;
-import javax.swing.JTable;
-import javax.swing.JScrollPane;
-import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
-import javax.swing.JTextField;
-import java.awt.Component;
-import java.awt.GridLayout;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import java.awt.Color;
-import javax.swing.ListSelectionModel;
 
 /**
  * Interfaz de usuario que permite ver los empleados existentes y modificarlos o eliminarlos
@@ -366,6 +365,7 @@ public class SwingEditarEmpleados extends JDialog {
 			btEliminar.setForeground(Color.WHITE);
 			btEliminar.setBackground(new Color(255, 68, 68));
 			btEliminar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					eliminar();
 				}
@@ -393,6 +393,7 @@ public class SwingEditarEmpleados extends JDialog {
 			btnActualizar.setForeground(Color.WHITE);
 			btnActualizar.setBackground(new Color(0, 225, 56));
 			btnActualizar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					if(comprobarDatos()) {
 						if(getTxDni().getText().equals(dni_empleado))
@@ -500,6 +501,7 @@ public class SwingEditarEmpleados extends JDialog {
 		if (btSalir == null) {
 			btSalir = new JButton("Salir");
 			btSalir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					salir();
 				}
