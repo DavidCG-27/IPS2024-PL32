@@ -13,6 +13,17 @@ DROP TABLE IF EXISTS VentasMerchandising;
 DROP TABLE IF EXISTS Entrevistas;
 DROP TABLE IF EXISTS Asignacion_entrenamiento;
 DROP TABLE IF EXISTS Noticias;
+DROP TABLE IF EXISTS Partidos;
+
+CREATE TABLE Partidos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre_equipo_visitante TEXT NOT NULL,
+    id_equipo_local INTEGER NOT NULL,
+    id_horario INTEGER NOT NULL,
+    es_importante INTEGER DEFAULT 0
+    FOREIGN KEY (id_equipo_local) REFERENCES Equipos(id),
+    FOREIGN KEY (id_horario) REFERENCES Horarios(id),
+);
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
