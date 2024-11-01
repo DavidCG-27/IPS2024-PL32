@@ -10,7 +10,11 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Date;
 import java.util.List;
 
@@ -92,7 +96,8 @@ public class SwingAnadirPartidos extends JDialog {
 		this.service = serviceManager;
 		setBounds(100, 100, 900, 350);
 		setMinimumSize(new Dimension(900, 300));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
 		setTitle("Innovazione Progretti Sportiva España : Añadir partidos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
@@ -143,27 +148,26 @@ public class SwingAnadirPartidos extends JDialog {
 	}
 
 	private void actualizarHoraFin() {
-	    int horaIni = (Integer) spHoraIni.getValue();
-	    int minIni = (Integer) spMinIni.getValue();
-	    
-	    int totalMinutos = 105; 
+		int horaIni = (Integer) spHoraIni.getValue();
+		int minIni = (Integer) spMinIni.getValue();
 
-	    int nuevaHoraFin = horaIni + (minIni + totalMinutos) / 60;
-	    int nuevosMinFin = (minIni + totalMinutos) % 60;
+		int totalMinutos = 105;
 
-	    nuevaHoraFin = Math.min(nuevaHoraFin, 21); 
+		int nuevaHoraFin = horaIni + (minIni + totalMinutos) / 60;
+		int nuevosMinFin = (minIni + totalMinutos) % 60;
 
-	    getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, nuevaHoraFin, 1));
-	    JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
-	    editor1.getTextField().setEditable(false);
-	    getSpHoraFin().setEditor(editor1);
+		nuevaHoraFin = Math.min(nuevaHoraFin, 21);
 
-	    getSpMinFin().setModel(new SpinnerNumberModel(nuevosMinFin, nuevosMinFin, nuevosMinFin, 1));
-	    JSpinner.DefaultEditor editor2 = (JSpinner.DefaultEditor) getSpMinFin().getEditor();
-	    editor2.getTextField().setEditable(false);
-	    getSpMinFin().setEditor(editor2);
+		getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, nuevaHoraFin, 1));
+		JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
+		editor1.getTextField().setEditable(false);
+		getSpHoraFin().setEditor(editor1);
+
+		getSpMinFin().setModel(new SpinnerNumberModel(nuevosMinFin, nuevosMinFin, nuevosMinFin, 1));
+		JSpinner.DefaultEditor editor2 = (JSpinner.DefaultEditor) getSpMinFin().getEditor();
+		editor2.getTextField().setEditable(false);
+		getSpMinFin().setEditor(editor2);
 	}
-
 
 	private void finalizarPartido() {
 		int id_equipo = Integer
@@ -172,9 +176,9 @@ public class SwingAnadirPartidos extends JDialog {
 		String fechaEntrenamiento = obtenerDatosDelDia(dcFechaInicio.getDate());
 		String horaInicio = String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue());
 		String horaFinal = String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue());
-		boolean importante = getRbEsImportanteSi().isSelected() ? true : false;		
+		boolean importante = getRbEsImportanteSi().isSelected() ? true : false;
 		boolean result = this.service.registrarPartido(id_equipo, nombreEquipoVisitante, fechaEntrenamiento, horaInicio,
-				horaFinal,importante);
+				horaFinal, importante);
 		if (result) {
 			JOptionPane.showMessageDialog(contentPane, "¡El entrenamiento se ha registrado con exito!", "Aviso",
 					JOptionPane.INFORMATION_MESSAGE);
@@ -191,7 +195,8 @@ public class SwingAnadirPartidos extends JDialog {
 	 * entrenamiento.
 	 */
 	private void comprobarBotonContinuar() {
-		if (getTableEquipos().getSelectedRow() != -1 && getTxtNombreVisitante().getText() != "" && getDcFechaInicio().getDate()!=null) {
+		if (getTableEquipos().getSelectedRow() != -1 && getTxtNombreVisitante().getText() != ""
+				&& getDcFechaInicio().getDate() != null) {
 			getBtnContinuar().setEnabled(true);
 		} else {
 			getBtnContinuar().setEnabled(false);
@@ -227,7 +232,8 @@ public class SwingAnadirPartidos extends JDialog {
 		if (panelDatos == null) {
 			panelDatos = new JPanel();
 			panelDatos.setBackground(Color.WHITE);
-			panelDatos.setLayout(new MigLayout("", "[grow][grow][grow][grow]", "[][][grow][][grow][grow][][][][][][][grow][grow][][][][][][][][][][][][]"));
+			panelDatos.setLayout(new MigLayout("", "[grow][grow][grow][grow]",
+					"[][][grow][][grow][grow][][][][][][][grow][grow][][][][][][][][][][][][]"));
 			panelDatos.add(getLblSelecionarDiaPartido(), "cell 1 0,grow");
 			panelDatos.add(getDcFechaInicio(), "cell 1 1,grow");
 			panelDatos.add(getLblHoraInicio(), "cell 1 2,grow");
@@ -245,12 +251,35 @@ public class SwingAnadirPartidos extends JDialog {
 	private JDateChooser getDcFechaInicio() {
 		if (dcFechaInicio == null) {
 			dcFechaInicio = new JDateChooser();
-			dcFechaInicio.getCalendarButton().addActionListener(new ActionListener() {
+
+			dcFechaInicio.addPropertyChangeListener("date", new PropertyChangeListener() {
 				@Override
-				public void actionPerformed(ActionEvent e) {
-					comprobarBotonContinuar();
+				public void propertyChange(PropertyChangeEvent evt) {
+					Date selectedDate = (Date) evt.getNewValue();
+					if (selectedDate != null) {
+						LocalDate selectedLocalDate = new java.sql.Date(selectedDate.getTime()).toLocalDate();
+						LocalDate today = LocalDate.now();
+
+						if (selectedLocalDate.isEqual(today)) {
+							LocalTime now = LocalTime.now();
+							int hora = now.getHour();
+							int minutos = now.getMinute();
+
+							getSpHoraIni().setModel(new SpinnerNumberModel(hora, hora, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(minutos, minutos, 59, 1));
+							actualizarHoraFin();
+							
+						} else {
+							getSpHoraIni().setModel(new SpinnerNumberModel(8, 8, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(0, 0, 59, 1));
+							actualizarHoraFin();
+						}
+
+						comprobarBotonContinuar();
+					}
 				}
 			});
+
 			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
 			dcFechaInicio.setMinSelectableDate(new java.util.Date());
 		}
@@ -460,6 +489,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return lblEquiposDisponibles;
 	}
+
 	private JLabel getLblNombreVisitante() {
 		if (lblNombreVisitante == null) {
 			lblNombreVisitante = new JLabel("Introduzca el nombre del equipo rival:");
@@ -468,6 +498,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return lblNombreVisitante;
 	}
+
 	private JTextField getTxtNombreVisitante() {
 		if (txtNombreVisitante == null) {
 			txtNombreVisitante = new JTextField();
@@ -482,6 +513,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return txtNombreVisitante;
 	}
+
 	private JPanel getPanelDatosYBotones() {
 		if (panelDatosYBotones == null) {
 			panelDatosYBotones = new JPanel();
@@ -493,6 +525,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return panelDatosYBotones;
 	}
+
 	private JLabel getLblDiaEntramiento_1() {
 		if (lblDatosPartido == null) {
 			lblDatosPartido = new JLabel("Datos del partido:");
@@ -501,6 +534,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return lblDatosPartido;
 	}
+
 	private JPanel getPanelBotones() {
 		if (panelBotones == null) {
 			panelBotones = new JPanel();
@@ -510,6 +544,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return panelBotones;
 	}
+
 	private JButton getBtnContinuar() {
 		if (btnContinuar == null) {
 			btnContinuar = new JButton("Agregar partido");
@@ -523,6 +558,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return btnContinuar;
 	}
+
 	private JButton getBtnsalir() {
 		if (btnsalir == null) {
 			btnsalir = new JButton("Salir");
@@ -535,6 +571,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return btnsalir;
 	}
+
 	private JLabel getLblPartidoImportante() {
 		if (lblPartidoImportante == null) {
 			lblPartidoImportante = new JLabel("¿Es partido importante?");
@@ -543,6 +580,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return lblPartidoImportante;
 	}
+
 	private JPanel getPanelBotonesSINO() {
 		if (panelBotonesSINO == null) {
 			panelBotonesSINO = new JPanel();
@@ -552,6 +590,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return panelBotonesSINO;
 	}
+
 	private JRadioButton getRbEsImportanteSi() {
 		if (rbEsImportanteSi == null) {
 			rbEsImportanteSi = new JRadioButton("Si");
@@ -561,6 +600,7 @@ public class SwingAnadirPartidos extends JDialog {
 		}
 		return rbEsImportanteSi;
 	}
+
 	private JRadioButton getRbEsImportanteNo() {
 		if (rbEsImportanteNo == null) {
 			rbEsImportanteNo = new JRadioButton("No");

@@ -10,7 +10,11 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Date;
 import java.util.List;
 
@@ -330,16 +334,41 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		}
 		return panelInstalacionesDisponiblesHorario;
 	}
-
+	
 	private JDateChooser getDcFechaInicio() {
 		if (dcFechaInicio == null) {
 			dcFechaInicio = new JDateChooser();
+
+			dcFechaInicio.addPropertyChangeListener("date", new PropertyChangeListener() {
+				@Override
+				public void propertyChange(PropertyChangeEvent evt) {
+					Date selectedDate = (Date) evt.getNewValue();
+					if (selectedDate != null) {
+						LocalDate selectedLocalDate = new java.sql.Date(selectedDate.getTime()).toLocalDate();
+						LocalDate today = LocalDate.now();
+
+						if (selectedLocalDate.isEqual(today)) {
+							LocalTime now = LocalTime.now();
+							int hora = now.getHour();
+							int minutos = now.getMinute();
+
+							getSpHoraIni().setModel(new SpinnerNumberModel(hora, hora, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(minutos, minutos, 59, 1));
+							actualizarHoraFin();
+							
+						} else {
+							getSpHoraIni().setModel(new SpinnerNumberModel(8, 8, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(0, 0, 59, 1));
+							actualizarHoraFin();
+						}
+
+						actualizaInstalacionesDisponibles();
+					}
+				}
+			});
+
 			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
 			dcFechaInicio.setMinSelectableDate(new java.util.Date());
-
-			dcFechaInicio.addPropertyChangeListener("date", evt -> {
-				actualizaInstalacionesDisponibles();
-			});
 		}
 		return dcFechaInicio;
 	}

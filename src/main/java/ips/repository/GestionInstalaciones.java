@@ -146,7 +146,6 @@ public class GestionInstalaciones {
 								+ "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id "
 								+ "INNER JOIN Horarios h ON ar.horario_id = h.id " + "WHERE h.fecha = ?")) {
 
-			System.out.println(date);
 			pst.setString(1, date);
 			pst.setString(2, date);
 
