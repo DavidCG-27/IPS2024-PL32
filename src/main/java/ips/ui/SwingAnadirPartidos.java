@@ -8,6 +8,8 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -16,6 +18,7 @@ import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
@@ -110,22 +113,6 @@ public class SwingAnadirPartidos extends JDialog {
 	/////////////////////////////////////////////////////////////////////////////
 
 	/**
-	 * Rellena para los datos de fecha elegidos, las instalacines deportivas
-	 * disponibles para asignar al entrenamiento.
-	 */
-	private void rellenaInstalacionesDisponibles() {
-		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "ID", "Nombre" };
-		for (String col : columnas) {
-			model.addColumn(col);
-		}
-		List<String[]> instalaciones = service.obtenerInstalacionesTable();
-		for (String[] instalacion : instalaciones) {
-			model.addRow(instalacion);
-		}
-	}
-
-	/**
 	 * Rellena la tabla de equipos disponibles con todos los equipos disponibles a
 	 * disposicion del entrenador para asignar los horarios.
 	 */
@@ -178,38 +165,38 @@ public class SwingAnadirPartidos extends JDialog {
 	}
 
 
-//	private void finalizarEntrenamiento() {
-//		int id_equipo = Integer
-//				.parseInt(getTableEquipos().getValueAt(getTableEquipos().getSelectedRow(), 0).toString());
-//		int id_instalacion = Integer
-//				.parseInt(getTableInstalaciones().getValueAt(getTableInstalaciones().getSelectedRow(), 0).toString());
-//		String fechaEntrenamiento = obtenerDatosDelDia(dcFechaInicio.getDate());
-//		String horaInicio = String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue());
-//		String horaFinal = String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue());
-//		boolean result = this.service.registrarEntrenamiento(id_equipo, id_instalacion, fechaEntrenamiento, horaInicio,
-//				horaFinal);
-//		if (result) {
-//			JOptionPane.showMessageDialog(contentPane, "¡El entrenamiento se ha registrado con exito!", "Aviso",
-//					JOptionPane.INFORMATION_MESSAGE);
-//			this.dispose();
-//		} else {
-//			JOptionPane.showMessageDialog(contentPane, "No se ha podido registrar el entrenamiento", "Error",
-//					JOptionPane.ERROR_MESSAGE);
-//		}
-//
-//	}
+	private void finalizarPartido() {
+		int id_equipo = Integer
+				.parseInt(getTableEquipos().getValueAt(getTableEquipos().getSelectedRow(), 0).toString());
+		String nombreEquipoVisitante = getTxtNombreVisitante().getText();
+		String fechaEntrenamiento = obtenerDatosDelDia(dcFechaInicio.getDate());
+		String horaInicio = String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue());
+		String horaFinal = String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue());
+		boolean importante = getRbEsImportanteSi().isSelected() ? true : false;		
+		boolean result = this.service.registrarPartido(id_equipo, nombreEquipoVisitante, fechaEntrenamiento, horaInicio,
+				horaFinal,importante);
+		if (result) {
+			JOptionPane.showMessageDialog(contentPane, "¡El entrenamiento se ha registrado con exito!", "Aviso",
+					JOptionPane.INFORMATION_MESSAGE);
+			this.dispose();
+		} else {
+			JOptionPane.showMessageDialog(contentPane, "No se ha podido registrar el entrenamiento", "Error",
+					JOptionPane.ERROR_MESSAGE);
+		}
 
-//	/**
-//	 * Comprueba si hay un equipo y una instalacion seleccionada para formalizar el
-//	 * entrenamiento.
-//	 */
-//	private void comprobarBotonContinuar() {
-//		if (getTableEquipos().getSelectedRow() != -1 && getTableInstalaciones().getSelectedRow() != -1) {
-//			getBtnContinuar().setEnabled(true);
-//		} else {
-//			getBtnContinuar().setEnabled(false);
-//		}
-//	}
+	}
+
+	/**
+	 * Comprueba si hay un equipo y una instalacion seleccionada para formalizar el
+	 * entrenamiento.
+	 */
+	private void comprobarBotonContinuar() {
+		if (getTableEquipos().getSelectedRow() != -1 && getTxtNombreVisitante().getText() != "" && getDcFechaInicio().getDate()!=null) {
+			getBtnContinuar().setEnabled(true);
+		} else {
+			getBtnContinuar().setEnabled(false);
+		}
+	}
 
 	//////////////////////////////////////////////////////////////////////////////
 
@@ -258,6 +245,12 @@ public class SwingAnadirPartidos extends JDialog {
 	private JDateChooser getDcFechaInicio() {
 		if (dcFechaInicio == null) {
 			dcFechaInicio = new JDateChooser();
+			dcFechaInicio.getCalendarButton().addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					comprobarBotonContinuar();
+				}
+			});
 			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
 			dcFechaInicio.setMinSelectableDate(new java.util.Date());
 		}
@@ -421,7 +414,7 @@ public class SwingAnadirPartidos extends JDialog {
 						}
 					}
 
-//					comprobarBotonContinuar();
+					comprobarBotonContinuar();
 				}
 			});
 		}
@@ -478,6 +471,12 @@ public class SwingAnadirPartidos extends JDialog {
 	private JTextField getTxtNombreVisitante() {
 		if (txtNombreVisitante == null) {
 			txtNombreVisitante = new JTextField();
+			txtNombreVisitante.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					comprobarBotonContinuar();
+				}
+			});
 			txtNombreVisitante.setHorizontalAlignment(SwingConstants.CENTER);
 			txtNombreVisitante.setColumns(10);
 		}
@@ -506,21 +505,33 @@ public class SwingAnadirPartidos extends JDialog {
 		if (panelBotones == null) {
 			panelBotones = new JPanel();
 			panelBotones.setBackground(Color.WHITE);
-			panelBotones.add(getBtnsalir_1());
-			panelBotones.add(getBtnContinuar_1());
+			panelBotones.add(getBtnsalir());
+			panelBotones.add(getBtnContinuar());
 		}
 		return panelBotones;
 	}
-	private JButton getBtnContinuar_1() {
+	private JButton getBtnContinuar() {
 		if (btnContinuar == null) {
-			btnContinuar = new JButton("Asignar Entrenamiento");
+			btnContinuar = new JButton("Agregar partido");
+			btnContinuar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					finalizarPartido();
+				}
+			});
 			btnContinuar.setEnabled(false);
 		}
 		return btnContinuar;
 	}
-	private JButton getBtnsalir_1() {
+	private JButton getBtnsalir() {
 		if (btnsalir == null) {
 			btnsalir = new JButton("Salir");
+			btnsalir.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					dispose();
+				}
+			});
 		}
 		return btnsalir;
 	}
