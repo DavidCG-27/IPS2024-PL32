@@ -1,0 +1,105 @@
+package ips.repository;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import ips.util.Database;
+
+public class GestionPartidos {
+
+	
+	private static Database db = new Database();
+
+	/**
+	 * Registra en la base de datos el partido creado.
+	 * En el proceso debe eliminar los entrenamientos y franjas asociados a los jugadores.
+	 * 
+	 * @param id_equipo
+	 * @param id_instalacion
+	 * @param fecha_entrenamiento
+	 * @param horaInicio
+	 * @param horaFinal
+	 */
+	public boolean registrarPartido(int id_equipo, String nombreEquipoVisitante, String fechaEntrenamiento,
+			String horaInicio, String horaFinal, boolean importante) {
+		String asignaPartido = "INSERT INTO Partidos (nombre_equipo_visitante, id_equipo_local, id_horario,es_importante) VALUES (?, ?, ?, ?)";
+		String asignaHorario = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
+		String deleteFranjas = "DELETE FROM Entrevistas "
+                + "WHERE empleado_id IN (SELECT ej.id_jugador FROM Es_Jugador ej WHERE ej.id_equipo = ?) "
+                + "AND horario_id IN (SELECT h.id FROM Horarios h WHERE h.fecha = ? "
+                + "AND ((h.h_inicio < ? AND h.h_fin > ?) OR (h.h_inicio >= ? AND h.h_inicio < ?)))";		
+		String deleteEntrenamientos = "DELETE FROM Asignacion_Instalacion "
+                + "WHERE equipo_id = ? "
+                + "AND horario_id IN (SELECT h.id FROM Horarios h WHERE h.fecha = ? "
+                + "AND ((h.h_inicio < ? AND h.h_fin > ?) OR (h.h_inicio >= ? AND h.h_inicio < ?)))";
+		
+		try (Connection con = db.getConnection()) {
+			con.setAutoCommit(false);
+
+			try (PreparedStatement pstDelete = con.prepareStatement(deleteFranjas)) {
+				pstDelete.setInt(1, id_equipo);
+				pstDelete.setString(2, fechaEntrenamiento);
+				pstDelete.setString(3, horaFinal); 
+				pstDelete.setString(4, horaInicio); 
+				pstDelete.setString(5, horaInicio); 
+				pstDelete.setString(6, horaFinal);
+
+				pstDelete.executeUpdate();
+			}
+			
+			try (PreparedStatement pstDelete = con.prepareStatement(deleteEntrenamientos)) {
+				pstDelete.setInt(1, id_equipo);
+				pstDelete.setString(2, fechaEntrenamiento);
+				pstDelete.setString(3, horaFinal); 
+				pstDelete.setString(4, horaInicio); 
+				pstDelete.setString(5, horaInicio); 
+				pstDelete.setString(6, horaFinal);
+
+				pstDelete.executeUpdate();
+			}
+
+			int horarioId;
+			try (PreparedStatement pstHorarios = con.prepareStatement(asignaHorario, Statement.RETURN_GENERATED_KEYS)) {
+				pstHorarios.setString(1, horaInicio);
+				pstHorarios.setString(2, horaFinal);
+				pstHorarios.setString(3, fechaEntrenamiento);
+
+				int filasAfectadasHorario = pstHorarios.executeUpdate();
+				if (filasAfectadasHorario > 0) {
+					try (ResultSet rs = pstHorarios.getGeneratedKeys()) {
+						if (rs.next()) {
+							horarioId = rs.getInt(1);
+						} else {
+							throw new SQLException("No se pudo obtener el horario_id generado.");
+						}
+					}
+				} else {
+					throw new SQLException("No se pudo insertar el horario.");
+				}
+			}
+
+			try (PreparedStatement pst = con.prepareStatement(asignaPartido)) {
+				pst.setString(1, nombreEquipoVisitante);
+				pst.setInt(2, id_equipo);
+				pst.setInt(3, horarioId);
+				pst.setBoolean(4, importante);
+
+				int filasAfectadasReserva = pst.executeUpdate();
+				if (filasAfectadasReserva > 0) {
+					con.commit();
+					return true;
+				} else {
+					throw new SQLException("No se pudo insertar la asignación de instalación al equipo.");
+				}
+			}
+		} catch (SQLException e) {
+			System.out.println("ERROR al insertar los datos");
+			e.printStackTrace();
+			return false;
+		}
+	}
+	
+}

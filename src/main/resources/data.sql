@@ -157,7 +157,7 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Bufanda de Terciopelo', 'BUFANDAS', 30.00);
 
 INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
-('09:00', '10:00', '2024-10-30'), 
+('09:00', '10:00', '2024-11-02'), 
 ('10:00', '11:00', '2024-10-31'),
 ('08:00', '10:00', '2024-11-01'), 
 ('11:00', '11:30', '2024-11-02'), 
@@ -263,6 +263,7 @@ INSERT INTO Asignacion_Instalacion (instalacion_id, horario_id, equipo_id) VALUE
 (4, 17, 12),
 (5, 18, 13),
 (5, 19, 14),
+(1, 2, 1),
 (5, 6, 4);
 
 

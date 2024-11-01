@@ -9,7 +9,11 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Date;
 import java.util.List;
 
@@ -444,22 +448,47 @@ public class SwingGestionarInstalaciones extends JDialog {
 		}
 		return btnAtras;
 	}
-
+	
 	private JDateChooser getDcFechaInicio() {
-	    if (dcFechaInicio == null) {
-	        dcFechaInicio = new JDateChooser();
-	        dcFechaInicio.setDateFormatString("dd/MM/yyyy");
-	        dcFechaInicio.setMinSelectableDate(new Date());
+		if (dcFechaInicio == null) {
+			dcFechaInicio = new JDateChooser();
 
-	        dcFechaInicio.addPropertyChangeListener("date", evt -> {
-	            if (campoElegido) {
-	                actualizaListaHorariosMixta();
-	            } else {
-	                actualizaListaHorariosFecha();
-	            }
-	        });
-	    }
-	    return dcFechaInicio;
+			dcFechaInicio.addPropertyChangeListener("date", new PropertyChangeListener() {
+				@Override
+				public void propertyChange(PropertyChangeEvent evt) {
+					Date selectedDate = (Date) evt.getNewValue();
+					if (selectedDate != null) {
+						LocalDate selectedLocalDate = new java.sql.Date(selectedDate.getTime()).toLocalDate();
+						LocalDate today = LocalDate.now();
+
+						if (selectedLocalDate.isEqual(today)) {
+							LocalTime now = LocalTime.now();
+							int hora = now.getHour();
+							int minutos = now.getMinute();
+
+							getSpHoraIni().setModel(new SpinnerNumberModel(hora, hora, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(minutos, minutos, 59, 1));
+							actualizarHoraFin();
+							
+						} else {
+							getSpHoraIni().setModel(new SpinnerNumberModel(8, 8, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(0, 0, 59, 1));
+							actualizarHoraFin();
+						}
+
+						if (campoElegido) {
+			                actualizaListaHorariosMixta();
+			            } else {
+			                actualizaListaHorariosFecha();
+			            }
+					}
+				}
+			});
+
+			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
+			dcFechaInicio.setMinSelectableDate(new java.util.Date());
+		}
+		return dcFechaInicio;
 	}
 
 
@@ -541,6 +570,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JSpinner getSpHoraIni() {
 		if (spHoraIni == null) {
 			spHoraIni = new JSpinner();
+			spHoraIni.setBackground(Color.WHITE);
 			spHoraIni.setModel(new SpinnerNumberModel(8, 8, 21, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraIni.getEditor();
             editor.getTextField().setEditable(false);
@@ -559,6 +589,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JSpinner getSpMinIni() {
 		if (spMinIni == null) {
 			spMinIni = new JSpinner();
+			spMinIni.setBackground(Color.WHITE);
 			spMinIni.setModel(new SpinnerNumberModel(0, 0, 59, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinIni.getEditor();
             editor.getTextField().setEditable(false);
@@ -597,6 +628,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JSpinner getSpHoraFin() {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
+			spHoraFin.setBackground(Color.WHITE);
 			spHoraFin.setModel(new SpinnerNumberModel(9, 9, 21, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraFin.getEditor();
             editor.getTextField().setEditable(false);
@@ -615,6 +647,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JSpinner getSpMinFin() {
 		if (spMinFin == null) {
 			spMinFin = new JSpinner();
+			spMinFin.setBackground(Color.WHITE);
 			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));	
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinFin.getEditor();
             editor.getTextField().setEditable(false);
@@ -648,6 +681,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	private JComboBox<String> getCbInstalaciones() {
 		if (cbInstalaciones == null) {
 			cbInstalaciones = new JComboBox<>();
+			cbInstalaciones.setBackground(Color.WHITE);
 			cbInstalaciones.addActionListener(e -> {
 				this.campoElegido = true;
 				if (getDcFechaInicio().getDate() == null) {
