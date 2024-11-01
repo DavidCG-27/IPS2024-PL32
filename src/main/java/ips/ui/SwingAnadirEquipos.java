@@ -94,7 +94,7 @@ public class SwingAnadirEquipos extends JDialog {
 		crearCategorias();
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.jpg")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
 		setTitle("IPSportiva España : Añadir equipos deportivos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
