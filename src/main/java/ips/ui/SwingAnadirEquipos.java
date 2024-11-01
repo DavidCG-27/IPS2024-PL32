@@ -1,35 +1,37 @@
 
 package ips.ui;
 
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.ButtonGroup;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import ips.service.EmpleadosService;
 import net.miginfocom.swing.MigLayout;
-import javax.swing.JLabel;
-import javax.swing.JTextField;
-import java.awt.Font;
-import javax.swing.JDialog;
-import javax.swing.JButton;
-import java.awt.CardLayout;
-import javax.swing.JComboBox;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.List;
-import java.awt.event.ActionEvent;
-import javax.swing.JRadioButton;
-import javax.swing.ButtonGroup;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Color;
-import javax.swing.ListSelectionModel;
 
 public class SwingAnadirEquipos extends JDialog {
 
@@ -92,6 +94,8 @@ public class SwingAnadirEquipos extends JDialog {
 		crearCategorias();
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.jpg")));
+		setTitle("IPSportiva España : Añadir equipos deportivos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -233,8 +237,10 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btAtras1 == null) {
 			btAtras1 = new JButton("Atrás");
 			btAtras1.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					layout.show(contentPane, "panelDatosEquipo");
+					setTitle("IPSportiva España : Añadir equipos deportivos");
 				}
 			});
 		}
@@ -266,6 +272,7 @@ public class SwingAnadirEquipos extends JDialog {
 			rbEsProfesionalSi = new JRadioButton("Profesional");
 			rbEsProfesionalSi.setBackground(Color.WHITE);
 			rbEsProfesionalSi.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					getCbCategoria().setModel(new DefaultComboBoxModel<String>(equiposProfesionales));
 				}
@@ -281,6 +288,7 @@ public class SwingAnadirEquipos extends JDialog {
 			rbEsProfesionalNo = new JRadioButton("Formacion");
 			rbEsProfesionalNo.setBackground(Color.WHITE);
 			rbEsProfesionalNo.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					getCbCategoria().setModel(new DefaultComboBoxModel<String>(equiposFormacion));
 				}
@@ -319,6 +327,7 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btnAnadirJugador == null) {
 			btnAnadirJugador = new JButton("Añadir Jugador");
 			btnAnadirJugador.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					anadirJugadores();
 					getBtnBorrarJugador().setEnabled(true);
@@ -431,6 +440,7 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btnContinuarDatos == null) {
 			btnContinuarDatos = new JButton("Continuar");
 			btnContinuarDatos.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					if (comprobarDatosEquipo()) {
 						layout.show(contentPane, "panelJugadoresEquipo");
@@ -438,6 +448,7 @@ public class SwingAnadirEquipos extends JDialog {
 						rellenarTablaJugadoresE();
 						getBtnBorrarJugador().setEnabled(false);
 						getBtnContinuar().setEnabled(false);
+						setTitle("IPSportiva España : Añadir equipos deportivos : Asignar jugadores");
 					}
 				}
 			});
@@ -485,6 +496,7 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btnContinuar == null) {
 			btnContinuar = new JButton("Añadir Equipo");
 			btnContinuar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					finalizarAnadirEquipo();
 				}
@@ -535,6 +547,7 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btnAñadirPrimerEntrenador == null) {
 			btnAñadirPrimerEntrenador = new JButton("Añadir 1er Entrenador");
 			btnAñadirPrimerEntrenador.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					anadirPrimerEntrenadorTXT();
 				}
@@ -560,6 +573,7 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btnAñadirSegundoEntrenador == null) {
 			btnAñadirSegundoEntrenador = new JButton("Añadir 2do Entrenador");
 			btnAñadirSegundoEntrenador.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					anadirSegundoEntrenadorTXT();
 				}
@@ -592,8 +606,9 @@ public class SwingAnadirEquipos extends JDialog {
 			model.addColumn(col);
 		}
 		List<String[]> entrenadores = serviceManager.getEntrenadores();
-		for (String[] entrenador : entrenadores)
+		for (String[] entrenador : entrenadores) {
 			model.addRow(entrenador);
+		}
 		getTableEntrenadores().setModel(model);
 	}
 
@@ -607,8 +622,9 @@ public class SwingAnadirEquipos extends JDialog {
 			model.addColumn(col);
 		}
 		List<String[]> jugadores = serviceManager.getJugadores((String) getCbCategoria().getSelectedItem());
-		for (String[] jugador : jugadores)
+		for (String[] jugador : jugadores) {
 			model.addRow(jugador);
+		}
 		getTableJugadoresAElegir().setModel(model);
 	}
 
@@ -668,6 +684,7 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btnBorrarJugador == null) {
 			btnBorrarJugador = new JButton("Borrar Jugador");
 			btnBorrarJugador.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					eliminarJugadores();
 				}
@@ -731,6 +748,7 @@ public class SwingAnadirEquipos extends JDialog {
 		if (btnSalir == null) {
 			btnSalir = new JButton("Salir");
 			btnSalir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					cerrar();
 				}

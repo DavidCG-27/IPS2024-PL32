@@ -7,6 +7,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
@@ -86,6 +87,8 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		this.service = serviceManager;
 		setBounds(100, 100, 900, 350);
 		setMinimumSize(new Dimension(900, 300));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.jpg")));
+		setTitle("IPSportiva España : Gestion de entrenamientos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
