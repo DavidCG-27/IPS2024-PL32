@@ -26,15 +26,12 @@ public class GestionInstalaciones {
 	public List<String[]> getHorarios() {
 		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
 			List<String[]> result = new ArrayList<>();
-			ResultSet rs = st.executeQuery("SELECT i.id AS instalacion_id, i.nombre_instalacion, ai.horario_id, "
-					+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, e.nombre FROM Instalaciones i "
-					+ "INNER JOIN Asignacion_Instalacion ai ON i.id = ai.instalacion_id "
-					+ "INNER JOIN Horarios h ON ai.horario_id = h.id "
-					+ "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo " + "UNION ALL "
-					+ "SELECT i.id AS instalacion_id, i.nombre_instalacion, ar.horario_id, "
-					+ "h.id AS horario_id, h.h_inicio, h.h_fin, h.fecha, ar.nombre_usuario FROM Instalaciones i "
-					+ "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id "
-					+ "INNER JOIN Horarios h ON ar.horario_id = h.id;");
+			ResultSet rs = st.executeQuery("SELECT i.nombre_instalacion, "
+	                + "h.h_inicio, h.h_fin, h.fecha, e.nombre "
+	                + "FROM Asignacion_Instalacion ai "
+	                + "INNER JOIN Instalaciones i ON i.id = ai.instalacion_id "
+	                + "INNER JOIN Horarios h ON ai.horario_id = h.id "
+	                + "INNER JOIN Equipos e ON ai.equipo_id = e.id_equipo;");
 
 			while (rs.next()) {
 				String nombreInstalacion = rs.getString("nombre_instalacion");
@@ -42,9 +39,8 @@ public class GestionInstalaciones {
 				String hFin = rs.getString("h_fin");
 				String fecha = rs.getString("fecha");
 				String nombreUsuario = rs.getString("nombre");
-				String horarioId = rs.getString("horario_id");
-
-				String[] item = new String[6];
+				
+				String[] item = new String[5];
 				LocalTime hFinalReserva = LocalTime.parse(hFin, DateTimeFormatter.ofPattern("HH:mm"));
 				LocalTime hFinalReservaMasBloqueo = hFinalReserva.plusHours(1).plusMinutes(30);
 				hFin = hFinalReservaMasBloqueo.format(DateTimeFormatter.ofPattern("HH:mm"));
@@ -54,7 +50,6 @@ public class GestionInstalaciones {
 				item[2] = fecha;
 				item[3] = nombreUsuario;
 				item[4] = nombreInstalacion;
-				item[5] = horarioId;
 				result.add(item);
 			}
 			rs.close();
@@ -151,6 +146,7 @@ public class GestionInstalaciones {
 								+ "INNER JOIN Asignacion_reserva_instalacion ar ON i.id = ar.instalacion_id "
 								+ "INNER JOIN Horarios h ON ar.horario_id = h.id " + "WHERE h.fecha = ?")) {
 
+			System.out.println(date);
 			pst.setString(1, date);
 			pst.setString(2, date);
 
@@ -272,6 +268,37 @@ public class GestionInstalaciones {
 
 		return result;
 	}
+	
+	/**
+	 * Obtiene una lista de las instalaciones desde la base de datos.
+	 * 
+	 * @return List<String> con la representación en cadena de cada objeto
+	 *         Instalacion.
+	 */
+	public List<String[]> getInstalacionesArray() {
+		List<String[]> result = new ArrayList<>();
+
+		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
+			ResultSet rs = st.executeQuery("SELECT i.id AS instalacion_id, i.nombre_instalacion FROM Instalaciones i;");
+
+			while (rs.next()) {
+				int instalacionId = rs.getInt(1);
+				String nombreInstalacion = rs.getString(2);
+
+				InstalacionDeportiva instalacion = new InstalacionDeportiva(instalacionId, nombreInstalacion);
+				String[] item = new String[2];
+				item[0] = instalacion.getId_instalacion()+"";
+				item[1] = instalacion.getNombre_instalacion();
+				result.add(item);
+			}
+			rs.close();
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+		}
+
+		return result;
+	}
 
 	/**
 	 * Registra la reserva en la tabla de reservas y introduce los datos en el
@@ -291,7 +318,7 @@ public class GestionInstalaciones {
 		String insertHorarioSql = "INSERT INTO Horarios (h_inicio, h_fin, fecha)  VALUES (?, ?, ?)";
 
 		try (Connection con = db.getConnection()) {
-			con.setAutoCommit(false);
+			con.setAutoCommit(false); 
 
 			int horarioId;
 			try (PreparedStatement pstmt = con.prepareStatement(insertHorarioSql, Statement.RETURN_GENERATED_KEYS)) {
@@ -369,7 +396,7 @@ public class GestionInstalaciones {
 
 		try (Connection conn = db.getConnection(); PreparedStatement stmt = conn.prepareStatement(query)) {
 
-			stmt.setString(1, date);
+			stmt.setString(1, date); 
 			stmt.setString(2, id_instalacion);
 			stmt.setString(3, horaFinal);
 			stmt.setString(4, horaLimite);
@@ -381,7 +408,7 @@ public class GestionInstalaciones {
 			ResultSet rs = stmt.executeQuery();
 			int totalConflictos = 0;
 
-			while (rs.next()) {
+			while (rs.next()) { 
 				totalConflictos += rs.getInt(1); // Sumar el conteo de ambas consultas
 			}
 

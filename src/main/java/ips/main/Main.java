@@ -15,5 +15,4 @@ public class Main {
 		SwingVentanaPrincipal sw = new SwingVentanaPrincipal();
 		sw.run();
 	}
-
 }

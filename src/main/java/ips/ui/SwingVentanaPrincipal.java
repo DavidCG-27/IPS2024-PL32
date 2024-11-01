@@ -1,19 +1,23 @@
 package ips.ui;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import ips.service.FacturaService;
 import ips.service.EmpleadosService;
+import ips.service.FacturaService;
+import ips.service.NoticiasService;
 import ips.service.TiendaService;
-import java.awt.BorderLayout;
-import javax.swing.JLabel;
-import java.awt.Font;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.SwingConstants;
-import java.awt.FlowLayout;
+import ips.ui.noticias.SwingCrearNoticias;
 
 public class SwingVentanaPrincipal extends JFrame {
 
@@ -27,26 +31,31 @@ public class SwingVentanaPrincipal extends JFrame {
 	private JButton btAniadirEmpleados;
 	private JButton btCompraEntradas;
 	private JButton btAniadirEquipos;
-	private EmpleadosService serviceManager;
-	private JLabel lbTitulo_1;  
+	private EmpleadosService empleadosService;
+	private JLabel lbTitulo;  
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
+	private NoticiasService noticiasService;
 	private JButton btTienda;
 	private JButton btnFranjasEntrevistas;
 	private JButton btnHorarios;
 	private JButton btnGestInstalaciones;
 	private JButton btHistorialVentas;
 	private JButton btnEntrevista;
+	private JButton btnEntrenamientos;
+	private JButton btCrearNoticias;
 
 	/**
 	 * Create the frame.
 	 */
 	public SwingVentanaPrincipal() {
-		serviceManager = new EmpleadosService();
+		empleadosService = new EmpleadosService();
 		tiendaService = new TiendaService();
 		facturaService = new FacturaService();
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 563, 336);
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España");
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
@@ -74,6 +83,8 @@ public class SwingVentanaPrincipal extends JFrame {
 			panel.add(getBtnHorarios());
 			panel.add(getBtnGestInstalaciones());
 			panel.add(getBtnEntrevista());
+			panel.add(getBtnEntrenamientos());
+			panel.add(getBtCrearNoticias());
 		}
 		return panel;
 	}
@@ -82,8 +93,9 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btModificarEmpleados == null) {
 			btModificarEmpleados = new JButton("Modificar Empleados");
 			btModificarEmpleados.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingEditarEmpleados sw = new SwingEditarEmpleados(serviceManager);
+					SwingEditarEmpleados sw = new SwingEditarEmpleados(empleadosService);
 					sw.setVisible(true);
 				}
 			});
@@ -97,8 +109,9 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btAniadirEmpleados == null) {
 			btAniadirEmpleados = new JButton("Añadir Empleados");
 			btAniadirEmpleados.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingAniadirEmpleados sw = new SwingAniadirEmpleados(serviceManager);
+					SwingAniadirEmpleados sw = new SwingAniadirEmpleados(empleadosService);
 					sw.setVisible(true);
 				}
 			});
@@ -110,8 +123,9 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btCompraEntradas == null) {
 			btCompraEntradas = new JButton("Comprar Entradas");
 			btCompraEntradas.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingCompraEntradas sw = new SwingCompraEntradas(serviceManager);
+					SwingCompraEntradas sw = new SwingCompraEntradas(empleadosService);
 					sw.setVisible(true);
 				}
 			});
@@ -123,8 +137,9 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btAniadirEquipos == null) { 
 			btAniadirEquipos = new JButton("Añadir Equipos");
 			btAniadirEquipos.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingAnadirEquipos sw = new SwingAnadirEquipos(serviceManager);
+					SwingAnadirEquipos sw = new SwingAnadirEquipos(empleadosService);
 					sw.setVisible(true);
 				}
 			});
@@ -133,17 +148,18 @@ public class SwingVentanaPrincipal extends JFrame {
 	}
 
 	private JLabel getLbTitulo_1() {
-		if (lbTitulo_1 == null) {
-			lbTitulo_1 = new JLabel("IPS PL3 Equipo 2");
-			lbTitulo_1.setHorizontalAlignment(SwingConstants.CENTER);
-			lbTitulo_1.setFont(new Font("Arial", Font.BOLD, 18));
+		if (lbTitulo == null) {
+			lbTitulo = new JLabel("IPS PL3 Equipo 2");
+			lbTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+			lbTitulo.setFont(new Font("Arial", Font.BOLD, 18));
 		}
-		return lbTitulo_1;
+		return lbTitulo;
 	}
 	private JButton getBtTienda() {
 		if (btTienda == null) {
 			btTienda = new JButton("Tienda");
 			btTienda.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingTienda st = new SwingTienda(tiendaService, facturaService);
 					st.setVisible(true);
@@ -156,8 +172,9 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnHorarios == null) {
 			btnHorarios = new JButton("Añadir Horarios");
 			btnHorarios.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingHorarioEmpleados sw = new SwingHorarioEmpleados(serviceManager);
+					SwingHorarioEmpleados sw = new SwingHorarioEmpleados(empleadosService);
 					sw.setVisible(true);
 				}
 			});
@@ -168,6 +185,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btHistorialVentas == null) {
 			btHistorialVentas = new JButton("Historial de ventas");
 			btHistorialVentas.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					SwingHistorialVentas sh = new SwingHistorialVentas(facturaService);
 					sh.setVisible(true);
@@ -181,8 +199,9 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnGestInstalaciones == null) {
 			btnGestInstalaciones = new JButton("Gestionar Reservas Instalaciones");
 			btnGestInstalaciones.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(serviceManager);
+					SwingGestionarInstalaciones sw = new SwingGestionarInstalaciones(empleadosService);
 					sw.setVisible(true);
 				}
 			});
@@ -196,8 +215,9 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnFranjasEntrevistas == null) {
 			btnFranjasEntrevistas = new JButton("Crear Franjas");
 			btnFranjasEntrevistas.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingCreacionFranjas sw = new SwingCreacionFranjas(serviceManager);
+					SwingCreacionFranjas sw = new SwingCreacionFranjas(empleadosService);
 					sw.setVisible(true);
 				}
 			});
@@ -208,12 +228,39 @@ public class SwingVentanaPrincipal extends JFrame {
 		if (btnEntrevista == null) {
 			btnEntrevista = new JButton("Asignar entrevistas");
 			btnEntrevista.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
-					SwingAsignaFranjas sa = new SwingAsignaFranjas(serviceManager);
+					SwingAsignaFranjas sa = new SwingAsignaFranjas(empleadosService);
 					sa.setVisible(true);
 				}
 			});
 		}
 		return btnEntrevista;
+	}
+	private JButton getBtnEntrenamientos() {
+		if (btnEntrenamientos == null) {
+			btnEntrenamientos = new JButton("Asignar horarios entrenamiento");
+			btnEntrenamientos.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					SwingGestionarEntrenamientos sa = new SwingGestionarEntrenamientos(empleadosService);
+					sa.setVisible(true);
+				}
+			});
+		}
+		return btnEntrenamientos;
+	}
+	private JButton getBtCrearNoticias() {
+		if (btCrearNoticias == null) {
+			btCrearNoticias = new JButton("Crear Noticias");
+			btCrearNoticias.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					SwingCrearNoticias sc = new SwingCrearNoticias(noticiasService);
+					sc.setVisible(true);
+				}
+			});
+		}
+		return btCrearNoticias;
 	}
 }

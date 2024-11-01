@@ -36,7 +36,7 @@ public class GestionEquipos {
 				item[0] = dni;
 				item[1] = nombre;
 				item[2] = apellido;
-				item[3] = String.valueOf(salario)+"€";
+				item[3] = String.valueOf(salario) + "€";
 				result.add(item);
 			}
 			rs.close();
@@ -75,7 +75,7 @@ public class GestionEquipos {
 				item[1] = nombre;
 				item[2] = apellido;
 				item[3] = (fecha_nacimiento);
-				item[4] = String.valueOf(salario)+"€";
+				item[4] = String.valueOf(salario) + "€";
 				result.add(item);
 			}
 			return result;
@@ -98,43 +98,42 @@ public class GestionEquipos {
 	 * @param idJugadores
 	 * @return true si el registro fue exitoso, false en caso contrario
 	 */
-	public boolean registrarEquipoYJugadores(String id, String nombre, boolean profesional, String categoria,
+	public boolean registrarEquipoYJugadores(String nombre, boolean profesional, String categoria,
 			String primer, String segundo, List<String> idJugadores) {
 		Connection con = null;
 		boolean exito = false;
-		String sentenciaEquipo = "INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES (?, ?, ?, ?, ?, ?, ?)";
+		String sentenciaEquipo = "INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES (?, ?, ?, ?, ?, ?)";
 		String sentenciaJugadores = "INSERT INTO Es_Jugador (id_jugador, id_equipo) VALUES (?, ?)";
 
 		try {
 			con = db.getConnection();
 			con.setAutoCommit(false); // ESTO LO SAQUE DE RI PARA MANEJAR DOBLE TRANSACCION
-
 			// REGISTRAR EQUIPO
 			try (PreparedStatement pstEquipo = con.prepareStatement(sentenciaEquipo)) {
 				// METEMOS LOS DATOS
-				pstEquipo.setString(1, id);
-				pstEquipo.setString(2, nombre);
-				pstEquipo.setBoolean(3, profesional);
+				pstEquipo.setString(1, nombre);
+				pstEquipo.setBoolean(2, profesional);
 
 				if (profesional) {
-					pstEquipo.setBoolean(4, "Primer Equipo".equals(categoria));
-					pstEquipo.setString(5, null);
+					pstEquipo.setBoolean(3, "Primer Equipo".equals(categoria));
+					pstEquipo.setString(4, null);
 				} else {
-					pstEquipo.setBoolean(4, false);
-					pstEquipo.setString(5, categoria);
+					pstEquipo.setBoolean(3, false);
+					pstEquipo.setString(4, categoria);
 				}
 
 				String idPrimerEntrenador = primer.split("-")[0];
 				String idSegundoEntrenador = segundo.split("-")[0];
-				pstEquipo.setString(6, idPrimerEntrenador);
-				pstEquipo.setString(7, idSegundoEntrenador);
+				pstEquipo.setString(5, idPrimerEntrenador);
+				pstEquipo.setString(6, idSegundoEntrenador);
 
 				// EJECUTAMOS Y COMPROBAMOS, SI VA PROSEGUIMOS CON LA SIGUIENTE TRANSACCION
 				int filasAfectadasEquipo = pstEquipo.executeUpdate();
+	            ResultSet generatedKeys = pstEquipo.getGeneratedKeys();
 				if (filasAfectadasEquipo > 0) {
 					// REGISTRAMOS AHORA LOS JUGADORES
 					try (PreparedStatement pstJugadores = con.prepareStatement(sentenciaJugadores)) {
-						pstJugadores.setString(2, id);
+						pstJugadores.setInt(2, generatedKeys.getInt(1));
 						int total = idJugadores.size();
 						int anadidos = 0;
 						for (String idJugador : idJugadores) {
@@ -178,4 +177,48 @@ public class GestionEquipos {
 		}
 		return exito;
 	}
+
+	/**
+	 * Devuelve todos los equipos locales para poder ser seleccionados a la hora de
+	 * asignar entrenamientos.
+	 * 
+	 * @return
+	 */
+	public List<String[]> getEquipos() {
+		String sentencia = "SELECT * FROM Equipos";
+		List<String[]> result = new ArrayList<>();
+		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia);) {
+			ResultSet rs = pst.executeQuery();
+			while (rs.next()) {
+				Integer idNum = rs.getInt("id_equipo");
+				String idEquipo = idNum.toString();
+				String nombre = rs.getString("nombre");
+				int esProfesional = rs.getInt("es_profesional");
+				Integer esPrimerEquipo = rs.getObject("es_primer_equipo") != null ? rs.getInt("es_primer_equipo")
+						: null;
+				String categoria = rs.getString("categoria");
+				// ---------------------------------------
+				String[] item = new String[5];
+				item[0] = idEquipo;
+				item[1] = nombre;
+				if (esProfesional == 1) {
+					if (esPrimerEquipo == 1) {
+						item[2] = "Primer Equipo";
+					} else {
+						item[2] = "Equipo Filial";
+					}
+				} else {
+					item[2] = categoria;
+				}
+
+				result.add(item);
+			}
+			return result;
+		} catch (SQLException e) {
+			System.out.println("ERROR al acceder a la base de datos");
+			e.printStackTrace();
+		}
+		return result;
+	}
+
 }
