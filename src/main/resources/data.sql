@@ -282,4 +282,51 @@ VALUES
 	(6, 150.00, '2024-10-06', 'INSTALACION'),
 	(7, 45.00, '2024-10-07', 'ENTRADA');
 
+INSERT INTO usuarios (dni, nombre, apellido)
+VALUES ('12345678A', 'Admin', 'Del Sistema');
+	
+INSERT INTO accionistas (usuario_id) 
+VALUES (1);
+
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
+INSERT INTO acciones (accionista_id) VALUES (1);
 

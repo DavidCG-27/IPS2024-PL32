@@ -11,6 +11,13 @@ DROP TABLE IF EXISTS Entradas;
 DROP TABLE IF EXISTS Merchandising;
 DROP TABLE IF EXISTS VentasMerchandising;
 DROP TABLE IF EXISTS Entrevistas;
+DROP TABLE IF EXISTS Campañas;
+DROP TABLE IF EXISTS Precampañas;
+DROP TABLE IF EXISTS Acciones;
+DROP TABLE IF EXISTS Accionistas;
+DROP TABLE IF EXISTS Usuarios;
+
+
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -135,3 +142,41 @@ CREATE TABLE Entrevistas (
     medio_de_comunicacion TEXT,
     FOREIGN KEY (empleado_id, horario_id) REFERENCES Asignacion_Empleados(empleado_id, horario_id)
 );
+
+CREATE TABLE Campañas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    acciones_totales INTEGER NOT NULL,
+    acciones_disponibles INTEGER NOT NULL,
+    fase_actual INTEGER NOT NULL CHECK(fase_actual IN (1, 2, 3))
+);
+
+CREATE TABLE Acciones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    campaña_id INTEGER,
+    accionista_id INTEGER,
+    FOREIGN KEY (campaña_id) REFERENCES campañas(id),
+    FOREIGN KEY (accionista_id) REFERENCES accionistas(id)
+);
+
+CREATE TABLE Precampañas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    campaña_id INTEGER,
+    accionista_id INTEGER,
+    acciones_restantes INTEGER,
+    FOREIGN KEY (campaña_id) REFERENCES campañas(id),
+    FOREIGN KEY (accionista_id) REFERENCES accionistas(id)
+);
+
+CREATE TABLE Accionistas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
+
+CREATE TABLE Usuarios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    dni TEXT,
+    nombre TEXT,
+    apellido TEXT
+);
+
