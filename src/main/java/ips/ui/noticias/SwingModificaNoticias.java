@@ -56,6 +56,8 @@ public class SwingModificaNoticias extends JFrame {
 		contentPane.add(getPnBotonera(), BorderLayout.SOUTH);
 	}
 
+	
+	
 	private SwingPanelNoticia getPanelNoticia() {
 		if(panelNoticia == null) {
 			panelNoticia = new SwingPanelNoticia(n.getTitulo(), n.getContenido(), n.getImagen(), true);

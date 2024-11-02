@@ -13,19 +13,20 @@ public class Noticia {
 	public Noticia(int id, String titulo, String contenido, String imagen) {
 		if(Util.vacioOBlanco(titulo) || Util.vacioOBlanco(contenido) || id < 0)
 			throw new IllegalArgumentException();
-		if(imagen==null) {
-			this.imagen=Noticia.NOT_IMAGE;
-		}
 		this.id = id;
 		this.titulo = titulo;
 		this.contenido = contenido;
-		this.imagen = imagen;
+		this.imagen = imagen == null ? Noticia.NOT_IMAGE : imagen;
 	}
 	
 	public Noticia(int id, String titulo, String contenido) {
 		this(id,titulo,contenido,NOT_IMAGE);
 	}
 	
+	public Noticia(String titulo, String contenido, String imagen) {
+		this(0, titulo, contenido, imagen);
+	}
+
 	public int getId() {
 		return id;
 	}

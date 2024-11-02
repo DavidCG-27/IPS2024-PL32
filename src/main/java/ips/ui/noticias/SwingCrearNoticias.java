@@ -180,12 +180,19 @@ public class SwingCrearNoticias extends JDialog {
 			btAniadir.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
+					aniadirNoticia();
 				}
 			});
 			btAniadir.setEnabled(false);
 		}
 		return btAniadir;
 	}
+	
+	private void aniadirNoticia() {
+		SwingAddNoticia sw = new SwingAddNoticia(this);
+		sw.setVisible(true);
+	}
+	
 	private JButton getBtModificar() {
 		if (btModificar == null) {
 			btModificar = new JButton("Modificar");
