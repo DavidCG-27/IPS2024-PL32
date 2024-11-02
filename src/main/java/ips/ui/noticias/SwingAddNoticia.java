@@ -230,8 +230,8 @@ public class SwingAddNoticia extends JDialog {
         if (comprobarDatos()) {
              sw.getService().addNoticia(getTxTitulo().getText(), getTxContenido().getText(), getTxImagen().getText());
              dispose();
-             sw.setVisible(true);
              sw.inicializar();
+             sw.setVisible(true);
         }
     } 
 

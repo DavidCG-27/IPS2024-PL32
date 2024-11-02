@@ -212,5 +212,11 @@ public class SwingPanelNoticia extends JPanel {
 		}
 		return lbImagen;
 	}
+
+	public void eliminarImagen() {
+    	getLbImagen().setText("Not Image");
+    	getLbImagen().setName("Not Image");
+    	getLbImagen().setIcon(null);
+	}
 }
 

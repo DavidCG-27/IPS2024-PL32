@@ -18,7 +18,8 @@ public class GestionNoticias {
 	private static final String UPDATE = "UPDATE Noticias SET titulo = ?, contenido = ?, imagen = ? WHERE id = ?";
 	private static final String FINDBYID = "SELECT * FROM Noticias WHERE id = ?";
 	private static final String INSERT = "INSERT INTO Noticias(titulo,contenido,imagen) VALUES (?,?,?)";
-	
+	private static final String DELETE = "DELETE FROM Noticias WHERE id = ?";
+
 	public List<Noticia> getNoticias(){
 		try (Connection con = db.getConnection();){
 			Statement st = con.createStatement();
@@ -89,6 +90,16 @@ public class GestionNoticias {
 			return null;
 		}
 		return new Noticia(rs.getInt("id"), rs.getString("titulo"), rs.getString("contenido"), rs.getString("imagen"));
+	}
+
+	public void delete(int id) {
+		try (Connection con = db.getConnection();){
+			PreparedStatement pst = con.prepareStatement(DELETE);
+			pst.setInt(1,id);
+			pst.executeUpdate();
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}		
 	}
 	
 }

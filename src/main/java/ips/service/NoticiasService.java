@@ -31,5 +31,9 @@ public class NoticiasService {
 	public void addNoticia(String titulo, String contenido, String imagen) {
 		gest.add(new Noticia(titulo, contenido, imagen));
 	}
+
+	public void deleteNoticia(int id) {
+		gest.delete(id);
+	}
 	
 }
