@@ -93,11 +93,11 @@ public class GestionEntrenamientos {
 			try (PreparedStatement pstDelete = con.prepareStatement(deleteFranjas)) {
 				pstDelete.setInt(1, id_equipo);
 				pstDelete.setString(2, fecha_entrenamiento);
-				pstDelete.setString(3, horaFinal); // Verifica que la entrevista comience antes del final del
-													// entrenamiento
-				pstDelete.setString(4, horaInicio); // Y termine después del inicio del entrenamiento
-				pstDelete.setString(5, horaInicio); // Comienza en algún momento dentro del entrenamiento
-				pstDelete.setString(6, horaFinal); // Y antes del final del entrenamiento
+				pstDelete.setString(3, horaFinal); 
+													
+				pstDelete.setString(4, horaInicio); 
+				pstDelete.setString(5, horaInicio); 
+				pstDelete.setString(6, horaFinal);
 
 				pstDelete.executeUpdate();
 			}

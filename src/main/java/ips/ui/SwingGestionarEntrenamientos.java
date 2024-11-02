@@ -7,9 +7,14 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Date;
 import java.util.List;
 
@@ -50,7 +55,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	private JButton btnContinuar;
 	private JPanel panelInstalacionesDisponiblesHorario;
 	private JDateChooser dcFechaInicio;
-	private JLabel lblSelecionarDiaReserva;
+	private JLabel lblSelecionarDiaEntrenamiento;
 	private JPanel panelHoraInicioSpinner;
 	private JSpinner spHoraIni;
 	private JLabel lb1;
@@ -86,6 +91,8 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		this.service = serviceManager;
 		setBounds(100, 100, 900, 350);
 		setMinimumSize(new Dimension(900, 300));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Gestion de entrenamientos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -145,11 +152,17 @@ public class SwingGestionarEntrenamientos extends JDialog {
 
 	}
 
+	/**
+	 * Configura los spinner para que se autoregulen 
+	 */
 	private void configurarSpinners() {
 		spHoraIni.addChangeListener(e -> actualizarHoraFin());
 		spMinIni.addChangeListener(e -> actualizarHoraFin());
 	}
 
+	/**
+	 * Configuracion automatica aplicada a los spinners
+	 */
 	private void actualizarHoraFin() {
 		int horaIni = (Integer) spHoraIni.getValue();
 		int minIni = (Integer) spMinIni.getValue();
@@ -281,7 +294,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			panelDatos.setLayout(new MigLayout("", "[grow][][grow][grow]",
 					"[][][grow][][grow][grow][][][][][][][][][][][][][][][][][][]"));
 			panelDatos.add(getLblDiaEntramiento(), "cell 1 0");
-			panelDatos.add(getLblSelecionarDiaReserva(), "cell 1 2,alignx trailing,growy");
+			panelDatos.add(getLblSelecionarDiaEntrenamiento(), "cell 1 2,alignx trailing,growy");
 			panelDatos.add(getDcFechaInicio(), "cell 1 3,grow");
 			panelDatos.add(getLblSeleccionarHoraInicio(), "cell 1 4,alignx trailing,growy");
 			panelDatos.add(getPanelHoraInicioSpinner(), "cell 1 5,growx,aligny center");
@@ -321,16 +334,41 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		}
 		return panelInstalacionesDisponiblesHorario;
 	}
-
+	
 	private JDateChooser getDcFechaInicio() {
 		if (dcFechaInicio == null) {
 			dcFechaInicio = new JDateChooser();
+
+			dcFechaInicio.addPropertyChangeListener("date", new PropertyChangeListener() {
+				@Override
+				public void propertyChange(PropertyChangeEvent evt) {
+					Date selectedDate = (Date) evt.getNewValue();
+					if (selectedDate != null) {
+						LocalDate selectedLocalDate = new java.sql.Date(selectedDate.getTime()).toLocalDate();
+						LocalDate today = LocalDate.now();
+
+						if (selectedLocalDate.isEqual(today)) {
+							LocalTime now = LocalTime.now();
+							int hora = now.getHour();
+							int minutos = now.getMinute();
+
+							getSpHoraIni().setModel(new SpinnerNumberModel(hora, hora, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(minutos, minutos, 59, 1));
+							actualizarHoraFin();
+							
+						} else {
+							getSpHoraIni().setModel(new SpinnerNumberModel(8, 8, 21, 1));
+							getSpMinIni().setModel(new SpinnerNumberModel(0, 0, 59, 1));
+							actualizarHoraFin();
+						}
+
+						actualizaInstalacionesDisponibles();
+					}
+				}
+			});
+
 			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
 			dcFechaInicio.setMinSelectableDate(new java.util.Date());
-
-			dcFechaInicio.addPropertyChangeListener("date", evt -> {
-				actualizaInstalacionesDisponibles();
-			});
 		}
 		return dcFechaInicio;
 	}
@@ -340,12 +378,12 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		return sdf.format(fecha);
 	}
 
-	private JLabel getLblSelecionarDiaReserva() {
-		if (lblSelecionarDiaReserva == null) {
-			lblSelecionarDiaReserva = new JLabel("Seleccione el dia del entrenamiento: ");
-			lblSelecionarDiaReserva.setLabelFor(getDcFechaInicio());
+	private JLabel getLblSelecionarDiaEntrenamiento() {
+		if (lblSelecionarDiaEntrenamiento == null) {
+			lblSelecionarDiaEntrenamiento = new JLabel("Seleccione el dia del entrenamiento: ");
+			lblSelecionarDiaEntrenamiento.setLabelFor(getDcFechaInicio());
 		}
-		return lblSelecionarDiaReserva;
+		return lblSelecionarDiaEntrenamiento;
 	}
 
 	private JPanel getPanelHoraInicioSpinner() {
@@ -556,7 +594,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			txtEquipoElegido.setFocusable(false);
 			txtEquipoElegido.setBackground(new Color(255, 255, 255));
 			txtEquipoElegido.setEditable(false);
-			txtEquipoElegido.setText("Ninguno");
+			txtEquipoElegido.setText("Ningun equipo seleccionado");
 			txtEquipoElegido.setColumns(20);
 		}
 		return txtEquipoElegido;
@@ -646,7 +684,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		if (txtInstalacionElegida == null) {
 			txtInstalacionElegida = new JTextField();
 			txtInstalacionElegida.setFocusable(false);
-			txtInstalacionElegida.setText("Ninguno");
+			txtInstalacionElegida.setText("Ninguna instalacion seleccionada");
 			txtInstalacionElegida.setEditable(false);
 			txtInstalacionElegida.setColumns(20);
 			txtInstalacionElegida.setBackground(Color.WHITE);

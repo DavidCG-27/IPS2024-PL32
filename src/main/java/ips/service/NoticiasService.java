@@ -27,5 +27,13 @@ public class NoticiasService {
 	public Noticia findNoticiaById(int i) {
 		return gest.findNoticiaById(i);
 	}
+
+	public void addNoticia(String titulo, String contenido, String imagen) {
+		gest.add(new Noticia(titulo, contenido, imagen));
+	}
+
+	public void deleteNoticia(int id) {
+		gest.delete(id);
+	}
 	
 }

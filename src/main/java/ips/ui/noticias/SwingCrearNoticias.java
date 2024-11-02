@@ -138,7 +138,6 @@ public class SwingCrearNoticias extends JDialog {
 	}
 	
 	private void activarBotones(boolean b) {
-		getBtAniadir().setEnabled(b);
 		getBtEliminar().setEnabled(b);
 		getBtModificar().setEnabled(b);
 	}
@@ -180,12 +179,18 @@ public class SwingCrearNoticias extends JDialog {
 			btAniadir.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
+					aniadirNoticia();
 				}
 			});
-			btAniadir.setEnabled(false);
 		}
 		return btAniadir;
 	}
+	
+	private void aniadirNoticia() {
+		SwingAddNoticia sw = new SwingAddNoticia(this);
+		sw.setVisible(true);
+	}
+	
 	private JButton getBtModificar() {
 		if (btModificar == null) {
 			btModificar = new JButton("Modificar");
@@ -217,10 +222,26 @@ public class SwingCrearNoticias extends JDialog {
 	private JButton getBtEliminar() {
 		if (btEliminar == null) {
 			btEliminar = new JButton("Eliminar");
+			btEliminar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					if(id_noticia>0)
+						eliminar();
+				}
+			});
 			btEliminar.setEnabled(false);
 		}
 		return btEliminar;
 	}
+	
+	private void eliminar() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de eliminar la noticia?");
+		if (value == JOptionPane.OK_OPTION) {
+			getService().deleteNoticia(id_noticia);
+			inicializar();
+		}
+	}
+	
 	private JLabel getLblNewLabel() {
 		if (lblNewLabel == null) {
 			lblNewLabel = new JLabel("                             ");

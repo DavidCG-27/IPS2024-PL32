@@ -13,6 +13,7 @@ import ips.repository.GestionEquipos;
 import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
 import ips.repository.GestionMerchandising;
+import ips.repository.GestionPartidos;
 import ips.util.Database;
 
 /**
@@ -42,6 +43,8 @@ public class EmpleadosService {
 	private GestionFranjas gestFranjas;
 
 	private GestionInstalaciones gestInstalaciones;
+	
+	private GestionPartidos gestPartidos;
 
 	public EmpleadosService() {
 
@@ -63,6 +66,8 @@ public class EmpleadosService {
 		this.gestInstalaciones = new GestionInstalaciones();
 
 		this.gestEntrenamientos = new GestionEntrenamientos();
+		
+		this.gestPartidos = new GestionPartidos();
 
 	}
 
@@ -582,6 +587,11 @@ public class EmpleadosService {
 	public boolean registrarEntrenamiento(int idEquipo, int idInstalacion, String fechaEntrenamiento,
 	                                      String horaInicio, String horaFinal) {
 	    return gestEntrenamientos.registrarEntrenamiento(idEquipo, idInstalacion, fechaEntrenamiento, horaInicio, horaFinal);
+	}
+
+	public boolean registrarPartido(int id_equipo, String nombreEquipoVisitante, String fechaEntrenamiento,
+			String horaInicio, String horaFinal, boolean importante) {
+		return gestPartidos.registrarPartido(id_equipo, nombreEquipoVisitante, fechaEntrenamiento, horaInicio, horaFinal,importante);
 	}
 
 }
