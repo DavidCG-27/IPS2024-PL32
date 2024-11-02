@@ -11,7 +11,7 @@ public class Noticia {
 	private String imagen;
 	
 	public Noticia(int id, String titulo, String contenido, String imagen) {
-		if(Util.vacioOBlanco(titulo) || Util.vacioOBlanco(contenido) || id<0)
+		if(Util.vacioOBlanco(titulo) || Util.vacioOBlanco(contenido) || id < 0)
 			throw new IllegalArgumentException();
 		if(imagen==null) {
 			this.imagen=Noticia.NOT_IMAGE;
@@ -45,8 +45,25 @@ public class Noticia {
 	public boolean tieneImagen() {
 		return imagen.equals("Not image");
 	}
-
 	
+	
+	
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
+	}
+
+	public void setContenido(String contenido) {
+		this.contenido = contenido;
+	}
+
+	public void setImagen(String imagen) {
+		this.imagen = imagen;
+	}
+
 	@Override
 	public String toString() {
 		return getId()+";"+getTitulo()+";"+getContenido()+";"+getImagen();

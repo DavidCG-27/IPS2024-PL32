@@ -94,9 +94,9 @@ public class SwingModificaNoticias extends JFrame {
 		if(comprobarDatos()) {
 			sw.getService().updateNoticia(n);
 			JOptionPane.showMessageDialog(contentPane, "¡Noticia actualizada!");
+			dispose();
 			sw.inicializar();
 			sw.setVisible(true);
-			dispose();
 		}
 	}
 	
@@ -109,6 +109,9 @@ public class SwingModificaNoticias extends JFrame {
 			JOptionPane.showMessageDialog(contentPane, "ERROR\nLa noticia debe de tener un contenido", "ËRROR" ,JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
+		n.setTitulo(getPanelNoticia().getTitulo());
+		n.setImagen(getPanelNoticia().getImagen());
+		n.setContenido(getPanelNoticia().getContenido());
 		return true;
 	}
 
@@ -131,9 +134,9 @@ public class SwingModificaNoticias extends JFrame {
 	private void salir() {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
 		if (value == JOptionPane.OK_OPTION) {
+			this.dispose();
 			sw.setVisible(true);
 			sw.inicializar();
-			dispose();
 		}
 	}
 }
