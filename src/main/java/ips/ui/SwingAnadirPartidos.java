@@ -153,7 +153,7 @@ public class SwingAnadirPartidos extends JDialog {
 	    int horaIni = (Integer) spHoraIni.getValue();
 	    int minIni = (Integer) spMinIni.getValue();
 
-	    int totalMinutos = 105;
+	    int totalMinutos = 120;
 
 	    int totalMin = minIni + totalMinutos;
 	    int nuevaHoraFin = horaIni + totalMin / 60; 
@@ -489,7 +489,7 @@ public class SwingAnadirPartidos extends JDialog {
 
 	private JLabel getLblEquiposDisponibles_1() {
 		if (lblEquiposDisponibles == null) {
-			lblEquiposDisponibles = new JLabel("Equipos disponibles:");
+			lblEquiposDisponibles = new JLabel("Equipos locales disponibles:");
 			lblEquiposDisponibles.setFont(new Font("Arial Black", Font.BOLD, 12));
 			lblEquiposDisponibles.setBackground(Color.WHITE);
 		}
