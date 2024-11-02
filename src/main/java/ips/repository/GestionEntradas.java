@@ -252,6 +252,11 @@ public class GestionEntradas {
 	    
 	    return (edad < 18 || edad >= 65) ? DESCUENTO_EDAD : 0;
 	}
+
+	public void compraAbono(String nombre, String apellidos, String telefono, String direccion, Date fechaNacimiento,
+			String tribuna, String seccion, double precio) {
+		//Comprar abono
+	}
 	
 
 }

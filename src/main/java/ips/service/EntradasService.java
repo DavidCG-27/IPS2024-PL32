@@ -52,4 +52,8 @@ public class EntradasService {
 		
 	}
 
+	public void comprarAbono(String nombre, String apellidos, String telefono, String direccion, Date fechaNacimiento, String tribuna, String seccion, double precio) {
+		gestEntr.compraAbono(nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio);
+	}
+
 }

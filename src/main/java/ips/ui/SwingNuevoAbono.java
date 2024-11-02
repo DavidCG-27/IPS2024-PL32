@@ -6,6 +6,8 @@ import javax.swing.text.MaskFormatter;
 import com.toedter.calendar.JDateChooser;
 
 import ips.service.EntradasService;
+import ips.util.Util;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -152,9 +154,52 @@ public class SwingNuevoAbono extends JFrame {
     private JButton getBtnConfirmar() {
         if (btnConfirmar == null) {
             btnConfirmar = new JButton("Confirmar");
+            btnConfirmar.addActionListener(new ActionListener() {
+            	public void actionPerformed(ActionEvent e) {
+            		intentoCompra();
+            		
+            	}
+            });
         }
         return btnConfirmar;
     }
+    
+    private void intentoCompra() {
+		if(comprobarDatos()) {
+			comprarAbono();
+		}else {
+			JOptionPane.showMessageDialog(this, "Asegurese de rellenar todos los campos", "Error en el formulario", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+    
+    private void comprarAbono() {
+    	String nombre = txtNombre.getText();
+    	String apellidos = txtApellidos.getText();
+    	String telefono = txtTelefono.getText();
+    	String direccion = txtDireccion.getText();
+    	Date fechaNacimiento = dcFecha.getDate();
+    	String tribuna = (String)cBTribuna.getSelectedItem();
+    	String seccion = (String)cBSeccion.getSelectedItem();
+    	double precio = serviceManager.getPrecio(getDcFecha().getDate(),(String)getCBTribuna().getSelectedItem());
+    	serviceManager.comprarAbono(nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio);
+		
+	}
+
+	private boolean comprobarDatos() {
+        if (Util.vacioOBlanco(txtNombre.getText())) return false;
+        if (Util.vacioOBlanco(txtApellidos.getText())) return false;
+        if (Util.vacioOBlanco(txtTelefono.getText()) || !Util.esNumero(txtTelefono.getText())) return false;
+        if (Util.vacioOBlanco(txtDireccion.getText())) return false;
+
+        Date fechaNacimiento = dcFecha.getDate();
+        if (fechaNacimiento == null) return false;
+
+        if (cBTribuna.getSelectedItem() == null || cBSeccion.getSelectedItem() == null) return false;
+
+        return true;
+		
+	}
+    
 	private JLabel getLblPrecio() {
 		if (lblPrecio == null) {
 			lblPrecio = new JLabel("Precio: -");
