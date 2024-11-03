@@ -63,6 +63,13 @@ public class SwingCompraAbonos extends JFrame {
     private JTextField getTextField() {
         if (textField == null) {
             textField = new JTextField(10);
+            textField.addActionListener(new ActionListener() {
+            	public void actionPerformed(ActionEvent e) {
+            		if(!textField.getText().isBlank()) {
+            			serviceManager.setSelectedDni(textField.getText());
+            		}
+            	}
+            });
         }
         return textField;
     }
@@ -72,6 +79,7 @@ public class SwingCompraAbonos extends JFrame {
             btnSesion = new JButton("Inicia sesión");
             btnSesion.addActionListener(new ActionListener() {
             	public void actionPerformed(ActionEvent e) {
+            		serviceManager.setSelectedDni(getTextField().getText());
             		SwingNuevoAbono sna = new SwingNuevoAbono(serviceManager);
             		sna.setVisible(true);
             	}

@@ -19,6 +19,7 @@ DROP TABLE IF EXISTS Usuarios;
 DROP TABLE IF EXISTS Asignacion_entrenamiento;
 DROP TABLE IF EXISTS Noticias;
 DROP TABLE IF EXISTS Partidos;
+DROP TABLE IF EXISTS Abonos;
 
 CREATE TABLE Partidos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -136,6 +137,9 @@ CREATE TABLE Entradas (
     asientoInicial INTEGER,
     asientoFinal INTEGER,
     precio INTEGER,
+    id_partido INTEGER NOT NULL,
+
+    FOREIGN KEY (id_partido) REFERENCES Partidos(id),
     UNIQUE (id,tribuna, seccion, fila, asientos)
 );
 
@@ -199,7 +203,10 @@ CREATE TABLE Usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     dni TEXT,
     nombre TEXT,
-    apellido TEXT
+    apellido TEXT,
+    telefono TEXT,
+    direccion TEXT,
+    fecha_nacimiento DATE
 );
 
 CREATE TABLE Noticias (
@@ -207,4 +214,16 @@ CREATE TABLE Noticias (
 	titulo TEXT NOT NULL,
 	contenido TEXT NOT NULL,
 	imagen TEXT
+);
+
+CREATE TABLE Abonos(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_usuario INTEGER NOT NULL,
+    tribuna TEXT NOT NULL,
+    seccion TEXT NOT NULL,
+    fila INTEGER NOT NULL,
+    asientoNumero INTEGER NOT NULL,
+    precio INTEGER NOT NULL,
+
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
 );

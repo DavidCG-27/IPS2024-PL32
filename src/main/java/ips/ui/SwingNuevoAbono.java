@@ -167,6 +167,8 @@ public class SwingNuevoAbono extends JFrame {
     private void intentoCompra() {
 		if(comprobarDatos()) {
 			comprarAbono();
+			JOptionPane.showMessageDialog(this, "Abono comprado correctamente", "Operacion exitosa", JOptionPane.PLAIN_MESSAGE);
+			dispose();
 		}else {
 			JOptionPane.showMessageDialog(this, "Asegurese de rellenar todos los campos", "Error en el formulario", JOptionPane.ERROR_MESSAGE);
 		}
