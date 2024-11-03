@@ -39,6 +39,9 @@ public class GestionEmpleados {
 			+ "  AND ae.tipo_horario = 'DIARIO' AND h.fecha = ?";
 	private static final String DELETE_HORARIO = "DELETE FROM Asignacion_Empleados WHERE empleado_id = ? AND horario_id = ?";
 
+	private static final String FIND_ALL_BY_POSICION = "SELECT * FROM Empleados WHERE posicion = ?";
+	
+	private static final String FIND_HORARIO_DIARIO = "SELECT * FROM Horario WHERE id = ? AND fecha = ?";
 	/**
 	 * Añade empleados a la base de datos
 	 * 
@@ -112,26 +115,29 @@ public class GestionEmpleados {
 	public List<String[]> getEmpleadosListaString() {
 		try (Connection con = db.getConnection(); Statement st = con.createStatement();) {
 			ResultSet rs = st.executeQuery(SELECT_EMPLEADOS);
-			List<String[]> result = new ArrayList<>();
-
-			while (rs.next()) {
-				String id = rs.getString(1);
-				String dni = rs.getString(2);
-				String nombre = rs.getString(3);
-				String apellido = rs.getString(4);
-				String telefono = rs.getString(5);
-				String fecha_nacimiento = (rs.getString(6));
-				String posicion = rs.getString(7);
-				int salario = rs.getInt(8);
-				boolean esDeportivo = rs.getBoolean(9);
-				result.add(new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
-						esDeportivo).formateaEmpleado());
-			}
-			return result;
+			return toListEmpleados(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 		return null;
+	}
+
+	private List<String[]> toListEmpleados(ResultSet rs) throws SQLException {
+		List<String[]> result = new ArrayList<>();
+		while (rs.next()) {
+			String id = rs.getString(1);
+			String dni = rs.getString(2);
+			String nombre = rs.getString(3);
+			String apellido = rs.getString(4);
+			String telefono = rs.getString(5);
+			String fecha_nacimiento = (rs.getString(6));
+			String posicion = rs.getString(7);
+			int salario = rs.getInt(8);
+			boolean esDeportivo = rs.getBoolean(9);
+			result.add(new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
+					esDeportivo).formateaEmpleado());
+		}
+		return result;
 	}
 
 	/**
@@ -444,6 +450,46 @@ public class GestionEmpleados {
 			e.printStackTrace();
 			return false;
 		}
+	}
+
+	public List<String[]> findAllByPosicion(String posicion) {
+		try {
+			Connection con = db.getConnection();
+			PreparedStatement pst = con.prepareStatement(FIND_ALL_BY_POSICION);
+			pst.setString(1, posicion);
+			ResultSet rs = pst.executeQuery();
+			return toListEmpleados(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	public String findHorarioDiario(int id, String fecha) {
+		try {
+			Connection con = db.getConnection();
+			PreparedStatement pst = con.prepareStatement(FIND_HORARIO_DIARIO);
+			pst.setInt(1, id);
+			pst.setString(2, fecha);
+			ResultSet rs = pst.executeQuery();
+			return toHorario(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	private String toHorario(ResultSet rs) throws SQLException {
+		if(!rs.next()) {
+			return null;
+		}
+		StringBuilder horario = new StringBuilder();
+		horario.append(rs.getString("id"));
+		horario.append("\t");
+		horario.append(rs.getString("h_inicio"));
+		horario.append("\t");
+		horario.append(rs.getString("h_fin"));
+		return horario.toString();
 	}
 
 }
