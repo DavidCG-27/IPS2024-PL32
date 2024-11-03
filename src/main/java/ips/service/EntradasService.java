@@ -2,7 +2,6 @@ package ips.service;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -55,12 +54,16 @@ public class EntradasService {
 	}
 
 	public float getPrecio(Date date, String tribuna) {
-		return gestEntr.getPrecioAbono(date,tribuna);
+		return gestEntr.getPrecioAbono(fechaValida(date),tribuna);
 		
 	}
+	private java.sql.Date fechaValida(java.util.Date utilDate) {
+		if(utilDate == null)return null;
+    	return new java.sql.Date(utilDate.getTime());
+	}
 
-	public void comprarAbono(String nombre, String apellidos, String telefono, String direccion, Date fechaNacimiento, String tribuna, String seccion, double precio) {
-		gestEntr.comprarNuevoAbono(selectedDni,nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio);
+	public boolean comprarAbono(String nombre, String apellidos, String telefono, String direccion, Date fechaNacimiento, String tribuna, String seccion, double precio, int fila, int asiento) {
+		return gestEntr.comprarNuevoAbono(selectedDni,nombre,apellidos,telefono,direccion,fechaValida(fechaNacimiento),tribuna,seccion,precio,fila,asiento);
 	}
 
 	public List<String> cargarPartidos() {
@@ -74,6 +77,38 @@ public class EntradasService {
 
 	public void setSelectedDni(String dni) {
 		selectedDni = dni;
+	}
+
+	public String getErrorAbono() {
+		return gestEntr.getErrorAbono();
+	}
+
+	public boolean iniciaSesion() {
+		return gestEntr.iniciaSesion(selectedDni);
+	}
+
+	public String getSiguientePartido() {
+		return gestEntr.getSiguientePartido();
+	}
+
+	public int getSiguientePartidoId() {
+		return gestEntr.getSiguientePartidoId();
+	}
+
+	public String getUserTribuna() {
+		return gestEntr.getTribuna(selectedDni);
+	}
+
+	public String getUserSeccion() {
+		return gestEntr.getSeccion(selectedDni);
+	}
+
+	public int getUserAsiento() {
+		return gestEntr.getAsiento(selectedDni);
+	}
+
+	public int getUserFila() {
+		return gestEntr.getFila(selectedDni);
 	}
 
 }

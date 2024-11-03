@@ -2,6 +2,7 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
@@ -9,8 +10,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
+import java.time.Period;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -43,17 +43,15 @@ public class GestionEntradas {
 
 	private static final String GUARDAR_ASIENTOS = "INSERT INTO Entradas (tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio,id_partido) values (?,?,?,?,?,?,?,?)";
 
-	private static final String GUARDAR_FACTURA = "INSERT INTO Facturas (id,importe,fecha_venta,concepto) values (?,?,?,'ENTRADA')";
-
-	private static final String TABLA_MOSTRAR = "Select * from entradas";
+	private static final String TABLA_MOSTRAR = "Select * from usuarios";
 
 	private static final String TABLA_MOSTRAR2 = "Select * from abonos";
 	
 	private static final String INSERT_USUARIO = "INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES (?, ?, ?, ?, ?, ?)";
 	private static final String INSERT_ABONO = "INSERT INTO Abonos (id_usuario, tribuna, seccion, fila, asientoNumero, precio) VALUES (?, ?, ?, ?, ?, ?)";
 
-	private int currentFila;
-	private int currentAsiento;
+
+	private String currentErrorAbono = "Error";
 
 
 	public String[] getTribunas() {
@@ -290,33 +288,25 @@ public class GestionEntradas {
 		return precio - precio*descuento;
 	}
 
-	private float calcularDescuentoPorEdad(Date date) {
+	public float calcularDescuentoPorEdad(Date fechaNacimiento) {
+        if (fechaNacimiento == null) return 0;
 
-		if (date == null) {
-			return 0; 
-		}
-
-		LocalDate dateLocal = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-		LocalDate fechaActual = LocalDate.now();
-
-		int edad = fechaActual.getYear() - dateLocal.getYear();
-
-
-		if (dateLocal.plusYears(edad).isAfter(fechaActual)) {
-			edad--;
-		}
-
+        LocalDate birthDate = fechaNacimiento.toLocalDate();
+        LocalDate currentDate = LocalDate.now();
+        int edad = Period.between(birthDate, currentDate).getYears();
 
 		return (edad < 18 || edad >= 65) ? DESCUENTO_EDAD : 0;
 	}
 	
-	public void comprarNuevoAbono(String selectedDni, String nombre, String apellidos, String telefono,
-			String direccion, Date fechaNacimiento, String tribuna, String seccion, double precio) {
-		if(checkData(selectedDni,nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio)) {
+	public boolean comprarNuevoAbono(String selectedDni, String nombre, String apellidos, String telefono,
+			String direccion, Date fechaNacimiento, String tribuna, String seccion, double precio, int fila, int asiento) {
+		if(checkData(selectedDni,nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio,fila,asiento)) {
 			creaUsuario(selectedDni,nombre,apellidos,telefono,direccion,fechaNacimiento);
-			compraAbono(selectedDni,tribuna,seccion,precio);
+			compraAbono(selectedDni,tribuna,seccion,precio,fila,asiento);
 			facturaAbono();
+			return true;
 		}
+		return false;
 		
 	}
 
@@ -336,16 +326,15 @@ public class GestionEntradas {
 		}
 	}
 
-	private void compraAbono(String dni, String tribuna, String seccion, double precio) {
-		calcularFilaYAsiento();
+	private void compraAbono(String dni, String tribuna, String seccion, double precio, int fila, int asiento) {
 		int id = getUsuarioIdPorDni(dni);
 		try (Connection con = db.getConnection();
 			 PreparedStatement pst = con.prepareStatement(INSERT_ABONO)) {
 			pst.setInt(1, id);
 			pst.setString(2, tribuna);
 			pst.setString(3, seccion);
-			pst.setInt(4, currentFila); 
-			pst.setInt(5, currentAsiento); 
+			pst.setInt(4,fila); 
+			pst.setInt(5, asiento); 
 			pst.setDouble(6, precio);
 			pst.executeUpdate();
 		} catch (SQLException e) {
@@ -355,7 +344,7 @@ public class GestionEntradas {
 	
 	private Integer getUsuarioIdPorDni(String dni) {
 		try (Connection con = db.getConnection();
-			 PreparedStatement pst = con.prepareStatement("SELECT id FROM Usuarios WHERE dni = ?")) {
+			PreparedStatement pst = con.prepareStatement("SELECT id FROM Usuarios WHERE dni = ?")) {
 			pst.setString(1, dni);
 			ResultSet rs = pst.executeQuery();
 			if (rs.next()) {
@@ -364,42 +353,9 @@ public class GestionEntradas {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		return null; 
+		return -1; 
 	}
-	private void calcularFilaYAsiento() {
-//		try (Connection con = db.getConnection()){
-//				PreparedStatement pst = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA);
-//				pst.setString(1, tribuna);
-//				pst.setString(2, seccion);
-//				pst.setInt(3, i); // fila
-//				pst.setInt(4, id_partido);
-//				ResultSet rs = pst.executeQuery();
-//				
-//				int asientosOcupados = 0;
-//				if (rs.next()) {
-//					asientosOcupados = rs.getInt(1); // Obtener la suma de asientos ocupados por entradas
-//				}
-//				
-//				rs.close();
-//				pst.close();
-//
-//				// Consulta de los asientos ocupados por abonos
-//				PreparedStatement pstAbonos = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA_ABONOS);
-//				pstAbonos.setString(1, tribuna);
-//				pstAbonos.setString(2, seccion);
-//				pstAbonos.setInt(3, i); // fila
-//				ResultSet rsAbonos = pstAbonos.executeQuery();
-//
-//				if (rsAbonos.next()) {
-//					asientosOcupados += rsAbonos.getInt(1); // Sumar asientos ocupados por abonados
-//				}
-//
-//				rsAbonos.close();
-//				pstAbonos.close();
-//			} catch (SQLException e) {
-//				e.printStackTrace();
-//			}
-	}
+	
 	
 
 	private void facturaAbono() {
@@ -409,22 +365,48 @@ public class GestionEntradas {
 		
 
 	private boolean checkData(String dni,String nombre, String apellidos, String telefono, String direccion, Date fechaNacimiento,
-			String tribuna, String seccion, double precio) {
+			String tribuna, String seccion, double precio, int fila, int asiento) {
 		if (Util.vacioOBlanco(nombre) || Util.vacioOBlanco(dni) || Util.vacioOBlanco(apellidos) || Util.vacioOBlanco(telefono) ||
 				Util.vacioOBlanco(direccion) || Util.vacioOBlanco(tribuna) || Util.vacioOBlanco(seccion)) {
+			currentErrorAbono = "Datos introducidos erroneos";
 			return false;
 		}
 
 		if (fechaNacimiento == null) {
+			currentErrorAbono = "Fecha invalida";
 			return false;
 		}
 
 		if (precio <= 0) {
 			return false;
 		}
-
+		
+		if(!asientoLibre(tribuna,seccion,fila,asiento)) {
+			currentErrorAbono = "El asiento esta ocupado";
+			return false;
+		}
+		
 		return true;
 	}
+		private boolean asientoLibre(String tribuna, String seccion, int fila, int asiento) {
+			try (Connection con = db.getConnection()) {
+				String queryAsientoOcupado = "select * from abonos where tribuna = ? and seccion = ? and fila = ? and asientoNumero = ?";
+				PreparedStatement pst = con.prepareStatement(queryAsientoOcupado );
+				pst.setString(1, tribuna);
+				pst.setString(2, seccion);
+				pst.setInt(3, fila);
+				pst.setInt(4, asiento);
+				ResultSet rs = pst.executeQuery();
+				if(rs.next()) {
+					return false;
+				}
+				return true;
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return false;
+	}
+
 		public Map<String, Integer> getPartidos() {
 			Map<String, Integer> partidosMap = new HashMap<>();
 			String partidos = "SELECT p.id, eLocal.nombre AS nombre_equipo_local, "
@@ -454,11 +436,179 @@ public class GestionEntradas {
 
 			return partidosMap;
 		}
-
 		
+		public String getSiguientePartido() {
+	        String siguientePartido = null;
+	        String consulta = "SELECT p.id, eLocal.nombre AS nombre_equipo_local, "
+	                + "p.nombre_equipo_visitante, h.fecha, h.h_inicio, h.h_fin "
+	                + "FROM Partidos p "
+	                + "JOIN Equipos eLocal ON p.id_equipo_local = eLocal.id_equipo "
+	                + "JOIN Horarios h ON p.id_horario = h.id "
+	                + "WHERE h.fecha >= ? "
+	                + "ORDER BY h.fecha, h.h_inicio "
+	                + "LIMIT 1";
 
+	        try (Connection con = db.getConnection();
+	             PreparedStatement pst = con.prepareStatement(consulta)) {
 
-	}
+	            LocalDate fechaActual = LocalDate.now();
+	            pst.setDate(1, Date.valueOf(fechaActual));
+
+	            ResultSet rs = pst.executeQuery();
+	            if (rs.next()) {
+	                String nombreEquipoLocal = rs.getString("nombre_equipo_local");
+	                String nombreEquipoVisitante = rs.getString("nombre_equipo_visitante");
+	                String fecha = rs.getString("fecha");
+	                String horaInicio = rs.getString("h_inicio");
+	                String horaFin = rs.getString("h_fin");
+
+	                siguientePartido = String.format("%s - %s - %s %s-%s",
+	                        nombreEquipoLocal, nombreEquipoVisitante,
+	                        fecha, horaInicio, horaFin);
+	            }
+
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	        }
+
+	        return siguientePartido;
+	       }
+
+		public String getErrorAbono() {
+			return currentErrorAbono ;
+		}
+
+		public boolean iniciaSesion(String selectedDni) {
+			mostrarTabla();
+			int id = getUsuarioIdPorDni(selectedDni);
+			if(id == -1)return false;
+			try (Connection con = db.getConnection()) {
+				String queryAsientoOcupado = "select * from abonos where id_usuario = ?";
+				PreparedStatement pst = con.prepareStatement(queryAsientoOcupado );
+				pst.setInt(1, id);
+				ResultSet rs = pst.executeQuery();
+				if(rs.next()) {
+					return true;
+				}
+				return false;
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
+			return false;
+		}
+
+		public int getSiguientePartidoId() {
+		    int siguientePartidoId = -1;
+		    String consulta = "SELECT p.id "
+		            + "FROM Partidos p "
+		            + "JOIN Horarios h ON p.id_horario = h.id "
+		            + "WHERE h.fecha >= ? "
+		            + "ORDER BY h.fecha, h.h_inicio "
+		            + "LIMIT 1";
+
+		    try (Connection con = db.getConnection();
+		         PreparedStatement pst = con.prepareStatement(consulta)) {
+
+		        LocalDate fechaActual = LocalDate.now();
+		        pst.setDate(1, Date.valueOf(fechaActual));
+
+		        ResultSet rs = pst.executeQuery();
+		        if (rs.next()) {
+		            siguientePartidoId = rs.getInt("id");
+		        }
+
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+
+		    return siguientePartidoId;
+		}
+
+		public String getTribuna(String selectedDni) {
+		    String tribuna = null;
+		    String consulta = "SELECT tribuna FROM Abonos a JOIN Usuarios u ON a.id_usuario = u.id WHERE u.dni = ?";
+
+		    try (Connection con = db.getConnection();
+		         PreparedStatement pst = con.prepareStatement(consulta)) {
+
+		        pst.setString(1, selectedDni);
+		        ResultSet rs = pst.executeQuery();
+
+		        if (rs.next()) {
+		            tribuna = rs.getString("tribuna");
+		        }
+
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+
+		    return tribuna;
+		}
+
+		public String getSeccion(String selectedDni) {
+		    String seccion = null;
+		    String consulta = "SELECT seccion FROM Abonos a JOIN Usuarios u ON a.id_usuario = u.id WHERE u.dni = ?";
+
+		    try (Connection con = db.getConnection();
+		         PreparedStatement pst = con.prepareStatement(consulta)) {
+
+		        pst.setString(1, selectedDni);
+		        ResultSet rs = pst.executeQuery();
+
+		        if (rs.next()) {
+		            seccion = rs.getString("seccion");
+		        }
+
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+
+		    return seccion;
+		}
+
+		public Integer getFila(String selectedDni) {
+		    Integer fila = null;
+		    String consulta = "SELECT fila FROM Abonos a JOIN Usuarios u ON a.id_usuario = u.id WHERE u.dni = ?";
+
+		    try (Connection con = db.getConnection();
+		         PreparedStatement pst = con.prepareStatement(consulta)) {
+
+		        pst.setString(1, selectedDni);
+		        ResultSet rs = pst.executeQuery();
+
+		        if (rs.next()) {
+		            fila = rs.getInt("fila");
+		        }
+
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+
+		    return fila;
+		}
+
+		public Integer getAsiento(String selectedDni) {
+		    Integer columna = null;
+		    String consulta = "SELECT asientoNumero FROM Abonos a JOIN Usuarios u ON a.id_usuario = u.id WHERE u.dni = ?";
+
+		    try (Connection con = db.getConnection();
+		         PreparedStatement pst = con.prepareStatement(consulta)) {
+
+		        pst.setString(1, selectedDni);
+		        ResultSet rs = pst.executeQuery();
+
+		        if (rs.next()) {
+		            columna = rs.getInt("asientoNumero");
+		        }
+
+		    } catch (SQLException e) {
+		        e.printStackTrace();
+		    }
+
+		    return columna;
+		}
+
+}
 
 
 
