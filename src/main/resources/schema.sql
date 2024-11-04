@@ -223,7 +223,7 @@ CREATE TABLE Abonos(
     seccion TEXT NOT NULL,
     fila INTEGER NOT NULL,
     asientoNumero INTEGER NOT NULL,
-    precio INTEGER NOT NULL,
+    precio REAL NOT NULL,
 
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
 );

@@ -63,6 +63,8 @@ public class SwingVentanaPrincipal extends JFrame {
 
 		contentPane.add(getLbTitulo(), BorderLayout.NORTH);
 		contentPane.add(getPanelBotones(), BorderLayout.CENTER);
+		
+		setLocationRelativeTo(null); 
 	}
 
 	public void run() {

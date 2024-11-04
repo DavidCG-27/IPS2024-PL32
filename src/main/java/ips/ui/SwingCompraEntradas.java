@@ -82,14 +82,9 @@ public class SwingCompraEntradas extends JFrame {
 		contentPane.add(getPanel(), BorderLayout.CENTER);
 		contentPane.add(getPanelOpciones(), BorderLayout.SOUTH);
 		contentPane.add(getPanel_1(), BorderLayout.EAST);
-		
+		setLocationRelativeTo(null); 
 		updateAsientos();
 	}
-
-	
-
-
-
 
 	private JLabel getLblCompra() {
 		if (lblCompra == null) {

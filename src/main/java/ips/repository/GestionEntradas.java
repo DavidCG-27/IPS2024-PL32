@@ -608,6 +608,52 @@ public class GestionEntradas {
 		    return columna;
 		}
 
+		public boolean esSiguientePartidoEspecial() {
+			int partidoId = getSiguientePartidoId();
+			String consulta = "SELECT es_importante FROM Partidos WHERE id = ?";
+			try (Connection con = db.getConnection();
+			       PreparedStatement pst = con.prepareStatement(consulta)) {
+
+			        pst.setInt(1, partidoId);
+			        ResultSet rs = pst.executeQuery();
+
+			        if (rs.next()) {
+			            if(rs.getInt("es_importante") == 1) {
+			            	return true;
+			            }
+			        }
+
+			    } catch (SQLException e) {
+			        e.printStackTrace();
+			    }
+			return false;
+		}
+
+		public float generatePrecioSuplemento() {
+			return (getSiguientePartidoId() * 5);
+			
+		}
+
+		public void pagarSuplemento(String selectedDni) {
+			float precio = generatePrecioSuplemento(); // A cambiar si se obtiene forma de calcular el suplemento
+			int id = getUsuarioIdPorDni(selectedDni);
+			
+			String update = "UPDATE Abonos SET precio = precio + ? WHERE id = ?";
+			try (Connection con = db.getConnection();
+			       PreparedStatement pst = con.prepareStatement(update)) {
+
+			        pst.setFloat(1, precio);
+			        pst.setInt(2, id);
+			        pst.executeUpdate();
+
+			       
+
+			    } catch (SQLException e) {
+			        e.printStackTrace();
+			    }
+			
+		}
+
 }
 
 

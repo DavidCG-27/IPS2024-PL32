@@ -111,4 +111,17 @@ public class EntradasService {
 		return gestEntr.getFila(selectedDni);
 	}
 
+	public boolean esSiguientePartidoEspecial() {
+		return gestEntr.esSiguientePartidoEspecial();
+	}
+
+	public float getPrecioSuplemento() {
+		return gestEntr.generatePrecioSuplemento();
+	}
+
+	public void pagarSuplemento() {
+		gestEntr.pagarSuplemento(selectedDni);
+		
+	}
+
 }

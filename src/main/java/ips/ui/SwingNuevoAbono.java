@@ -41,6 +41,8 @@ public class SwingNuevoAbono extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 833, 539);
         getContentPane().add(getPanelSesion(), BorderLayout.CENTER);
+        
+        setLocationRelativeTo(null); 
     }
 
     private JPanel getPanelSesion() {
@@ -64,7 +66,6 @@ public class SwingNuevoAbono extends JFrame {
             panelSesion.add(getLblDireccion());
             panelSesion.add(getTxtDireccion());
 
-            // Agrega un separador con el texto "Asiento"
             panelSesion.add(new JSeparator(SwingConstants.HORIZONTAL));
             panelSesion.add(new JLabel("Asiento", SwingConstants.CENTER));
 
@@ -272,7 +273,6 @@ public class SwingNuevoAbono extends JFrame {
 	private void updatePrecio() {
 		getLblPrecio();
 		if((String)getCBTribuna().getSelectedItem() != null) {
-			
 			lblPrecio.setText("Precio: " +  serviceManager.getPrecio(getDcFecha().getDate(),(String)getCBTribuna().getSelectedItem()));
 		}else {
 			lblPrecio.setText("Precio: -");

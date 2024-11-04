@@ -31,8 +31,9 @@ public class SwingCompraAbonos extends JFrame {
     private JLabel lblDatosUsuario;
     private JLabel lblPartidoMostrando;
     private JPanel panelSuplemento;
-    private JLabel lblSiguientePartido;
     private JButton btnSuplemento;
+    private JLabel lblSiguientePartido;
+    private JLabel lblSuplemento;
 
     public SwingCompraAbonos(EntradasService serviceManager) {
         this.serviceManager = serviceManager;
@@ -42,6 +43,7 @@ public class SwingCompraAbonos extends JFrame {
         
         getContentPane().setLayout(new BorderLayout());
         getContentPane().add(getMainPanel(), BorderLayout.CENTER);
+        setLocationRelativeTo(null); 
     }
 
     private JPanel getMainPanel() {
@@ -73,6 +75,7 @@ public class SwingCompraAbonos extends JFrame {
             panelSesion.add(getTextField());
             panelSesion.add(getBtnSesion());
             panelSesion.add(Box.createVerticalStrut(15));
+            panelSesion.add(getLblSiguientePartido());
             panelSesion.add(getPanelSuplemento());
             panelSesion.add(getVerticalStrut());
             panelSesion.add(getPanel());
@@ -108,6 +111,8 @@ public class SwingCompraAbonos extends JFrame {
                 }
             });
         }
+        
+      
         return textField;
     }
 
@@ -230,7 +235,10 @@ public class SwingCompraAbonos extends JFrame {
                 " - Sección: " + serviceManager.getUserSeccion() + " |  Fila: " + (serviceManager.getUserFila() + 1) + " - Asiento: " + (serviceManager.getUserAsiento() + 1));
         getLblPartidoMostrando().setText("Mostrando: Tribuna: " + serviceManager.getUserTribuna() + 
                 " - Sección: " + serviceManager.getUserSeccion());
-        
+        if(serviceManager.esSiguientePartidoEspecial()) {
+        	getBtnSuplemento().setVisible(true);
+        	getLblSuplemento().setText("Se requiere un pago extra para el siguiente partido.");
+        }
         
         repaint();
     }
@@ -266,23 +274,40 @@ public class SwingCompraAbonos extends JFrame {
 	private JPanel getPanelSuplemento() {
 		if (panelSuplemento == null) {
 			panelSuplemento = new JPanel();
-			panelSuplemento.add(getLblSiguientePartido_1());
+			panelSuplemento.add(getLblSuplemento());
 			panelSuplemento.add(getBtnSuplemento());
 		}
 		return panelSuplemento;
 	}
-	private JLabel getLblSiguientePartido_1() {
+	private JButton getBtnSuplemento() {
+		if (btnSuplemento == null) {
+			btnSuplemento = new JButton("Pagar suplemento");
+			btnSuplemento.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					SwingPagoSuplemento sps = new SwingPagoSuplemento(serviceManager);
+					sps.setVisible(true);
+					
+				}
+			});
+			btnSuplemento.setVisible(false);
+		}
+		return btnSuplemento;
+	}
+	private JLabel getLblSiguientePartido() {
 		if (lblSiguientePartido == null) {
 			lblSiguientePartido = new JLabel("Siguiente partido: No hay partidos");
+			String partido = serviceManager.getSiguientePartido();
+			if(partido != null) {
+				lblSiguientePartido.setText("Siguiente partido: " + partido);
+			}
 			lblSiguientePartido.setAlignmentX(0.5f);
 		}
 		return lblSiguientePartido;
 	}
-	private JButton getBtnSuplemento() {
-		if (btnSuplemento == null) {
-			btnSuplemento = new JButton("Pagar suplemento");
-			btnSuplemento.setVisible(false);
+	private JLabel getLblSuplemento() {
+		if (lblSuplemento == null) {
+			lblSuplemento = new JLabel("");
 		}
-		return btnSuplemento;
+		return lblSuplemento;
 	}
 }
