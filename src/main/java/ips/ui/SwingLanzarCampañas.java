@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -22,7 +23,7 @@ import javax.swing.border.EmptyBorder;
 
 import ips.service.CampañaService;
 
-public class SwingLanzarCampañas extends JFrame {
+public class SwingLanzarCampañas extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
@@ -80,6 +81,7 @@ public class SwingLanzarCampañas extends JFrame {
 	private JLabel lblAccionesDispReales3;
 
 	public SwingLanzarCampañas(CampañaService service) {
+		setModal(true);
 		this.service = service;
 		setMinimumSize(new Dimension(300, 350));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

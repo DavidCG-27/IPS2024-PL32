@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -26,7 +27,7 @@ import javax.swing.table.DefaultTableModel;
 import ips.service.AccionesService;
 
 
-public class SwingComprarAcciones extends JFrame {
+public class SwingComprarAcciones extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
@@ -85,6 +86,7 @@ public class SwingComprarAcciones extends JFrame {
 	 * Create the frame
 	 */
 	public SwingComprarAcciones(AccionesService service) {
+		setModal(true);
 		this.accionesService = service;
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setMinimumSize(new Dimension(400, 300));
