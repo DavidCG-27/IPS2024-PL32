@@ -52,6 +52,7 @@ public class SwingAsignaFranjas extends JFrame {
 	 * @param serviceManager 
 	 */
 	public SwingAsignaFranjas(EmpleadosService serviceManager) {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.serviceManager = serviceManager;
 		setTitle("Asignacion de Franjas para Entrevistas");
 		setBounds(100, 100, 972, 681);

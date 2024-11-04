@@ -8,6 +8,9 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 
 import ips.model.PedidoEntradas;
 import ips.service.FacturaService;
@@ -23,6 +26,7 @@ public class GestionEntradas {
 	SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
 	
 	public static final int PRECIO_UNIDAD = 30; 
+	private static final float DESCUENTO_EDAD = 0.33f;
 	
 	
 	private static final String ASIENTOS_LIBRES_EN_FILA = "Select sum(asientos) from entradas where tribuna = ? and seccion = ? and fila = ?";
@@ -34,6 +38,8 @@ public class GestionEntradas {
 	private static final String TABLA_MOSTRAR = "Select * from entradas";
 	
 	private static final String TABLA_MOSTRAR2 = "Select * from facturas";
+
+	
 		
 	
 	public String[] getTribunas() {
@@ -103,7 +109,7 @@ public class GestionEntradas {
 	    int asientoFinal = -1;
 
 	    try (Connection con = db.getConnection()) {
-	        for (int i = 1; i <= 15; i++) {
+	        for (int i = 1; i <= maxFilas; i++) {
 	            PreparedStatement pst = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA);
 	            pst.setString(1, tribuna);
 	            pst.setString(2, seccion);
@@ -174,6 +180,82 @@ public class GestionEntradas {
 		} catch (SQLException e) {
 			e.printStackTrace();
 	}
+	}
+	
+	public boolean[][] generarMatrizAsientosSeccion(String tribuna,String seccion){
+		boolean[][] res = new boolean[maxFilas][maxAsientosFila]; //False = libre true = ocupado
+		try (Connection con = db.getConnection()) {
+			String query = "select * from entradas where tribuna = ? and seccion = ?";
+	            PreparedStatement pst = con.prepareStatement(query);
+	            pst.setString(1, tribuna);
+	            pst.setString(2, seccion);
+	            ResultSet rs = pst.executeQuery();
+	            int com = 0;
+	            while (rs.next()) {
+	            	System.out.println(++com);
+	                int fila = rs.getInt("fila") - 1;
+	                int asientoI = rs.getInt("asientoInicial") - 1;
+	                int asientoF = rs.getInt("asientoFinal") - 1;
+	                for(int i = asientoI;i <=asientoF;i++) {
+	                	res[fila][i] = true;
+	                }
+	            }
+	            rs.close();
+	            pst.close();
+	        
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+		//mostrarTabla();
+		
+		return res;
+	}
+	
+	//--------------------------ABONOS-------------------------------------
+
+	public float getPrecioAbono(Date date, String tribuna) {
+		float precio = 0;
+		switch(tribuna) {
+		case "A":
+			
+		case "D":
+			precio = 300;
+			break;
+		case "B":
+			precio = 400;
+			break;
+		case "C":
+			precio = 500;
+			break;
+		}
+		float descuento = calcularDescuentoPorEdad(date);
+		
+		return precio - precio*descuento;
+	}
+	
+	private float calcularDescuentoPorEdad(Date date) {
+		
+	    if (date == null) {
+	        return 0; 
+	    }
+	    
+	    LocalDate dateLocal = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+	    LocalDate fechaActual = LocalDate.now();
+	    
+	    int edad = fechaActual.getYear() - dateLocal.getYear();
+	    
+	    
+	    if (dateLocal.plusYears(edad).isAfter(fechaActual)) {
+	        edad--;
+	    }
+	    
+	    
+	    return (edad < 18 || edad >= 65) ? DESCUENTO_EDAD : 0;
+	}
+
+	public void compraAbono(String nombre, String apellidos, String telefono, String direccion, Date fechaNacimiento,
+			String tribuna, String seccion, double precio) {
+		//Comprar abono
 	}
 	
 

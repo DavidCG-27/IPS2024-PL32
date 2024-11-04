@@ -125,20 +125,11 @@ public class GestionFranjas {
 
 	public boolean horariosSolapados(String[] horario1, String[] horario2) {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
-		System.out.println(horario1[0]);
-		System.out.println(horario1[1]);
-		System.out.println(horario2[0]);
-		System.out.println(horario2[1]);
 		LocalTime inicio1 = LocalTime.parse(horario1[0], formatter);
 		LocalTime fin1 = LocalTime.parse(horario1[1], formatter);
 		LocalTime inicio2 = LocalTime.parse(horario2[0], formatter);
 		LocalTime fin2 = LocalTime.parse(horario2[1], formatter);
 
-
-
-		System.out.println("Horario init: " + inicio1+" - " +fin1);
-		System.out.println("Horario fin: " + inicio2+" - " +fin2);
-		System.out.println("Solapados? " + !(fin1.isBefore(inicio2) || fin2.isBefore(inicio1)));
 		return !(fin1.isBefore(inicio2) || fin2.isBefore(inicio1));
 	}
 
@@ -461,8 +452,10 @@ public class GestionFranjas {
 	        
 	        PreparedStatement updatePst = con.prepareStatement(updateQuery);
 	        updatePst.setString(1, nuevoMedio);  
-	        updatePst.setString(2, empleadoId);  
+	        updatePst.setString(2, empleadoId);
 	        updatePst.setInt(3, horarioId);  
+	        updatePst.executeUpdate();
+	        
 
 	    } catch (SQLException e) {
 	        System.out.println("ERROR al acceder a la base de datos al actualizar la entrevista");

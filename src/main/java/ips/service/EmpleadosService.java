@@ -28,9 +28,7 @@ public class EmpleadosService {
 	private GestionMerchandising gestMerch;
 
 	private Database db;
-
-	private GestionEntradas gestEntr;
-
+	
 	private GestionFranjas gestFranjas;
 
 	private GestionInstalaciones gestInstalaciones;
@@ -49,7 +47,6 @@ public class EmpleadosService {
 
 		this.db.loadDatabase();
 
-		this.gestEntr = new GestionEntradas();
 
 		this.gestMerch = new GestionMerchandising();
 
@@ -179,17 +176,7 @@ public class EmpleadosService {
 
 	}
 
-	public String[] getSecciones() {
-
-		return gestEntr.getSecciones();
-
-	}
-
-	public String[] getTribunas() {
-
-		return gestEntr.getTribunas();
-
-	}
+	
 
 	/**
 	 * 
@@ -434,29 +421,7 @@ public class EmpleadosService {
 
 	}
 
-	public int getMaxFila() {
-
-		return gestEntr.getMaxFilas();
-
-	}
-
-	public int getMaxAsientos() {
-
-		return gestEntr.getMaxAsientosFila();
-
-	}
-
-	public boolean compraEntradas(String tribuna, String seccion, int asientos) {
-
-		return gestEntr.compra(tribuna, seccion, asientos);
-
-	}
-
-	public void mostrarEntradas() {
-
-		gestEntr.mostrarTabla();
-
-	}
+	
 
 	public List<List<String>> getHorarioSemanal(int id) {
 
@@ -595,6 +560,9 @@ public class EmpleadosService {
 		return gestEntrenamientos.getInstalacionesParaHorario(fecha, horaIni, minIni, horaFin, minFin);
 	}
 
+
+	
+
 	/**
 	 * Registra un nuevo entrenamiento en la base de datos.
 	 *
@@ -628,6 +596,20 @@ public class EmpleadosService {
 
 	public String getHorarioDiario(int id, String fecha) {
 		return gestEmpl.findHorarioDiario(id, fecha);
+	}
+
+	public String getHorarioSemanal(int id, String dia) {
+		return gestEmpl.findHorarioSemanal(id, dia);
+
+	}
+
+	public List<String[]> getInstalacionesDisponiblesJardineros(int jardinero_id, int horario_id) {
+		return gestEmpl.findInstalacionesDisponiblesJardineros(jardinero_id, horario_id);
+	}
+
+	public boolean aniadirTareaAJardinero(int jardinero_id, int horario_id, int instalacion_id) {
+		return gestEmpl.addAsignacionJardinero(jardinero_id, horario_id, instalacion_id);
+		
 	}
 
 }
