@@ -22,6 +22,7 @@ import javax.swing.border.EmptyBorder;
 import ips.model.Accionista;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
+import ips.service.FacturaService;
 import ips.service.UsuariosService;
 
 public class SwingComprarCampaña extends JFrame {
@@ -73,6 +74,7 @@ public class SwingComprarCampaña extends JFrame {
 	private CampañaService campañaService;
 	private AccionesService accionesService;
 	private UsuariosService userService;
+	private FacturaService facturaService;
 	private JLabel lblAccionistaId;
 	private JTextField tfAccionistaId;
 	private JPanel panel_13;
@@ -84,7 +86,9 @@ public class SwingComprarCampaña extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public SwingComprarCampaña(UsuariosService loginService, CampañaService campañaService, AccionesService accionesService) {
+	public SwingComprarCampaña(UsuariosService loginService, CampañaService campañaService, AccionesService accionesService,
+			FacturaService facturaService) {
+		this.facturaService = facturaService;
 		this.userService = loginService;
 		this.accionesService = accionesService;
 		this.campañaService = campañaService;
@@ -667,6 +671,7 @@ public class SwingComprarCampaña extends JFrame {
 		if (puedesComprar()) {
 			if (suficientesAccionesDisponibles() && tengoSuficienteAcciones()) {
 				comprarAcciones();
+				facturaService.finalizarCompraAcciones((int)spinner.getValue() * 100);
 				getLblAccionesDispReales().setText(""+campañaService.getAccionesDisponibles());
 				spinner.setValue(1);
 				JOptionPane.showMessageDialog(null, "La compra se ha realizado con éxito", "info", JOptionPane.INFORMATION_MESSAGE);

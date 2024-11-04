@@ -106,7 +106,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panelBotones.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.blue));
-			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService).setVisible(true), Color.blue));
+			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.blue));
 			panelBotones.add(createButton("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
 			panelBotones.add(createButton("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
