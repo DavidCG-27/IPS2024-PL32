@@ -35,7 +35,7 @@ public class SwingLanzarCampañas extends JDialog {
 	private JLabel lblUnidades;
 	private JSpinner spinner;
 	private JPanel panelInferior;
-	private JButton btnLanzarCamapaña;
+	private JButton btnLanzarCampaña;
 	private JPanel ventana2;
 	private JPanel panel;
 	private JLabel lblCampaña;
@@ -183,29 +183,29 @@ public class SwingLanzarCampañas extends JDialog {
 	private JPanel getPanelInferior() {
 		if (panelInferior == null) {
 	        panelInferior = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
-			panelInferior.add(getBtnLanzarCamapaña());
+			panelInferior.add(getBtnLanzarCampaña());
 		}
 		return panelInferior;
 	}
-	private JButton getBtnLanzarCamapaña() {
-		if (btnLanzarCamapaña == null) {
-			btnLanzarCamapaña = new JButton("Lanzar Camapaña");
-			btnLanzarCamapaña.addActionListener(new ActionListener() {
+	private JButton getBtnLanzarCampaña() {
+		if (btnLanzarCampaña == null) {
+			btnLanzarCampaña = new JButton("Lanzar Campaña");
+			btnLanzarCampaña.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					if (tieneAcciones()) {
 						int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro?\n");
 						if(value==JOptionPane.OK_OPTION) {
-							lanzarCamapaña();
+							lanzarCampaña();
 							cambiarPantalla("card2");
 							spinner.setValue(1);
 						}
 					}
 				}
 			});
-			btnLanzarCamapaña.setHorizontalTextPosition(SwingConstants.CENTER);
+			btnLanzarCampaña.setHorizontalTextPosition(SwingConstants.CENTER);
 		}
-		return btnLanzarCamapaña;
+		return btnLanzarCampaña;
 	}
 	
 	private boolean tieneAcciones() {
@@ -235,7 +235,7 @@ public class SwingLanzarCampañas extends JDialog {
         
 	}
 	
-	private void lanzarCamapaña() {
+	private void lanzarCampaña() {
 		int acciones = (int) spinner.getValue();
 		service.lanzarCampaña(acciones);
 		getLbAccionesDispReales().setText(""+service.getAccionesDisponibles());
@@ -260,7 +260,7 @@ public class SwingLanzarCampañas extends JDialog {
 	}
 	private JLabel getLblCampaña() {
 		if (lblCampaña == null) {
-			lblCampaña = new JLabel("Camapaña");
+			lblCampaña = new JLabel("Campaña");
 			lblCampaña.setFont(new Font("Dialog", Font.PLAIN, 20));
 		}
 		return lblCampaña;
@@ -362,7 +362,7 @@ public class SwingLanzarCampañas extends JDialog {
 	}
 	private JLabel getLblCampaña2() {
 		if (lblCampaña2 == null) {
-			lblCampaña2 = new JLabel("Camapaña");
+			lblCampaña2 = new JLabel("Campaña");
 			lblCampaña2.setFont(new Font("Dialog", Font.PLAIN, 20));
 		}
 		return lblCampaña2;
@@ -463,7 +463,7 @@ public class SwingLanzarCampañas extends JDialog {
 	}
 	private JLabel getLblCampaña2_1() {
 		if (lblCampaña2_1 == null) {
-			lblCampaña2_1 = new JLabel("Camapaña");
+			lblCampaña2_1 = new JLabel("Campaña");
 			lblCampaña2_1.setFont(new Font("Dialog", Font.PLAIN, 20));
 		}
 		return lblCampaña2_1;
@@ -530,7 +530,7 @@ public class SwingLanzarCampañas extends JDialog {
 	}
 	private JButton getBtnTerminarCampaña() {
 		if (btnTerminarCampaña == null) {
-			btnTerminarCampaña = new JButton("Terminar Camapaña");
+			btnTerminarCampaña = new JButton("Terminar Campaña");
 			btnTerminarCampaña.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
