@@ -3,6 +3,7 @@ package ips.ui.noticias;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -35,6 +36,7 @@ public class SwingVerNoticia extends JFrame {
 	 * Create the frame.
 	 */
 	public SwingVerNoticia(Noticia n, SwingMostrarNoticias sw) {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVerNoticia.class.getResource("/ips/img/logo.png")));
 		addWindowListener(new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent e) {

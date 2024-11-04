@@ -69,6 +69,12 @@ public class GestionEmpleados {
 	private static final String INSERT_ASIGNACION_JARDINEROS = "INSERT INTO Asignacion_Jardineros (empleado_id, horario_id, instalacion_id) "
 			+ "VALUES (?, ?, ?)";
 	
+	private static final String DELETE_HORARIO_FECHA = 
+		    "DELETE FROM Asignacion_Empleados " +
+		    "WHERE horario_id IN (" +
+		    "    SELECT h.id FROM Horarios h WHERE h.fecha = ?" +
+		    ") AND empleado_id = ?";
+
 	/**
 	 * Añade empleados a la base de datos
 	 * 
@@ -621,6 +627,28 @@ public class GestionEmpleados {
 		}
 		return true;
 		
+	}
+
+	public void removeHorario(String fecha, int id_empleado) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = db.getConnection(); 
+			pst = con.prepareStatement(DELETE_HORARIO_FECHA);
+			pst.setString(1, fecha);
+			pst.setInt(2, id_empleado);
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}
+		}
 	}
 
 }
