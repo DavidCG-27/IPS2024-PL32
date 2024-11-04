@@ -582,7 +582,6 @@ public class SwingComprarAcciones extends JFrame {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					añadirEnCesta();
-					getBtnConfirmar().setEnabled(true);
 				}
 			});
 		}
@@ -600,6 +599,9 @@ public class SwingComprarAcciones extends JFrame {
 		        tableModel.addRow(rowData);  
 			}
         }
+		if (selectedRows.length > 0) {
+			getBtnConfirmar().setEnabled(true);
+		}
 	}
 	private boolean estaEnCesta(int value) {
 		DefaultTableModel tableModel = (DefaultTableModel) getTableCesta().getModel();
