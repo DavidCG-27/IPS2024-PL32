@@ -34,6 +34,8 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -148,26 +150,30 @@ public class SwingAnadirPartidos extends JDialog {
 	}
 
 	private void actualizarHoraFin() {
-		int horaIni = (Integer) spHoraIni.getValue();
-		int minIni = (Integer) spMinIni.getValue();
+	    int horaIni = (Integer) spHoraIni.getValue();
+	    int minIni = (Integer) spMinIni.getValue();
 
-		int totalMinutos = 105;
+	    int totalMinutos = 120;
 
-		int nuevaHoraFin = horaIni + (minIni + totalMinutos) / 60;
-		int nuevosMinFin = (minIni + totalMinutos) % 60;
+	    int totalMin = minIni + totalMinutos;
+	    int nuevaHoraFin = horaIni + totalMin / 60; 
+	    int nuevosMinFin = totalMin % 60; 
 
-		nuevaHoraFin = Math.min(nuevaHoraFin, 21);
+	    if (nuevaHoraFin >= 24) {
+	        nuevaHoraFin -= 24; 
+	    }
 
-		getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, nuevaHoraFin, 1));
-		JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
-		editor1.getTextField().setEditable(false);
-		getSpHoraFin().setEditor(editor1);
+	    getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, 0, 23, 1));
+	    JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
+	    editor1.getTextField().setEditable(false);
+	    getSpHoraFin().setEditor(editor1);
 
-		getSpMinFin().setModel(new SpinnerNumberModel(nuevosMinFin, nuevosMinFin, nuevosMinFin, 1));
-		JSpinner.DefaultEditor editor2 = (JSpinner.DefaultEditor) getSpMinFin().getEditor();
-		editor2.getTextField().setEditable(false);
-		getSpMinFin().setEditor(editor2);
+	    getSpMinFin().setModel(new SpinnerNumberModel(nuevosMinFin, 0, 59, 1));
+	    JSpinner.DefaultEditor editor2 = (JSpinner.DefaultEditor) getSpMinFin().getEditor();
+	    editor2.getTextField().setEditable(false);
+	    getSpMinFin().setEditor(editor2);
 	}
+
 
 	private void finalizarPartido() {
 		int id_equipo = Integer
@@ -195,7 +201,7 @@ public class SwingAnadirPartidos extends JDialog {
 	 * entrenamiento.
 	 */
 	private void comprobarBotonContinuar() {
-		if (getTableEquipos().getSelectedRow() != -1 && getTxtNombreVisitante().getText() != ""
+		if (getTableEquipos().getSelectedRow() != -1 && !getTxtNombreVisitante().getText().isEmpty()
 				&& getDcFechaInicio().getDate() != null) {
 			getBtnContinuar().setEnabled(true);
 		} else {
@@ -270,7 +276,7 @@ public class SwingAnadirPartidos extends JDialog {
 							actualizarHoraFin();
 							
 						} else {
-							getSpHoraIni().setModel(new SpinnerNumberModel(8, 8, 21, 1));
+							getSpHoraIni().setModel(new SpinnerNumberModel(8, 0, 23, 1));
 							getSpMinIni().setModel(new SpinnerNumberModel(0, 0, 59, 1));
 							actualizarHoraFin();
 						}
@@ -314,7 +320,7 @@ public class SwingAnadirPartidos extends JDialog {
 	private JSpinner getSpHoraIni() {
 		if (spHoraIni == null) {
 			spHoraIni = new JSpinner();
-			spHoraIni.setModel(new SpinnerNumberModel(8, 8, 21, 1));
+			spHoraIni.setModel(new SpinnerNumberModel(8, 0, 23, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraIni.getEditor();
 			editor.getTextField().setEditable(false);
 			spHoraIni.setEditor(editor);
@@ -374,7 +380,7 @@ public class SwingAnadirPartidos extends JDialog {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
 			spHoraFin.setFocusable(false);
-			spHoraFin.setModel(new SpinnerNumberModel(9, 9, 21, 1));
+			spHoraFin.setModel(new SpinnerNumberModel(9, 0, 23, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraFin.getEditor();
 			editor.getTextField().setEditable(false);
 			spHoraFin.setEditor(editor);
@@ -483,7 +489,7 @@ public class SwingAnadirPartidos extends JDialog {
 
 	private JLabel getLblEquiposDisponibles_1() {
 		if (lblEquiposDisponibles == null) {
-			lblEquiposDisponibles = new JLabel("Equipos disponibles:");
+			lblEquiposDisponibles = new JLabel("Equipos locales disponibles:");
 			lblEquiposDisponibles.setFont(new Font("Arial Black", Font.BOLD, 12));
 			lblEquiposDisponibles.setBackground(Color.WHITE);
 		}
@@ -500,19 +506,28 @@ public class SwingAnadirPartidos extends JDialog {
 	}
 
 	private JTextField getTxtNombreVisitante() {
-		if (txtNombreVisitante == null) {
-			txtNombreVisitante = new JTextField();
-			txtNombreVisitante.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-					comprobarBotonContinuar();
-				}
-			});
-			txtNombreVisitante.setHorizontalAlignment(SwingConstants.CENTER);
-			txtNombreVisitante.setColumns(10);
-		}
-		return txtNombreVisitante;
+	    if (txtNombreVisitante == null) {
+	        txtNombreVisitante = new JTextField();
+	        txtNombreVisitante.getDocument().addDocumentListener(new DocumentListener() {
+	            @Override
+				public void insertUpdate(DocumentEvent e) {
+	                comprobarBotonContinuar();
+	            }
+	            @Override
+				public void removeUpdate(DocumentEvent e) {
+	                comprobarBotonContinuar();
+	            }
+	            @Override
+				public void changedUpdate(DocumentEvent e) {
+	                comprobarBotonContinuar();
+	            }
+	        });
+	        txtNombreVisitante.setHorizontalAlignment(SwingConstants.CENTER);
+	        txtNombreVisitante.setColumns(10);
+	    }
+	    return txtNombreVisitante;
 	}
+
 
 	private JPanel getPanelDatosYBotones() {
 		if (panelDatosYBotones == null) {
