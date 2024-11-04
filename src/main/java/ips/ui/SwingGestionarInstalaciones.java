@@ -205,6 +205,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 	 * datos del reservante
 	 */
 	private void confirmarHorario() {
+		setTitle("Innovazione Progretti Sportiva España : Gestion de reserva de instalaciones : Datos del reservante");
 		getPanelDatosReservante().setVisible(true);
 		setBounds(100, 100, 1400, 350);
 		calcularImporte();
@@ -441,6 +442,7 @@ public class SwingGestionarInstalaciones extends JDialog {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					habilitarDatos();
+					setTitle("Innovazione Progretti Sportiva España : Gestion de reserva de instalaciones");
 					getPanelDatosReservante().setVisible(false);
 					setBounds(100, 100, 1000, 350);
 				}

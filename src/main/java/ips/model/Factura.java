@@ -31,6 +31,6 @@ public class Factura {
 	}
 
 	public enum Concepto{
-		MERCHANDISING, ENTRADA, INSTALACION 
+		MERCHANDISING, ENTRADA, INSTALACION, ACCIONES
 	}
 }
