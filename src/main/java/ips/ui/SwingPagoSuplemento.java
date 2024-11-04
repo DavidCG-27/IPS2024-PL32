@@ -19,9 +19,11 @@ public class SwingPagoSuplemento extends JFrame {
     private JLabel lblPrecio;
     private JLabel lblPrecioNum;
     private JButton btnPagar;
+    private SwingCompraAbonos swingCompraAbonos;
 
-    public SwingPagoSuplemento(EntradasService serviceManager) {
+    public SwingPagoSuplemento(EntradasService serviceManager, SwingCompraAbonos swingCompraAbonos) {
         this.serviceManager = serviceManager;
+        this.swingCompraAbonos = swingCompraAbonos;
         setTitle("Pago suplemento");
         getContentPane().setLayout(new BorderLayout());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -102,6 +104,7 @@ public class SwingPagoSuplemento extends JFrame {
     private void pagarSuplemento() {
         serviceManager.pagarSuplemento();
         JOptionPane.showMessageDialog(this, "El pago ha sido completado", "Operación completada", JOptionPane.PLAIN_MESSAGE);
+        swingCompraAbonos.ocultarSuplemento();
         dispose();
     }
 }

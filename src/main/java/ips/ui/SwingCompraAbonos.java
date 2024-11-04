@@ -239,6 +239,11 @@ public class SwingCompraAbonos extends JFrame {
         
         repaint();
     }
+    
+    public void ocultarSuplemento() {
+    	getBtnSuplemento().setVisible(false);
+    	getLblSuplemento().setText("");
+    }
 	private Component getVerticalStrut() {
 		if (verticalStrut == null) {
 			verticalStrut = Box.createVerticalStrut(15);
@@ -281,14 +286,18 @@ public class SwingCompraAbonos extends JFrame {
 			btnSuplemento = new JButton("Pagar suplemento");
 			btnSuplemento.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					SwingPagoSuplemento sps = new SwingPagoSuplemento(serviceManager);
-					sps.setVisible(true);
-					
+					crearVentanaSuplemento();
 				}
+			
 			});
 			btnSuplemento.setVisible(false);
 		}
 		return btnSuplemento;
+	}
+	
+	private void crearVentanaSuplemento() {
+		SwingPagoSuplemento sps = new SwingPagoSuplemento(serviceManager,this);
+		sps.setVisible(true);
 	}
 	private JLabel getLblSiguientePartido() {
 		if (lblSiguientePartido == null) {

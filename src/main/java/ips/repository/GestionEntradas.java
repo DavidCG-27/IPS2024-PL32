@@ -168,7 +168,7 @@ public class GestionEntradas {
 
 
 	private boolean superponeAbonado(String tribuna, String seccion, int fila, int asientosOcupados, int asientosReserva) {
-		System.out.println("SuperPone?");
+		//System.out.println("SuperPone?");
 		try (Connection con = db.getConnection()) {
 			PreparedStatement pst = con.prepareStatement(ASIENTOS_ABONADOS_EN_FILA);
 			pst.setString(1, tribuna);
