@@ -39,6 +39,36 @@ public class GestionEmpleados {
 			+ "  AND ae.tipo_horario = 'DIARIO' AND h.fecha = ?";
 	private static final String DELETE_HORARIO = "DELETE FROM Asignacion_Empleados WHERE empleado_id = ? AND horario_id = ?";
 
+	private static final String FIND_ALL_BY_POSICION = "SELECT * FROM Empleados WHERE posicion = ?";
+	
+	private static final String FIND_HORARIO_DIARIO = "SELECT h.id, h.h_inicio, h.h_fin, h.fecha"
+			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
+			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
+			+ "  AND ae.tipo_horario = 'DIARIO' AND h.fecha = ?";
+	
+	private static final String FIND_HORARIO_SEMANAL = "SELECT h.id, h.h_inicio, h.h_fin, h.fecha"
+			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
+			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
+			+ "  AND ae.tipo_horario = 'SEMANAL' AND h.fecha = ?";
+	
+	private static final String FIND_INSTALACIONES_LIBRES = 
+		    "SELECT i.id, i.nombre_instalacion " +
+		    "FROM Instalaciones i " +
+		    "WHERE i.id NOT IN ( " +
+		    "    SELECT ae.instalacion_id " +
+		    "    FROM Asignacion_entrenamiento ae " +
+		    "    WHERE ae.horario_id = ? " +
+		    ") " +
+		    "AND i.id NOT IN ( " +
+		    "    SELECT aj.instalacion_id " +
+		    "    FROM Asignacion_Jardineros aj " +
+		    "    WHERE aj.horario_id = ? "+     
+		    "	 AND aj.empleado_id = ?"+
+		    ")";
+	
+	private static final String INSERT_ASIGNACION_JARDINEROS = "INSERT INTO Asignacion_Jardineros (empleado_id, horario_id, instalacion_id) "
+			+ "VALUES (?, ?, ?)";
+	
 	/**
 	 * Añade empleados a la base de datos
 	 * 
@@ -112,26 +142,29 @@ public class GestionEmpleados {
 	public List<String[]> getEmpleadosListaString() {
 		try (Connection con = db.getConnection(); Statement st = con.createStatement();) {
 			ResultSet rs = st.executeQuery(SELECT_EMPLEADOS);
-			List<String[]> result = new ArrayList<>();
-
-			while (rs.next()) {
-				String id = rs.getString(1);
-				String dni = rs.getString(2);
-				String nombre = rs.getString(3);
-				String apellido = rs.getString(4);
-				String telefono = rs.getString(5);
-				String fecha_nacimiento = (rs.getString(6));
-				String posicion = rs.getString(7);
-				int salario = rs.getInt(8);
-				boolean esDeportivo = rs.getBoolean(9);
-				result.add(new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
-						esDeportivo).formateaEmpleado());
-			}
-			return result;
+			return toListEmpleados(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 		return null;
+	}
+
+	private List<String[]> toListEmpleados(ResultSet rs) throws SQLException {
+		List<String[]> result = new ArrayList<>();
+		while (rs.next()) {
+			String id = rs.getString(1);
+			String dni = rs.getString(2);
+			String nombre = rs.getString(3);
+			String apellido = rs.getString(4);
+			String telefono = rs.getString(5);
+			String fecha_nacimiento = (rs.getString(6));
+			String posicion = rs.getString(7);
+			int salario = rs.getInt(8);
+			boolean esDeportivo = rs.getBoolean(9);
+			result.add(new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
+					esDeportivo).formateaEmpleado());
+		}
+		return result;
 	}
 
 	/**
@@ -238,10 +271,7 @@ public class GestionEmpleados {
 	         PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
 	        pst.setInt(1, id);
 	        ResultSet rs = pst.executeQuery();
-	        
-	        printResultSet(rs);
-			rs = pst.executeQuery();
-			
+	        			
 	        while (rs.next()) {
 	            String hInicio = rs.getString("h_inicio");
 	            String hFin = rs.getString("h_fin");
@@ -444,6 +474,153 @@ public class GestionEmpleados {
 			e.printStackTrace();
 			return false;
 		}
+	}
+
+	public List<String[]> findAllByPosicion(String posicion) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = db.getConnection();
+			pst = con.prepareStatement(FIND_ALL_BY_POSICION);
+			pst.setString(1, posicion);
+			ResultSet rs = pst.executeQuery();
+			return toListEmpleados(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+	public String findHorarioDiario(int id, String fecha) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = db.getConnection();
+			pst = con.prepareStatement(FIND_HORARIO_DIARIO);
+			pst.setInt(1, id);
+			pst.setString(2, fecha);
+			ResultSet rs = pst.executeQuery();
+			return toHorario(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+	public String findHorarioSemanal(int id, String dia) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = db.getConnection();
+			pst = con.prepareStatement(FIND_HORARIO_SEMANAL);
+			pst.setInt(1, id);
+			pst.setString(2, dia);
+			ResultSet rs = pst.executeQuery();
+			return toHorario(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+	
+	private String toHorario(ResultSet rs) throws SQLException {
+		if(!rs.next()) {
+			return null;
+		}
+		StringBuilder horario = new StringBuilder();
+		horario.append(rs.getString("id"));
+		horario.append(";");
+		horario.append(rs.getString("h_inicio"));
+		horario.append(";");
+		horario.append(rs.getString("h_fin"));
+		return horario.toString();
+	}
+
+	public List<String[]> findInstalacionesDisponiblesJardineros(int jardinero_id, int horario_id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = db.getConnection();
+			pst = con.prepareStatement(FIND_INSTALACIONES_LIBRES);
+			pst.setInt(1, horario_id);
+			pst.setInt(2, horario_id);
+			pst.setInt(3, jardinero_id);
+			ResultSet rs = pst.executeQuery();
+			return toInstalacionesList(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+		finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+	private List<String[]> toInstalacionesList(ResultSet rs) throws SQLException {
+		List<String[]> inst = new ArrayList<String[]>();
+		if(!rs.next()) {
+			return inst;
+		}
+		do{
+			String[] instalacion = new String[2];
+			instalacion[0] = rs.getInt(1)+"";
+			instalacion[1] = rs.getString(2);
+			inst.add(instalacion);
+		}
+		while(rs.next());
+		return inst;
+	}
+
+	public boolean addAsignacionJardinero(int jardinero_id, int horario_id, int instalacion_id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = db.getConnection(); 
+			pst = con.prepareStatement(INSERT_ASIGNACION_JARDINEROS);
+			pst.setInt(1, jardinero_id);
+			pst.setInt(2, horario_id);
+			pst.setInt(3, instalacion_id);
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+		finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}
+		}
+		return true;
+		
 	}
 
 }

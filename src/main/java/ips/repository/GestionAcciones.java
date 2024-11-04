@@ -11,23 +11,54 @@ import java.util.List;
 import ips.util.Database;
 
 public class GestionAcciones {
-	private static final String SQL_FIND_ACCIONES = "select id from acciones "
+	private static final String SQL_FIND_NUMBER_ACCIONES = "select id from acciones "
 			+ " WHERE accionista_id = 1 LIMIT ?";	
 	private static final String SQL_COUNT_ACCIONES = "Select count(*) from acciones where "
 			+ " accionista_id = ?";
 	private static final String SQL_UPDATE_ACCIONES_CAMPAÑA = "update acciones set "
-			+ " campaña_id = ? where id = ?";
+			+ " campaña_id = ?, estado = 1 where id = ?";
+	
+	private static final String SQL_FIND_ACCIONES = "select id from acciones "
+			+ " WHERE accionista_id = ?";
+	
+	private static final String SQL_UPDATE_VENTA_ACCIONES= "update acciones set "
+			+ " estado = 1 where id = ?";
+	
+	private static final String SLQ_FIND_ACCIONES_VENTA = "select id from acciones "
+			+ " where estado = 1 and accionista_id = ?";
+	
+	private static final String SQL_UPDATE_QUITAR_VENTA = "update acciones set "
+			+ " estado = 0 where id = ?";
+	
+	private static final String SQL_FIND_ACCIONES_CAMPAÑA = "select id from acciones "
+			+ " WHERE accionista_id = 1 and campaña_id = ? LIMIT ?";
+	
+	private static final String SQL_COMPRAR_ACCIONES= "update acciones set "
+			+ " estado = 0, campaña_id = null, accionista_id = ? where id = ?";
+	
+	private static final String SQL_ACCIONES_A_COMPRAR = "select id from "
+			+ " acciones where estado = 1 and campaña_id is null and accionista_id != ?";
+	
+	private static final String SQL_INSERT_ACCIONISTA = "insert into accionistas (usuario_id) "
+			+ " values (?)";
+	
+	private static final String SQL_FIND_ACCIONISTA = "select Distinct accionista_id from acciones "
+			+ " where id = ?";
+	
+	private static final String SQL_UPDATE_ESTADO = "update accionistas set "
+			+ " estado = ? where id = ?";
+	
 	 
 	private static Database db = new Database();
 
-	public List<Integer> findAcciones(int id, int acciones) {
+	public List<Integer> findNumAcciones(int id, int acciones) {
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
 		try {
 			con = DriverManager.getConnection(db.getUrl());
-			pst = con.prepareStatement(SQL_FIND_ACCIONES);			
+			pst = con.prepareStatement(SQL_FIND_NUMBER_ACCIONES);			
 			pst.setInt(1, acciones);
 			rs = pst.executeQuery();
 			while (rs.next()) {
@@ -84,7 +115,250 @@ public class GestionAcciones {
 			if (con != null) {try{con.close(); }catch (Exception e) {}}
 		}
 	}
-	
-	
 
+	public List<Integer> findAcciones(int id) {
+		List<Integer> ids = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_FIND_ACCIONES);			
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			while(rs.next()) {
+				ids.add(rs.getInt("id"));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public void ponerEnVenta(List<Integer> ids) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_UPDATE_VENTA_ACCIONES);	
+			for (int id: ids) {
+				pst.setInt(1, id);
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+
+	public List<Integer> getAccionesVenta(int id) {
+		List<Integer> ids = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SLQ_FIND_ACCIONES_VENTA);	
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			while(rs.next()) {
+				ids.add(rs.getInt("id"));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public void quitarVenta(List<Integer> ids) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_UPDATE_QUITAR_VENTA);	
+			for (int id: ids) {
+				pst.setInt(1, id);
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+
+	public List<Integer> getAccionesAComprarCampaña(int campañaId, int value) {
+		List<Integer> ids = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_FIND_ACCIONES_CAMPAÑA);			
+			pst.setInt(1, campañaId);
+			pst.setInt(2, value);
+			rs = pst.executeQuery();
+			while (rs.next()) {
+				ids.add(rs.getInt("id"));
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public void comprarAccionesCampaña(int accionistaId, List<Integer> ids) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_COMPRAR_ACCIONES);	
+			for (int id: ids) {
+				pst.setInt(1, accionistaId);
+				pst.setInt(2, id);
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+
+	public List<Integer> getAccionesAComprar(int id) {
+		List<Integer> ids = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_ACCIONES_A_COMPRAR);			
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			while (rs.next()) {
+				ids.add(rs.getInt("id"));
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public void comprarAcciones(List<Integer> ids, int accionistaId) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_COMPRAR_ACCIONES);	
+			for (int id: ids) {
+				pst.setInt(1, accionistaId);
+				pst.setInt(2, id);
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+
+	public int insertarAccionista(int id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_INSERT_ACCIONISTA,
+					PreparedStatement.RETURN_GENERATED_KEYS);			
+			pst.setInt(1, id);
+			pst.executeUpdate();
+			ResultSet generatedKeys = pst.getGeneratedKeys();
+			if (generatedKeys.next()) {
+                return generatedKeys.getInt(1);
+            }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return -1;
+	}
+	
+	public List<Integer> findAccionistas(List<Integer> accionesId) {
+		List<Integer> ids = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_FIND_ACCIONISTA);
+			for (int id: accionesId) {
+				pst.setInt(1, id);
+				rs = pst.executeQuery();
+				if (!ids.contains(rs.getInt(1))) {
+					ids.add(rs.getInt(1));
+				}
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public void actualizarEstadoAccionista(int id, int estado) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_UPDATE_ESTADO);
+			pst.setInt(1, estado);
+			pst.setInt(2, id);
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
 }

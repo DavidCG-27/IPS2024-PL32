@@ -110,8 +110,6 @@ INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posici
 ('PRE006', 'Layla', 'Gallegos','6662058984', '30/01/2017', 'Jugador', 500.00, 1),
 ('PRE007', 'Mason', 'Pérez', '6662508984','18/07/2017', 'Jugador', 500.00, 1);
 
-
-
 INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES 
 ('ENT001', 'Fernando', 'Sánchez', '123456821', '15/01/1980', 'Entrenador', 3000, 1),
 ('ENT002', 'María', 'López', '123456822', '20/02/1985', 'Entrenador', 3200, 1),
@@ -157,45 +155,43 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 ('Bufanda de Terciopelo', 'BUFANDAS', 30.00);
 
 INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
-('09:00', '10:00', '2024-11-02'), 
-('10:00', '11:00', '2024-10-31'),
-('08:00', '10:00', '2024-11-01'), 
-('11:00', '11:30', '2024-11-02'), 
-('09:00', '10:00', '2024-11-03'),     
-('14:00', '14:15', '2024-11-04'),     
-('08:00', '09:00', '2024-11-05'),  
-('11:00', '12:00', '2024-11-06'),     
-('09:00', '11:00', '2024-11-07'),    
-('10:00', '12:00', '2024-11-08'),    
-('12:00', '13:00', '2024-11-09'),
-('09:00', '12:00', '2024-11-10'), 
-('10:00', '10:30', '2024-11-11'),  
-('08:00', '09:00', '2024-11-12'),  
-('11:00', '13:00', '2024-11-13'),    
-('09:00', '11:00', '2024-11-14'),  
-('10:00', '12:00', '2024-11-15'),   
-('12:00', '14:00', '2024-11-16'),  
-('07:00', '08:00', '2024-11-17'),     
-('13:00', '14:00', '2024-11-18'),    
-('09:30', '10:30', '2024-11-19'), 
-('14:00', '14:15', '2024-11-20'),    
-('10:00', '11:30', '2024-11-21'),  
-('08:30', '17:00', '2024-11-22'),     
-('11:00', '15:00', '2024-11-23');
- 
+('09:00', '10:00', '2024-10-10'), 
+('10:00', '11:00', '2024-10-11'),
+('08:00', '10:00', '2024-10-12'), 
+('11:00', '11:30', '2024-10-13'), 
+('09:00', '10:00', 'Lunes'),     
+('14:00', '14:15', 'Martes'),     
+('08:00', '09:00', 'Miercoles'),  
+('11:00', '12:00', 'Jueves'),     
+('09:00', '11:00', 'Viernes'),    
+('10:00', '12:00', 'Sabado'),    
+('12:00', '13:00', 'Domingo'),
+('09:00', '12:00', 'Lunes'), 
+('10:00', '10:30', 'Martes'),  
+('08:00', '09:00', 'Miercoles'),  
+('11:00', '13:00', 'Jueves'),    
+('09:00', '11:00', 'Viernes'),  
+('10:00', '12:00', 'Sabado'),   
+('12:00', '14:00', 'Domingo'),  
+('07:00', '08:00', 'Lunes'),     
+('13:00', '14:00', 'Martes'),    
+('09:30', '10:30', 'Miercoles'), 
+('14:00', '14:15', 'Jueves'),    
+('10:00', '11:30', 'Viernes'),  
+('08:30', '17:00', 'Sabado'),     
+('11:00', '15:00', 'Domingo');  
 
 
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES
-(2, 1, 'TRABAJO', 'DIARIO'),
-(3, 2, 'TRABAJO', 'DIARIO'),
-(4, 5, 'TRABAJO', 'SEMANAL'),
-(5, 6, 'TRABAJO', 'SEMANAL'),
-(6, 7, 'TRABAJO', 'SEMANAL'),
-(7, 8, 'TRABAJO', 'SEMANAL'),
-(8, 9, 'TRABAJO', 'SEMANAL'),
-(9, 3, 'TRABAJO', 'DIARIO'),
-(10, 9, 'TRABAJO', 'SEMANAL'),
-(11, 5, 'TRABAJO', 'SEMANAL'),
+(1, 2, 'TRABAJO', 'DIARIO'),
+(1, 5, 'TRABAJO', 'SEMANAL'),
+(1, 6, 'TRABAJO', 'SEMANAL'),
+(1, 7, 'TRABAJO', 'SEMANAL'),
+(1, 8, 'TRABAJO', 'SEMANAL'),
+(1, 9, 'TRABAJO', 'SEMANAL'),
+(2, 3, 'TRABAJO', 'DIARIO'),
+(2, 9, 'TRABAJO', 'SEMANAL'),
+(3, 5, 'TRABAJO', 'SEMANAL'),
 (3, 6, 'TRABAJO', 'SEMANAL'),
 (4, 7, 'TRABAJO', 'SEMANAL'),
 (4, 8, 'TRABAJO', 'SEMANAL'),
@@ -231,7 +227,8 @@ INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_ho
 (28, 8, 'TRABAJO', 'SEMANAL'),
 (29, 3, 'TRABAJO', 'DIARIO'),
 (30, 4, 'TRABAJO', 'DIARIO'),
-(31, 2, 'TRABAJO', 'DIARIO');
+(31, 2, 'TRABAJO', 'DIARIO'),
+(32, 1, 'TRABAJO', 'DIARIO');
 
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva) VALUES
 (1, 1, 'ENTREVISTA');
@@ -308,10 +305,17 @@ VALUES
 
 
 INSERT INTO usuarios (dni, nombre, apellido)
-VALUES ('12345678A', 'Admin', 'Del Sistema');
+VALUES 
+	('12345678A', 'Admin', 'Del Sistema'),
+	('1234578B', 'Yeray', 'Rodriguez'),
+	('1234578E', 'Cristina', 'Granda'),
+	('1234578D', 'Marta', 'Fernandez');
+		
 	
 INSERT INTO accionistas (usuario_id) 
-VALUES (1);
+VALUES (1), (2), (3), (4);
+
+
 
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
@@ -354,6 +358,16 @@ INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
+
+
+INSERT INTO acciones (accionista_id) VALUES 
+	(2), (2);
+
+INSERT INTO acciones (accionista_id) VALUES 
+	(3), (3), (3);
+
+INSERT INTO acciones (accionista_id) VALUES 
+	(4), (4), (4);
 
 -- Noticias
 
@@ -379,3 +393,35 @@ INSERT INTO Noticias (titulo, contenido, imagen) VALUES
 ('Aumento de empleos en tecnología', 'La industria tecnológica experimenta un crecimiento que ha generado más empleos y nuevas oportunidades laborales.', NULL),
 ('Festival de cine internacional', 'El festival reúne a cineastas de todo el mundo y presenta estrenos exclusivos.', NULL);
 
+-- Empleado jardinero con horario diario
+
+INSERT INTO Empleados (id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES
+(100000, '1', 'Paco', 'El Jardinero', '666', '04/12/1892', 'Jardinería', 168477, 0);
+
+INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES
+(222, '09:00', '10:00', '2024-11-30');
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES
+(100000, 222, 'TRABAJO', 'DIARIO');
+
+-- Empleado jardinero con horario semanal
+
+INSERT INTO Empleados (id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) VALUES
+(100001, '2', 'Carmen', 'La Jardinera', '667', '11/06/1900', 'Jardinería', 12529440, 0);
+
+INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES
+(111, '09:00', '10:00', 'Martes');
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES
+(100001, 111, 'TRABAJO', 'SEMANAL');
+
+-- Instalacion con horario de entrenamiento (prueba para Asignacion_jardineros)
+
+INSERT INTO Instalaciones (id, nombre_instalacion) VALUES
+(999, "Campo Central");
+
+INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, categoria, id_primer_entrenador, id_segundo_entrenador) VALUES
+(998, 'Ribadesella FC', 1, 1, NULL, '123456828', '123456829');
+
+INSERT INTO Asignacion_entrenamiento(horario_id, equipo_id, instalacion_id) VALUES
+(222, 998, 999);

@@ -93,7 +93,12 @@ public class SwingLanzarCampañas extends JFrame {
 		contentPane.add(getVentana2(), "card2");
 		contentPane.add(getVentana3(), "card3");
 		contentPane.add(getVentana4(), "card4");
-		pantallaAMostrar();
+		if (service.existeCampaña() && service.getAccionesDisponibles() == 0) {
+			cambiarPantalla("card1");
+		}
+		else {
+			pantallaAMostrar();
+		}
 	}
 	
 	private void pantallaAMostrar() {
@@ -191,6 +196,7 @@ public class SwingLanzarCampañas extends JFrame {
 						if(value==JOptionPane.OK_OPTION) {
 							lanzarCamapaña();
 							cambiarPantalla("card2");
+							spinner.setValue(1);
 						}
 					}
 				}
@@ -222,14 +228,15 @@ public class SwingLanzarCampañas extends JFrame {
 			getLblAccionesDispReales3().setText(String.valueOf(service.getAccionesDisponibles()));
 			break;
 		default:
-			getLbAccionesDispReales().setText(String.valueOf(service.getAccionesDisponibles()));
 			break;
         }
+        
 	}
 	
 	private void lanzarCamapaña() {
 		int acciones = (int) spinner.getValue();
 		service.lanzarCampaña(acciones);
+		getLbAccionesDispReales().setText(""+service.getAccionesDisponibles());
 	}
 	
 	private JPanel getVentana2() {
@@ -528,7 +535,6 @@ public class SwingLanzarCampañas extends JFrame {
 					int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de terminar la campaña?\n");
 					if(value==JOptionPane.OK_OPTION) {
 						cambiarPantalla("card1");
-						service.terminarCampaña();
 					}
 				}
 			});
@@ -557,8 +563,6 @@ public class SwingLanzarCampañas extends JFrame {
 		if (lbAccionesDispReales == null) {
 			lbAccionesDispReales = new JLabel("");
 			lbAccionesDispReales.setFont(new Font("Tahoma", Font.PLAIN, 14));
-			lbAccionesDispReales.setText(String
-					.valueOf(service.getAccionesDisponibles()));
 		}
 		return lbAccionesDispReales;
 	}

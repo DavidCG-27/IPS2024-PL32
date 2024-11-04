@@ -1,28 +1,30 @@
 
 package ips.ui;
 
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import ips.service.EmpleadosService;
-import ips.util.Util;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
+import java.awt.Color;
 import java.awt.Font;
-import javax.swing.JDialog;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.Instant;
 import java.util.Date;
-import java.awt.event.ActionEvent;
-import javax.swing.JRadioButton;
+
 import javax.swing.ButtonGroup;
 import javax.swing.DefaultComboBoxModel;
-import java.awt.GridLayout;
-import java.awt.Color;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+import javax.swing.border.EmptyBorder;
+
 import com.toedter.calendar.JDateChooser;
+
+import ips.service.EmpleadosService;
+import ips.util.Util;
 
 public class SwingAniadirEmpleados extends JDialog {
 
@@ -49,25 +51,25 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JRadioButton rbNoEsDeportivo;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
 	private EmpleadosService serviceManager;
-	private JLabel label;
+	private JLabel lblAiiiTontorrons;
 	private JLabel label_1;
 	private JLabel label_2;
 	private JLabel label_4;
 	private JLabel label_5;
-	private JLabel label_6;
+	private JLabel lblBb;
 	private JLabel label_7;
-	private JLabel label_8;
+	private JLabel lblElEs;
 	private JLabel label_9;
-	private JLabel label_10;
-	private JLabel label_11;
-	private JLabel label_12;
-	private JLabel label_13;
+	private JLabel lblMuyMaduraPara;
+	private JLabel lblMamitalinda;
+	private JLabel lblEyyyyy;
+	private JLabel lblAprendeAUsar;
 	private JLabel label_14;
 	private JLabel label_15;
 	private JLabel label_16;
 	private JLabel label_17;
 	private JLabel label_18;
-	private JLabel label_22;
+	private JLabel lblYolosoe;
 	private JLabel label_23;
 	private JLabel label_24;
 	private JLabel label_25;
@@ -214,6 +216,7 @@ public class SwingAniadirEmpleados extends JDialog {
 			btAniadir.setForeground(Color.WHITE);
 			btAniadir.setBackground(new Color(0, 225, 56));
 			btAniadir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					aniadir();
 				}
@@ -261,23 +264,23 @@ public class SwingAniadirEmpleados extends JDialog {
 			panel1.add(getLabel_17());
 			panel1.add(getLbNombre());
 			panel1.add(getTxNombre());
-			panel1.add(getLabel_13());
+			panel1.add(getLblAprendeAUsar());
 			panel1.add(getLabel_18());
 			panel1.add(getLbApellidos());
 			panel1.add(getTxApellidos());
-			panel1.add(getLabel_12());
+			panel1.add(getLblEyyyyy());
 			panel1.add(getLabel_16());
 			panel1.add(getLbDni());
 			panel1.add(getTxDni());
-			panel1.add(getLabel_10());
+			panel1.add(getLblMuyMaduraPara());
 			panel1.add(getLabel_15());
 			panel1.add(getLbTlf());
 			panel1.add(getTxTlf());
-			panel1.add(getLabel_8());
+			panel1.add(getLblElEs());
 			panel1.add(getLabel_31());
 			panel1.add(getLbFecha());
 			panel1.add(getDcFecha());
-			panel1.add(getLabel());
+			panel1.add(getLblAiiiTontorrons());
 			panel1.add(getLabel_2());
 			panel1.add(getLbEmpleadoDeportivo());
 			panel1.add(getRbSiEsDeportivo());
@@ -285,15 +288,15 @@ public class SwingAniadirEmpleados extends JDialog {
 			panel1.add(getLabel_28());
 			panel1.add(getLbDatosProfesionales());
 			panel1.add(getLabel_5());
-			panel1.add(getLabel_6());
+			panel1.add(getLblBb());
 			panel1.add(getLabel_7());
 			panel1.add(getLbPuesto());
 			panel1.add(getCbPosicion());
-			panel1.add(getLabel_11());
+			panel1.add(getLblMamitalinda());
 			panel1.add(getLabel_14());
 			panel1.add(getLabel_32_1());
 			panel1.add(getTxSalario());
-			panel1.add(getLabel_22());
+			panel1.add(getLblYolosoe());
 			panel1.add(getLabel_25());
 			panel1.add(getLabel_26());
 			panel1.add(getLabel_27());
@@ -389,6 +392,7 @@ public class SwingAniadirEmpleados extends JDialog {
 			rbSiEsDeportivo = new JRadioButton("Si");
 			rbSiEsDeportivo.setSelected(true);
 			rbSiEsDeportivo.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					mostrarPuestos();
 				}
@@ -409,6 +413,7 @@ public class SwingAniadirEmpleados extends JDialog {
 		if (rbNoEsDeportivo == null) {
 			rbNoEsDeportivo = new JRadioButton("No");
 			rbNoEsDeportivo.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					mostrarPuestos();
 				}
@@ -420,11 +425,11 @@ public class SwingAniadirEmpleados extends JDialog {
 		return rbNoEsDeportivo;
 	}
 
-	private JLabel getLabel() {
-		if (label == null) {
-			label = new JLabel("");
+	private JLabel getLblAiiiTontorrons() {
+		if (lblAiiiTontorrons == null) {
+			lblAiiiTontorrons = new JLabel("aiii tontorrons");
 		}
-		return label;
+		return lblAiiiTontorrons;
 	}
 
 	private JLabel getLabel_1() {
@@ -455,11 +460,11 @@ public class SwingAniadirEmpleados extends JDialog {
 		return label_5;
 	}
 
-	private JLabel getLabel_6() {
-		if (label_6 == null) {
-			label_6 = new JLabel("");
+	private JLabel getLblBb() {
+		if (lblBb == null) {
+			lblBb = new JLabel("bb");
 		}
-		return label_6;
+		return lblBb;
 	}
 
 	private JLabel getLabel_7() {
@@ -469,11 +474,11 @@ public class SwingAniadirEmpleados extends JDialog {
 		return label_7;
 	}
 
-	private JLabel getLabel_8() {
-		if (label_8 == null) {
-			label_8 = new JLabel("");
+	private JLabel getLblElEs() {
+		if (lblElEs == null) {
+			lblElEs = new JLabel("el 010 es por el mundial de españa verdad<'");
 		}
-		return label_8;
+		return lblElEs;
 	}
 
 	private JLabel getLabel_9() {
@@ -483,32 +488,32 @@ public class SwingAniadirEmpleados extends JDialog {
 		return label_9;
 	}
 
-	private JLabel getLabel_10() {
-		if (label_10 == null) {
-			label_10 = new JLabel("");
+	private JLabel getLblMuyMaduraPara() {
+		if (lblMuyMaduraPara == null) {
+			lblMuyMaduraPara = new JLabel("muy madura para tu edad");
 		}
-		return label_10;
+		return lblMuyMaduraPara;
 	}
 
-	private JLabel getLabel_11() {
-		if (label_11 == null) {
-			label_11 = new JLabel("");
+	private JLabel getLblMamitalinda() {
+		if (lblMamitalinda == null) {
+			lblMamitalinda = new JLabel("mamitalinda");
 		}
-		return label_11;
+		return lblMamitalinda;
 	}
 
-	private JLabel getLabel_12() {
-		if (label_12 == null) {
-			label_12 = new JLabel("");
+	private JLabel getLblEyyyyy() {
+		if (lblEyyyyy == null) {
+			lblEyyyyy = new JLabel("eyyyyy");
 		}
-		return label_12;
+		return lblEyyyyy;
 	}
 
-	private JLabel getLabel_13() {
-		if (label_13 == null) {
-			label_13 = new JLabel("");
+	private JLabel getLblAprendeAUsar() {
+		if (lblAprendeAUsar == null) {
+			lblAprendeAUsar = new JLabel("Aprende a usar layours");
 		}
-		return label_13;
+		return lblAprendeAUsar;
 	}
 
 	private JLabel getLabel_14() {
@@ -546,11 +551,11 @@ public class SwingAniadirEmpleados extends JDialog {
 		return label_18;
 	}
 
-	private JLabel getLabel_22() {
-		if (label_22 == null) {
-			label_22 = new JLabel("");
+	private JLabel getLblYolosoe() {
+		if (lblYolosoe == null) {
+			lblYolosoe = new JLabel("yolosoñe");
 		}
-		return label_22;
+		return lblYolosoe;
 	}
 
 	private JLabel getLabel_23() {
@@ -639,6 +644,7 @@ public class SwingAniadirEmpleados extends JDialog {
 			btSalir.setForeground(Color.WHITE);
 			btSalir.setBackground(new Color(255, 68, 68));
 			btSalir.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					salir();
 				}
