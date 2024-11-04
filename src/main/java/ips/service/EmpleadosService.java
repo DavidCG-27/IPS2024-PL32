@@ -630,4 +630,18 @@ public class EmpleadosService {
 		return gestEmpl.findHorarioDiario(id, fecha);
 	}
 
+	public String getHorarioSemanal(int id, String dia) {
+		return gestEmpl.findHorarioSemanal(id, dia);
+
+	}
+
+	public List<String[]> getInstalacionesDisponiblesJardineros(int jardinero_id, int horario_id) {
+		return gestEmpl.findInstalacionesDisponiblesJardineros(jardinero_id, horario_id);
+	}
+
+	public boolean aniadirTareaAJardinero(int jardinero_id, int horario_id, int instalacion_id) {
+		return gestEmpl.addAsignacionJardinero(jardinero_id, horario_id, instalacion_id);
+		
+	}
+
 }

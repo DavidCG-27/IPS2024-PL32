@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.beanutils.BeanUtils;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -49,7 +50,7 @@ public class Util {
 	public static boolean compareDates(Date date1, Date date2) {
 		if(date1==null || date2==null) return false;
 		
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
         String formattedDate1 = sdf.format(date1);
         String formattedDate2 = sdf.format(date2);
@@ -75,12 +76,12 @@ public class Util {
 	
 	/**
 	 * Analiza la fecha pasada como parametro en forma de String y devuelve true si es correcta y
-	 * false si no lo es. Ser correcta significa ser del año actual o inferior y que este en el formato dd/MM/yyyy
+	 * false si no lo es. Ser correcta significa ser del año actual o inferior y que este en el formato yyyy-MM-dd/yyyy
 	 * @param fecha Fecha a comprobar
 	 * @return true si es correcta o false en caso contrario
 	 */
 	public static boolean fechaCorrecta(String fecha) {
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd");
         formato.setLenient(false);
         try {
             Date fechaParseada = formato.parse(fecha);
@@ -123,7 +124,7 @@ public class Util {
 	 * @return objeto date
 	 */
 	public static Date deStringAFecha(String date) {
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd");
 		try {
 			return formato.parse(date);
 		} catch (ParseException e) {
@@ -251,7 +252,7 @@ public class Util {
 	 */
 	public static Date isoStringToDate(String isoDateString) {
 		try {
-			return new SimpleDateFormat("dd/MM/yyyy").parse(isoDateString);
+			return new SimpleDateFormat("yyyy-MM-dd").parse(isoDateString);
 		} catch (ParseException e) {
 			throw new ApplicationException("Formato ISO incorrecto para fecha: " + isoDateString);
 		}
@@ -261,7 +262,7 @@ public class Util {
 	 * Convierte fecha java a un string formato iso (para display o uso en sql)
 	 */
 	public static String dateToIsoString(Date javaDate) {
-		Format formatter = new SimpleDateFormat("dd/MM/yyyy");
+		Format formatter = new SimpleDateFormat("yyyy-MM-dd");
 		return formatter.format(javaDate);
 	}
 
@@ -270,7 +271,7 @@ public class Util {
 	 * @return true si es mayor y puede no tener dni o false en caso contrario
 	 */
 	public static boolean compruebaFechaYDni(String fechaNacimiento) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate fechaNac = LocalDate.parse(fechaNacimiento, formatter);
         LocalDate fechaActual = LocalDate.now();
         long edad = ChronoUnit.YEARS.between(fechaNac, fechaActual);
@@ -280,11 +281,37 @@ public class Util {
 	/**
 	 * Pasamos un objeto Date a String
 	 * @param date Fecha
-	 * @return fecha en formato dd/MM/yyyy
+	 * @return fecha en formato yyyy-MM-dd
 	 */
 	public static String deFechaAString(Date date) {
-        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy");
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         return formatter.format(date);
+	}
+	
+	/**
+	 * A partir de una constante de la clase Calendar, obtenemos el dia de la semana
+	 * @param i
+	 * @return dia semana
+	 */
+	public static String getDiaSemana(int i) {
+		switch(i) {
+		case Calendar.MONDAY:
+			return "Lunes";
+		case Calendar.TUESDAY:
+			return "Martes";
+		case Calendar.WEDNESDAY:
+			return "Miercoles";
+		case Calendar.THURSDAY:
+			return "Jueves";
+		case Calendar.FRIDAY:
+			return "Viernes";
+		case Calendar.SATURDAY:
+			return "Sabado";
+		case Calendar.SUNDAY:
+			return "Domingo";
+		default:
+			return null;
+	}
 	}
 	
 	/**
