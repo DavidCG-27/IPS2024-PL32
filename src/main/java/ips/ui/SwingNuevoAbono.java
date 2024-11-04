@@ -286,8 +286,6 @@ public class SwingNuevoAbono extends JFrame {
 	private JLabel getLblFila() {
 		if (lblFila == null) {
 			lblFila = new JLabel("Fila:");
-			lblFila.setHorizontalAlignment(SwingConstants.LEFT);
-			lblFila.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		}
 		return lblFila;
 	}
@@ -308,8 +306,6 @@ public class SwingNuevoAbono extends JFrame {
 	private JLabel getLblAsiento() {
 		if (lblAsiento == null) {
 			lblAsiento = new JLabel("Asiento:");
-			lblAsiento.setHorizontalAlignment(SwingConstants.LEFT);
-			lblAsiento.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		}
 		return lblAsiento;
 	}

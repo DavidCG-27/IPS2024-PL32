@@ -39,7 +39,9 @@ public class GestionEntradas {
 
 	private static final String ASIENTOS_LIBRES_EN_FILA = "Select sum(asientos) from entradas where tribuna = ? and seccion = ? and fila = ? and id_partido = ?";
 	
-	private static final String ASIENTOS_LIBRES_EN_FILA_ABONOS = "Select count(*) from abonos where tribuna = ? and seccion = ? and fila = ? ";
+	private static final String ASIENTOS_LIBRES_EN_FILA_ABONOS = "Select count(*) from abonos where tribuna = ? and seccion = ? and fila = ? and asientonumero <= ?";
+	
+	private static final String ASIENTOS_ABONADOS_EN_FILA = "Select asientoNumero from abonos where tribuna = ? and seccion = ? and fila = ? ";
 
 	private static final String GUARDAR_ASIENTOS = "INSERT INTO Entradas (tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio,id_partido) values (?,?,?,?,?,?,?,?)";
 
@@ -132,7 +134,6 @@ public class GestionEntradas {
 				if (rs.next()) {
 					asientosOcupados = rs.getInt(1); // Obtener la suma de asientos ocupados por entradas
 				}
-				System.out.println(asientosOcupados);
 				rs.close();
 				pst.close();
 
@@ -140,6 +141,7 @@ public class GestionEntradas {
 				pstAbonos.setString(1, tribuna);
 				pstAbonos.setString(2, seccion);
 				pstAbonos.setInt(3, i - 1); // fila
+				pstAbonos.setInt(4, asientosOcupados); // fila
 				ResultSet rsAbonos = pstAbonos.executeQuery();
 				
 				if (rsAbonos.next()) {
@@ -150,7 +152,7 @@ public class GestionEntradas {
 
 				int asientosDisponibles = maxAsientosFila - asientosOcupados;
 
-				if (asientosDisponibles >= asientos) {
+				if (asientosDisponibles >= asientos && !superponeAbonado(tribuna,seccion,fila,asientosOcupados,asientos)) {
 					fila = i;
 					asientoInicial = asientosOcupados + 1;
 					asientoFinal = asientoInicial + asientos - 1;
@@ -164,6 +166,33 @@ public class GestionEntradas {
 		return null;
 	}
 
+
+	private boolean superponeAbonado(String tribuna, String seccion, int fila, int asientosOcupados, int asientosReserva) {
+		System.out.println("SuperPone?");
+		try (Connection con = db.getConnection()) {
+			PreparedStatement pst = con.prepareStatement(ASIENTOS_ABONADOS_EN_FILA);
+			pst.setString(1, tribuna);
+			pst.setString(2, seccion);
+			pst.setInt(3, fila - 1); // fila
+			ResultSet rs = pst.executeQuery();
+			
+			while (rs.next()) {
+				int asiento = rs.getInt("asientoNumero");
+				System.out.println("Fila: " + fila);
+				System.out.println("Ocupados: " + asientosOcupados);
+				System.out.println("Ocupados mas nuevos: " + asientosOcupados + asientosReserva);
+				System.out.println("Asiento con abono: " + asiento);
+				if(asiento > asientosOcupados && asiento <= asientosReserva + asientosOcupados) {
+					return true;
+				}
+			}
+			rs.close();
+			pst.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return false;
+	}
 
 	public static void printResultSet(ResultSet resultSet) throws SQLException {
 		// Obtiene los metadatos del ResultSet para obtener el número de columnas
