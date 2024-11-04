@@ -18,7 +18,8 @@ public class GestionNoticias {
 	private static final String UPDATE = "UPDATE Noticias SET titulo = ?, contenido = ?, imagen = ? WHERE id = ?";
 	private static final String FINDBYID = "SELECT * FROM Noticias WHERE id = ?";
 	private static final String INSERT = "INSERT INTO Noticias(titulo,contenido,imagen) VALUES (?,?,?)";
-	
+	private static final String DELETE = "DELETE FROM Noticias WHERE id = ?";
+
 	public List<Noticia> getNoticias(){
 		try (Connection con = db.getConnection();){
 			Statement st = con.createStatement();
@@ -54,7 +55,7 @@ public class GestionNoticias {
 			pst.setString(2, n.getContenido());
 			pst.setString(3, n.getImagen()==Noticia.NOT_IMAGE ? null:n.getImagen());
 			pst.setInt(4, n.getId());
-			System.out.println(pst.executeUpdate());
+			pst.executeUpdate();
 		}catch(SQLException e) {
 			e.printStackTrace();
 		}
@@ -62,10 +63,10 @@ public class GestionNoticias {
 	
 	public void add(Noticia n) {
 		try (Connection con = db.getConnection();){
-			PreparedStatement pst = con.prepareStatement("INSERT");
+			PreparedStatement pst = con.prepareStatement(INSERT);
 			pst.setString(1,n.getTitulo());
 			pst.setString(2, n.getContenido());
-			pst.setString(3, n.getImagen()==Noticia.NOT_IMAGE ? null:n.getImagen());
+			pst.setString(3, n.getImagen() == Noticia.NOT_IMAGE ? null : n.getImagen());
 			pst.executeUpdate();
 		}catch(SQLException e) {
 			e.printStackTrace();
@@ -88,7 +89,17 @@ public class GestionNoticias {
 		if(!rs.next()) {
 			return null;
 		}
-		return new Noticia(rs.getInt(1), rs.getString(2), rs.getString(3), rs.getString(4));
+		return new Noticia(rs.getInt("id"), rs.getString("titulo"), rs.getString("contenido"), rs.getString("imagen"));
+	}
+
+	public void delete(int id) {
+		try (Connection con = db.getConnection();){
+			PreparedStatement pst = con.prepareStatement(DELETE);
+			pst.setInt(1,id);
+			pst.executeUpdate();
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}		
 	}
 	
 }

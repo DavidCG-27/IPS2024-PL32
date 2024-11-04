@@ -23,6 +23,7 @@ import ips.service.NoticiasService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
 import ips.ui.noticias.SwingCrearNoticias;
+import ips.ui.noticias.SwingMostrarNoticias;
 
 public class SwingVentanaPrincipal extends JFrame {
 
@@ -94,11 +95,13 @@ public class SwingVentanaPrincipal extends JFrame {
 			panelBotones.add(createButton("Crear Noticias", e -> new SwingCrearNoticias(noticiasService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService).setVisible(true), Color.BLUE));
 			panelBotones.add(createButton("Historial de Ventas", e -> new SwingHistorialVentas(facturaService).setVisible(true), Color.orange));
+			panelBotones.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
 			panelBotones.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.blue));
 			panelBotones.add(createButton("Comprar Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService).setVisible(true), Color.blue));
+			panelBotones.add(createButton("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
 		}
 		return panelBotones;
 	}

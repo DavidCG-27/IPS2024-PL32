@@ -5,10 +5,13 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
 
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
@@ -66,7 +69,7 @@ public class SwingPanelNoticia extends JPanel {
 	}
 	
 	public String getImagen() {
-		return getLbImagen().getText();
+		return getLbImagen().getName();
 	}
 	
 	private JPanel getPnCentral() {
@@ -135,21 +138,55 @@ public class SwingPanelNoticia extends JPanel {
             File selectedFile = fileChooser.getSelectedFile();
             pintarImagen(selectedFile.getAbsolutePath());
         }
+        else {
+        	getLbImagen().setText("Not Image");
+        }
 						
 	}
 	
 	public void pintarImagen(String imagePath) {
-        try {
-            BufferedImage originalImage = ImageIO.read(new File(imagePath));
-            Image scaledImage = originalImage.getScaledInstance(
-                getWidth(), getHeight(), Image.SCALE_SMOOTH
-            );
-            getLbImagen().setIcon(new ImageIcon(scaledImage));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+	    try {
+	        getLbImagen().setName(imagePath);
+	        BufferedImage originalImage = ImageIO.read(new File(imagePath));
+	        
+	        if (originalImage == null) throw new IOException();
+	        getLbImagen().setText("");
+	        escalarImagen(originalImage);
 
+	        addComponentListener(new ComponentAdapter() {
+	            @Override
+	            public void componentResized(ComponentEvent e) {
+	                escalarImagen(originalImage);
+	            }
+	        });
+	    } catch (IOException e) {
+	        getLbImagen().setText("Not Image");
+	    }
+	}
+
+	private void escalarImagen(BufferedImage originalImage) {
+	    int labelWidth = getLbImagen().getWidth();
+	    int labelHeight = getLbImagen().getHeight();
+	    
+	    if (labelWidth > 0 && labelHeight > 0) {
+	        double aspectRatio = (double) originalImage.getWidth() / originalImage.getHeight();
+	        int newWidth, newHeight;
+
+	        if ((double) labelWidth / labelHeight > aspectRatio) {
+	            newHeight = labelHeight;
+	            newWidth = (int) (labelHeight * aspectRatio);
+	        } else {
+	            newWidth = labelWidth;
+	            newHeight = (int) (labelWidth / aspectRatio);
+	        }
+
+	        Image scaledImage = originalImage.getScaledInstance(
+	            newWidth, newHeight, Image.SCALE_SMOOTH
+	        );
+	        getLbImagen().setIcon(new ImageIcon(scaledImage));
+	    }
+	}
+	
 	private JLabel getLbImagen() {
 		if (lbImagen == null) {
 			lbImagen = new JLabel("");
@@ -163,6 +200,7 @@ public class SwingPanelNoticia extends JPanel {
 					}
 				});
 				lbImagen.setToolTipText("Click para escoger una imagen");
+				lbImagen.setName(imagen);
 			}
 			if(imagen == null)
 				lbImagen.setText(Noticia.NOT_IMAGE);
@@ -173,6 +211,12 @@ public class SwingPanelNoticia extends JPanel {
 			lbImagen.setHorizontalAlignment(SwingConstants.CENTER);
 		}
 		return lbImagen;
+	}
+
+	public void eliminarImagen() {
+    	getLbImagen().setText("Not Image");
+    	getLbImagen().setName("Not Image");
+    	getLbImagen().setIcon(null);
 	}
 }
 

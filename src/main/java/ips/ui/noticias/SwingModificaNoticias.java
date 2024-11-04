@@ -29,7 +29,9 @@ public class SwingModificaNoticias extends JFrame {
 	private JPanel contentPane;
 	private JPanel pnBotonera;
 	private JButton btGuardar;
+	private JPanel pnSubBotonera;
 	private JButton btSalir;
+	private JButton btEliminarImagen;
 
 	/**
 	 * Create the frame.
@@ -56,6 +58,8 @@ public class SwingModificaNoticias extends JFrame {
 		contentPane.add(getPnBotonera(), BorderLayout.SOUTH);
 	}
 
+	
+	
 	private SwingPanelNoticia getPanelNoticia() {
 		if(panelNoticia == null) {
 			panelNoticia = new SwingPanelNoticia(n.getTitulo(), n.getContenido(), n.getImagen(), true);
@@ -70,7 +74,7 @@ public class SwingModificaNoticias extends JFrame {
 			pnBotonera = new JPanel();
 			pnBotonera.setLayout(new GridLayout(1, 0, 0, 0));
 			pnBotonera.add(getBtGuardar());
-			pnBotonera.add(getBtSalir());
+			pnBotonera.add(getPnSubBotonera());
 		}
 		return pnBotonera;
 	}
@@ -94,9 +98,9 @@ public class SwingModificaNoticias extends JFrame {
 		if(comprobarDatos()) {
 			sw.getService().updateNoticia(n);
 			JOptionPane.showMessageDialog(contentPane, "¡Noticia actualizada!");
+			dispose();
 			sw.inicializar();
 			sw.setVisible(true);
-			dispose();
 		}
 	}
 	
@@ -109,9 +113,32 @@ public class SwingModificaNoticias extends JFrame {
 			JOptionPane.showMessageDialog(contentPane, "ERROR\nLa noticia debe de tener un contenido", "ËRROR" ,JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
+		n.setTitulo(getPanelNoticia().getTitulo());
+		n.setImagen(getPanelNoticia().getImagen());
+		n.setContenido(getPanelNoticia().getContenido());
 		return true;
 	}
 
+	/**
+	 * Cierra la ventana para volver a la principal
+	 */
+	private void salir() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
+		if (value == JOptionPane.OK_OPTION) {
+			this.dispose();
+			sw.setVisible(true);
+			sw.inicializar();
+		}
+	}
+	private JPanel getPnSubBotonera() {
+		if (pnSubBotonera == null) {
+			pnSubBotonera = new JPanel();
+			pnSubBotonera.setLayout(new GridLayout(1, 2, 0, 0));
+			pnSubBotonera.add(getBtEliminarImagen());
+			pnSubBotonera.add(getBtSalir());
+		}
+		return pnSubBotonera;
+	}
 	private JButton getBtSalir() {
 		if (btSalir == null) {
 			btSalir = new JButton("Salir");
@@ -124,16 +151,26 @@ public class SwingModificaNoticias extends JFrame {
 		}
 		return btSalir;
 	}
+	private JButton getBtEliminarImagen() {
+		if (btEliminarImagen == null) {
+			btEliminarImagen = new JButton("Eliminar Imagen");
+			btEliminarImagen.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					eliminarImagen();
+				}
 
-	/**
-	 * Cierra la ventana para volver a la principal
-	 */
-	private void salir() {
-		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
-		if (value == JOptionPane.OK_OPTION) {
-			sw.setVisible(true);
-			sw.inicializar();
-			dispose();
+				
+			});
 		}
+		return btEliminarImagen;
+	}
+	
+	private void eliminarImagen() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de eliminar la imagen actual?");
+		if (value == JOptionPane.OK_OPTION) {
+			this.panelNoticia.eliminarImagen();
+		}
+		
 	}
 }
