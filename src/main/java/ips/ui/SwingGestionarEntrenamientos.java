@@ -363,6 +363,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 						}
 
 						actualizaInstalacionesDisponibles();
+						getBtnContinuar().setEnabled(false);
 					}
 				}
 			});

@@ -186,11 +186,11 @@ public class SwingAnadirPartidos extends JDialog {
 		boolean result = this.service.registrarPartido(id_equipo, nombreEquipoVisitante, fechaEntrenamiento, horaInicio,
 				horaFinal, importante);
 		if (result) {
-			JOptionPane.showMessageDialog(contentPane, "¡El entrenamiento se ha registrado con exito!", "Aviso",
+			JOptionPane.showMessageDialog(contentPane, "¡El partido se ha registrado con exito!", "Aviso",
 					JOptionPane.INFORMATION_MESSAGE);
 			this.dispose();
 		} else {
-			JOptionPane.showMessageDialog(contentPane, "No se ha podido registrar el entrenamiento", "Error",
+			JOptionPane.showMessageDialog(contentPane, "No se ha podido registrar el partido", "Error",
 					JOptionPane.ERROR_MESSAGE);
 		}
 
@@ -379,6 +379,7 @@ public class SwingAnadirPartidos extends JDialog {
 	private JSpinner getSpHoraFin() {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
+			spHoraFin.setEnabled(false);
 			spHoraFin.setFocusable(false);
 			spHoraFin.setModel(new SpinnerNumberModel(9, 0, 23, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraFin.getEditor();
@@ -398,6 +399,7 @@ public class SwingAnadirPartidos extends JDialog {
 	private JSpinner getSpMinFin() {
 		if (spMinFin == null) {
 			spMinFin = new JSpinner();
+			spMinFin.setEnabled(false);
 			spMinFin.setFocusable(false);
 			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinFin.getEditor();
