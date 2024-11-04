@@ -12,6 +12,7 @@ public class PedidoEntradas {
 	private int asientoInicial;
 	private int asientoFinal;
 	private int precio;
+	private int id_partido;
 	
 	
 	public PedidoEntradas(String tribuna2, String seccion2,int fila,int asientos) {
@@ -23,7 +24,7 @@ public class PedidoEntradas {
 
 
 
-	public PedidoEntradas(String tribuna, String seccion, int fila,int asientos, int asientoInicial, int asientoFinal) {
+	public PedidoEntradas(String tribuna, String seccion, int fila,int asientos, int asientoInicial, int asientoFinal,int id_partido) {
 		super();
 		this.tribuna = tribuna;
 		this.seccion = seccion;
@@ -32,6 +33,7 @@ public class PedidoEntradas {
 		this.asientoInicial = asientoInicial;
 		this.asientoFinal = asientoFinal;
 		this.precio = asientos * GestionEntradas.PRECIO_UNIDAD;
+		this.id_partido = id_partido;
 	}
 
 
@@ -92,5 +94,12 @@ public class PedidoEntradas {
 		}
 		return true;
 		
+	}
+
+
+
+
+	public int getPartido() {
+		return id_partido;
 	}
 }

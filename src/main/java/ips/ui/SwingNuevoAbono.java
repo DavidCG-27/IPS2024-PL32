@@ -1,8 +1,6 @@
 package ips.ui;
 
 import javax.swing.*;
-import javax.swing.text.MaskFormatter;
-
 import com.toedter.calendar.JDateChooser;
 
 import ips.service.EntradasService;
@@ -11,13 +9,9 @@ import ips.util.Util;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.Date;
 
 public class SwingNuevoAbono extends JFrame {
@@ -36,6 +30,10 @@ public class SwingNuevoAbono extends JFrame {
     private JComboBox<Object> cBSeccion;
 
 	private JDateChooser dcFecha;
+	private JLabel lblFila;
+	private JSpinner spinnerFila;
+	private JSpinner spinnerAsiento;
+	private JLabel lblAsiento;
 
     public SwingNuevoAbono(EntradasService serviceManager) {
         this.serviceManager = serviceManager;
@@ -43,6 +41,8 @@ public class SwingNuevoAbono extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 833, 539);
         getContentPane().add(getPanelSesion(), BorderLayout.CENTER);
+        
+        setLocationRelativeTo(null); 
     }
 
     private JPanel getPanelSesion() {
@@ -66,7 +66,6 @@ public class SwingNuevoAbono extends JFrame {
             panelSesion.add(getLblDireccion());
             panelSesion.add(getTxtDireccion());
 
-            // Agrega un separador con el texto "Asiento"
             panelSesion.add(new JSeparator(SwingConstants.HORIZONTAL));
             panelSesion.add(new JLabel("Asiento", SwingConstants.CENTER));
 
@@ -75,6 +74,10 @@ public class SwingNuevoAbono extends JFrame {
 
             panelSesion.add(getLblSeccion());
             panelSesion.add(getCBSeccion());
+            panelSesion.add(getLblFila());
+            panelSesion.add(getSpinnerFila());
+            panelSesion.add(getLblAsiento());
+            panelSesion.add(getSpinnerAsiento());
             panelSesion.add(getLblPrecio());
             panelSesion.add(getBtnConfirmar());
         }
@@ -166,22 +169,33 @@ public class SwingNuevoAbono extends JFrame {
     
     private void intentoCompra() {
 		if(comprobarDatos()) {
-			comprarAbono();
+			if(comprarAbono()) {
+				JOptionPane.showMessageDialog(this, "Abono comprado correctamente", "Operacion exitosa", JOptionPane.PLAIN_MESSAGE);
+				dispose();
+			}else {
+				JOptionPane.showMessageDialog(this, serviceManager.getErrorAbono(), "Operacion fallida", JOptionPane.ERROR_MESSAGE);
+			}
+			
+			
+			
 		}else {
 			JOptionPane.showMessageDialog(this, "Asegurese de rellenar todos los campos", "Error en el formulario", JOptionPane.ERROR_MESSAGE);
 		}
 	}
     
-    private void comprarAbono() {
+    private boolean comprarAbono() {
     	String nombre = txtNombre.getText();
     	String apellidos = txtApellidos.getText();
     	String telefono = txtTelefono.getText();
     	String direccion = txtDireccion.getText();
+    	
     	Date fechaNacimiento = dcFecha.getDate();
     	String tribuna = (String)cBTribuna.getSelectedItem();
     	String seccion = (String)cBSeccion.getSelectedItem();
     	double precio = serviceManager.getPrecio(getDcFecha().getDate(),(String)getCBTribuna().getSelectedItem());
-    	serviceManager.comprarAbono(nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio);
+    	int fila = (int)getSpinnerFila().getValue() - 1;
+    	int asiento = (int)getSpinnerAsiento().getValue() - 1;
+    	return serviceManager.comprarAbono(nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio,fila,asiento);
 		
 	}
 
@@ -191,11 +205,11 @@ public class SwingNuevoAbono extends JFrame {
         if (Util.vacioOBlanco(txtTelefono.getText()) || !Util.esNumero(txtTelefono.getText())) return false;
         if (Util.vacioOBlanco(txtDireccion.getText())) return false;
 
-        Date fechaNacimiento = dcFecha.getDate();
-        if (fechaNacimiento == null) return false;
+        if (dcFecha.getDate()== null) return false;
 
         if (cBTribuna.getSelectedItem() == null || cBSeccion.getSelectedItem() == null) return false;
-
+       
+        
         return true;
 		
 	}
@@ -267,7 +281,32 @@ public class SwingNuevoAbono extends JFrame {
 		revalidate();
 		
 	}
-
 	
-
+	
+	private JLabel getLblFila() {
+		if (lblFila == null) {
+			lblFila = new JLabel("Fila:");
+		}
+		return lblFila;
+	}
+	private JSpinner getSpinnerFila() {
+		if (spinnerFila == null) {
+			spinnerFila = new JSpinner();
+			spinnerFila.setModel(new SpinnerNumberModel(1, 1, 10, 1));
+		}
+		return spinnerFila;
+	}
+	private JSpinner getSpinnerAsiento() {
+		if (spinnerAsiento == null) {
+			spinnerAsiento = new JSpinner();
+			spinnerAsiento.setModel(new SpinnerNumberModel(1, 1, 15, 1));
+		}
+		return spinnerAsiento;
+	}
+	private JLabel getLblAsiento() {
+		if (lblAsiento == null) {
+			lblAsiento = new JLabel("Asiento:");
+		}
+		return lblAsiento;
+	}
 	}
