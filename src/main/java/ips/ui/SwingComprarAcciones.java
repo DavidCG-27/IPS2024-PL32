@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -26,7 +27,7 @@ import javax.swing.table.DefaultTableModel;
 import ips.service.AccionesService;
 
 
-public class SwingComprarAcciones extends JFrame {
+public class SwingComprarAcciones extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
@@ -85,6 +86,7 @@ public class SwingComprarAcciones extends JFrame {
 	 * Create the frame
 	 */
 	public SwingComprarAcciones(AccionesService service) {
+		setModal(true);
 		this.accionesService = service;
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setMinimumSize(new Dimension(400, 300));
@@ -582,7 +584,6 @@ public class SwingComprarAcciones extends JFrame {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					añadirEnCesta();
-					getBtnConfirmar().setEnabled(true);
 				}
 			});
 		}
@@ -600,6 +601,9 @@ public class SwingComprarAcciones extends JFrame {
 		        tableModel.addRow(rowData);  
 			}
         }
+		if (selectedRows.length > 0) {
+			getBtnConfirmar().setEnabled(true);
+		}
 	}
 	private boolean estaEnCesta(int value) {
 		DefaultTableModel tableModel = (DefaultTableModel) getTableCesta().getModel();
