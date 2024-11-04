@@ -5,11 +5,13 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.util.Calendar;
 import java.util.List;
 
 import javax.swing.JButton;
@@ -20,7 +22,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextField;
+import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
@@ -43,6 +45,13 @@ public class SwingJardineros extends JDialog {
 	 */
 	private static final long serialVersionUID = 1L;
 	private int jardinero_id;
+	private int horario_id;
+	private int instalacion_id;
+	
+	private String dniYNombreEmpleado;
+	private String horaIniYFin;
+	private String nombreInstalacion;
+	
 	private JPanel contentPane;
 	private JPanel pnIzquierdo;
 	private JPanel pnCentral;
@@ -60,9 +69,10 @@ public class SwingJardineros extends JDialog {
 	private JLabel lbHorarioSeleccionado;
 	private JButton btConfirmar;
 	private JButton btSalir;
-	private JTextField txHorario;
+	private JTextArea txHorario;
 	private JDateChooser calendar;
 	private EmpleadosService service;
+	private JScrollPane scrollPane_1;
 
 	/**
 	 * Create the frame.
@@ -83,10 +93,17 @@ public class SwingJardineros extends JDialog {
 		contentPane.add(getPnDerecho());
 		
 		inicializar();
-		configurarTabla();
+		configurarTablaJardineros();
 	}
 
 	private void inicializar() {
+		instalacion_id = -1;
+		jardinero_id = -1;
+		horario_id = -1;
+		dniYNombreEmpleado = null;
+		horaIniYFin = null;
+		nombreInstalacion = null;
+		
 		getCalendar().setEnabled(false);
 		getBtConfirmar().setEnabled(false);
 		getTxHorario().setText("<Sin horario>");
@@ -95,7 +112,7 @@ public class SwingJardineros extends JDialog {
 		getTablaInstalaciones().setRowSorter(new TableRowSorter<TableModel>());
 	}
 	
-	private void configurarTabla() {
+	private void configurarTablaJardineros() {
 		String[] columnas = new String[] {"ID", "DNI", "Nombre", "Apellido", "Tel\u00E9fono", "Fecha Nacimiento", "Salario"};
 		
 		List<String[]> noticias = service.getJardineros();
@@ -186,26 +203,49 @@ public class SwingJardineros extends JDialog {
 			tablaJardineros.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
 	            @Override
 	            public void valueChanged(ListSelectionEvent event) {
-	                comprobarFilaSeleccionada(event);
+	                comprobarFilaJardineros(event);
 	            }
 	        });
 		}
 		return tablaJardineros;
 	}
 	
-	private void comprobarFilaSeleccionada(ListSelectionEvent event) {
+	private void comprobarFilaJardineros(ListSelectionEvent event) {
 		if (!event.getValueIsAdjusting()) {
             int filaSeleccionada = getTablaJardineros().getSelectedRow();
-            if (filaSeleccionada != -1) { 
+            if (filaSeleccionada != -1) {
+            	inicializar();
                 int id = Integer.parseInt((String) getTablaJardineros().getValueAt(filaSeleccionada, 0)); 
+                this.dniYNombreEmpleado = ((String) getTablaJardineros().getValueAt(filaSeleccionada, 1)) 
+                		+ " " +((String) getTablaJardineros().getValueAt(filaSeleccionada, 2));
                 this.jardinero_id = id;
                 getCalendar().setEnabled(true);
             }
         }
 	}
 	
-	private void mostrarInstalacionesDisponibles() {
+	private void configurarTablaInstalaciones() {
+		if(jardinero_id < 0 || horario_id < 0) return;
+		String[] columnas = new String[] {"ID", "Nombre"};
 		
+		List<String[]> instalaciones = service.getInstalacionesDisponiblesJardineros(jardinero_id, horario_id);
+		
+		String[][] datos = new String[instalaciones.size()][];
+		
+		for (int i = 0; i < instalaciones.size(); i++) {
+            datos[i] = instalaciones.get(i); 
+        }
+		
+		DefaultTableModel model = new DefaultTableModel(datos, columnas);
+		TableRowSorter<TableModel> sorter = new TableRowSorter<>(model);
+		sorter.setComparator(0, (String s1, String s2) -> {
+		    int num1 = Integer.parseInt(s1);
+		    int num2 = Integer.parseInt(s2);
+		    return Integer.compare(num1, num2);
+		}); 
+		
+		getTablaInstalaciones().setModel(model);
+		getTablaInstalaciones().setRowSorter(sorter);
 	}
 
 	private JTable getTablaInstalaciones() {
@@ -214,9 +254,27 @@ public class SwingJardineros extends JDialog {
 			tablaInstalaciones.setBorder(new LineBorder(new Color(0, 0, 0)));
 			tablaInstalaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			tablaInstalaciones.setDefaultEditor(Object.class, null);
+			tablaInstalaciones.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+	            @Override
+	            public void valueChanged(ListSelectionEvent event) {
+	            	comprobarFilaInstalaciones(event);
+	            }
+	        });
 		}
 		return tablaInstalaciones;
 	}
+	private void comprobarFilaInstalaciones(ListSelectionEvent event) {
+		if (!event.getValueIsAdjusting()) {
+            int filaSeleccionada = getTablaInstalaciones().getSelectedRow();
+            if (filaSeleccionada != -1) {
+                int id = Integer.parseInt((String) getTablaInstalaciones().getValueAt(filaSeleccionada, 0)); 
+                this.nombreInstalacion = ((String) getTablaInstalaciones().getValueAt(filaSeleccionada, 1));
+                this.instalacion_id = id;
+                getBtConfirmar().setEnabled(true);
+            }
+        }		
+	}
+	
 	private JPanel getPnDia() {
 		if (pnDia == null) {
 			pnDia = new JPanel();
@@ -233,7 +291,7 @@ public class SwingJardineros extends JDialog {
 			pnDia2.setBackground(Color.WHITE);
 			pnDia2.setLayout(new GridLayout(2, 1, 0, 0));
 			pnDia2.add(getLbHorarioSeleccionado());
-			pnDia2.add(getTxHorario());
+			pnDia2.add(getScrollPane_1());
 		}
 		return pnDia2;
 	}
@@ -267,9 +325,31 @@ public class SwingJardineros extends JDialog {
 	private JButton getBtConfirmar() {
 		if (btConfirmar == null) {
 			btConfirmar = new JButton("Confirmar");
+			btConfirmar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					confirmar();
+				}
+			});
 		}
 		return btConfirmar;
 	}
+	
+	private void confirmar() {
+		if(horario_id < 0 || instalacion_id < 0 || jardinero_id < 0) return;
+		if(service.aniadirTareaAJardinero(jardinero_id, horario_id, instalacion_id))
+		{
+			JOptionPane.showMessageDialog(contentPane, "Se le ha realizado la siguiente asignación:\nJardinero: "
+					+dniYNombreEmpleado+"\nHorario: "
+					+horaIniYFin+"\nInstalacion: "
+					+nombreInstalacion);
+			inicializar();
+		}
+		else {
+			JOptionPane.showMessageDialog(contentPane, "Ha ocurrido un error", "Error", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+	
 	private JButton getBtSalir() {
 		if (btSalir == null) {
 			btSalir = new JButton("Salir");
@@ -288,14 +368,14 @@ public class SwingJardineros extends JDialog {
 		if(value==JOptionPane.OK_OPTION)
 			dispose();
 	}
-	private JTextField getTxHorario() {
+	private JTextArea getTxHorario() {
 		if (txHorario == null) {
-			txHorario = new JTextField();
+			txHorario = new JTextArea();
 			txHorario.setFont(new Font("Arial", Font.ITALIC, 13));
-			txHorario.setHorizontalAlignment(SwingConstants.CENTER);
+			txHorario.setMargin(new Insets(20, 150, 0, 0));
+			txHorario.setToolTipText("Horario disponible según la fecha seleccionada.");
 			txHorario.setText("<Sin horario>");
 			txHorario.setEditable(false);
-			txHorario.setColumns(10);
 		}
 		return txHorario;
 	}
@@ -315,7 +395,44 @@ public class SwingJardineros extends JDialog {
 	}
 	
 	private void pintarHorario() {
-		String horario = service.getHorarioDiario(jardinero_id, Util.deFechaAString(getCalendar().getDate()));
-		
+		if(getCalendar().getDate() == null) {return;}
+		String horario = cambiarFormato(service.getHorarioDiario(jardinero_id, Util.deFechaAString(getCalendar().getDate())));
+		if(horario==null) {
+	        String diaSemana = Util.getDiaSemana(getCalendar().getCalendar().get(Calendar.DAY_OF_WEEK));
+			String horarioSemanal = cambiarFormato(service.getHorarioSemanal(jardinero_id, diaSemana));
+			getTxHorario().setText(horarioSemanal == null ? "<Sin horario>" : horarioSemanal);
+			configurarTablaInstalaciones();
+		}
+		else {
+			getTxHorario().setText(horario);
+			configurarTablaInstalaciones();
+		}
+	}
+	
+	private String cambiarFormato(String h) {
+		if(h==null) return null;
+		StringBuilder str = new StringBuilder();
+		String[] horario = h.split(";");
+		str.append("ID Horario: ");
+		str.append(horario[0]);
+		str.append("\n");
+		str.append("Hora de inicio: ");
+		str.append(horario[1]);
+		str.append("\n");
+		str.append("Hora de fin: ");
+		str.append(horario[2]);
+		 
+		this.horario_id = Integer.parseInt(horario[0]);
+		this.horaIniYFin = horario[1] + " - " + horario[2];
+		return str.toString();
+	}
+
+
+	private JScrollPane getScrollPane_1() {
+		if (scrollPane_1 == null) {
+			scrollPane_1 = new JScrollPane();
+			scrollPane_1.setViewportView(getTxHorario());
+		}
+		return scrollPane_1;
 	}
 }
