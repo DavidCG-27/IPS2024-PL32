@@ -119,10 +119,8 @@ public class GestionEntradas {
 		int fila = -1;
 		int asientoInicial = -1;
 		int asientoFinal = -1;
-
 		try (Connection con = db.getConnection()) {
 			for (int i = 1; i <= maxFilas; i++) {
-				// Consulta de los asientos ocupados por entradas
 				PreparedStatement pst = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA);
 				pst.setString(1, tribuna);
 				pst.setString(2, seccion);
@@ -134,25 +132,22 @@ public class GestionEntradas {
 				if (rs.next()) {
 					asientosOcupados = rs.getInt(1); // Obtener la suma de asientos ocupados por entradas
 				}
-				
+				System.out.println(asientosOcupados);
 				rs.close();
 				pst.close();
 
-				// Consulta de los asientos ocupados por abonos
 				PreparedStatement pstAbonos = con.prepareStatement(ASIENTOS_LIBRES_EN_FILA_ABONOS);
 				pstAbonos.setString(1, tribuna);
 				pstAbonos.setString(2, seccion);
-				pstAbonos.setInt(3, i); // fila
+				pstAbonos.setInt(3, i - 1); // fila
 				ResultSet rsAbonos = pstAbonos.executeQuery();
-
+				
 				if (rsAbonos.next()) {
 					asientosOcupados += rsAbonos.getInt(1); // Sumar asientos ocupados por abonados
 				}
-
 				rsAbonos.close();
 				pstAbonos.close();
 
-				// Calcular asientos disponibles en la fila
 				int asientosDisponibles = maxAsientosFila - asientosOcupados;
 
 				if (asientosDisponibles >= asientos) {
@@ -239,7 +234,7 @@ public class GestionEntradas {
 			while (rs2.next()) {
 				int fila = rs2.getInt("fila");
 				int asiento = rs2.getInt("asientoNumero");
-				mostrarTabla();
+				//mostrarTabla();
 				res[fila][asiento] = ASIENTO_ABONO;
 				
 			}
@@ -427,7 +422,6 @@ public class GestionEntradas {
 					String clave = String.format("%s - %s - %s %s-%s", 
 							nombreEquipoLocal, nombreEquipoVisitante, 
 							fecha, horaInicio, horaFin);
-					System.out.println(clave);
 					partidosMap.put(clave, idPartido);
 				}
 			} catch (SQLException e) {
@@ -479,7 +473,6 @@ public class GestionEntradas {
 		}
 
 		public boolean iniciaSesion(String selectedDni) {
-			mostrarTabla();
 			int id = getUsuarioIdPorDni(selectedDni);
 			if(id == -1)return false;
 			try (Connection con = db.getConnection()) {

@@ -123,7 +123,6 @@ public class SwingCompraAbonos extends JFrame {
                 public void actionPerformed(ActionEvent e) {
                     serviceManager.setSelectedDni(getTextField().getText());
                     if (serviceManager.iniciaSesion()) {
-                        System.out.println("Sesion iniciada");
                         updateData();
                     } else {
                         SwingNuevoAbono sna = new SwingNuevoAbono(serviceManager);
@@ -174,12 +173,10 @@ public class SwingCompraAbonos extends JFrame {
     }
 
     private String[][] getMatrizEntradas(String tribuna, String seccion) {
-        return serviceManager.getMatrizEntradas(tribuna, seccion, getProximoPartidoId());
+        return serviceManager.getMatrizEntradas(tribuna, seccion, -1);
     }
 
-    private int getProximoPartidoId() {
-        return serviceManager.getSiguientePartidoId();
-    }
+   
 
     private void mostrarAsientos() {
         asientos = getMatrizEntradas(serviceManager.getUserTribuna(), serviceManager.getUserSeccion());
