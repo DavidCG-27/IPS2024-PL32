@@ -16,17 +16,6 @@ import ips.repository.GestionMerchandising;
 import ips.repository.GestionPartidos;
 import ips.util.Database;
 
-/**
- * 
- * Clase servicio de la aplicación.
- * 
- * 
- * 
- * @author David
- *
- * 
- * 
- */
 
 public class EmpleadosService {
 
@@ -43,7 +32,7 @@ public class EmpleadosService {
 	private GestionFranjas gestFranjas;
 
 	private GestionInstalaciones gestInstalaciones;
-	
+
 	private GestionPartidos gestPartidos;
 
 	public EmpleadosService() {
@@ -66,7 +55,7 @@ public class EmpleadosService {
 		this.gestInstalaciones = new GestionInstalaciones();
 
 		this.gestEntrenamientos = new GestionEntrenamientos();
-		
+
 		this.gestPartidos = new GestionPartidos();
 
 	}
@@ -265,7 +254,7 @@ public class EmpleadosService {
 
 		case "Pre-Benjamin":
 
-			return gestEquipos.getJugadores(6, 8); 
+			return gestEquipos.getJugadores(6, 8);
 
 		case "Benjamin":
 
@@ -577,21 +566,50 @@ public class EmpleadosService {
 	/**
 	 * Registra un nuevo entrenamiento en la base de datos.
 	 *
-	 * @param idEquipo           Identificador único del equipo que realiza el entrenamiento.
-	 * @param idInstalacion      Identificador de la instalación donde se realizará el entrenamiento.
+	 * @param idEquipo           Identificador único del equipo que realiza el
+	 *                           entrenamiento.
+	 * @param idInstalacion      Identificador de la instalación donde se realizará
+	 *                           el entrenamiento.
 	 * @param fechaEntrenamiento Fecha programada del entrenamiento.
-	 * @param horaInicio         Hora de inicio del entrenamiento en formato "HH:mm".
-	 * @param horaFinal          Hora de finalización del entrenamiento en formato "HH:mm".
-	 * @return true si el registro del entrenamiento fue exitoso; false en caso contrario.
+	 * @param horaInicio         Hora de inicio del entrenamiento en formato
+	 *                           "HH:mm".
+	 * @param horaFinal          Hora de finalización del entrenamiento en formato
+	 *                           "HH:mm".
+	 * @return true si el registro del entrenamiento fue exitoso; false en caso
+	 *         contrario.
 	 */
-	public boolean registrarEntrenamiento(int idEquipo, int idInstalacion, String fechaEntrenamiento,
-	                                      String horaInicio, String horaFinal) {
-	    return gestEntrenamientos.registrarEntrenamiento(idEquipo, idInstalacion, fechaEntrenamiento, horaInicio, horaFinal);
+	public boolean registrarEntrenamiento(int idEquipo, int idInstalacion, String fechaEntrenamiento, String horaInicio,
+			String horaFinal) {
+		return gestEntrenamientos.registrarEntrenamiento(idEquipo, idInstalacion, fechaEntrenamiento, horaInicio,
+				horaFinal);
 	}
 
 	public boolean registrarPartido(int id_equipo, String nombreEquipoVisitante, String fechaEntrenamiento,
 			String horaInicio, String horaFinal, boolean importante) {
-		return gestPartidos.registrarPartido(id_equipo, nombreEquipoVisitante, fechaEntrenamiento, horaInicio, horaFinal,importante);
+		return gestPartidos.registrarPartido(id_equipo, nombreEquipoVisitante, fechaEntrenamiento, horaInicio,
+				horaFinal, importante);
+	}
+
+	public List<String[]> getJardineros() {
+		return gestEmpl.findAllByPosicion("Jardinería");
+	}
+
+	public String getHorarioDiario(int id, String fecha) {
+		return gestEmpl.findHorarioDiario(id, fecha);
+	}
+
+	public String getHorarioSemanal(int id, String dia) {
+		return gestEmpl.findHorarioSemanal(id, dia);
+
+	}
+
+	public List<String[]> getInstalacionesDisponiblesJardineros(int jardinero_id, int horario_id) {
+		return gestEmpl.findInstalacionesDisponiblesJardineros(jardinero_id, horario_id);
+	}
+
+	public boolean aniadirTareaAJardinero(int jardinero_id, int horario_id, int instalacion_id) {
+		return gestEmpl.addAsignacionJardinero(jardinero_id, horario_id, instalacion_id);
+		
 	}
 
 }

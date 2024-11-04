@@ -1478,7 +1478,7 @@ public class SwingHorarioEmpleados extends JDialog {
 							"ERROR", JOptionPane.ERROR_MESSAGE);
 					return false;
 			}
-			diaSemanaHDiario = getDayOfWeek(getDcFecha().getCalendar().get(Calendar.DAY_OF_WEEK));
+			diaSemanaHDiario = Util.getDiaSemana(getDcFecha().getCalendar().get(Calendar.DAY_OF_WEEK));
 		}
 		
 		if(!validarHoraSemanalUsuario()) {
@@ -1525,27 +1525,6 @@ public class SwingHorarioEmpleados extends JDialog {
 		}
 		return true;
 
-	}
-	
-	private String getDayOfWeek(int i) {
-		switch(i) {
-			case Calendar.MONDAY:
-				return "Lunes";
-			case Calendar.TUESDAY:
-				return "Martes";
-			case Calendar.WEDNESDAY:
-				return "Miercoles";
-			case Calendar.THURSDAY:
-				return "Jueves";
-			case Calendar.FRIDAY:
-				return "Viernes";
-			case Calendar.SATURDAY:
-				return "Sabado";
-			case Calendar.SUNDAY:
-				return "Domingo";
-			default:
-				return null;
-		}
 	}
 
 	/**
@@ -1835,7 +1814,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	private JDateChooser getDcFecha() {
 		if (dcFecha == null) {
 			dcFecha = new JDateChooser();
-			dcFecha.setDateFormatString("dd/MM/yyyy");
+			dcFecha.setDateFormatString("yyyy-MM-dd");
 			dcFecha.setVisible(false);
 			dcFecha.setMinSelectableDate(Date.from(Instant.now()));
 		}
