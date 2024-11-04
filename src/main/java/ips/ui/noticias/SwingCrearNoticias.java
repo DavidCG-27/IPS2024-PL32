@@ -5,6 +5,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -53,6 +54,7 @@ public class SwingCrearNoticias extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingCrearNoticias(NoticiasService ns) {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingCrearNoticias.class.getResource("/ips/img/logo.png")));
 		setModal(true);
 		id_noticia = -1;
 		service = ns == null ? new NoticiasService() : ns;

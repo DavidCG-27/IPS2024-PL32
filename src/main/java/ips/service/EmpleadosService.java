@@ -612,4 +612,8 @@ public class EmpleadosService {
 		
 	}
 
+	public void eliminarHorario(String fecha, int id_empleado) {
+		gestEmpl.removeHorario(fecha, id_empleado);
+	}
+
 }
