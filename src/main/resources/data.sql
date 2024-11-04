@@ -308,10 +308,17 @@ VALUES
 
 
 INSERT INTO usuarios (dni, nombre, apellido)
-VALUES ('12345678A', 'Admin', 'Del Sistema');
+VALUES 
+	('12345678A', 'Admin', 'Del Sistema'),
+	('1234578B', 'Yeray', 'Rodriguez'),
+	('1234578E', 'Cristina', 'Granda'),
+	('1234578D', 'Marta', 'Fernandez');
+		
 	
 INSERT INTO accionistas (usuario_id) 
-VALUES (1);
+VALUES (1), (2), (3), (4);
+
+
 
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
@@ -354,6 +361,16 @@ INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
 INSERT INTO acciones (accionista_id) VALUES (1);
+
+
+INSERT INTO acciones (accionista_id) VALUES 
+	(2), (2);
+
+INSERT INTO acciones (accionista_id) VALUES 
+	(3), (3), (3);
+
+INSERT INTO acciones (accionista_id) VALUES 
+	(4), (4), (4);
 
 -- Noticias
 

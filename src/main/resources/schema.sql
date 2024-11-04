@@ -169,6 +169,7 @@ CREATE TABLE Campañas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     acciones_totales INTEGER NOT NULL,
     acciones_disponibles INTEGER NOT NULL,
+    estado INTEGER DEFAULT 0 CHECK (estado IN (0, 1)),
     fase_actual INTEGER NOT NULL CHECK(fase_actual IN (1, 2, 3))
 );
 
@@ -176,6 +177,7 @@ CREATE TABLE Acciones (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     campaña_id INTEGER,
     accionista_id INTEGER,
+    estado INTEGER DEFAULT 0 CHECK (estado IN (0, 1)),
     FOREIGN KEY (campaña_id) REFERENCES campañas(id),
     FOREIGN KEY (accionista_id) REFERENCES accionistas(id)
 );
@@ -192,12 +194,13 @@ CREATE TABLE Precampañas (
 CREATE TABLE Accionistas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     usuario_id INTEGER,
+    estado INTEGER DEFAULT 0,
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 );
 
 CREATE TABLE Usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    dni TEXT,
+    dni TEXT unique,
     nombre TEXT,
     apellido TEXT
 );
