@@ -227,6 +227,12 @@ CREATE TABLE Abonos(
     fila INTEGER NOT NULL,
     asientoNumero INTEGER NOT NULL,
     precio REAL NOT NULL,
+<<<<<<< HEAD
+=======
+
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
+);
+>>>>>>> refs/heads/rama_david
 
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
 );
