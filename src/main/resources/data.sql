@@ -313,7 +313,8 @@ VALUES
 
 INSERT INTO abonos (id_usuario, tribuna, seccion,fila,asientoNumero,precio)
 VALUES 
-	(1, 'A', 'A',0,0,130.0);
+	(1, 'A', 'A',0,0,130.0),
+	(2, 'A', 'B',3,0,130.0);
 	
 INSERT INTO accionistas (usuario_id) 
 VALUES (1), (2), (3), (4);
