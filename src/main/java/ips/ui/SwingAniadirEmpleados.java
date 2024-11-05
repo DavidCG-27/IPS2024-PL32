@@ -427,7 +427,7 @@ public class SwingAniadirEmpleados extends JDialog {
 
 	private JLabel getLblAiiiTontorrons() {
 		if (lblAiiiTontorrons == null) {
-			lblAiiiTontorrons = new JLabel("aiii tontorrons");
+			lblAiiiTontorrons = new JLabel("");
 		}
 		return lblAiiiTontorrons;
 	}
@@ -462,7 +462,7 @@ public class SwingAniadirEmpleados extends JDialog {
 
 	private JLabel getLblBb() {
 		if (lblBb == null) {
-			lblBb = new JLabel("bb");
+			lblBb = new JLabel("");
 		}
 		return lblBb;
 	}
@@ -476,7 +476,7 @@ public class SwingAniadirEmpleados extends JDialog {
 
 	private JLabel getLblElEs() {
 		if (lblElEs == null) {
-			lblElEs = new JLabel("el 010 es por el mundial de españa verdad<'");
+			lblElEs = new JLabel("");
 		}
 		return lblElEs;
 	}
@@ -490,28 +490,28 @@ public class SwingAniadirEmpleados extends JDialog {
 
 	private JLabel getLblMuyMaduraPara() {
 		if (lblMuyMaduraPara == null) {
-			lblMuyMaduraPara = new JLabel("muy madura para tu edad");
+			lblMuyMaduraPara = new JLabel("");
 		}
 		return lblMuyMaduraPara;
 	}
 
 	private JLabel getLblMamitalinda() {
 		if (lblMamitalinda == null) {
-			lblMamitalinda = new JLabel("mamitalinda");
+			lblMamitalinda = new JLabel("");
 		}
 		return lblMamitalinda;
 	}
 
 	private JLabel getLblEyyyyy() {
 		if (lblEyyyyy == null) {
-			lblEyyyyy = new JLabel("eyyyyy");
+			lblEyyyyy = new JLabel("");
 		}
 		return lblEyyyyy;
 	}
 
 	private JLabel getLblAprendeAUsar() {
 		if (lblAprendeAUsar == null) {
-			lblAprendeAUsar = new JLabel("Aprende a usar layours");
+			lblAprendeAUsar = new JLabel("");
 		}
 		return lblAprendeAUsar;
 	}
@@ -553,7 +553,7 @@ public class SwingAniadirEmpleados extends JDialog {
 
 	private JLabel getLblYolosoe() {
 		if (lblYolosoe == null) {
-			lblYolosoe = new JLabel("yolosoñe");
+			lblYolosoe = new JLabel("");
 		}
 		return lblYolosoe;
 	}
