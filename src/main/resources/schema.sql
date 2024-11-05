@@ -19,8 +19,8 @@ DROP TABLE IF EXISTS Usuarios;
 DROP TABLE IF EXISTS Asignacion_entrenamiento;
 DROP TABLE IF EXISTS Noticias;
 DROP TABLE IF EXISTS Partidos;
+DROP TABLE IF EXISTS Abonos;
 DROP TABLE IF EXISTS Asignacion_Jardineros;
-
 CREATE TABLE Partidos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre_equipo_visitante TEXT NOT NULL,
@@ -125,7 +125,7 @@ CREATE TABLE Facturas (
     importe REAL NOT NULL,
     fecha_venta TEXT NOT NULL,
     concepto TEXT,
-    CHECK (concepto IN ('MERCHANDISING', 'ENTRADA', 'INSTALACION'))
+    CHECK (concepto IN ('MERCHANDISING', 'ENTRADA', 'INSTALACION', 'ACCIONES'))
 );
 
 CREATE TABLE Entradas (
@@ -137,6 +137,9 @@ CREATE TABLE Entradas (
     asientoInicial INTEGER,
     asientoFinal INTEGER,
     precio INTEGER,
+    id_partido INTEGER NOT NULL,
+
+    FOREIGN KEY (id_partido) REFERENCES Partidos(id),
     UNIQUE (id,tribuna, seccion, fila, asientos)
 );
 
@@ -203,7 +206,10 @@ CREATE TABLE Usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     dni TEXT unique,
     nombre TEXT,
-    apellido TEXT
+    apellido TEXT,
+    telefono TEXT,
+    direccion TEXT,
+    fecha_nacimiento DATE
 );
 
 CREATE TABLE Noticias (
@@ -213,12 +219,14 @@ CREATE TABLE Noticias (
 	imagen TEXT
 );
 
+CREATE TABLE Abonos(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_usuario INTEGER NOT NULL,
+    tribuna TEXT NOT NULL,
+    seccion TEXT NOT NULL,
+    fila INTEGER NOT NULL,
+    asientoNumero INTEGER NOT NULL,
+    precio REAL NOT NULL,
 
-CREATE TABLE Asignacion_Jardineros (
-	id INTEGER PRIMARY KEY AUTOINCREMENT,
-    empleado_id INTEGER,
-    horario_id INTEGER,
-    instalacion_id INTEGER,
-    FOREIGN KEY (empleado_id, horario_id) REFERENCES Asignacion_Empleados(empleado_id, horario_id),
-    FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
 );

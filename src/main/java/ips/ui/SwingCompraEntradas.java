@@ -5,10 +5,15 @@ package ips.ui;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 
-import ips.service.EmpleadosService;
+import ips.repository.GestionEntradas;
+import ips.service.EntradasService;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -17,11 +22,14 @@ import java.awt.Panel;
 import java.awt.GridLayout;
 import javax.swing.JComboBox;
 import javax.swing.JSpinner;
+import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.Dialog.ModalExclusionType;
+import javax.swing.JScrollPane;
+import java.awt.Dimension;
 
 public class SwingCompraEntradas extends JFrame {
 
@@ -40,20 +48,31 @@ public class SwingCompraEntradas extends JFrame {
 	private JLabel lblNumeroDeAsientos;
 	private JSpinner spinnerNumeroDeAsientos;
 
-	private EmpleadosService serviceManage;
+	private EntradasService serviceManage;
 	private JPanel panelOpciones;
 	private JButton btnCancelar;
 	private JButton btnConfirmar;
+	private JPanel panel_1;
+
+	
+	String[][] asientos;
+	private JPanel panel_2;
+	private JLabel lblNewLabel_1_1;
+	private JComboBox<?> comboBoxPartidos;
+	private JPanel panel_3;
+	private JScrollPane scrollPane;
+	private JLabel lblWarning;
 
 	/**
 	 * Create the frame.
 	 */
-	public SwingCompraEntradas(EmpleadosService serviceManage) {
+	public SwingCompraEntradas(EntradasService serviceManage) {
+		setTitle("Entradas");
 		setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
 		this.serviceManage = serviceManage;
 		setResizable(false);
 		setAlwaysOnTop(true);
-		setBounds(100, 100, 876, 406);
+		setBounds(100, 100, 944, 530);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
@@ -62,6 +81,9 @@ public class SwingCompraEntradas extends JFrame {
 		contentPane.add(getLblCompra(), BorderLayout.NORTH);
 		contentPane.add(getPanel(), BorderLayout.CENTER);
 		contentPane.add(getPanelOpciones(), BorderLayout.SOUTH);
+		contentPane.add(getPanel_1(), BorderLayout.EAST);
+		setLocationRelativeTo(null); 
+		updateAsientos();
 	}
 
 	private JLabel getLblCompra() {
@@ -88,6 +110,11 @@ public class SwingCompraEntradas extends JFrame {
 	private JComboBox<?> getCBTribuna() {
 		if (cBTribuna == null) {
 			cBTribuna = new JComboBox<Object>(serviceManage.getTribunas());
+			cBTribuna.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					updateAsientos();
+				}
+			});
 			cBTribuna.setSelectedIndex(0);
 		}
 		return cBTribuna;
@@ -95,6 +122,11 @@ public class SwingCompraEntradas extends JFrame {
 	private JComboBox<?> getCBSeccion() {
 		if (cBSeccion == null) {
 			cBSeccion = new JComboBox<Object>(serviceManage.getSecciones());
+			cBSeccion.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					updateAsientos();
+				}
+			});
 			cBSeccion.setSelectedIndex(0);
 		}
 		return cBSeccion;
@@ -158,16 +190,176 @@ public class SwingCompraEntradas extends JFrame {
 			btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 17));
 			btnConfirmar.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					if(serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue())) {
+					if(serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue(),getPartidoID())) {
 						JOptionPane.showMessageDialog(getPanel(), "Entradas compradas", "Compra realizada.",JOptionPane.PLAIN_MESSAGE);
+						updateAsientos();
 						
 					}else {
-						JOptionPane.showMessageDialog(getPanel(), "No hay tantos asientos contiguos disponibles en esta sección", "Compra no realizada.", JOptionPane.PLAIN_MESSAGE);
+						JOptionPane.showMessageDialog(getPanel(), "Ha sucedido un error", "Compra no realizada.", JOptionPane.PLAIN_MESSAGE);
 					}
 					
 				}
 			});
 		}
 		return btnConfirmar;
+	}
+	private JPanel getPanel_1() {
+		if (panel_1 == null) {
+			panel_1 = new JPanel();
+			panel_1.setLayout(new BorderLayout(0, 0));
+			panel_1.add(getPanel_2(), BorderLayout.SOUTH);
+			panel_1.add(getPanel_3(), BorderLayout.CENTER);
+		}
+		return panel_1;
+	}
+	
+	private int getPartidoID() {
+		return serviceManage.getPartidoId((String)getComboPartidos().getSelectedItem());
+	}
+	
+	private String[][] getMatrizEntradas(String tribuna,String seccion){
+		return serviceManage.getMatrizEntradas(tribuna,seccion,getPartidoID());
+	}
+	
+	
+	
+	
+	
+	private void mostrarAsientos(String tribuna,String seccion) {
+        asientos = getMatrizEntradas(tribuna, seccion);
+        Object[][] matrizObj = new Object[asientos.length][asientos[0].length];
+        for (int i = 0; i < asientos.length; i++) {
+            for (int j = 0; j < asientos[i].length; j++) {
+                matrizObj[i][j] = asientos[i][j];  
+            }
+        }
+        
+        String[] columnNames = new String[asientos[0].length];
+        for (int i = 0; i < columnNames.length; i++) {
+            columnNames[i] = "";  
+        }
+		JTable table = new JTable(matrizObj,columnNames);
+
+        table.setDefaultRenderer(Object.class, new CustomCellRenderer());
+        table.setFillsViewportHeight(true);
+        scrollPane.setViewportView(table);
+
+        // Actualiza visualización
+        table.revalidate();
+        table.repaint();
+        scrollPane.revalidate();
+        scrollPane.repaint();
+       
+
+	}
+	 static class CustomCellRenderer extends DefaultTableCellRenderer{
+		private static final long serialVersionUID = 1L;
+
+			@Override
+	        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+	            Component cell = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+	            String cellValue = (String)value;
+
+	           
+	            if (cellValue == GestionEntradas.ASIENTO_ENTRADA) {
+	                cell.setBackground(Color.RED); 
+	                cell.setForeground(Color.RED); 
+	            } else if(cellValue == GestionEntradas.ASIENTO_ABONO){
+	                cell.setForeground(Color.BLUE); 
+	                cell.setBackground(Color.BLUE); 
+	            }else {
+	                cell.setForeground(Color.GREEN); 
+	                cell.setBackground(Color.GREEN); 
+	            }
+
+	            return cell;
+	        }
+	    }
+	
+	 private JScrollPane getScrollPane() {
+
+			if (scrollPane == null) {
+
+				scrollPane = new JScrollPane();
+
+				scrollPane.setPreferredSize(null);
+
+			}
+
+			return scrollPane;
+
+		}
+
+		
+
+		private void updateAsientos() {
+		getScrollPane();
+		String tribuna, seccion;
+		tribuna = (String)getCBTribuna().getSelectedItem();
+		seccion = (String)getCBSeccion().getSelectedItem();
+		mostrarAsientos(tribuna, seccion);
+		//mostrarArray();
+		repaint();
+		revalidate();
+	}
+	
+	void mostrarArray() {
+		for (int i = 0; i < asientos.length; i++) {
+			for (int j = 0; j < asientos[0].length; j++) {
+				System.out.print(asientos[i][j] + " ");
+			}
+			System.out.println();
+		}
+	}
+	private JPanel getPanel_2() {
+		if (panel_2 == null) {
+			panel_2 = new JPanel();
+			panel_2.add(getLblNewLabel_1_1());
+			panel_2.add(getComboPartidos());
+			panel_2.add(getLblWarning());
+		}
+		return panel_2;
+	}
+	private JLabel getLblNewLabel_1_1() {
+		if (lblNewLabel_1_1 == null) {
+			lblNewLabel_1_1 = new JLabel("Partido: ");
+		}
+		return lblNewLabel_1_1;
+	}
+	private JComboBox<?> getComboPartidos() {
+		if (comboBoxPartidos == null) {
+			if(serviceManage.cargarPartidos().size() == 0) {
+				getLblWarning().setVisible(true);
+			}
+			comboBoxPartidos = new JComboBox<>(serviceManage.cargarPartidos().toArray());
+			comboBoxPartidos.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					updateAsientos();	
+				}
+			});
+			
+		}
+		return comboBoxPartidos;
+	}
+	private JPanel getPanel_3() {
+		if (panel_3 == null) {
+			panel_3 = new JPanel();
+			panel_3.add(getScrollPane_1());
+		}
+		return panel_3;
+	}
+	private JScrollPane getScrollPane_1() {
+		if (scrollPane == null) {
+			scrollPane = new JScrollPane();
+			scrollPane.setPreferredSize((Dimension) null);
+		}
+		return scrollPane;
+	}
+	private JLabel getLblWarning() {
+		if (lblWarning == null) {
+			lblWarning = new JLabel("No hay partidos disponibles");
+			lblWarning.setVisible(false);
+		}
+		return lblWarning;
 	}
 }

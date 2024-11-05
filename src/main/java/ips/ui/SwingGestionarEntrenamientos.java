@@ -175,7 +175,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			nuevosMinFin -= 60;
 		}
 
-		getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, 21, 1));
+		getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, nuevaHoraFin, 23, 1));
 		JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
 		editor1.getTextField().setEditable(false);
 		getSpHoraFin().setEditor(editor1);
@@ -327,8 +327,8 @@ public class SwingGestionarEntrenamientos extends JDialog {
 			panelInstalacionesDisponiblesHorario.setBackground(Color.WHITE);
 			panelInstalacionesDisponiblesHorario.setLayout(new BorderLayout(0, 0));
 			panelInstalacionesDisponiblesHorario.add(getLblInstalacionesDisponibles(), BorderLayout.NORTH);
-			panelInstalacionesDisponiblesHorario.add(getPanelTablaInstalaciones(), BorderLayout.CENTER); // Cambiado a
-																											// CENTER
+			panelInstalacionesDisponiblesHorario.add(getPanelTablaInstalaciones(), BorderLayout.CENTER); 
+																										
 			panelInstalacionesDisponiblesHorario.add(getPanelInstalacionElegida(), BorderLayout.SOUTH);
 			panelInstalacionesDisponiblesHorario.setVisible(false);
 		}
@@ -352,17 +352,18 @@ public class SwingGestionarEntrenamientos extends JDialog {
 							int hora = now.getHour();
 							int minutos = now.getMinute();
 
-							getSpHoraIni().setModel(new SpinnerNumberModel(hora, hora, 21, 1));
+							getSpHoraIni().setModel(new SpinnerNumberModel(hora, hora, 22, 1));
 							getSpMinIni().setModel(new SpinnerNumberModel(minutos, minutos, 59, 1));
 							actualizarHoraFin();
 							
 						} else {
-							getSpHoraIni().setModel(new SpinnerNumberModel(8, 8, 21, 1));
+							getSpHoraIni().setModel(new SpinnerNumberModel(8, 6, 22, 1));
 							getSpMinIni().setModel(new SpinnerNumberModel(0, 0, 59, 1));
 							actualizarHoraFin();
 						}
 
 						actualizaInstalacionesDisponibles();
+						getBtnContinuar().setEnabled(false);
 					}
 				}
 			});
@@ -400,7 +401,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	private JSpinner getSpHoraIni() {
 		if (spHoraIni == null) {
 			spHoraIni = new JSpinner();
-			spHoraIni.setModel(new SpinnerNumberModel(8, 8, 21, 1));
+			spHoraIni.setModel(new SpinnerNumberModel(8, 6, 22, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraIni.getEditor();
 			editor.getTextField().setEditable(false);
 			spHoraIni.setEditor(editor);
@@ -463,7 +464,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	private JSpinner getSpHoraFin() {
 		if (spHoraFin == null) {
 			spHoraFin = new JSpinner();
-			spHoraFin.setModel(new SpinnerNumberModel(9, 9, 21, 1));
+			spHoraFin.setModel(new SpinnerNumberModel(9, 7, 23, 1));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraFin.getEditor();
 			editor.getTextField().setEditable(false);
 			spHoraFin.setEditor(editor);

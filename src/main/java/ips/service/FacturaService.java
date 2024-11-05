@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.List;
+
 import ips.model.Factura;
 import ips.repository.GestionVentas;
 
@@ -38,6 +39,13 @@ public class FacturaService {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         String fechaFormateada = fechaHoy.format(formatter);
         return gestVentas.insertFactura(precio, fechaFormateada, "ENTRADA");
+	}
+	
+	public int finalizarCompraAcciones(double precio) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String fechaFormateada = fechaHoy.format(formatter);
+        return gestVentas.insertFactura(precio, fechaFormateada, "ACCIONES");
 	}
 
 	public List<Factura> getFacturas() {

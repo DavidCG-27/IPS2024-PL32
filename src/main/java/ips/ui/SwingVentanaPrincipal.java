@@ -18,6 +18,7 @@ import javax.swing.border.LineBorder;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
 import ips.service.EmpleadosService;
+import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.TiendaService;
@@ -35,9 +36,11 @@ public class SwingVentanaPrincipal extends JFrame {
 	private FacturaService facturaService;
 	private CampañaService campañaService;
 	private NoticiasService noticiasService;
+	private EntradasService entradasService;
+	private JLabel lbTitulo;
 	private AccionesService accionesService;
 	private UsuariosService userService;
-	private JLabel lbTitulo;
+	
 
 
 
@@ -50,6 +53,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		facturaService = new FacturaService();
 		campañaService = new CampañaService();
 		noticiasService = new NoticiasService();
+		entradasService = new EntradasService();
 		accionesService = new AccionesService();
 		userService = new UsuariosService();
 		
@@ -65,6 +69,8 @@ public class SwingVentanaPrincipal extends JFrame {
 
 		contentPane.add(getLbTitulo(), BorderLayout.NORTH);
 		contentPane.add(getPanelBotones(), BorderLayout.CENTER);
+		
+		setLocationRelativeTo(null); 
 	}
 
 	public void run() {
@@ -90,7 +96,7 @@ public class SwingVentanaPrincipal extends JFrame {
 			panelBotones.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService).setVisible(true), Color.BLUE));
 			panelBotones.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService).setVisible(true), Color.BLUE));
 			panelBotones.add(createButton("Asignar Entrevistas", e -> new SwingAsignaFranjas(empleadosService).setVisible(true), Color.red));
-			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(empleadosService).setVisible(true), Color.red));
+			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
 			panelBotones.add(createButton("Crear Franjas Entrevista", e -> new SwingCreacionFranjas(empleadosService).setVisible(true), Color.red));
 			panelBotones.add(createButton("Crear Noticias", e -> new SwingCrearNoticias(noticiasService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService).setVisible(true), Color.BLUE));
@@ -100,8 +106,10 @@ public class SwingVentanaPrincipal extends JFrame {
 			panelBotones.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.blue));
-			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService).setVisible(true), Color.blue));
+			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.blue));
 			panelBotones.add(createButton("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
+			panelBotones.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
+			panelBotones.add(createButton("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
 		}
 		return panelBotones;
 	}

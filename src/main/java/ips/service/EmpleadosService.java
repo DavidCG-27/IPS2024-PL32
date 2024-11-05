@@ -28,9 +28,7 @@ public class EmpleadosService {
 	private GestionMerchandising gestMerch;
 
 	private Database db;
-
-	private GestionEntradas gestEntr;
-
+	
 	private GestionFranjas gestFranjas;
 
 	private GestionInstalaciones gestInstalaciones;
@@ -49,7 +47,6 @@ public class EmpleadosService {
 
 		this.db.loadDatabase();
 
-		this.gestEntr = new GestionEntradas();
 
 		this.gestMerch = new GestionMerchandising();
 
@@ -179,17 +176,7 @@ public class EmpleadosService {
 
 	}
 
-	public String[] getSecciones() {
-
-		return gestEntr.getSecciones();
-
-	}
-
-	public String[] getTribunas() {
-
-		return gestEntr.getTribunas();
-
-	}
+	
 
 	/**
 	 * 
@@ -434,29 +421,7 @@ public class EmpleadosService {
 
 	}
 
-	public int getMaxFila() {
-
-		return gestEntr.getMaxFilas();
-
-	}
-
-	public int getMaxAsientos() {
-
-		return gestEntr.getMaxAsientosFila();
-
-	}
-
-	public boolean compraEntradas(String tribuna, String seccion, int asientos) {
-
-		return gestEntr.compra(tribuna, seccion, asientos);
-
-	}
-
-	public void mostrarEntradas() {
-
-		gestEntr.mostrarTabla();
-
-	}
+	
 
 	public List<List<String>> getHorarioSemanal(int id) {
 
@@ -594,6 +559,9 @@ public class EmpleadosService {
 			int minFin) {
 		return gestEntrenamientos.getInstalacionesParaHorario(fecha, horaIni, minIni, horaFin, minFin);
 	}
+
+
+	
 
 	/**
 	 * Registra un nuevo entrenamiento en la base de datos.
