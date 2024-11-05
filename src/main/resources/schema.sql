@@ -230,3 +230,12 @@ CREATE TABLE Abonos(
 
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
 );
+
+CREATE TABLE Asignacion_Jardineros (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+    empleado_id INTEGER,
+    horario_id INTEGER,
+    instalacion_id INTEGER,
+    FOREIGN KEY (empleado_id, horario_id) REFERENCES Asignacion_Empleados(empleado_id, horario_id),
+    FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
+);
