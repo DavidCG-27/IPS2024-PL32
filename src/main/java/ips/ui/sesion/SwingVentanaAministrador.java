@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.sesion;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -23,10 +23,27 @@ import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
+import ips.ui.SwingAnadirEquipos;
+import ips.ui.SwingAnadirPartidos;
+import ips.ui.SwingAniadirEmpleados;
+import ips.ui.SwingAsignaFranjas;
+import ips.ui.SwingCompraAbonos;
+import ips.ui.SwingCompraEntradas;
+import ips.ui.SwingComprarCampaña;
+import ips.ui.SwingCreacionFranjas;
+import ips.ui.SwingEditarEmpleados;
+import ips.ui.SwingGestionarEntrenamientos;
+import ips.ui.SwingGestionarInstalaciones;
+import ips.ui.SwingHistorialVentas;
+import ips.ui.SwingHorarioEmpleados;
+import ips.ui.SwingJardineros;
+import ips.ui.SwingLanzarCampañas;
+import ips.ui.SwingLogin;
+import ips.ui.SwingTienda;
 import ips.ui.noticias.SwingCrearNoticias;
 import ips.ui.noticias.SwingMostrarNoticias;
 
-public class SwingVentanaPrincipal extends JFrame {
+public class SwingVentanaAministrador extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
@@ -39,7 +56,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	private EntradasService entradasService;
 	private JLabel lbTitulo;
 	private AccionesService accionesService;
-	private UsuariosService userService;
+	private UsuariosService userService; 
 	
 
 
@@ -47,7 +64,7 @@ public class SwingVentanaPrincipal extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public SwingVentanaPrincipal() {
+	public SwingVentanaAministrador() {
 		empleadosService = new EmpleadosService();
 		tiendaService = new TiendaService();
 		facturaService = new FacturaService();
@@ -59,7 +76,7 @@ public class SwingVentanaPrincipal extends JFrame {
 		
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1200, 400);
-		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
 		setTitle("Innovazione Progretti Sportiva España");
 
 		contentPane = new JPanel(new BorderLayout(10, 10));

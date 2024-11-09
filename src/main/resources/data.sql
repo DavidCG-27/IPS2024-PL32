@@ -511,3 +511,33 @@ INSERT INTO Equipos (id_equipo, nombre, es_profesional, es_primer_equipo, catego
 
 INSERT INTO Asignacion_entrenamiento(horario_id, equipo_id, instalacion_id) VALUES
 (222, 998, 999);
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('admin', '1', 'administrador');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('gerente', '1', 'gerente');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('director_deportivo', '1', 'director deportivo');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('medico', '1', 'medico');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('accionista', '1', 'accionista');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('vendedor', '1', 'vendedor');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('entrenador', '1', 'entrenador');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('director_comunicaciones', '1', 'director de comunicaciones');
+
+INSERT INTO Credenciales (usuario, contrasena, rol) 
+VALUES ('gestor_instalaciones', '1', 'gestor de instalaciones');
+
+
+

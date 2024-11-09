@@ -31,6 +31,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import ips.service.EmpleadosService;
+import ips.ui.sesion.SwingVentanaAministrador;
 import net.miginfocom.swing.MigLayout;
 
 public class SwingAnadirEquipos extends JDialog {
@@ -94,7 +95,7 @@ public class SwingAnadirEquipos extends JDialog {
 		crearCategorias();
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
 		setTitle("Innovazione Progretti Sportiva España : Añadir equipos deportivos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);

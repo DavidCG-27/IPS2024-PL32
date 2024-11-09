@@ -21,6 +21,14 @@ DROP TABLE IF EXISTS Noticias;
 DROP TABLE IF EXISTS Partidos;
 DROP TABLE IF EXISTS Abonos;
 DROP TABLE IF EXISTS Asignacion_Jardineros;
+DROP TABLE IF EXISTS Credenciales;
+
+CREATE TABLE Credenciales (
+    usuario TEXT PRIMARY KEY,
+    contrasena TEXT NOT NULL,
+    rol TEXT NOT NULL
+);
+
 CREATE TABLE Partidos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre_equipo_visitante TEXT NOT NULL,
