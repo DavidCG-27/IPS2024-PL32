@@ -67,14 +67,14 @@ public class SwingInicio extends JFrame {
         
         setLocationRelativeTo(null);
         service = new CredencialesService();
-        service.registro("admin", "1", "administrador");
-        service.registro("gerente", "1", "gerente");
-        service.registro("director_deportivo", "1", "director deportivo");
-        service.registro("medico", "1", "medico");
-        service.registro("accionista", "1", "accionista");
-        service.registro("entrenador", "1", "entrenador");
-        service.registro("director_comunicaciones", "1", "director comunicaciones");
-        service.registro("gestor_instalaciones", "1", "gestor instalaciones");
+        service.registro("admin", "1", "Administrador");
+        service.registro("gerente", "1", "Gerente");
+        service.registro("director_deportivo", "1", "Director deportivo");
+        service.registro("medico", "1", "Medico");
+        service.registro("accionista", "1", "Accionista");
+        service.registro("entrenador", "1", "Entrenador");
+        service.registro("director_comunicaciones", "1", "Director de comunicaciones");
+        service.registro("gestor_instalaciones", "1", "Gestor de instalaciones");
 
     }
 
@@ -93,35 +93,35 @@ public class SwingInicio extends JFrame {
 
     private void procesar(String rol) {
         switch (rol) {
-            case "administrador":
+            case "Administrador":
                 new SwingVentanaAministrador(service).run();
                 this.setVisible(false);
                 break;
-            case "gerente":
+            case "Gerente":
             	new SwingVentanaGerente(service).run();
                 this.setVisible(false);
                 break;
-            case "director deportivo":
+            case "Director deportivo":
             	new SwingVentanaDirectorDeportivo(service).run();
                 this.setVisible(false);
                 break;
-            case "medico":
+            case "Medico":
             	new SwingVentanaMedico(service).run(); 
                 this.setVisible(false);
                 break;
-            case "accionista":
+            case "Accionista":
             	new SwingVentanaAccionista(service).run();
                 this.setVisible(false);
                 break;
-            case "entrenador":
+            case "Entrenador":
             	new SwingVentanaEntrenador(service).run();
                 this.setVisible(false);
                 break;
-            case "director comunicaciones":
+            case "Director de comunicaciones":
             	new SwingVentanaDirectorComunicaciones(service).run();
                 this.setVisible(false);
                 break;
-            case "gestor instalaciones":
+            case "Gestor de instalaciones":
             	new SwingVentanaGestorInstalaciones(service).run();
                 this.setVisible(false);
                 break;

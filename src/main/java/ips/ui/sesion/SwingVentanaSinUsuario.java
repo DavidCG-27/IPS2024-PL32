@@ -113,7 +113,7 @@ public class SwingVentanaSinUsuario extends JFrame {
 		button.setBorder(new LineBorder(color, 2));
 		button.addActionListener(action);
 		return button;
-	}
+	} 
 	private JPanel getPanelBotonesMenu() {
 		if (panelBotonesMenu == null) {
 			panelBotonesMenu = new JPanel();

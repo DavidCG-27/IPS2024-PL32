@@ -152,7 +152,7 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion = new JPanel(new GridLayout(4, 3, 10, 10));
             panelBotonesGestion.setBackground(Color.WHITE);
             panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
-            panelBotonesGestion.add(createButton("Añadir Empleados", e -> new SwingAniadirEmpleados(empleadosService).setVisible(true), Color.green));
+            panelBotonesGestion.add(createButton("Añadir Empleados", e -> new SwingAniadirEmpleados(service,empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Añadir Equipos", e -> new SwingAnadirEquipos(empleadosService).setVisible(true), Color.BLUE));
             panelBotonesGestion.add(createButton("Añadir Horarios", e -> new SwingHorarioEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService).setVisible(true), Color.BLUE));

@@ -27,8 +27,8 @@ public class GestionEmpleados {
 	private static final String SELECT_EMPLEADOS = "SELECT * FROM Empleados";
 	private static final String[] puestosDeportivos = { "Jugador", "Entrenador" };
 	private static final String[] puestosNoDeportivos = { "Gerente", "Vendedor de entradas/abonos",
-			"Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Cocina",
-			"Director de comunicaciones" };
+			"Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Medico",
+			"Director de comunicaciones", "Administrador", "Director deportivo" };
 	private static final String SELECT_HORARIO_DIARIO = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
 			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
 			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
@@ -496,8 +496,12 @@ public class GestionEmpleados {
 			return null;
 		}finally {
 			try {
-				if(pst!=null) pst.close();
-				if(con!=null) con.close();
+				if(pst!=null) {
+					pst.close();
+				}
+				if(con!=null) {
+					con.close();
+				}
 			}catch(SQLException e) {
 				e.printStackTrace();
 			}
@@ -519,8 +523,12 @@ public class GestionEmpleados {
 			return null;
 		}finally {
 			try {
-				if(pst!=null) pst.close();
-				if(con!=null) con.close();
+				if(pst!=null) {
+					pst.close();
+				}
+				if(con!=null) {
+					con.close();
+				}
 			}catch(SQLException e) {
 				e.printStackTrace();
 			}
@@ -542,8 +550,12 @@ public class GestionEmpleados {
 			return null;
 		}finally {
 			try {
-				if(pst!=null) pst.close();
-				if(con!=null) con.close();
+				if(pst!=null) {
+					pst.close();
+				}
+				if(con!=null) {
+					con.close();
+				}
 			}catch(SQLException e) {
 				e.printStackTrace();
 			}
@@ -580,8 +592,12 @@ public class GestionEmpleados {
 		}
 		finally {
 			try {
-				if(pst!=null) pst.close();
-				if(con!=null) con.close();
+				if(pst!=null) {
+					pst.close();
+				}
+				if(con!=null) {
+					con.close();
+				}
 			}catch(SQLException e) {
 				e.printStackTrace();
 			}
@@ -619,8 +635,12 @@ public class GestionEmpleados {
 		}
 		finally {
 			try {
-				if(pst!=null) pst.close();
-				if(con!=null) con.close();
+				if(pst!=null) {
+					pst.close();
+				}
+				if(con!=null) {
+					con.close();
+				}
 			}catch(SQLException e) {
 				e.printStackTrace();
 			}
@@ -643,8 +663,12 @@ public class GestionEmpleados {
 		}
 		finally {
 			try {
-				if(pst!=null) pst.close();
-				if(con!=null) con.close();
+				if(pst!=null) {
+					pst.close();
+				}
+				if(con!=null) {
+					con.close();
+				}
 			}catch(SQLException e) {
 				e.printStackTrace();
 			}
