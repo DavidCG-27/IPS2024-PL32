@@ -82,7 +82,7 @@ public class SwingInicio extends JFrame {
         contentPanel.add(getPanelPaneles(), BorderLayout.CENTER);
         
         setLocationRelativeTo(null);
-        
+         
         empleadosService = new EmpleadosService();
         tiendaService = new TiendaService();
         facturaService = new FacturaService();
