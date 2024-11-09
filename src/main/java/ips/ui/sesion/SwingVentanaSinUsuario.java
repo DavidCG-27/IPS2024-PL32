@@ -47,23 +47,32 @@ public class SwingVentanaSinUsuario extends JFrame {
 	private CredencialesService service;
 	private JPanel panelBotonesMenu;
 	private JButton btnSalirAInicio;
-	
-
-
-
+	private SwingInicio swingInicio;
 	/**
 	 * Create the frame.
+	 * @param swingInicio 
 	 * @param service 
+	 * @param userService2 
+	 * @param accionesService2 
+	 * @param entradasService2 
+	 * @param noticiasService2 
+	 * @param campañaService2 
+	 * @param facturaService2 
+	 * @param tiendaService2 
+	 * @param empleadosService 
 	 */
-	public SwingVentanaSinUsuario(CredencialesService service) {
-		tiendaService = new TiendaService();
-		facturaService = new FacturaService();
-		campañaService = new CampañaService();
-		noticiasService = new NoticiasService();
-		entradasService = new EntradasService();
-		accionesService = new AccionesService();
-		userService = new UsuariosService();
+	public SwingVentanaSinUsuario(SwingInicio swingInicio, CredencialesService service, TiendaService tienda, FacturaService factura,
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
+		tiendaService = tienda;
+        facturaService = factura;
+        campañaService = campaña;
+        noticiasService = noticias;
+        entradasService = entradas;
+        accionesService = acciones;
+        userService = user;
 		this.service = service;
+		this.swingInicio = swingInicio;
+		
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1200, 400);
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaSinUsuario.class.getResource("/ips/img/logo.png")));
@@ -100,7 +109,7 @@ public class SwingVentanaSinUsuario extends JFrame {
 			panelBotones.setBorder(new EmptyBorder(10, 10, 10, 10));
 			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
 			panelBotones.add(createButton("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
 			panelBotones.add(createButton("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
 		}
@@ -129,7 +138,7 @@ public class SwingVentanaSinUsuario extends JFrame {
 			btnSalirAInicio.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
-					new SwingInicio().run();
+					swingInicio.run();
 					dispose();
 				}
 			});

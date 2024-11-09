@@ -21,7 +21,6 @@ import javax.swing.border.LineBorder;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
 import ips.service.CredencialesService;
-import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
@@ -38,7 +37,6 @@ public class SwingVentanaMedico extends JFrame {
     private static final long serialVersionUID = 1L;
     private JPanel contentPane;
     private JPanel panelBotonesGestion;
-    private EmpleadosService empleadosService;
     private TiendaService tiendaService;
     private FacturaService facturaService;
     private CampañaService campañaService;
@@ -55,21 +53,24 @@ public class SwingVentanaMedico extends JFrame {
     private JPanel panelGeneral;
     private JLabel lblSubTitulo;
     private JPanel panelBotonesGeneral;
+	private SwingInicio swingInicio;
 
     /**
      * Create the frame.
+     * @param swingInicio 
      * @param service 
      */
-    public SwingVentanaMedico(CredencialesService service) {
-        empleadosService = new EmpleadosService();
-        tiendaService = new TiendaService();
-        facturaService = new FacturaService();
-        campañaService = new CampañaService();
-        noticiasService = new NoticiasService();
-        entradasService = new EntradasService();
-        accionesService = new AccionesService();
-        userService = new UsuariosService();
+    public SwingVentanaMedico(SwingInicio swingInicio, CredencialesService service, TiendaService tienda, FacturaService factura,
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
+    	tiendaService = tienda;
+        facturaService = factura;
+        campañaService = campaña;
+        noticiasService = noticias;
+        entradasService = entradas;
+        accionesService = acciones;
+        userService = user;
         this.service = service;
+        this.swingInicio = swingInicio;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 1200, 400);
@@ -87,7 +88,7 @@ public class SwingVentanaMedico extends JFrame {
         setLocationRelativeTo(null); 
     }
 
-    public void run() {
+	public void run() {
         this.setVisible(true);
     }
 
@@ -142,13 +143,13 @@ public class SwingVentanaMedico extends JFrame {
         return panelBotonesGestion;
     }
 
-    private JButton createButton(String text, ActionListener action, Color color) {
-        JButton button = new JButton(text);
-        button.setFont(new Font("Arial Black", Font.BOLD, 12));
-        button.setBorder(new LineBorder(color, 2));
-        button.addActionListener(action);
-        return button;
-    }
+//    private JButton createButton(String text, ActionListener action, Color color) {
+//        JButton button = new JButton(text);
+//        button.setFont(new Font("Arial Black", Font.BOLD, 12));
+//        button.setBorder(new LineBorder(color, 2));
+//        button.addActionListener(action);
+//        return button;
+//    }
 
     private Component createButtonGeneral(String text, ActionListener action, Color color) {
         JButton button = new JButton(text);
@@ -182,7 +183,7 @@ public class SwingVentanaMedico extends JFrame {
     }
     
 	private void end() {
-		new SwingInicio().run();
+		swingInicio.run();
         this.service = null;
         dispose();
 	}
@@ -203,7 +204,7 @@ public class SwingVentanaMedico extends JFrame {
             panelBotonesGeneral.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGeneral.add(createButtonGeneral("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
             panelBotonesGeneral.add(createButtonGeneral("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
             panelBotonesGeneral.add(createButtonGeneral("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
             panelBotonesGeneral.add(createButtonGeneral("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
         }

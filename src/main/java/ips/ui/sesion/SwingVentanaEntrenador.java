@@ -57,21 +57,33 @@ public class SwingVentanaEntrenador extends JFrame {
     private JPanel panelGeneral;
     private JLabel lblSubTitulo;
     private JPanel panelBotonesGeneral;
+	private SwingInicio swingInicio;
 
     /**
      * Create the frame.
+     * @param swingInicio 
      * @param service 
+     * @param userService2 
+     * @param accionesService2 
+     * @param entradasService2 
+     * @param noticiasService2 
+     * @param campañaService2 
+     * @param facturaService2 
+     * @param tiendaService2 
+     * @param empleadosService2 
      */
-    public SwingVentanaEntrenador(CredencialesService service) {
-        empleadosService = new EmpleadosService();
-        tiendaService = new TiendaService();
-        facturaService = new FacturaService();
-        campañaService = new CampañaService();
-        noticiasService = new NoticiasService();
-        entradasService = new EntradasService();
-        accionesService = new AccionesService();
-        userService = new UsuariosService();
+    public SwingVentanaEntrenador(SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
+    	empleadosService = empleados;
+        tiendaService = tienda;
+        facturaService = factura;
+        campañaService = campaña;
+        noticiasService = noticias;
+        entradasService = entradas;
+        accionesService = acciones;
+        userService = user;
         this.service = service;
+        this.swingInicio = swingInicio;
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 1200, 400);
@@ -186,7 +198,7 @@ public class SwingVentanaEntrenador extends JFrame {
     }
     
 	private void end() {
-		new SwingInicio().run();
+		swingInicio.run();
         this.service = null;
         dispose();
 	}
@@ -207,7 +219,7 @@ public class SwingVentanaEntrenador extends JFrame {
             panelBotonesGeneral.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGeneral.add(createButtonGeneral("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
             panelBotonesGeneral.add(createButtonGeneral("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
             panelBotonesGeneral.add(createButtonGeneral("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
             panelBotonesGeneral.add(createButtonGeneral("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
         }

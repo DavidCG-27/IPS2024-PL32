@@ -24,7 +24,15 @@ import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 
 import ips.model.Credenciales;
+import ips.service.AccionesService;
+import ips.service.CampañaService;
 import ips.service.CredencialesService;
+import ips.service.EmpleadosService;
+import ips.service.EntradasService;
+import ips.service.FacturaService;
+import ips.service.NoticiasService;
+import ips.service.TiendaService;
+import ips.service.UsuariosService;
 
 public class SwingInicio extends JFrame {
 
@@ -46,6 +54,14 @@ public class SwingInicio extends JFrame {
     private JButton btnAtras;
     private JButton btnIniciarSesion;
     private CredencialesService service;
+	private EmpleadosService empleadosService;
+	private TiendaService tiendaService;
+	private FacturaService facturaService;
+	private CampañaService campañaService;
+	private NoticiasService noticiasService;
+	private EntradasService entradasService;
+	private UsuariosService userService;
+	private AccionesService accionesService;
 
     public void run() {
         setVisible(true);
@@ -66,6 +82,16 @@ public class SwingInicio extends JFrame {
         contentPanel.add(getPanelPaneles(), BorderLayout.CENTER);
         
         setLocationRelativeTo(null);
+        
+        empleadosService = new EmpleadosService();
+        tiendaService = new TiendaService();
+        facturaService = new FacturaService();
+        campañaService = new CampañaService();
+        noticiasService = new NoticiasService();
+        entradasService = new EntradasService();
+        accionesService = new AccionesService();
+        userService = new UsuariosService();
+
         service = new CredencialesService();
         service.registro("admin", "1", "Administrador");
         service.registro("gerente", "1", "Gerente");
@@ -75,7 +101,6 @@ public class SwingInicio extends JFrame {
         service.registro("entrenador", "1", "Entrenador");
         service.registro("director_comunicaciones", "1", "Director de comunicaciones");
         service.registro("gestor_instalaciones", "1", "Gestor de instalaciones");
-
     }
 
     /////////////////////////////////////////////////////////////////
@@ -94,39 +119,39 @@ public class SwingInicio extends JFrame {
     private void procesar(String rol) {
         switch (rol) {
             case "Administrador":
-                new SwingVentanaAministrador(service).run();
+                new SwingVentanaAministrador(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Gerente":
-            	new SwingVentanaGerente(service).run();
+            	new SwingVentanaGerente(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Director deportivo":
-            	new SwingVentanaDirectorDeportivo(service).run();
+            	new SwingVentanaDirectorDeportivo(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Medico":
-            	new SwingVentanaMedico(service).run(); 
+            	new SwingVentanaMedico(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Accionista":
-            	new SwingVentanaAccionista(service).run();
+            	new SwingVentanaAccionista(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Entrenador":
-            	new SwingVentanaEntrenador(service).run();
+            	new SwingVentanaEntrenador(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Director de comunicaciones":
-            	new SwingVentanaDirectorComunicaciones(service).run();
+            	new SwingVentanaDirectorComunicaciones(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Gestor de instalaciones":
-            	new SwingVentanaGestorInstalaciones(service).run();
+            	new SwingVentanaGestorInstalaciones(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             default:
-                new SwingVentanaSinUsuario(service).run();
+                new SwingVentanaSinUsuario(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
         }
