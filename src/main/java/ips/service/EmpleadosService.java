@@ -13,7 +13,6 @@ import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionPartidos;
-import ips.util.Database;
 
 
 public class EmpleadosService {
@@ -26,8 +25,6 @@ public class EmpleadosService {
 
 	private GestionMerchandising gestMerch;
 
-	private Database db;
-	
 	private GestionFranjas gestFranjas;
 
 	private GestionInstalaciones gestInstalaciones;
