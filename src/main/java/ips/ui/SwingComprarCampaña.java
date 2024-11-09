@@ -15,6 +15,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
@@ -23,6 +24,7 @@ import javax.swing.border.EmptyBorder;
 import ips.model.Accionista;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
+import ips.service.CredencialesService;
 import ips.service.FacturaService;
 import ips.service.UsuariosService;
 
@@ -83,18 +85,29 @@ public class SwingComprarCampaña extends JDialog {
 	private JButton btnSalir;
 	private JButton btnRegistrate;
 	private JButton btnConfirmar2;
+	private JPanel panel_15;
+	private JPanel panel_16;
+	private JPanel panel_17;
+	private JPanel panel_18;
+	private JLabel lblUsuario;
+	private JLabel lblContraseña;
+	private JTextField txtUsuario;
+	private JPasswordField passwordField;
+	CredencialesService service;
 
 	/**
 	 * Create the frame.
+	 * @param service 
 	 */
-	public SwingComprarCampaña(UsuariosService loginService, CampañaService campañaService, AccionesService accionesService,
+	public SwingComprarCampaña(CredencialesService service, UsuariosService loginService, CampañaService campañaService, AccionesService accionesService,
 			FacturaService facturaService) {
 		this.facturaService = facturaService;
 		this.userService = loginService;
 		this.accionesService = accionesService;
 		this.campañaService = campañaService;
+		this.service = service;
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
+		setBounds(100, 100, 450, 400);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setLocationRelativeTo(null);
@@ -227,13 +240,17 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanelCentral2() {
 		if (panelCentral2 == null) {
 			panelCentral2 = new JPanel();
-			panelCentral2.setLayout(new GridLayout(4, 2, 0, 0));
+			panelCentral2.setLayout(new GridLayout(6, 2, 0, 0));
 			panelCentral2.add(getPanel_6());
 			panelCentral2.add(getPanel_7());
 			panelCentral2.add(getPanel_8());
 			panelCentral2.add(getPanel_9());
 			panelCentral2.add(getPanel_10());
 			panelCentral2.add(getPanel_11());
+			panelCentral2.add(getPanel_15());
+			panelCentral2.add(getPanel_16());
+			panelCentral2.add(getPanel_17());
+			panelCentral2.add(getPanel_18());
 		}
 		return panelCentral2;
 	}
@@ -353,7 +370,7 @@ public class SwingComprarCampaña extends JDialog {
 		if (btnConfirmar == null) {
 			btnConfirmar = new JButton("Confirmar");
 			btnConfirmar.addActionListener(new ActionListener() {
-				@Override
+				@Override 
 				public void actionPerformed(ActionEvent e) {
 					registro();
 				}
@@ -371,6 +388,7 @@ public class SwingComprarCampaña extends JDialog {
 			accionesService.setAccionista(new Accionista(id));
 			JOptionPane.showMessageDialog(null, "Se ha registrado con éxito \n"
 					+ " Tu id de accionista es este: " + id , "info", JOptionPane.INFORMATION_MESSAGE);
+			service.registro(getTxtUsuario().getText().trim(),new String(this.getPasswordField_1().getPassword()).trim(),"Accionista");
 			cambioComprar();
 			if (existeCampaña() && campañaService.getFase() != 3) {
 				JOptionPane.showMessageDialog(null, "Tienes que esperar a la fase 3 \n" +
@@ -381,12 +399,17 @@ public class SwingComprarCampaña extends JDialog {
 	
 	private boolean camposCorrectos() {
 		if (getTfNombre().getText().isBlank() || getTfApellido().getText().isBlank() || 
-				getTfDni().getText().isBlank()) {
+				getTfDni().getText().isBlank() || getTxtUsuario().getText().isBlank() 
+				|| new String(this.getPasswordField_1().getPassword()).trim().isBlank()) {
 			JOptionPane.showMessageDialog(null, "Alguno de los campos está vacío", "error", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		if (userService.existeUsuario(getTfDni().getText())) {
 			JOptionPane.showMessageDialog(null, "Hay otro usuario con ese dni.", "error", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+		if(service.verificar(getTxtUsuario().getText())) {
+			JOptionPane.showMessageDialog(null, "El usuario ya esta en uso.", "error", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 		return true;
@@ -685,4 +708,74 @@ public class SwingComprarCampaña extends JDialog {
 		return !cadena.isBlank() && cadena.matches("\\d+");
 	}
 	
+	private JPanel getPanel_15() {
+		if (panel_15 == null) {
+			panel_15 = new JPanel();
+			FlowLayout flowLayout = (FlowLayout) panel_15.getLayout();
+			flowLayout.setVgap(20);
+			flowLayout.setAlignment(FlowLayout.RIGHT);
+			panel_15.add(getLblUsuario());
+		}
+		return panel_15;
+		
+		
+	}
+	private JPanel getPanel_16() {
+		if (panel_16 == null) {
+			panel_16 = new JPanel();
+			FlowLayout flowLayout = (FlowLayout) panel_16.getLayout();
+			flowLayout.setVgap(20);
+			flowLayout.setAlignment(FlowLayout.LEFT);
+			panel_16.add(getTxtUsuario());
+		}
+		return panel_16;
+	}
+	private JPanel getPanel_17() {
+		if (panel_17 == null) {
+			panel_17 = new JPanel();
+			FlowLayout flowLayout = (FlowLayout) panel_17.getLayout();
+			flowLayout.setVgap(20);
+			flowLayout.setAlignment(FlowLayout.RIGHT);
+			panel_17.add(getLblContraseña());
+		}
+		return panel_17;
+	}
+	private JPanel getPanel_18() {
+		if (panel_18 == null) {
+			panel_18 = new JPanel();
+			FlowLayout flowLayout = (FlowLayout) panel_18.getLayout();
+			flowLayout.setVgap(20);
+			flowLayout.setAlignment(FlowLayout.LEFT);
+			panel_18.add(getPasswordField_1());
+		}
+		return panel_18;
+	}
+	private JLabel getLblUsuario() {
+		if (lblUsuario == null) {
+			lblUsuario = new JLabel("Usuario:");
+			lblUsuario.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return lblUsuario;
+	}
+	private JLabel getLblContraseña() {
+		if (lblContraseña == null) {
+			lblContraseña = new JLabel("Contraseña");
+			lblContraseña.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return lblContraseña;
+	}
+	private JTextField getTxtUsuario() {
+		if (txtUsuario == null) {
+			txtUsuario = new JTextField();
+			txtUsuario.setColumns(10);
+		}
+		return txtUsuario;
+	}
+	private JPasswordField getPasswordField_1() {
+		if (passwordField == null) {
+			passwordField = new JPasswordField();
+			passwordField.setPreferredSize(new Dimension(100, 20)); 
+		}
+		return passwordField;
+	}
 }
