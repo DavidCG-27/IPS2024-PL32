@@ -1,12 +1,30 @@
 package ips.ui;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableCellRenderer;
-import ips.repository.GestionEntradas;
-import ips.service.EntradasService;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+
+import ips.repository.GestionEntradas;
+import ips.service.EntradasService;
 
 public class SwingCompraAbonos extends JFrame {
     
@@ -38,7 +56,7 @@ public class SwingCompraAbonos extends JFrame {
     public SwingCompraAbonos(EntradasService serviceManager) {
         this.serviceManager = serviceManager;
         setTitle("Gestión Abonos");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(945, 539);
         
         getContentPane().setLayout(new BorderLayout());
@@ -104,7 +122,8 @@ public class SwingCompraAbonos extends JFrame {
             textField = new JTextField(15);
             textField.setMaximumSize(new Dimension(200, 30));
             textField.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
+                @Override
+				public void actionPerformed(ActionEvent e) {
                     if (!textField.getText().isBlank()) {
                         serviceManager.setSelectedDni(textField.getText());
                     }
@@ -120,7 +139,8 @@ public class SwingCompraAbonos extends JFrame {
         if (btnSesion == null) {
             btnSesion = new JButton("Inicia sesión");
             btnSesion.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
+                @Override
+				public void actionPerformed(ActionEvent e) {
                     serviceManager.setSelectedDni(getTextField().getText());
                     if (serviceManager.iniciaSesion()) {
                         updateData();
@@ -147,7 +167,8 @@ public class SwingCompraAbonos extends JFrame {
         if (btnCancelar == null) {
             btnCancelar = new JButton("Cancelar");
             btnCancelar.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
+                @Override
+				public void actionPerformed(ActionEvent e) {
                     dispose();
                 }
             });
@@ -285,6 +306,7 @@ public class SwingCompraAbonos extends JFrame {
 		if (btnSuplemento == null) {
 			btnSuplemento = new JButton("Pagar suplemento");
 			btnSuplemento.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					crearVentanaSuplemento();
 				}
