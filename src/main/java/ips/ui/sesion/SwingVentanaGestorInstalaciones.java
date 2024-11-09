@@ -75,7 +75,7 @@ public class SwingVentanaGestorInstalaciones extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 1200, 400);
         setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaGestorInstalaciones.class.getResource("/ips/img/logo.png")));
-        setTitle("Innovazione Progretti Sportiva España : Menu administrador");
+        setTitle("Innovazione Progretti Sportiva España : Menu gestor instalaciones");
 
         contentPane = new JPanel(new BorderLayout(10, 10));
         contentPane.setBackground(Color.WHITE);
