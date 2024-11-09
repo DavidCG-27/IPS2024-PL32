@@ -5,8 +5,13 @@ import ips.repository.GestionCredenciales;
 
 public class CredencialesService {
 
-	private GestionCredenciales gestCred = new GestionCredenciales();
-	private Credenciales usuarioActual = null;
+	private GestionCredenciales gestCred;
+	private Credenciales usuarioActual;
+	
+	public CredencialesService() {
+		usuarioActual = null;
+		gestCred = new GestionCredenciales();
+	}
 
 	public boolean registro(String usuario, String contrasena, String rol) {
 		return gestCred.aniadirCredenciales(usuario, contrasena, rol);
@@ -21,11 +26,15 @@ public class CredencialesService {
 	}
 
 	public boolean verificar(String usuario) {
-		return gestCred.existeUsuario(usuario);
+	    return gestCred.existeUsuario(usuario);
 	}
 
 	public Credenciales getUsuarioActual() {
 		return usuarioActual;
+	}
+
+	public void reset() {
+		this.usuarioActual = null;
 	}
 
 }

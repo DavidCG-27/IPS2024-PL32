@@ -14,17 +14,19 @@ import java.awt.event.ActionListener;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 
+import ips.model.Credenciales;
 import ips.service.CredencialesService;
 
-public class SwingInicio extends JDialog {
+public class SwingInicio extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private final JPanel contentPanel = new JPanel();
@@ -40,91 +42,92 @@ public class SwingInicio extends JDialog {
     private JLabel lblNombreUsuario;
     private JTextField txtNombreUsuario;
     private JLabel lblContrasena;
-    private JPasswordField txtContrasena; 
+    private JPasswordField txtContrasena;
     private JButton btnAtras;
     private JButton btnIniciarSesion;
-    private CredencialesService service = new CredencialesService();
+    private CredencialesService service;
 
     public void run() {
-        try {
-            SwingInicio dialog = new SwingInicio();
-            dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-            dialog.setVisible(true);
-        } catch (Exception e) {
-            e.printStackTrace();
-        } 
+        setVisible(true);
     }
 
     public SwingInicio() {
+        setTitle("Innovazione Progretti Sportiva España");
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setBounds(100, 100, 450, 300);
+        setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
         getContentPane().setLayout(new BorderLayout());
+        
         contentPanel.setBackground(Color.WHITE);
         contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
         getContentPane().add(contentPanel, BorderLayout.CENTER);
         contentPanel.setLayout(new BorderLayout(0, 0));
         contentPanel.add(getPanelEmpresa(), BorderLayout.NORTH);
         contentPanel.add(getPanelPaneles(), BorderLayout.CENTER);
-        setIconImage(
-                Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-        setTitle("Innovazione Progretti Sportiva España");
-        contentPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
-        setLocationRelativeTo(null); 
+        
+        setLocationRelativeTo(null);
+        service = new CredencialesService();
+        service.registro("admin", "1", "administrador");
+        service.registro("gerente", "1", "gerente");
+        service.registro("director_deportivo", "1", "director deportivo");
+        service.registro("medico", "1", "medico");
+        service.registro("accionista", "1", "accionista");
+        service.registro("entrenador", "1", "entrenador");
+        service.registro("director_comunicaciones", "1", "director comunicaciones");
+        service.registro("gestor_instalaciones", "1", "gestor instalaciones");
+
     }
-    
+
     /////////////////////////////////////////////////////////////////
     private void iniciarSesion() {
-    	String nombreUsuario = getTxtNombreUsuario().getText().trim();
-        String contrasena = new String(getTxtContrasena().getPassword()).trim(); 
-        service.inicioSesion(nombreUsuario, contrasena);
-    	if(service.getUsuarioActual()!=null) {
-    		procesar(service.getUsuarioActual().getRol());
-    	}
-    	else {
+    	service.reset(); 
+        String nombreUsuario = getTxtNombreUsuario().getText().trim();
+        String contrasena = new String(getTxtContrasena().getPassword()).trim();
+        Credenciales c = service.inicioSesion(nombreUsuario, contrasena);
+        if (c != null) {
+            procesar(c.getRol());
+        } else {
             JOptionPane.showMessageDialog(SwingInicio.this, "Este usuario no esta registrado.\nCompruebe la informacion introducida", "Error", JOptionPane.ERROR_MESSAGE);
-    	}
+        }
     }
-    
+
     private void procesar(String rol) {
         switch (rol) {
             case "administrador":
-            	new SwingVentanaAministrador().run();
-        		this.dispose();
+                new SwingVentanaAministrador(service).run();
+                this.setVisible(false);
                 break;
             case "gerente":
-                // Acción para el rol de gerente
-                System.out.println("Acción de gerente");
+            	new SwingVentanaGerente(service).run();
+                this.setVisible(false);
                 break;
             case "director deportivo":
-                // Acción para el rol de director deportivo
-                System.out.println("Acción de director deportivo");
+            	new SwingVentanaDirectorDeportivo(service).run();
+                this.setVisible(false);
                 break;
             case "medico":
-                // Acción para el rol de médico
-                System.out.println("Acción de médico");
+            	new SwingVentanaMedico(service).run(); 
+                this.setVisible(false);
                 break;
             case "accionista":
-                // Acción para el rol de accionista
-                System.out.println("Acción de accionista");
-                break;
-            case "vendedor":
-                // Acción para el rol de vendedor
-                System.out.println("Acción de vendedor");
+            	new SwingVentanaAccionista(service).run();
+                this.setVisible(false);
                 break;
             case "entrenador":
-                // Acción para el rol de entrenador
-                System.out.println("Acción de entrenador");
+            	new SwingVentanaEntrenador(service).run();
+                this.setVisible(false);
                 break;
             case "director comunicaciones":
-                // Acción para el rol de director de comunicaciones
-                System.out.println("Acción de director de comunicaciones");
+            	new SwingVentanaDirectorComunicaciones(service).run();
+                this.setVisible(false);
                 break;
             case "gestor instalaciones":
-                // Acción para el rol de gestor de instalaciones
-                System.out.println("Acción de gestor de instalaciones");
+            	new SwingVentanaGestorInstalaciones(service).run();
+                this.setVisible(false);
                 break;
             default:
-            	new SwingVentanaSinUsuario().run();
-        		this.dispose();
+                new SwingVentanaSinUsuario(service).run();
+                this.setVisible(false);
                 break;
         }
     }
@@ -186,7 +189,7 @@ public class SwingInicio extends JDialog {
             panelDatos.setLayout(new GridBagLayout());
 
             GridBagConstraints gbcLblUsuario = new GridBagConstraints();
-            gbcLblUsuario.insets = new Insets(5, 5, 5, 5); 
+            gbcLblUsuario.insets = new Insets(5, 5, 5, 5);
             gbcLblUsuario.fill = GridBagConstraints.BOTH;
             gbcLblUsuario.gridx = 0;
             gbcLblUsuario.gridy = 0;
@@ -194,13 +197,13 @@ public class SwingInicio extends JDialog {
 
             GridBagConstraints gbcTxtUsuario = new GridBagConstraints();
             gbcTxtUsuario.fill = GridBagConstraints.BOTH;
-            gbcTxtUsuario.insets = new Insets(5, 5, 10, 5); 
+            gbcTxtUsuario.insets = new Insets(5, 5, 10, 5);
             gbcTxtUsuario.gridx = 1;
             panelDatos.add(getTxtNombreUsuario(), gbcTxtUsuario);
 
             GridBagConstraints gbcLblContrasena = new GridBagConstraints();
             gbcLblContrasena.fill = GridBagConstraints.VERTICAL;
-            gbcLblContrasena.insets = new Insets(5, 5, 5, 5); 
+            gbcLblContrasena.insets = new Insets(5, 5, 5, 5);
             gbcLblContrasena.gridx = 0;
             gbcLblContrasena.gridy = 1;
             panelDatos.add(getLblContrasena(), gbcLblContrasena);
@@ -213,14 +216,14 @@ public class SwingInicio extends JDialog {
 
             GridBagConstraints gbcBtnAtras = new GridBagConstraints();
             gbcBtnAtras.fill = GridBagConstraints.BOTH;
-            gbcBtnAtras.insets = new Insets(10, 5, 5, 5); 
+            gbcBtnAtras.insets = new Insets(10, 5, 5, 5);
             gbcBtnAtras.gridx = 0;
             gbcBtnAtras.gridy = 2;
             panelDatos.add(getBtnAtras(), gbcBtnAtras);
 
             GridBagConstraints gbcBtnIniciar = new GridBagConstraints();
             gbcBtnIniciar.fill = GridBagConstraints.BOTH;
-            gbcBtnIniciar.insets = new Insets(10, 5, 5, 5); 
+            gbcBtnIniciar.insets = new Insets(10, 5, 5, 5);
             gbcBtnIniciar.gridx = 1;
             panelDatos.add(getBtnIniciarSesion(), gbcBtnIniciar);
         }
@@ -247,10 +250,10 @@ public class SwingInicio extends JDialog {
         if (btnNotLog == null) {
             btnNotLog = new JButton("Entrar sin iniciar sesion");
             btnNotLog.addActionListener(new ActionListener() {
-            	@Override
-				public void actionPerformed(ActionEvent e) {
-            		procesar("no-rol");
-            	}
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    procesar("no-rol");
+                }
             });
             btnNotLog.setToolTipText("No inicies sesion y disfruta de las funciones comunes de la aplicacion.");
         }
@@ -299,7 +302,7 @@ public class SwingInicio extends JDialog {
         return lblContrasena;
     }
 
-    private JPasswordField getTxtContrasena() { 
+    private JPasswordField getTxtContrasena() {
         if (txtContrasena == null) {
             txtContrasena = new JPasswordField();
             txtContrasena.setColumns(10);
@@ -325,23 +328,21 @@ public class SwingInicio extends JDialog {
             btnIniciarSesion = new JButton("Iniciar sesión");
             btnIniciarSesion.addActionListener(new ActionListener() {
                 @Override
-				public void actionPerformed(ActionEvent e) {
+                public void actionPerformed(ActionEvent e) {
                     String nombreUsuario = getTxtNombreUsuario().getText().trim();
-                    String contrasena = new String(getTxtContrasena().getPassword()).trim(); 
-                    if(nombreUsuario.isEmpty() && contrasena.isEmpty()) {
+                    String contrasena = new String(getTxtContrasena().getPassword()).trim();
+                    if (nombreUsuario.isEmpty() && contrasena.isEmpty()) {
                         JOptionPane.showMessageDialog(SwingInicio.this, "Debes rellenar la informacion para iniciar sesion.", "Error", JOptionPane.ERROR_MESSAGE);
-                    }
-                    else if (nombreUsuario.isEmpty()) {
+                    } else if (nombreUsuario.isEmpty()) {
                         JOptionPane.showMessageDialog(SwingInicio.this, "El campo de nombre de usuario no puede estar vacío.", "Error", JOptionPane.ERROR_MESSAGE);
                     } else if (contrasena.isEmpty()) {
                         JOptionPane.showMessageDialog(SwingInicio.this, "El campo de contraseña no puede estar vacío.", "Error", JOptionPane.ERROR_MESSAGE);
                     } else {
-                    	iniciarSesion();
+                        iniciarSesion();
                     }
                 }
             });
         }
         return btnIniciarSesion;
     }
-
 }

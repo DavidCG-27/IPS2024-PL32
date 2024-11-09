@@ -2,6 +2,7 @@ package ips.ui.sesion;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
@@ -19,6 +20,7 @@ import javax.swing.border.LineBorder;
 
 import ips.service.AccionesService;
 import ips.service.CampañaService;
+import ips.service.CredencialesService;
 import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
@@ -47,122 +49,192 @@ import ips.ui.noticias.SwingMostrarNoticias;
 
 public class SwingVentanaAministrador extends JFrame {
 
-	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
-	private JPanel panelBotones;
-	private EmpleadosService empleadosService;
-	private TiendaService tiendaService;
-	private FacturaService facturaService;
-	private CampañaService campañaService;
-	private NoticiasService noticiasService;
-	private EntradasService entradasService;
-	private JLabel lbTitulo;
-	private AccionesService accionesService;
-	private UsuariosService userService; 
-	private JPanel panelBotonesMenu;
-	private JButton btnSalirAInicio;
-	
+    private static final long serialVersionUID = 1L;
+    private JPanel contentPane;
+    private JPanel panelBotonesGestion;
+    private EmpleadosService empleadosService;
+    private TiendaService tiendaService;
+    private FacturaService facturaService;
+    private CampañaService campañaService;
+    private NoticiasService noticiasService;
+    private EntradasService entradasService;
+    private JLabel lbTitulo;
+    private AccionesService accionesService;
+    private UsuariosService userService;
+    private JPanel panelBotonesMenu;
+    private JButton btnSalirAInicio;
+    private CredencialesService service;
+    private JPanel panelTodosBotones;
+    private JPanel panelGestion;
+    private JPanel panelGeneral;
+    private JLabel lblSubTitulo;
+    private JPanel panelBotonesGeneral;
 
+    /**
+     * Create the frame.
+     * @param service 
+     */
+    public SwingVentanaAministrador(CredencialesService service) {
+        empleadosService = new EmpleadosService();
+        tiendaService = new TiendaService();
+        facturaService = new FacturaService();
+        campañaService = new CampañaService();
+        noticiasService = new NoticiasService();
+        entradasService = new EntradasService();
+        accionesService = new AccionesService();
+        userService = new UsuariosService();
+        this.service = service;
 
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setBounds(100, 100, 1200, 400);
+        setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+        setTitle("Innovazione Progretti Sportiva España : Menu administrador");
 
-	/**
-	 * Create the frame.
-	 */
-	public SwingVentanaAministrador() {
-		empleadosService = new EmpleadosService();
-		tiendaService = new TiendaService();
-		facturaService = new FacturaService();
-		campañaService = new CampañaService();
-		noticiasService = new NoticiasService();
-		entradasService = new EntradasService();
-		accionesService = new AccionesService();
-		userService = new UsuariosService();
-		
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1200, 400);
-		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España");
+        contentPane = new JPanel(new BorderLayout(10, 10));
+        contentPane.setBackground(Color.WHITE);
+        contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
+        setContentPane(contentPane);
 
-		contentPane = new JPanel(new BorderLayout(10, 10));
-		contentPane.setBackground(Color.WHITE);
-		contentPane.setBorder(new EmptyBorder(10, 10, 10, 10));
-		setContentPane(contentPane);
+        contentPane.add(getPanelBotonesMenu(), BorderLayout.SOUTH);
+        contentPane.add(getPanelTodosBotones(), BorderLayout.CENTER);
 
-		contentPane.add(getLbTitulo(), BorderLayout.NORTH);
-		contentPane.add(getPanelBotones(), BorderLayout.CENTER);
-		contentPane.add(getPanelBotonesMenu(), BorderLayout.SOUTH);
-		
-		setLocationRelativeTo(null); 
+        setLocationRelativeTo(null); 
+    }
+
+    public void run() {
+        this.setVisible(true);
+    }
+
+    private JPanel getPanelTodosBotones() {
+        if (panelTodosBotones == null) {
+            panelTodosBotones = new JPanel();
+            panelTodosBotones.setLayout(new BoxLayout(panelTodosBotones, BoxLayout.Y_AXIS));
+
+            panelTodosBotones.add(getPanelGestion());
+            panelTodosBotones.add(getPanelGeneral());
+        }
+        return panelTodosBotones;
+    }
+
+    private JPanel getPanelGestion() {
+        if (panelGestion == null) {
+            panelGestion = new JPanel();
+            panelGestion.setBackground(new Color(255, 255, 255));
+            panelGestion.setLayout(new BorderLayout(0, 0));
+            panelGestion.add(getLbTitulo(), BorderLayout.NORTH);
+            panelGestion.add(getPanelBotonesGestion());
+        }
+        return panelGestion;
+    }
+
+    private JPanel getPanelGeneral() {
+        if (panelGeneral == null) {
+            panelGeneral = new JPanel();
+            panelGeneral.setBackground(Color.WHITE);
+            panelGeneral.setLayout(new BorderLayout(0, 0));
+            panelGeneral.add(getLblSubTitulo(), BorderLayout.NORTH);
+            panelGeneral.add(getPanelBotonesGeneral());
+        }
+        return panelGeneral;
+    }
+
+    private JLabel getLbTitulo() {
+        if (lbTitulo == null) {
+            lbTitulo = new JLabel("Menú de Gestión del Sistema", SwingConstants.CENTER);
+            lbTitulo.setBackground(new Color(255, 255, 255));
+            lbTitulo.setFont(new Font("Arial", Font.BOLD, 24));
+        }
+        return lbTitulo;
+    }
+
+    private JPanel getPanelBotonesGestion() {
+        if (panelBotonesGestion == null) {
+            panelBotonesGestion = new JPanel(new GridLayout(4, 3, 10, 10));
+            panelBotonesGestion.setBackground(Color.WHITE);
+            panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
+            panelBotonesGestion.add(createButton("Añadir Empleados", e -> new SwingAniadirEmpleados(empleadosService).setVisible(true), Color.green));
+            panelBotonesGestion.add(createButton("Añadir Equipos", e -> new SwingAnadirEquipos(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Añadir Horarios", e -> new SwingHorarioEmpleados(empleadosService).setVisible(true), Color.green));
+            panelBotonesGestion.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Asignar Entrevistas", e -> new SwingAsignaFranjas(empleadosService).setVisible(true), Color.red));
+            panelBotonesGestion.add(createButton("Crear Franjas Entrevista", e -> new SwingCreacionFranjas(empleadosService).setVisible(true), Color.red));
+            panelBotonesGestion.add(createButton("Crear Noticias", e -> new SwingCrearNoticias(noticiasService).setVisible(true), Color.green));
+            panelBotonesGestion.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Historial de Ventas", e -> new SwingHistorialVentas(facturaService).setVisible(true), Color.orange));
+            panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
+            panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
+            panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
+            panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.orange));
+        }
+        return panelBotonesGestion;
+    }
+
+    private JButton createButton(String text, ActionListener action, Color color) {
+        JButton button = new JButton(text);
+        button.setFont(new Font("Arial Black", Font.BOLD, 12));
+        button.setBorder(new LineBorder(color, 2));
+        button.addActionListener(action);
+        return button;
+    }
+
+    private Component createButtonGeneral(String text, ActionListener action, Color color) {
+        JButton button = new JButton(text);
+        button.setFont(new Font("Arial Black", Font.BOLD, 12));
+        button.setBorder(new LineBorder(color, 2));
+        button.addActionListener(action);
+        return button;
+    }
+
+    private JPanel getPanelBotonesMenu() {
+        if (panelBotonesMenu == null) {
+            panelBotonesMenu = new JPanel();
+            panelBotonesMenu.setBackground(new Color(255, 255, 255));
+            panelBotonesMenu.setLayout(new BoxLayout(panelBotonesMenu, BoxLayout.X_AXIS));
+            panelBotonesMenu.add(getBtnSalirAInicio());
+        }
+        return panelBotonesMenu;
+    }
+
+    private JButton getBtnSalirAInicio() {
+        if (btnSalirAInicio == null) {
+            btnSalirAInicio = new JButton("Volver al inicio");
+            btnSalirAInicio.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    end();
+                }
+            });
+        }
+        return btnSalirAInicio;
+    }
+    
+	private void end() {
+		new SwingInicio().run();
+        this.service = null;
+        dispose();
 	}
 
-	public void run() {
-		this.setVisible(true);
-	}
+    private JLabel getLblSubTitulo() {
+        if (lblSubTitulo == null) {
+            lblSubTitulo = new JLabel("Centro de actividades");
+            lblSubTitulo.setHorizontalAlignment(SwingConstants.CENTER);
+            lblSubTitulo.setFont(new Font("Arial", Font.BOLD, 24));
+        }
+        return lblSubTitulo;
+    }
 
-	private JLabel getLbTitulo() {
-		if (lbTitulo == null) {
-			lbTitulo = new JLabel("IPS PL3 Equipo 2", SwingConstants.CENTER);
-			lbTitulo.setFont(new Font("Arial", Font.BOLD, 24));
-		}
-		return lbTitulo;
-	}
-	
-	private JPanel getPanelBotones() {
-		if (panelBotones == null) {
-			panelBotones = new JPanel(new GridLayout(4, 3, 10, 10));
-			panelBotones.setBackground(Color.WHITE);
-			panelBotones.setBorder(new EmptyBorder(10, 10, 10, 10));
-			panelBotones.add(createButton("Añadir Empleados", e -> new SwingAniadirEmpleados(empleadosService).setVisible(true), Color.green));
-			panelBotones.add(createButton("Añadir Equipos", e -> new SwingAnadirEquipos(empleadosService).setVisible(true), Color.BLUE));
-			panelBotones.add(createButton("Añadir Horarios", e -> new SwingHorarioEmpleados(empleadosService).setVisible(true), Color.green));
-			panelBotones.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService).setVisible(true), Color.BLUE));
-			panelBotones.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService).setVisible(true), Color.BLUE));
-			panelBotones.add(createButton("Asignar Entrevistas", e -> new SwingAsignaFranjas(empleadosService).setVisible(true), Color.red));
-			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
-			panelBotones.add(createButton("Crear Franjas Entrevista", e -> new SwingCreacionFranjas(empleadosService).setVisible(true), Color.red));
-			panelBotones.add(createButton("Crear Noticias", e -> new SwingCrearNoticias(noticiasService).setVisible(true), Color.green));
-			panelBotones.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService).setVisible(true), Color.BLUE));
-			panelBotones.add(createButton("Historial de Ventas", e -> new SwingHistorialVentas(facturaService).setVisible(true), Color.orange));
-			panelBotones.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
-			panelBotones.add(createButton("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-			panelBotones.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
-			panelBotones.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.green));
-			panelBotones.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.blue));
-			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.blue));
-			panelBotones.add(createButton("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
-			panelBotones.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
-			panelBotones.add(createButton("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
-		}
-		return panelBotones;
-	}
-	
-	private JButton createButton(String text, ActionListener action,Color color) {
-		JButton button = new JButton(text);
-		button.setFont(new Font("Arial Black", Font.BOLD, 12));
-		button.setBorder(new LineBorder(color, 2));
-		button.addActionListener(action);
-		return button;
-	}
-	private JPanel getPanelBotonesMenu() {
-		if (panelBotonesMenu == null) {
-			panelBotonesMenu = new JPanel();
-			panelBotonesMenu.setBackground(new Color(255, 255, 255));
-			panelBotonesMenu.setLayout(new BoxLayout(panelBotonesMenu, BoxLayout.X_AXIS));
-			panelBotonesMenu.add(getBtnSalirAInicio());
-		}
-		return panelBotonesMenu;
-	}
-	private JButton getBtnSalirAInicio() {
-		if (btnSalirAInicio == null) {
-			btnSalirAInicio = new JButton("Volver al inicio");
-			btnSalirAInicio.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-					new SwingInicio().run();
-					dispose();
-				}
-			});
-		}
-		return btnSalirAInicio;
-	}
+    private JPanel getPanelBotonesGeneral() {
+        if (panelBotonesGeneral == null) {
+            panelBotonesGeneral = new JPanel(new GridLayout(4, 3, 10, 10));
+            panelBotonesGeneral.setBackground(Color.WHITE);
+            panelBotonesGeneral.setBorder(new EmptyBorder(10, 10, 10, 10));
+            panelBotonesGeneral.add(createButtonGeneral("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
+            panelBotonesGeneral.add(createButtonGeneral("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
+            panelBotonesGeneral.add(createButtonGeneral("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
+        }
+        return panelBotonesGeneral;
+    }
 }

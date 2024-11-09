@@ -19,7 +19,7 @@ import javax.swing.border.LineBorder;
 
 import ips.service.AccionesService;
 import ips.service.CampañaService;
-import ips.service.EmpleadosService;
+import ips.service.CredencialesService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
@@ -28,7 +28,6 @@ import ips.service.UsuariosService;
 import ips.ui.SwingCompraAbonos;
 import ips.ui.SwingCompraEntradas;
 import ips.ui.SwingComprarCampaña;
-import ips.ui.SwingLogin;
 import ips.ui.SwingTienda;
 import ips.ui.noticias.SwingMostrarNoticias;
 
@@ -37,7 +36,6 @@ public class SwingVentanaSinUsuario extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JPanel panelBotones;
-	private EmpleadosService empleadosService;
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
 	private CampañaService campañaService;
@@ -46,6 +44,7 @@ public class SwingVentanaSinUsuario extends JFrame {
 	private JLabel lbTitulo;
 	private AccionesService accionesService;
 	private UsuariosService userService; 
+	private CredencialesService service;
 	private JPanel panelBotonesMenu;
 	private JButton btnSalirAInicio;
 	
@@ -54,9 +53,9 @@ public class SwingVentanaSinUsuario extends JFrame {
 
 	/**
 	 * Create the frame.
+	 * @param service 
 	 */
-	public SwingVentanaSinUsuario() {
-		empleadosService = new EmpleadosService();
+	public SwingVentanaSinUsuario(CredencialesService service) {
 		tiendaService = new TiendaService();
 		facturaService = new FacturaService();
 		campañaService = new CampañaService();
@@ -64,11 +63,11 @@ public class SwingVentanaSinUsuario extends JFrame {
 		entradasService = new EntradasService();
 		accionesService = new AccionesService();
 		userService = new UsuariosService();
-		
+		this.service = service;
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1200, 400);
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaSinUsuario.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España");
+		setTitle("Innovazione Progretti Sportiva España : Menu invitado");
 
 		contentPane = new JPanel(new BorderLayout(10, 10));
 		contentPane.setBackground(Color.WHITE);
@@ -88,7 +87,7 @@ public class SwingVentanaSinUsuario extends JFrame {
 
 	private JLabel getLbTitulo() {
 		if (lbTitulo == null) {
-			lbTitulo = new JLabel("IPS PL3 Equipo 2", SwingConstants.CENTER);
+			lbTitulo = new JLabel("Centro de Actividades", SwingConstants.CENTER);
 			lbTitulo.setFont(new Font("Arial", Font.BOLD, 24));
 		}
 		return lbTitulo;
@@ -101,8 +100,7 @@ public class SwingVentanaSinUsuario extends JFrame {
 			panelBotones.setBorder(new EmptyBorder(10, 10, 10, 10));
 			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
 			panelBotones.add(createButton("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-			panelBotones.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.blue));
-			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.blue));
+			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
 			panelBotones.add(createButton("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
 		}
