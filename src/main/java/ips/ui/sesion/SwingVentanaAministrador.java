@@ -5,8 +5,10 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -57,6 +59,8 @@ public class SwingVentanaAministrador extends JFrame {
 	private JLabel lbTitulo;
 	private AccionesService accionesService;
 	private UsuariosService userService; 
+	private JPanel panelBotonesMenu;
+	private JButton btnSalirAInicio;
 	
 
 
@@ -86,6 +90,7 @@ public class SwingVentanaAministrador extends JFrame {
 
 		contentPane.add(getLbTitulo(), BorderLayout.NORTH);
 		contentPane.add(getPanelBotones(), BorderLayout.CENTER);
+		contentPane.add(getPanelBotonesMenu(), BorderLayout.SOUTH);
 		
 		setLocationRelativeTo(null); 
 	}
@@ -137,5 +142,27 @@ public class SwingVentanaAministrador extends JFrame {
 		button.setBorder(new LineBorder(color, 2));
 		button.addActionListener(action);
 		return button;
+	}
+	private JPanel getPanelBotonesMenu() {
+		if (panelBotonesMenu == null) {
+			panelBotonesMenu = new JPanel();
+			panelBotonesMenu.setBackground(new Color(255, 255, 255));
+			panelBotonesMenu.setLayout(new BoxLayout(panelBotonesMenu, BoxLayout.X_AXIS));
+			panelBotonesMenu.add(getBtnSalirAInicio());
+		}
+		return panelBotonesMenu;
+	}
+	private JButton getBtnSalirAInicio() {
+		if (btnSalirAInicio == null) {
+			btnSalirAInicio = new JButton("Volver al inicio");
+			btnSalirAInicio.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					new SwingInicio().run();
+					dispose();
+				}
+			});
+		}
+		return btnSalirAInicio;
 	}
 }

@@ -87,8 +87,7 @@ public class SwingInicio extends JDialog {
     private void procesar(String rol) {
         switch (rol) {
             case "administrador":
-            	SwingVentanaAministrador sw = new SwingVentanaAministrador();
-        		sw.run();
+            	new SwingVentanaAministrador().run();
         		this.dispose();
                 break;
             case "gerente":
@@ -124,8 +123,8 @@ public class SwingInicio extends JDialog {
                 System.out.println("Acción de gestor de instalaciones");
                 break;
             default:
-                // Acción si el rol no es reconocido
-                System.out.println("Rol desconocido");
+            	new SwingVentanaSinUsuario().run();
+        		this.dispose();
                 break;
         }
     }
@@ -247,6 +246,12 @@ public class SwingInicio extends JDialog {
     private JButton getBtnNotLog() {
         if (btnNotLog == null) {
             btnNotLog = new JButton("Entrar sin iniciar sesion");
+            btnNotLog.addActionListener(new ActionListener() {
+            	@Override
+				public void actionPerformed(ActionEvent e) {
+            		procesar("no-rol");
+            	}
+            });
             btnNotLog.setToolTipText("No inicies sesion y disfruta de las funciones comunes de la aplicacion.");
         }
         return btnNotLog;
