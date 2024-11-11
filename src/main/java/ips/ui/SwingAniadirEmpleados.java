@@ -17,12 +17,14 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import com.toedter.calendar.JDateChooser;
 
+import ips.service.CredencialesService;
 import ips.service.EmpleadosService;
 import ips.util.Util;
 
@@ -83,14 +85,22 @@ public class SwingAniadirEmpleados extends JDialog {
 	private JTextField txSalario;
 	private JButton btSalir;
 	private JDateChooser dcFecha;
+	CredencialesService service;
+	private JTextField txtNombreUsuario;
+	private JLabel lblNombreUsuario;
+	private JLabel lblContrasena;
+	private JPasswordField txtContrasena;
 
 	/**
 	 * Create the frame.
 	 * 
+	 * @param service
+	 * 
 	 * @param serviceManager
 	 */
-	public SwingAniadirEmpleados(EmpleadosService serviceManager) {
+	public SwingAniadirEmpleados(CredencialesService service, EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
+		this.service = service;
 		setBounds(100, 100, 725, 331);
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
@@ -227,19 +237,52 @@ public class SwingAniadirEmpleados extends JDialog {
 	}
 
 	private void aniadir() {
-		if (comprobarCampos()) {
+		if (comprobarCampos() && comprobarCredenciales()) {
 			if (serviceManager.compruebaDni(getTxDni().getText())) {
-				if(serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(), getTxApellidos().getText(), getTxTlf().getText(), Util.deFechaAString(getDcFecha().getDate()), (String)getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()), getRbSiEsDeportivo().isSelected())) {
-					JOptionPane.showMessageDialog(contentPane, "¡Añadido con éxito!");
-					dispose();
-				}
-				else {
-					JOptionPane.showMessageDialog(contentPane, "ERROR\nNo se ha podido añadir el empleado");
-				}
-			} else
+				anadirEmpleado();
+			} else {
 				JOptionPane.showMessageDialog(contentPane, "El DNI ya esta asociado a otro empleado", "Error",
 						JOptionPane.ERROR_MESSAGE);
+			}
 		}
+	}
+
+	private boolean comprobarCredenciales() {
+		String nombreUsuario = getTxtNombreUsuario().getText().trim();
+		String contrasena = new String(getTxtContrasena().getPassword()).trim();
+		if (nombreUsuario.isEmpty()) {
+			JOptionPane.showMessageDialog(contentPane, "El campo de nombre de usuario no puede estar vacío.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		} else if (contrasena.isEmpty()) {
+			JOptionPane.showMessageDialog(contentPane, "El campo de contraseña no puede estar vacío.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		} else if (service.verificar(nombreUsuario)) {
+			JOptionPane.showMessageDialog(contentPane, "El usuario ya esta en uso.", "Error",
+					JOptionPane.ERROR_MESSAGE);
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	private void anadirEmpleado() {
+		if (serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(),
+				getTxApellidos().getText(), getTxTlf().getText(), Util.deFechaAString(getDcFecha().getDate()),
+				(String) getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()),
+				getRbSiEsDeportivo().isSelected())) {
+			JOptionPane.showMessageDialog(contentPane, "¡Añadido con éxito!");
+			registro();
+			dispose();
+		} else {
+			JOptionPane.showMessageDialog(contentPane, "ERROR\nNo se ha podido añadir el empleado");
+		}
+	}
+
+	private void registro() {
+		service.registro(getTxtNombreUsuario().getText().trim(), new String(getTxtContrasena().getPassword()).trim(),
+				(String) getCbPosicion().getSelectedItem());
 	}
 
 	/**
@@ -298,8 +341,12 @@ public class SwingAniadirEmpleados extends JDialog {
 			panel1.add(getTxSalario());
 			panel1.add(getLblYolosoe());
 			panel1.add(getLabel_25());
+			panel1.add(getLblNombreUsuario());
+			panel1.add(getTxtNombreUsuario());
 			panel1.add(getLabel_26());
 			panel1.add(getLabel_27());
+			panel1.add(getLblContrasena());
+			panel1.add(getTxtContrasena());
 			panel1.add(getLabel_23());
 			panel1.add(getLabel_24());
 			panel1.add(getBtSalir());
@@ -661,5 +708,37 @@ public class SwingAniadirEmpleados extends JDialog {
 			dispose();
 		}
 
+	}
+
+	private JLabel getLblNombreUsuario() {
+		if (lblNombreUsuario == null) {
+			lblNombreUsuario = new JLabel("Nombre de usuario:");
+			lblNombreUsuario.setLabelFor(getTxtNombreUsuario());
+		}
+		return lblNombreUsuario;
+	}
+
+	private JTextField getTxtNombreUsuario() {
+		if (txtNombreUsuario == null) {
+			txtNombreUsuario = new JTextField();
+			txtNombreUsuario.setColumns(10);
+		}
+		return txtNombreUsuario;
+	}
+
+	private JLabel getLblContrasena() {
+		if (lblContrasena == null) {
+			lblContrasena = new JLabel("Contraseña");
+			lblContrasena.setLabelFor(getTxtContrasena());
+		}
+		return lblContrasena;
+	}
+
+	private JPasswordField getTxtContrasena() {
+		if (txtContrasena == null) {
+			txtContrasena = new JPasswordField();
+			txtContrasena.setColumns(10);
+		}
+		return txtContrasena;
 	}
 }

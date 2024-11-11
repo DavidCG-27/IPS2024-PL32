@@ -39,6 +39,7 @@ import javax.swing.table.DefaultTableModel;
 import com.toedter.calendar.JDateChooser;
 
 import ips.service.EmpleadosService;
+import ips.ui.sesion.SwingVentanaAministrador;
 import net.miginfocom.swing.MigLayout;
 
 public class SwingGestionarEntrenamientos extends JDialog {
@@ -91,7 +92,7 @@ public class SwingGestionarEntrenamientos extends JDialog {
 		this.service = serviceManager;
 		setBounds(100, 100, 900, 350);
 		setMinimumSize(new Dimension(900, 300));
-		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
 		setTitle("Innovazione Progretti Sportiva España : Gestion de entrenamientos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);

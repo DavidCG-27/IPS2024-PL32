@@ -7,14 +7,12 @@ import java.util.UUID;
 import ips.model.Empleado;
 import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
-import ips.repository.GestionEntradas;
 import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
 import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionPartidos;
-import ips.util.Database;
 
 
 public class EmpleadosService {
@@ -27,8 +25,6 @@ public class EmpleadosService {
 
 	private GestionMerchandising gestMerch;
 
-	private Database db;
-	
 	private GestionFranjas gestFranjas;
 
 	private GestionInstalaciones gestInstalaciones;
@@ -40,13 +36,6 @@ public class EmpleadosService {
 		this.gestEquipos = new GestionEquipos();
 
 		this.gestEmpl = new GestionEmpleados();
-
-		this.db = new Database();
-
-		this.db.createDatabase(true);
-
-		this.db.loadDatabase();
-
 
 		this.gestMerch = new GestionMerchandising();
 

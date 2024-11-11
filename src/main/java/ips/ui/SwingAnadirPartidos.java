@@ -44,6 +44,7 @@ import javax.swing.table.DefaultTableModel;
 import com.toedter.calendar.JDateChooser;
 
 import ips.service.EmpleadosService;
+import ips.ui.sesion.SwingVentanaAministrador;
 import net.miginfocom.swing.MigLayout;
 
 public class SwingAnadirPartidos extends JDialog {
@@ -99,7 +100,7 @@ public class SwingAnadirPartidos extends JDialog {
 		setBounds(100, 100, 900, 350);
 		setMinimumSize(new Dimension(900, 300));
 		setIconImage(
-				Toolkit.getDefaultToolkit().getImage(SwingVentanaPrincipal.class.getResource("/ips/img/logo.png")));
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
 		setTitle("Innovazione Progretti Sportiva España : Añadir partidos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
