@@ -1,15 +1,15 @@
 -- Insertar en la tabla Usuarios
 INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES 
-('34567890C', 'Luis', 'Martínez', '600345678', 'Avenida Siempreviva 789', '1985-02-10'),
-('45678901D', 'Marta', 'Sánchez', '600456789', 'Calle Libertad 101', '1992-07-23'),
-('56789012E', 'Carlos', 'Pérez', '600567890', 'Camino del Rey 202', '1988-11-14'),
-('67890123F', 'Lucía', 'González', '600678901', 'Plaza Mayor 303', '1979-05-30'),
-('78901234G', 'Pablo', 'Romero', '600789012', 'Calle Olmos 404', '1995-09-12'),
-('89012345H', 'Sara', 'Hernández', '600890123', 'Ronda Norte 505', '1983-04-18'),
-('90123456I', 'Jorge', 'Torres', '600901234', 'Paseo del Parque 606', '1991-03-03'),
-('01234567J', 'Laura', 'Vidal', '600012345', 'Calle Jardines 707', '1987-12-21'),
-('23456789A', 'Álvaro', 'Gómez', '600234567', 'Calle del Sol 123', '1984-03-15'),
-('34567890B', 'Raquel', 'Fernández', '600345678', 'Avenida de la Luna 234', '1990-06-22'),
+('34567890C', 'Diego', 'Jitmuangon', '600345678', 'La Felguera City', '2004-11-12'),
+('45678901D', 'Nicolas', 'Sälcedo', '600456789', 'La Felguera City', '1992-07-23'),
+('56789012E', 'Oscar', 'Cerebro', '600567890', 'Camino del Rey', '1988-11-14'),
+('67890123F', 'Davit', 'Covian', '600678901', 'Plaza Mayor 303', '1979-05-30'),
+('78901234G', 'Yeray', 'Rodriguez', '600789012', 'Calle Olmos 404', '1995-09-12'),
+('89012345H', 'Miguel', 'Gutierrez', '600890123', 'Ronda Norte 505', '1983-04-18'),
+('90123456I', 'Pablo', 'Suarez-Otero', '600901234', 'Paseo del Parque 606', '1991-03-03'),
+('01234567J', 'Aitor', 'Boom', '600012345', 'Calle Jardines 707', '1987-12-21'),
+('23456789A', 'Guti', 'Hernandez', '600234567', 'Calle del Sol 123', '1984-03-15'),
+('34567890B', 'Raul', 'Gonzalez', '600345678', 'Avenida de la Luna 234', '1990-06-22'),
 ('45678901C', 'Pedro', 'Ruiz', '600456789', 'Calle Primavera 345', '1982-11-05'),
 ('56789012D', 'Beatriz', 'Jiménez', '600567890', 'Calle de la Paz 456', '1994-01-12'),
 ('67890123E', 'Antonio', 'Ramírez', '600678901', 'Calle del Viento 567', '1986-10-29'),
@@ -17,50 +17,75 @@ INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimien
 ('89012345G', 'José', 'Álvarez', '600890123', 'Calle de los Olivos 789', '1992-02-02'),
 ('90123456H', 'Isabel', 'Serrano', '600901234', 'Plaza de la Luz 890', '1981-04-25'),
 ('01234567I', 'David', 'Castro', '600012345', 'Avenida del Río 901', '1990-09-03'),
+('23456789B', 'Sofía', 'Lopez', '600234568', 'Calle de las Flores 123', '1991-07-13'),
+('34567890D', 'Luis', 'Martínez', '600345679', 'Avenida de la Ciencia 456', '1985-02-20'),
+('45678901E', 'Carmen', 'Ortiz', '600456780', 'Camino Real 789', '1990-10-11'),
+('56789012F', 'Carlos', 'Hernandez', '600567891', 'Calle de la Sierra 321', '1987-05-15'),
+('67890123G', 'Laura', 'Pérez', '600678902', 'Avenida del Bosque 654', '1995-06-30'),
+('78901234H', 'Fernando', 'Garcia', '600789013', 'Paseo del Prado 987', '1983-01-22'),
+('89012345I', 'Patricia', 'Sánchez', '600890124', 'Calle del Carmen 111', '1992-03-19'),
+('90123456J', 'Javier', 'Jiménez', '600901235', 'Calle de la Luna 222', '1988-08-29'),
+('01234567K', 'Monica', 'Vega', '600012346', 'Avenida del Sol 333', '1991-12-01'),
 ('12345000K', 'Elena', 'Morales', '600123400', 'Calle Estrella 808', '1993-08-08');
 
--- Insertar en la tabla Credenciales, usando los IDs generados para Usuarios
-INSERT INTO Credenciales (id, usuario, contrasena, rol) VALUES 
-(1, 'jgarcia', 'pass123', 'empleado'),
-(2, 'alopez', 'pass456', 'accionista');
+-- Insertar en la tabla Credenciales, usando los IDs generados para Usuarios 
+INSERT INTO Credenciales (id, usuario, contrasena, rol) VALUES
+(1, 'admin', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Administrador'),
+(2, 'gerente', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Gerente'),
+(3, 'director_deportivo', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Director deportivo'),
+(4, 'medico', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Medico'),
+(5, 'accionista', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Accionista'),
+(6, 'entrenador', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Entrenador'),
+(7, 'director_comunicaciones', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Director de comunicaciones'),
+(8, 'gestor_instalaciones', '6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b', 'Gestor de instalaciones');
 
 -- Insertar en la tabla Empleados, usando los IDs generados en Usuarios
 INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES 
-(1, 'Entrenador', 2500.00, 1),
-(2, 'Entrenador', 2500.00, 1),
-(3, 'Gerente', 2000.00, 0),
-(4, 'Jugador', 2000.00, 1),
-(5, 'Jugador', 2000.00, 1),
-(6, 'Jugador', 2000.00, 1),
-(7, 'Jugador', 2000.00, 1),
-(8, 'Jugador', 2000.00, 1),
-(9, 'Jugador', 2000.00, 1),
-(10, 'Jugador', 2000.00, 1),
-(11, 'Jugador', 2000.00, 1),
-(12, 'Jugador', 2000.00, 1);
+(9, 'Entrenador', 2500.00, 1),
+(10, 'Entrenador', 2500.00, 1),
+(11, 'Gerente', 2000.00, 0),
+(12, 'Jugador', 2000.00, 1),
+(13, 'Jugador', 2000.00, 1),
+(14, 'Jugador', 2000.00, 1),
+(15, 'Jugador', 2000.00, 1),
+(16, 'Jugador', 2000.00, 1),
+(17, 'Jugador', 2000.00, 1),
+(18, 'Jugador', 2000.00, 1),
+(19, 'Jugador', 2000.00, 1),
+(20, 'Jugador', 2000.00, 1);
+(21, 'Entrenador', 2500.00, 1),
+(22, 'Entrenador', 2500.00, 1),
 
 -- Insertar en la tabla Accionistas (asumiendo que el usuario con id = 2 es accionista)
 INSERT INTO Accionistas (id, estado) VALUES 
-(2, 1);
+(5, 1);
 
 -- Insertar en la tabla Horarios
 INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES 
-('08:00', '10:00', '2024-01-15'),
-('10:00', '12:00', '2024-01-15');
+('08:00', '10:00', '2024-12-1'),
+('10:00', '12:00', '2024-12-1'),
+('12:00', '14:00', '2024-12-1'),
+('14:00', '16:00', '2024-12-1'),
+('16:00', '18:00', '2024-12-1'),
+('18:00', '20:00', '2024-12-1');
 
 -- Insertar en la tabla Instalaciones
 INSERT INTO Instalaciones (nombre_instalacion) VALUES 
-('Campo de Fútbol Principal'),
-('Gimnasio');
+('Enrique Castro Quini'),
+('Ganzabal'),
+('Campo filial'),
+( 'Campo de entrenamiento 1'),
+( 'Campo de entrenamiento 2'),
+( 'Campo del barrio literalmente');
 
 -- Insertar en la tabla Equipos (usando los IDs de los empleados entrenadores)
 INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, id_primer_entrenador, id_segundo_entrenador) VALUES 
-('Chalaneru', 1, 1, 1, 2);
+('Real Sporting Gijon', 1, 1, 9, 10);
 
 -- Insertar en la tabla Asignacion_Empleados
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
-(1, 1, 'TRABAJO', 'DIARIO'),
-(2, 2, 'ENTREVISTA', 'SEMANAL');
+(23, 1, 'TRABAJO', 'DIARIO'),
+(24, 2, 'ENTREVISTA', 'SEMANAL');
 
 -- Insertar en la tabla Partidos (asumiendo el equipo local con id 1 y horario con id 1)
 INSERT INTO Partidos (nombre_equipo_visitante, id_equipo_local, id_horario, es_importante) VALUES 
@@ -76,11 +101,61 @@ INSERT INTO Entradas (tribuna, seccion, fila, asientos, asientoInicial, asientoF
 ('A', 'Norte', 10, 5, 1, 5, 30, 1);
 
 -- Insertar en la tabla Merchandising
-INSERT INTO Merchandising (nombre, tipo, precio) VALUES 
-('Camiseta Oficial', 'CAMISETAS', 25.00),
-('Bufanda', 'BUFANDAS', 10.00);
+INSERT INTO Merchandising (nombre, tipo, precio) VALUES
+('Camiseta Verde', 'CAMISETAS', 19.99),
+('Camiseta Negra', 'CAMISETAS', 17.50),
+('Camiseta Azul', 'CAMISETAS', 18.75),
+('Camiseta Amarilla', 'CAMISETAS', 20.00),
+('Camiseta Gris', 'CAMISETAS', 16.80),
+('Pantalon Deportivo', 'PANTALONES', 40.00),
+('Pantalon Cargo', 'PANTALONES', 45.99),
+('Pantalon de Vestir', 'PANTALONES', 55.50),
+('Pantalon Corto', 'PANTALONES', 25.75),
+('Pantalon Chino', 'PANTALONES', 48.99),
+('Medias de Algodon', 'MEDIAS', 6.50),
+('Medias Negras', 'MEDIAS', 8.00),
+('Medias Deportivas', 'MEDIAS', 10.20),
+('Medias de Rayas', 'MEDIAS', 7.75),
+('Medias Termicas', 'MEDIAS', 9.50),
+('Mochila Escolar', 'MOCHILAS', 35.00),
+('Mochila de Cuero', 'MOCHILAS', 70.00),
+('Mochila Urbana', 'MOCHILAS', 45.99),
+('Mochila de Viaje', 'MOCHILAS', 55.75),
+('Mochila Plegable', 'MOCHILAS', 30.50),
+('Bufanda de Algodón', 'BUFANDAS', 18.00),
+('Bufanda a Cuadros', 'BUFANDAS', 25.99),
+('Bufanda de Lana', 'BUFANDAS', 27.50),
+('Bufanda Negra', 'BUFANDAS', 20.75),
+('Bufanda Estampada', 'BUFANDAS', 22.00),
+('Camiseta Manga Larga', 'CAMISETAS', 21.50),
+('Camiseta sin Mangas', 'CAMISETAS', 15.75),
+('Pantalon Slim Fit', 'PANTALONES', 52.50),
+('Pantalon de Mezclilla', 'PANTALONES', 47.99),
+('Bufanda de Terciopelo', 'BUFANDAS', 30.00);
 
 -- Insertar en la tabla VentasMerchandising
 INSERT INTO VentasMerchandising (factura_id, merch_id, cantidad) VALUES 
 (1, 1, 2),
 (1, 2, 1);
+
+INSERT INTO Noticias (titulo, contenido, imagen) VALUES
+('Nuevas medidas en educación', 'El gobierno ha propuesto una serie de reformas educativas que prometen mejorar el sistema de enseñanza a nivel nacional.', 'src/main/resources/img/imagen1.jpg'),
+('Exposición de arte moderno', 'La galería de arte local albergará una exposición de arte moderno hasta el próximo mes.', 'src/main/resources/img/imagen2.jpg'),
+('Avances en tecnología médica', 'Una nueva técnica permite mejorar la precisión de los diagnósticos a través de la inteligencia artificial.', 'src/main/resources/img/imagen3.jpg'),
+('Clima extremo en el norte', 'Las condiciones meteorológicas en el norte del país han empeorado, provocando fuertes lluvias y vientos.', NULL),
+('Festival de música anual', 'El festival de música anual ha comenzado y cuenta con artistas de todo el mundo en una celebración de la diversidad cultural.', 'src/main/resources/img/imagen3.jpg'),
+('Nueva serie en plataforma de streaming', 'La plataforma ha lanzado una nueva serie que se ha vuelto popular en pocos días.', NULL),
+('Conferencia sobre cambio climático', 'Expertos en cambio climático se reúnen para debatir sobre los efectos y soluciones a la crisis ambiental.', NULL),
+('Torneo de ajedrez mundial', 'El campeonato mundial de ajedrez está en su fase final y los mejores jugadores se disputan el título.', 'src/main/resources/img/imagen1.jpg'),
+('Novedades en el mundo del automovilismo', 'Las últimas novedades en automóviles eléctricos están revolucionando el mercado.', 'src/main/resources/img/imagen2.jpg'),
+('Investigación sobre energías renovables', 'Se ha publicado un estudio detallado sobre la eficiencia de las energías renovables en el sector industrial.', NULL),
+('Competición internacional de videojuegos', 'Gamers de todo el mundo se han reunido para la competición más esperada del año.', 'src/main/resources/img/imagen3.jpg'),
+('Subida en el precio del petróleo', 'El precio del petróleo ha experimentado un aumento significativo debido a factores internacionales.', NULL),
+('Campaña de reforestación', 'Una organización ha lanzado una campaña para plantar árboles en zonas afectadas por la deforestación.', 'src/main/resources/img/imagen3.jpg'),
+('Descubrimientos en arqueología', 'Un equipo de arqueólogos ha hecho hallazgos que podrían cambiar la historia conocida de la región.', NULL),
+('Incremento en el turismo local', 'Las cifras de turismo local han aumentado en el último año, fortaleciendo la economía de la región.', NULL),
+('Nuevo programa de reciclaje', 'El municipio ha implementado un nuevo programa para incentivar el reciclaje en las comunidades.', NULL),
+('Jornada de donación de sangre', 'Hospitales y centros de salud organizan una jornada para incentivar la donación de sangre y salvar vidas.', NULL),
+('Desarrollo de una vacuna innovadora', 'Científicos anuncian avances en una nueva vacuna que podría mejorar la inmunización contra diversas enfermedades.', 'src/main/resources/img/imagen2.jpg'),
+('Aumento de empleos en tecnología', 'La industria tecnológica experimenta un crecimiento que ha generado más empleos y nuevas oportunidades laborales.', NULL),
+('Festival de cine internacional', 'El festival reúne a cineastas de todo el mundo y presenta estrenos exclusivos.', NULL);
