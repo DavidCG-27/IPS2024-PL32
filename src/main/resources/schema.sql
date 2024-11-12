@@ -24,7 +24,7 @@ DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
 
 CREATE TABLE Credenciales (
-	id PRIMARY KEY,
+	id INTEGER PRIMARY KEY,
     usuario TEXT UNIQUE,
     contrasena TEXT NOT NULL,
     rol TEXT NOT NULL,
