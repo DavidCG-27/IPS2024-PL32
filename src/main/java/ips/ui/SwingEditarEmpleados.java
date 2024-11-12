@@ -42,6 +42,8 @@ public class SwingEditarEmpleados extends JDialog {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
+	private int id_empleado;
+	
 	private EmpleadosService service;
 	private JPanel panelPrincipal;
 	private JPanel contentPane;
@@ -67,7 +69,6 @@ public class SwingEditarEmpleados extends JDialog {
 	private JTextField txSalario;
 	private JButton btEliminar;
 	private JButton btnActualizar;
-	private String dni_empleado;
 	private JPanel panel;
 	private JButton btSalir;
 	
@@ -76,7 +77,7 @@ public class SwingEditarEmpleados extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingEditarEmpleados(EmpleadosService service) {
-		dni_empleado="";
+		id_empleado=-1;
 		this.service=service;
 		setModal(true);
 		setBounds(100, 100, 903, 509);
@@ -159,7 +160,7 @@ public class SwingEditarEmpleados extends JDialog {
 		if (!event.getValueIsAdjusting()) {
             int filaSeleccionada = getTable().getSelectedRow();
             if (filaSeleccionada != -1) { 
-                String id = (String) getTable().getValueAt(filaSeleccionada, 0); 
+                int id = Integer.parseInt((String) getTable().getValueAt(filaSeleccionada, 0)); 
                 getBtEliminar().setEnabled(true);
         		getBtnActualizar().setEnabled(true);
                 mostrarDatos(id);
@@ -171,7 +172,7 @@ public class SwingEditarEmpleados extends JDialog {
 	 * Muestra los datos a modificar por el usuario en el formulario
 	 * @param dni
 	 */
-	private void mostrarDatos(String id) {
+	private void mostrarDatos(int id) {
 		
 		getBtEliminar().setEnabled(true);
 		getBtnActualizar().setEnabled(true);
@@ -179,7 +180,7 @@ public class SwingEditarEmpleados extends JDialog {
         int filaSeleccionada = getTable().getSelectedRow();
 		String dni = (String) table.getValueAt(filaSeleccionada, 1);
 		
-		dni_empleado=dni;
+		id_empleado=id;
 		String[] datos = service.obtenerDatosEmpleado(id);
 		
 		getTxDni().setText(dni);
@@ -378,9 +379,9 @@ public class SwingEditarEmpleados extends JDialog {
 	 * Elimina al empleado seleccionado
 	 */
 	private void eliminar() {
-		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de eliminar al empleado con DNI '"+dni_empleado+"'?");
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de eliminar al empleado con ID '"+id_empleado+"'?");
 		if(value==JOptionPane.OK_OPTION) {
-			service.eliminarEmpleado(dni_empleado);
+			service.eliminarEmpleado(id_empleado);
 			JOptionPane.showMessageDialog(contentPane, "Empleado eliminado correctamente");
 			inicializar();
 		}
@@ -396,9 +397,7 @@ public class SwingEditarEmpleados extends JDialog {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					if(comprobarDatos()) {
-						if(getTxDni().getText().equals(dni_empleado))
-							actualizar();
-						else if(service.compruebaDni(getTxDni().getText()))
+						if(service.compruebaDni(getTxDni().getText()))
 							actualizar();
 						else {
 							JOptionPane.showMessageDialog(contentPane, "El DNI ya esta asociado a otro empleado", "Error", JOptionPane.ERROR_MESSAGE);
@@ -449,7 +448,7 @@ public class SwingEditarEmpleados extends JDialog {
 			datos[4] = getTxFecha().getText();
 			datos[5] = getTxSalario().getText();
 			
-			service.actualizarEmpleado(datos, dni_empleado);
+			service.actualizarEmpleado(datos, id_empleado);
 			
 			JOptionPane.showMessageDialog(contentPane, "Empleado actualizado correctamente");
 			inicializar();

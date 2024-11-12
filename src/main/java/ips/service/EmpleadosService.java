@@ -357,15 +357,15 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public String[] obtenerDatosEmpleado(String id) {
+	public String[] obtenerDatosEmpleado(int id) {
 
 		return gestEmpl.obtenerDatosEmpleado(id);
 
 	}
 
-	public void actualizarEmpleado(String[] datos, String dni_empleado) {
+	public void actualizarEmpleado(String[] datos, int id) {
 
-		gestEmpl.actualizarEmpleado(datos, dni_empleado);
+		gestEmpl.actualizarEmpleado(datos, id);
 
 	}
 
@@ -377,9 +377,9 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public boolean eliminarEmpleado(String dni_empleado) {
+	public boolean eliminarEmpleado(int id_empleado) {
 
-		return gestEmpl.eliminarEmpleado(dni_empleado);
+		return gestEmpl.eliminarEmpleado(id_empleado);
 
 	}
 

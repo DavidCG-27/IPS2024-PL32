@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 -- Insertar en la tabla Usuarios
 INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES 
 ('34567890C', 'Luis', 'Martínez', '600345678', 'Avenida Siempreviva 789', '1985-02-10'),
@@ -84,3 +85,5 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 INSERT INTO VentasMerchandising (factura_id, merch_id, cantidad) VALUES 
 (1, 1, 2),
 (1, 2, 1);
+=======
+>>>>>>> refs/heads/main
