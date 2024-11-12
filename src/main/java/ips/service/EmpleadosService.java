@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import ips.model.Empleado;
 import ips.model.Merchandising;
+import ips.model.NuevasCredenciales;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
@@ -52,6 +53,7 @@ public class EmpleadosService {
 	/**
 	 * 
 	 * Crea un empleado y lo añade a la base de datos directamente.
+	 * @param service 
 	 * 
 	 * 
 	 * 
@@ -66,6 +68,8 @@ public class EmpleadosService {
 	 * @param fecha_nacimiento
 	 * 
 	 * @param posicion
+	 * @param string2 
+	 * @param string 
 	 * 
 	 * @param salario
 	 * 
@@ -75,14 +79,14 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public boolean crearYAniadirEmpleado(String dni, String nombre, String apellido, String telefono,
+	public boolean crearYAniadirEmpleado(CredencialesService service, String username, String password, String dni,
+			String nombre,	String apellido, String telefono, String fecha_nacimiento, String posicion, int salario,
+			boolean esDeportivo) {
 
-			String fecha_nacimiento, String posicion, int salario, boolean esDeportivo) {
-
-		return this.gestEmpl.aniadirEmpleados(
-
-				crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo));
-
+		NuevasCredenciales nuevasCredenciales = new NuevasCredenciales(username, password, posicion);
+		Empleado nuevoEmpleado = crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
+				esDeportivo);
+		return this.gestEmpl.aniadirEmpleados(service, nuevasCredenciales, nuevoEmpleado);
 	}
 
 	/**
@@ -116,24 +120,6 @@ public class EmpleadosService {
 			String posicion, int salario, boolean esDeportivo) {
 
 		return new Empleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo);
-
-	}
-
-	/**
-	 * 
-	 * Añade un empleado a la base de datos
-	 * 
-	 * 
-	 * 
-	 * @param emp Empleado a añadir
-	 * 
-	 * @return true si lo añadio y false en caso contrario
-	 * 
-	 */
-
-	public boolean aniadirEmpleado(Empleado emp) {
-
-		return this.gestEmpl.aniadirEmpleados(emp);
 
 	}
 
@@ -357,15 +343,15 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public String[] obtenerDatosEmpleado(String id) {
+	public String[] obtenerDatosEmpleado(int id) {
 
 		return gestEmpl.obtenerDatosEmpleado(id);
 
 	}
 
-	public void actualizarEmpleado(String[] datos, String dni_empleado) {
+	public void actualizarEmpleado(String[] datos, int id) {
 
-		gestEmpl.actualizarEmpleado(datos, dni_empleado);
+		gestEmpl.actualizarEmpleado(datos, id);
 
 	}
 
@@ -377,9 +363,9 @@ public class EmpleadosService {
 	 * 
 	 */
 
-	public boolean eliminarEmpleado(String dni_empleado) {
+	public boolean eliminarEmpleado(int id_empleado) {
 
-		return gestEmpl.eliminarEmpleado(dni_empleado);
+		return gestEmpl.eliminarEmpleado(id_empleado);
 
 	}
 

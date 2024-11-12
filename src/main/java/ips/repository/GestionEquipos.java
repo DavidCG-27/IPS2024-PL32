@@ -22,10 +22,13 @@ public class GestionEquipos {
 	 * @return
 	 */
 	public List<String[]> getEntrenadores() {
+		String sentencia = "SELECT u.dni, u.nombre, u.apellido, e.salario FROM Usuarios u "
+			 	+ "INNER JOIN Empleados e ON e.id = u.id "
+	 			+ "WHERE e.posicion = 'Entrenador';";
 		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
 			List<String[]> result = new ArrayList<>();
 			ResultSet rs = st
-					.executeQuery("SELECT dni,nombre,apellido,salario FROM Empleados WHERE posicion = 'Entrenador'");
+					.executeQuery(sentencia);
 			while (rs.next()) {
 				String dni = rs.getString(1);
 				String nombre = rs.getString(2);
@@ -55,36 +58,40 @@ public class GestionEquipos {
 	 * @return
 	 */
 	public List<String[]> getJugadores(int edadMin, int edadMax) {
-		String sentencia = "SELECT dni,nombre,apellido,fecha_nacimiento,salario FROM Empleados WHERE posicion = 'Jugador' AND "
-				+ "DATE(substr(fecha_nacimiento, 7, 4) || '-' || substr(fecha_nacimiento, 4, 2) || '-' || substr(fecha_nacimiento, 1, 2)) "
-				+ "BETWEEN DATE('now', '-' || ? || ' years') AND DATE('now', '-' || ? || ' years');";
-		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia);) {
-			pst.setInt(1, edadMax);
-			pst.setInt(2, edadMin);
-			ResultSet rs = pst.executeQuery();
-			List<String[]> result = new ArrayList<>();
-			while (rs.next()) {
-				String dni = rs.getString(1);
-				String nombre = rs.getString(2);
-				String apellido = rs.getString(3);
-				String fecha_nacimiento = (rs.getString(4));
-				int salario = rs.getInt(5);
-				// ---------------------------------------
-				String[] item = new String[5];
-				item[0] = dni;
-				item[1] = nombre;
-				item[2] = apellido;
-				item[3] = (fecha_nacimiento);
-				item[4] = String.valueOf(salario) + "€";
-				result.add(item);
-			}
-			return result;
-		} catch (SQLException e) {
-			System.out.println("ERROR al acceder a la base de datos");
-			e.printStackTrace();
-		}
-		return null;
+	    String sentencia = "SELECT u.dni, u.nombre, u.apellido, u.fecha_nacimiento, e.salario "
+	            + "FROM Usuarios u "
+	            + "INNER JOIN Empleados e ON e.id = u.id "
+	            + "WHERE e.posicion = 'Jugador' "
+	            + "AND DATE(u.fecha_nacimiento) BETWEEN DATE('now', '-' || ? || ' years') "
+	            + "AND DATE('now', '-' || ? || ' years');";
+	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia);) {
+	        pst.setInt(1, edadMax);
+	        pst.setInt(2, edadMin);
+	        ResultSet rs = pst.executeQuery();
+	        List<String[]> result = new ArrayList<>();
+	        while (rs.next()) {
+	            String dni = rs.getString(1);
+	            String nombre = rs.getString(2);
+	            String apellido = rs.getString(3);
+	            String fecha_nacimiento = rs.getString(4);
+	            int salario = rs.getInt(5);
+	            // ---------------------------------------
+	            String[] item = new String[5];
+	            item[0] = dni;
+	            item[1] = nombre;
+	            item[2] = apellido;
+	            item[3] = fecha_nacimiento;
+	            item[4] = salario + "€";
+	            result.add(item);
+	        }
+	        return result;
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	    }
+	    return null;
 	}
+
 
 	/**
 	 * Registra el equipo y añade a los jugadores a la base de datos.
@@ -107,7 +114,7 @@ public class GestionEquipos {
 
 		try {
 			con = db.getConnection();
-			con.setAutoCommit(false); // ESTO LO SAQUE DE RI PARA MANEJAR DOBLE TRANSACCION
+			con.setAutoCommit(false); 
 			// REGISTRAR EQUIPO
 			try (PreparedStatement pstEquipo = con.prepareStatement(sentenciaEquipo)) {
 				// METEMOS LOS DATOS

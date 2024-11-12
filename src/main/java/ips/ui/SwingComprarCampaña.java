@@ -76,7 +76,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JLabel lblContraseña;
 	private JTextField txtUsuario;
 	private JPasswordField passwordField;
-	CredencialesService credencialesService;
+	private CredencialesService credencialesService;
 	private JPanel panel;
 	private JPanel panel_1;
 	private JButton btnConfirmarCampaña_1;
@@ -329,7 +329,6 @@ public class SwingComprarCampaña extends JDialog {
 					getTfApellido().getText());
 			int id = accionesService.registrarAccionista(userService.getId());
 			accionesService.setAccionista(new Accionista(id));
-			credencialesService.registro(getTxtUsuario().getText().trim(),new String(this.getPasswordField_1().getPassword()).trim(),"Accionista");
 			cambioComprar();
 			if (existeCampaña() && campañaService.getFase() != 3) {
 				JOptionPane.showMessageDialog(null, "Tienes que esperar a la fase 3 \n" +

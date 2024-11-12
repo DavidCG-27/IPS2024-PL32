@@ -24,7 +24,7 @@ DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
 
 CREATE TABLE Credenciales (
-	id PRIMARY KEY,
+	id INTEGER PRIMARY KEY,
     usuario TEXT UNIQUE,
     contrasena TEXT NOT NULL,
     rol TEXT NOT NULL,
@@ -85,7 +85,7 @@ CREATE TABLE Asignacion_Empleados (
     tipo_reserva TEXT,
     tipo_horario TEXT,
     PRIMARY KEY (empleado_id, horario_id),
-    FOREIGN KEY (empleado_id) REFERENCES Empleados(dni),
+    FOREIGN KEY (empleado_id) REFERENCES Empleados(id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id),
     CHECK (tipo_reserva IN ('TRABAJO', 'ENTREVISTA')),
     CHECK (tipo_horario IN ('DIARIO', 'SEMANAL'))
@@ -97,7 +97,7 @@ CREATE TABLE Asignacion_Instalacion (
     equipo_id INTEGER,
     PRIMARY KEY (instalacion_id, horario_id, equipo_id),
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id),
-    FOREIGN KEY (horario_id) REFERENCES Horarios(id)
+    FOREIGN KEY (horario_id) REFERENCES Horarios(id),
     FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
 );
 
@@ -129,8 +129,8 @@ CREATE TABLE Equipos (
     categoria TEXT,                  
     id_primer_entrenador INTEGER NOT NULL,      
     id_segundo_entrenador INTEGER NOT NULL,     
-    FOREIGN KEY (id_primer_entrenador) REFERENCES Empleados(dni),
-    FOREIGN KEY (id_segundo_entrenador) REFERENCES Empleados(dni),
+    FOREIGN KEY (id_primer_entrenador) REFERENCES Usuarios(id),
+    FOREIGN KEY (id_segundo_entrenador) REFERENCES Usuarios(id),
     CHECK ((es_profesional = 1 AND categoria IS NULL) OR (es_profesional = 0 AND categoria IS NOT NULL)),
     CHECK (es_profesional = 0 OR es_primer_equipo IS NOT NULL)
 );
@@ -139,7 +139,7 @@ CREATE TABLE Es_Jugador (
     id_jugador INTEGER,
     id_equipo INTEGER,
     PRIMARY KEY (id_jugador, id_equipo),
-    FOREIGN KEY (id_jugador) REFERENCES Empleados(dni),
+    FOREIGN KEY (id_jugador) REFERENCES Usuarios(id),
     FOREIGN KEY (id_equipo) REFERENCES Equipos(id_equipo)
 );
 
