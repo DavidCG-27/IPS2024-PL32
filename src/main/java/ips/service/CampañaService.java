@@ -67,13 +67,17 @@ public class CampañaService {
 		return gestCampañas.crearPrecampaña(campaña.getId(), accionistaId, total);
 	}
 
-	public int getAccionesRestantes(int precampañaId, int accionistaId) {
-		return gestCampañas.findPrecampaña(precampañaId, campaña.getId(), accionistaId);
+	public int getAccionesRestantes(int accionistaId) {
+		return findPrecampaña(accionistaId);
+	}
+
+	public int findPrecampaña(int accionistaId) {
+		return gestCampañas.findPrecampaña(campaña.getId(), accionistaId);
 	}
 	
 	public boolean suficientesAcciones(int precampañaId, int accionistaId, int total) {
 		if (getFase() == 1) {
-			if (getAccionesRestantes(precampañaId, accionistaId) >= total) {
+			if (getAccionesRestantes(accionistaId) >= total) {
 				return true;
 			}else {
 				return false;

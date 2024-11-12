@@ -24,7 +24,7 @@ public class GestionCampañas {
 			+ "(campaña_id, accionista_id, acciones_restantes) VALUES (?, ?, ?)";
 	
 	private static final String SQL_FIND_PRECAMPAÑAS = "select acciones_restantes from precampañas"
-			+ " where id = ? and campaña_id = ? and accionista_id = ?";
+			+ " where campaña_id = ? and accionista_id = ?";
 	
 	private static final String SQL_RESTAR_ACCIONES = "update campañas set "
 			+ "acciones_disponibles = ? where id = ?";
@@ -130,16 +130,15 @@ public class GestionCampañas {
 		return -1;
 	}
 
-	public int findPrecampaña(int precampañaId, int campañaId, int accionistaId) {
+	public int findPrecampaña(int campañaId, int accionistaId) {
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
 		try {
 			con = DriverManager.getConnection(db.getUrl());
 			pst = con.prepareStatement(SQL_FIND_PRECAMPAÑAS);			
-			pst.setInt(1, precampañaId);
-			pst.setInt(2, campañaId);
-			pst.setInt(3, accionistaId);
+			pst.setInt(1, campañaId);
+			pst.setInt(2, accionistaId);
 			rs = pst.executeQuery();
 			if (rs.next()) {
                 return rs.getInt(1);
@@ -209,6 +208,28 @@ public class GestionCampañas {
 			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
 			if (con != null) {try{con.close(); }catch (Exception e) {}}
 		}
+	}
+
+	public int existePreCampaña(int campañaId, int accionistaId) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_FIND_PRECAMPAÑAS);			
+			pst.setInt(1, accionistaId);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+                return rs.getInt(1);
+            }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return -1;
 	}
 
 }
