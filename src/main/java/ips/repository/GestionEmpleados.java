@@ -59,17 +59,13 @@ public class GestionEmpleados {
 			+ " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
 			+ "  AND ae.tipo_horario = 'SEMANAL' AND h.fecha = ?";
 
-//	private static final String FIND_INSTALACIONES_LIBRES = "SELECT i.id, i.nombre_instalacion "
-//			+ "	   FROM Instalaciones i WHERE i.id NOT IN "
-//			+ "	   (SELECT ae.instalacion_id "
-//			+ "    FROM Asignacion_entrenamiento ae JOIN Horarios h ON ae.horario_id = h.id WHERE h.h_inicio = ? AND h.h_fin = ?)"
-//			+ "	   AND i.id NOT IN "
-//			+ "    (SELECT aj.instalacion_id FROM Asignacion_Jardineros aj WHERE ((aj.h_inicio <= ?) AND (? <= aj.h_fin)) OR ((aj.h_inicio >= ?) AND (? >= aj.h_fin)) AND aj.empleado_id = ?)";
-	
 	private static final String FIND_INSTALACIONES_LIBRES = "SELECT i.id, i.nombre_instalacion "
 	+ "	   FROM Instalaciones i WHERE i.id NOT IN "
 	+ "	   (SELECT ae.instalacion_id "
-	+ "    FROM Asignacion_entrenamiento ae JOIN Horarios h ON ae.horario_id = h.id WHERE h.h_inicio = ? AND h.h_fin = ?)"
+	+ "    FROM Asignacion_entrenamiento ae JOIN Horarios h ON ae.horario_id = h.id "
+	+ "		WHERE (h.h_inicio <= ? AND h.h_fin >= ?)"
+	+ "		OR (h.h_inicio <= ? AND h.h_fin >= ?)"
+	+ "		OR (? <= h.h_inicio AND ? >= h.h_fin))"
 	+ "	   AND i.id NOT IN "
 	+ "    (SELECT aj.instalacion_id FROM Asignacion_Jardineros aj "
 	+ "		WHERE (aj.h_inicio <= ? AND aj.h_fin >= ?)"

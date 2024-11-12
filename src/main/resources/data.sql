@@ -174,9 +174,15 @@ INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES
 -- Insertamos sus horarios de trabajo
 INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES 
 (1000, '08:00', '10:00', 'Lunes'),
-(1001, '10:00', '18:00', '2024-11-30');
+(1001, '10:00', '18:00', '2024-11-30'),
+(1002, '15:00', '16:00', 'Martes');
 
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
 (900, 1000, 'TRABAJO', 'SEMANAL'),
-(901, 1001, 'TRABAJO', 'DIARIO');
+(901, 1001, 'TRABAJO', 'DIARIO'),
+(901, 1002, 'TRABAJO', 'SEMANAL');
 
+--Insertamos un entrenamiento en una instalación para un equipo en un horario asignado a un jardinero
+-- Entrenamiento del Sporting en 'Campo de entrenamiento 2' de 15:00 - 16:00
+INSERT INTO Asignacion_entrenamiento (horario_id, equipo_id, instalacion_id) VALUES
+(1002, 1, 5);
