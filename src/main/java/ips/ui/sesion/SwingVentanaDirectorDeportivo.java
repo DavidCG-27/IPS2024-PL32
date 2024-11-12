@@ -21,6 +21,7 @@ import javax.swing.border.LineBorder;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
 import ips.service.CredencialesService;
+import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
@@ -30,6 +31,8 @@ import ips.ui.SwingCompraAbonos;
 import ips.ui.SwingCompraEntradas;
 import ips.ui.SwingComprarCampaña;
 import ips.ui.SwingTienda;
+import ips.ui.director_deportivo.SwingComprarJugadores;
+import ips.ui.director_deportivo.SwingVenderJugadores;
 import ips.ui.noticias.SwingMostrarNoticias;
 
 public class SwingVentanaDirectorDeportivo extends JFrame {
@@ -54,12 +57,14 @@ public class SwingVentanaDirectorDeportivo extends JFrame {
 	private JLabel lblSubTitulo;
 	private JPanel panelBotonesGeneral;
 	private SwingInicio swingInicio;
+	private EmpleadosService empleadosService;
 
 	/**
 	 * Create the frame.
 	 * @param swingInicio 
 	 * 
 	 * @param service
+	 * @param empleadosService 
 	 * @param userService2
 	 * @param accionesService2
 	 * @param entradasService2
@@ -69,7 +74,7 @@ public class SwingVentanaDirectorDeportivo extends JFrame {
 	 * @param tiendaService2
 	 * @param empleadosService2
 	 */
-	public SwingVentanaDirectorDeportivo(SwingInicio swingInicio, CredencialesService service, TiendaService tienda, FacturaService factura,
+	public SwingVentanaDirectorDeportivo(SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
     		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
 		tiendaService = tienda;
         facturaService = factura;
@@ -77,6 +82,7 @@ public class SwingVentanaDirectorDeportivo extends JFrame {
         noticiasService = noticias;
         entradasService = entradas;
         accionesService = acciones;
+        empleadosService = empleados;
         userService = user;
 		this.service = service;
 		this.swingInicio = swingInicio;
@@ -149,17 +155,21 @@ public class SwingVentanaDirectorDeportivo extends JFrame {
 			panelBotonesGestion = new JPanel(new GridLayout(4, 3, 10, 10));
 			panelBotonesGestion.setBackground(Color.WHITE);
 			panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
+			panelBotonesGestion.add(createButton("Comprar Jugadores",
+					e -> new SwingComprarJugadores(service,empleadosService).setVisible(true), Color.BLUE));
+			panelBotonesGestion.add(createButton("Vender Jugadores",
+					e -> new SwingVenderJugadores(service,empleadosService).setVisible(true), Color.BLUE));
 		}
 		return panelBotonesGestion;
 	}
 
-//	private JButton createButton(String text, ActionListener action, Color color) {
-//		JButton button = new JButton(text);
-//		button.setFont(new Font("Arial Black", Font.BOLD, 12));
-//		button.setBorder(new LineBorder(color, 2));
-//		button.addActionListener(action);
-//		return button;
-//	}
+	private JButton createButton(String text, ActionListener action, Color color) {
+		JButton button = new JButton(text); 
+		button.setFont(new Font("Arial Black", Font.BOLD, 12));
+		button.setBorder(new LineBorder(color, 2));
+		button.addActionListener(action);
+		return button;
+	}
 
 	private Component createButtonGeneral(String text, ActionListener action, Color color) {
 		JButton button = new JButton(text);
