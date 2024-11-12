@@ -592,17 +592,21 @@ public class EmpleadosService {
 
 	}
 
-	public List<String[]> getInstalacionesDisponiblesJardineros(int jardinero_id, int horario_id) {
-		return gestEmpl.findInstalacionesDisponiblesJardineros(jardinero_id, horario_id);
+	public List<String[]> getInstalacionesDisponiblesJardineros(int jardinero_id, String horaIni, String horaFin) {
+		return gestEmpl.findInstalacionesDisponiblesJardineros(jardinero_id, horaIni, horaFin);
 	}
 
-	public boolean aniadirTareaAJardinero(int jardinero_id, int horario_id, int instalacion_id) {
-		return gestEmpl.addAsignacionJardinero(jardinero_id, horario_id, instalacion_id);
+	public boolean aniadirTareaAJardinero(int jardinero_id, String h_inicio, String h_fin, int instalacion_id) {
+		return gestEmpl.addAsignacionJardinero(jardinero_id, h_inicio, h_fin, instalacion_id);
 		
 	}
 
 	public void eliminarHorario(String fecha, int id_empleado) {
 		gestEmpl.removeHorario(fecha, id_empleado);
+	}
+
+	public List<String[]> findTareasJardinerosById(int jardinero_id) {
+		return gestEmpl.findTareasByJardineroId(jardinero_id);
 	}
 
 }

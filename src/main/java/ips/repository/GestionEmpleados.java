@@ -57,23 +57,29 @@ public class GestionEmpleados {
 		    "WHERE i.id NOT IN ( " +
 		    "    SELECT ae.instalacion_id " +
 		    "    FROM Asignacion_entrenamiento ae " +
-		    "    WHERE ae.horario_id = ? " +
+		    "	 JOIN Horarios h ON ae.horario_id = h.id" +
+		    "    WHERE h.h_inicio = ? AND h.h_fin = ?" +
 		    ") " +
-		    "AND i.id NOT IN ( " +
+		    "OR i.id NOT IN ( " +
 		    "    SELECT aj.instalacion_id " +
 		    "    FROM Asignacion_Jardineros aj " +
-		    "    WHERE aj.horario_id = ? "+     
+		    "    WHERE aj.h_inicio = ? AND aj.h_fin = ?"+     
 		    "	 AND aj.empleado_id = ?"+
 		    ")";
 	
-	private static final String INSERT_ASIGNACION_JARDINEROS = "INSERT INTO Asignacion_Jardineros (empleado_id, horario_id, instalacion_id) "
-			+ "VALUES (?, ?, ?)";
+	private static final String INSERT_ASIGNACION_JARDINEROS = "INSERT INTO Asignacion_Jardineros (empleado_id, h_inicio, h_fin, instalacion_id) "
+			+ "VALUES (?, ?, ?, ?)";
 	
 	private static final String DELETE_HORARIO_FECHA = 
 		    "DELETE FROM Asignacion_Empleados " +
 		    "WHERE horario_id IN (" +
 		    "    SELECT h.id FROM Horarios h WHERE h.fecha = ?" +
 		    ") AND empleado_id = ?";
+	private static final String FIND_TAREAS_BY_JARDINERO_ID = "SELECT e.dni, e.nombre, i.nombre_instalacion, a.h_inicio, a.h_fin "
+			+ "FROM Asignacion_Jardineros a "
+			+ "JOIN Empleados e ON e.id = a.empleado_id "
+			+ "JOIN Instalaciones i ON i.id = a.instalacion_id "
+			+ "WHERE a.empleado_id = ?";
 
 	/**
 	 * Añade empleados a la base de datos
@@ -575,15 +581,17 @@ public class GestionEmpleados {
 		return horario.toString();
 	}
 
-	public List<String[]> findInstalacionesDisponiblesJardineros(int jardinero_id, int horario_id) {
+	public List<String[]> findInstalacionesDisponiblesJardineros(int jardinero_id, String horaIni, String horaFin) {
 		Connection con = null;
 		PreparedStatement pst = null;
 		try {
 			con = db.getConnection();
 			pst = con.prepareStatement(FIND_INSTALACIONES_LIBRES);
-			pst.setInt(1, horario_id);
-			pst.setInt(2, horario_id);
-			pst.setInt(3, jardinero_id);
+			pst.setString(1, horaIni);
+			pst.setString(2, horaFin);
+			pst.setString(3, horaIni);
+			pst.setString(4, horaFin);
+			pst.setInt(5, jardinero_id);
 			ResultSet rs = pst.executeQuery();
 			return toInstalacionesList(rs);
 		}catch(SQLException e) {
@@ -619,15 +627,16 @@ public class GestionEmpleados {
 		return inst;
 	}
 
-	public boolean addAsignacionJardinero(int jardinero_id, int horario_id, int instalacion_id) {
+	public boolean addAsignacionJardinero(int jardinero_id, String h_inicio, String h_fin, int instalacion_id) {
 		Connection con = null;
 		PreparedStatement pst = null;
 		try {
 			con = db.getConnection(); 
 			pst = con.prepareStatement(INSERT_ASIGNACION_JARDINEROS);
 			pst.setInt(1, jardinero_id);
-			pst.setInt(2, horario_id);
-			pst.setInt(3, instalacion_id);
+			pst.setString(2, h_inicio);
+			pst.setString(3, h_fin);
+			pst.setInt(4, instalacion_id);
 			pst.executeUpdate();
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -675,4 +684,46 @@ public class GestionEmpleados {
 		}
 	}
 
+	public List<String[]> findTareasByJardineroId(int jardinero_id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = db.getConnection();
+			pst = con.prepareStatement(FIND_TAREAS_BY_JARDINERO_ID);
+			pst.setInt(1, jardinero_id);
+			ResultSet rs = pst.executeQuery();
+			return toTareasList(rs);
+		}catch(SQLException e) {
+			e.printStackTrace();
+			return null;
+		}
+		finally {
+			try {
+				if(pst!=null) {
+					pst.close();
+				}
+				if(con!=null) {
+					con.close();
+				}
+			}catch(SQLException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+
+	private List<String[]> toTareasList(ResultSet rs) throws SQLException {
+		List<String[]> tareas = new ArrayList<>();
+		if(!rs.next())
+			return tareas;
+		do {
+			String[] tarea = new String[5];
+			tarea[0] = rs.getString(1);
+			tarea[1] = rs.getString(2);
+			tarea[2] = rs.getString(3);
+			tarea[3] = rs.getString(4);
+			tarea[4] = rs.getString(5);
+			tareas.add(tarea);
+		}while(rs.next());
+		return tareas;
+	}
 }

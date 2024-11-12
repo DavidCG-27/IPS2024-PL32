@@ -24,9 +24,11 @@ DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
 
 CREATE TABLE Credenciales (
-    usuario TEXT PRIMARY KEY,
+	id PRIMARY KEY,
+    usuario TEXT UNIQUE,
     contrasena TEXT NOT NULL,
-    rol TEXT NOT NULL
+    rol TEXT NOT NULL,
+    FOREIGN KEY (id) REFERENCES usuarios(id)
 );
 
 CREATE TABLE Partidos (
@@ -41,16 +43,29 @@ CREATE TABLE Partidos (
 
 
 CREATE TABLE Empleados (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    dni TEXT,
-    nombre TEXT NOT NULL,
-    apellido TEXT NOT NULL,
-    telefono TEXT,
-    fecha_nacimiento DATE NOT NULL,
+    id INTEGER PRIMARY KEY,
     posicion TEXT,
     salario REAL NOT NULL,
-    es_deportivo INTEGER DEFAULT 0
+    es_deportivo INTEGER DEFAULT 0,
+    FOREIGN KEY (id) REFERENCES usuarios(id)
 );
+
+CREATE TABLE Accionistas (
+    id INTEGER PRIMARY KEY,
+    estado INTEGER DEFAULT 0,
+    FOREIGN KEY (id) REFERENCES usuarios(id)
+);
+
+CREATE TABLE Usuarios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    dni TEXT unique,
+    nombre TEXT,
+    apellido TEXT,
+    telefono TEXT,
+    direccion TEXT,
+    fecha_nacimiento DATE
+);
+
 
 CREATE TABLE Horarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -203,22 +218,6 @@ CREATE TABLE Precampañas (
     FOREIGN KEY (accionista_id) REFERENCES accionistas(id)
 );
 
-CREATE TABLE Accionistas (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    usuario_id INTEGER,
-    estado INTEGER DEFAULT 0,
-    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
-);
-
-CREATE TABLE Usuarios (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    dni TEXT unique,
-    nombre TEXT,
-    apellido TEXT,
-    telefono TEXT,
-    direccion TEXT,
-    fecha_nacimiento DATE
-);
 
 CREATE TABLE Noticias (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -236,4 +235,13 @@ CREATE TABLE Abonos(
     asientoNumero INTEGER NOT NULL,
     precio REAL NOT NULL,
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id)
+);
+
+CREATE TABLE Asignacion_Jardineros (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+    empleado_id INTEGER,
+    h_inicio TEXT,
+    h_fin TEXT,
+    instalacion_id INTEGER,
+    FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
 );
