@@ -6,11 +6,11 @@ public class Credenciales {
 	private String contrasena;
 	private String rol;
 	
-	public String getUsuario() {
+	public String getUsername() {
 		return usuario;
 	}
 
-	public String getContrasena() {
+	public String getPassword() {
 		return contrasena;
 	}
 
@@ -19,7 +19,6 @@ public class Credenciales {
 	}
 
 	public Credenciales(String usuario, String contrasena, String rol) {
-		super();
 		this.usuario = usuario;
 		this.contrasena = contrasena;
 		this.rol = rol;
