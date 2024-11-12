@@ -139,7 +139,7 @@ CREATE TABLE Es_Jugador (
     id_jugador INTEGER,
     id_equipo INTEGER,
     PRIMARY KEY (id_jugador, id_equipo),
-    FOREIGN KEY (id_jugador) REFERENCES Empleados(dni),
+    FOREIGN KEY (id_jugador) REFERENCES Usuarios(id),
     FOREIGN KEY (id_equipo) REFERENCES Equipos(id_equipo)
 );
 
