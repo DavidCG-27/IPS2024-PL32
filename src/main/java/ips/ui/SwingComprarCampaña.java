@@ -329,8 +329,6 @@ public class SwingComprarCampaña extends JDialog {
 					getTfApellido().getText());
 			int id = accionesService.registrarAccionista(userService.getId());
 			accionesService.setAccionista(new Accionista(id));
-			JOptionPane.showMessageDialog(null, "Se ha registrado con éxito \n"
-					+ " Tu id de accionista es este: " + id , "info", JOptionPane.INFORMATION_MESSAGE);
 			credencialesService.registro(getTxtUsuario().getText().trim(),new String(this.getPasswordField_1().getPassword()).trim(),"Accionista");
 			cambioComprar();
 			if (existeCampaña() && campañaService.getFase() != 3) {
@@ -463,62 +461,7 @@ public class SwingComprarCampaña extends JDialog {
 		}
 		return panel_8_1;
 	}
-	
-	
-	private boolean puedesComprar() {
-		if (campañaService.getFase() != 3 && accionesService.getTotalAcciones() == 0) {
-			JOptionPane.showMessageDialog(null, "Tienes  \n" +
-					 "para poder comprar acciones", "info", JOptionPane.INFORMATION_MESSAGE);
-			return false;
-		}
-		return true;
-	}
-	
-	private void comprarAcciones() {
-		int total = (int)spinner.getValue();
-		accionesService.comprarAccionesCampaña(campañaService.getCampañaId(),
-				accionesService.getAccionistaId(), total);
-		campañaService.restarAcciones(accionesService.getPrecampañaId(), total);
-	}
-	
-	private boolean suficientesAccionesDisponibles() {
-		if (campañaService.suficientesAccionesDisponibles(
-				(int) spinner.getValue())) {
-			return true;
-		}
-		JOptionPane.showMessageDialog(null, "No hay disponibles tantas acciones", "Error", JOptionPane.ERROR_MESSAGE);
-		return false;
-	}
-	
-	private boolean tengoSuficienteAcciones() {
-		if (campañaService.suficientesAcciones(accionesService.getPrecampañaId(),
-				accionesService.getAccionistaId(), (int) spinner.getValue())) {
-			return true;
-		}
-		else {
-			JOptionPane.showMessageDialog(null, "No puedes comprar más acciones "
-					+ "de las que tenias en \n propiedad antes de comenzar la campaña", "Error", JOptionPane.ERROR_MESSAGE);
-			return false;
-		}
-	}
-	
 
-	private void iniciarSesion(String id) {
-		Accionista accionista = userService.logIn(Integer.parseInt(id));
-		if (accionista.getId() != -1) {
-			if (accionista.getEstado() == 0 || 
-					(existeCampaña() && campañaService.getFase() == 3)) {
-				accionesService.setAccionista(accionista);
-				cambioComprar();
-			} else {
-				JOptionPane.showMessageDialog(null, "Han comprado tus acciones. "
-						+ "No formas parte de los accionistas \n"
-						+ "espera hasta la siguiente campaña para comprar acciones", "Error", JOptionPane.ERROR_MESSAGE);
-			}
-		} else {
-			JOptionPane.showMessageDialog(null, "Usuario no encontrado", "Error", JOptionPane.ERROR_MESSAGE);
-		}
-	}
 	
 	public boolean comprobarCampo(String cadena) {
 		return !cadena.isBlank() && cadena.matches("\\d+");
