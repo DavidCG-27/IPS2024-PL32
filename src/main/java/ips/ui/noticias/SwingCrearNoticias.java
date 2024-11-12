@@ -54,6 +54,7 @@ public class SwingCrearNoticias extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingCrearNoticias(NoticiasService ns) {
+		setTitle("Innovazione Progretti Sportiva - Crear noticias");
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingCrearNoticias.class.getResource("/ips/img/logo.png")));
 		setModal(true);
 		id_noticia = -1;

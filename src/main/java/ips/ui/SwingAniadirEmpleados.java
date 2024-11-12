@@ -4,6 +4,7 @@ package ips.ui;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.Instant;
@@ -99,6 +100,8 @@ public class SwingAniadirEmpleados extends JDialog {
 	 * @param serviceManager
 	 */
 	public SwingAniadirEmpleados(CredencialesService service, EmpleadosService serviceManager) {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingAniadirEmpleados.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva - Añadir empleados");
 		this.serviceManager = serviceManager;
 		this.service = service;
 		setBounds(100, 100, 725, 331);
