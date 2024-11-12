@@ -13,8 +13,6 @@ import ips.util.Database;
 public class Main {
 
 	public static void main(String[] args) {
-//		SwingVentanaPrincipal sw = new SwingVentanaPrincipal();
-//		sw.run();
 		
 		Database db = new Database();
 

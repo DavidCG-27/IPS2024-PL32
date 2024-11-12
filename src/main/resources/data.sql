@@ -52,9 +52,9 @@ INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES
 (17, 'Jugador', 2000.00, 1),
 (18, 'Jugador', 2000.00, 1),
 (19, 'Jugador', 2000.00, 1),
-(20, 'Jugador', 2000.00, 1);
+(20, 'Jugador', 2000.00, 1),
 (21, 'Entrenador', 2500.00, 1),
-(22, 'Entrenador', 2500.00, 1),
+(22, 'Entrenador', 2500.00, 1);
 
 -- Insertar en la tabla Accionistas (asumiendo que el usuario con id = 2 es accionista)
 INSERT INTO Accionistas (id, estado) VALUES 

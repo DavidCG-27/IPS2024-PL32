@@ -388,7 +388,7 @@ public class SwingComprarCampaña extends JDialog {
 			accionesService.setAccionista(new Accionista(id));
 			JOptionPane.showMessageDialog(null, "Se ha registrado con éxito \n"
 					+ " Tu id de accionista es este: " + id , "info", JOptionPane.INFORMATION_MESSAGE);
-			service.registro(getTxtUsuario().getText().trim(),new String(this.getPasswordField_1().getPassword()).trim(),"Accionista");
+			//service.registro(getTxtUsuario().getText().trim(),new String(this.getPasswordField_1().getPassword()).trim(),"Accionista");
 			cambioComprar();
 			if (existeCampaña() && campañaService.getFase() != 3) {
 				JOptionPane.showMessageDialog(null, "Tienes que esperar a la fase 3 \n" +

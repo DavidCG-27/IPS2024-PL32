@@ -268,21 +268,21 @@ public class SwingAniadirEmpleados extends JDialog {
 	}
 
 	private void anadirEmpleado() {
-		if (serviceManager.crearYAniadirEmpleado(getTxDni().getText(), getTxNombre().getText(),
-				getTxApellidos().getText(), getTxTlf().getText(), Util.deFechaAString(getDcFecha().getDate()),
-				(String) getCbPosicion().getSelectedItem(), Integer.parseInt(getTxSalario().getText()),
+		if (serviceManager.crearYAniadirEmpleado(service,
+				getTxtNombreUsuario().getText().trim(),
+				new String(getTxtContrasena().getPassword()).trim(),
+				getTxDni().getText(), getTxNombre().getText(),
+				getTxApellidos().getText(),
+				getTxTlf().getText(),
+				Util.deFechaAString(getDcFecha().getDate()),
+				(String) getCbPosicion().getSelectedItem(),
+				Integer.parseInt(getTxSalario().getText()),
 				getRbSiEsDeportivo().isSelected())) {
 			JOptionPane.showMessageDialog(contentPane, "¡Añadido con éxito!");
-			registro();
 			dispose();
 		} else {
 			JOptionPane.showMessageDialog(contentPane, "ERROR\nNo se ha podido añadir el empleado");
 		}
-	}
-
-	private void registro() {
-		service.registro(getTxtNombreUsuario().getText().trim(), new String(getTxtContrasena().getPassword()).trim(),
-				(String) getCbPosicion().getSelectedItem());
 	}
 
 	/**

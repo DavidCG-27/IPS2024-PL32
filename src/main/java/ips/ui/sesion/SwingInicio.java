@@ -93,14 +93,6 @@ public class SwingInicio extends JFrame {
         userService = new UsuariosService();
  
         service = new CredencialesService();
-        service.registro("admin", "1", "Administrador");
-        service.registro("gerente", "1", "Gerente");
-        service.registro("director_deportivo", "1", "Director deportivo");
-        service.registro("medico", "1", "Medico");
-        service.registro("accionista", "1", "Accionista");
-        service.registro("entrenador", "1", "Entrenador");
-        service.registro("director_comunicaciones", "1", "Director de comunicaciones");
-        service.registro("gestor_instalaciones", "1", "Gestor de instalaciones");
     }
 
     /////////////////////////////////////////////////////////////////
