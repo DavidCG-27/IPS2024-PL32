@@ -14,21 +14,24 @@ import ips.model.Empleado;
 import ips.util.Database;
 
 public class GestionEmpleados {
-	private static final String UPDATE_HORARIO = "UPDATE Horarios SET h_inicio = ?, h_fin = ? WHERE id = ?";
-	private static final String INSERT_ASIGNACION_EMPLEADOS = "INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES (?, ?, ?, ?)";
-	private static final String INSERT_HORARIO = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
+	
 	private static Database db = new Database();
-	private static final String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id, h.fecha" + " FROM Empleados e"
-			+ " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id" + " JOIN Horarios h ON ae.horario_id = h.id"
-			+ " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'" + "  AND ae.tipo_horario = 'SEMANAL'";
-	private static final String SELECT_DNI = "SELECT nombre FROM Empleados WHERE dni = ?";
-	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, es_deportivo) "
-			+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-	private static final String SELECT_EMPLEADOS = "SELECT * FROM Empleados";
 	private static final String[] puestosDeportivos = { "Jugador", "Entrenador" };
 	private static final String[] puestosNoDeportivos = { "Gerente", "Vendedor de entradas/abonos",
 			"Encargados de tienda", "Gestor de instalaciones", "Empleados de tienda", "Jardinería", "Medico",
 			"Director de comunicaciones", "Administrador", "Director deportivo" };
+	
+	private static final String UPDATE_HORARIO = "UPDATE Horarios SET h_inicio = ?, h_fin = ? WHERE id = ?";
+	private static final String INSERT_ASIGNACION_EMPLEADOS = "INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES (?, ?, ?, ?)";
+	private static final String INSERT_HORARIO = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
+	private static final String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id, h.fecha" + " FROM Empleados e"
+			+ " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id" + " JOIN Horarios h ON ae.horario_id = h.id"
+			+ " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'" + "  AND ae.tipo_horario = 'SEMANAL'";
+	private static final String SELECT_DNI = "SELECT nombre FROM Usuarios WHERE dni = ?";
+	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) "
+			+ "VALUES (?, ?, ?, ?)";
+	private static final String SELECT_EMPLEADOS = "SELECT * FROM Usuarios u JOIN Empleados e ON u.id = e.id";
+	
 	private static final String SELECT_HORARIO_DIARIO = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
 			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
 			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
@@ -80,6 +83,7 @@ public class GestionEmpleados {
 			+ "JOIN Empleados e ON e.id = a.empleado_id "
 			+ "JOIN Instalaciones i ON i.id = a.instalacion_id "
 			+ "WHERE a.empleado_id = ?";
+	private static final String INSERT_USUARIO = "INSERT INTO Usuarios (dni, nombre, apellido, telefono, fecha_nacimiento) VALUES (?,?,?,?,?)";
 
 	/**
 	 * Añade empleados a la base de datos
@@ -88,17 +92,29 @@ public class GestionEmpleados {
 	 * @return true si se añadio correctamente o false en caso contrario
 	 */
 	public boolean aniadirEmpleados(Empleado empleado) {
-		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(INSERT_EMPLEADO);) {
-			pst.setString(1, empleado.getDni());
-			pst.setString(2, empleado.getNombre());
-			pst.setString(3, empleado.getApellido());
-			pst.setString(4, empleado.getTelefono());
-			pst.setString(5, empleado.getFechaNacimiento());
-			pst.setString(6, empleado.getPosicion());
-			pst.setInt(7, empleado.getSalario());
-			pst.setBoolean(8, empleado.isDeportivo());
+		try (Connection con = db.getConnection(); 
+				PreparedStatement pst1 = con.prepareStatement(INSERT_EMPLEADO); 
+				PreparedStatement pst2 = con.prepareStatement(INSERT_USUARIO)) {
+			pst2.setString(1, empleado.getDni());
+			pst2.setString(2, empleado.getNombre());
+			pst2.setString(3, empleado.getApellido());
+			pst2.setString(4, empleado.getTelefono());
+			pst2.setString(5, empleado.getFechaNacimiento());
+			
+			pst2.executeUpdate();
+			int id = 0;
+			ResultSet generatedKeys = pst2.getGeneratedKeys();
+			if (generatedKeys.next()) {
+                id = generatedKeys.getInt(1);
+            }
+			
+			pst1.setInt(1, id);
+			pst1.setString(2, empleado.getPosicion());
+			pst1.setInt(3, empleado.getSalario());
+			pst1.setBoolean(4, empleado.isDeportivo());
 
-			pst.execute();
+			pst1.executeUpdate();
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 			return false;
@@ -164,15 +180,15 @@ public class GestionEmpleados {
 	private List<String[]> toListEmpleados(ResultSet rs) throws SQLException {
 		List<String[]> result = new ArrayList<>();
 		while (rs.next()) {
-			String id = rs.getString(1);
-			String dni = rs.getString(2);
-			String nombre = rs.getString(3);
-			String apellido = rs.getString(4);
-			String telefono = rs.getString(5);
-			String fecha_nacimiento = (rs.getString(6));
-			String posicion = rs.getString(7);
-			int salario = rs.getInt(8);
-			boolean esDeportivo = rs.getBoolean(9);
+			String id = rs.getString("id");
+			String dni = rs.getString("dni");
+			String nombre = rs.getString("nombre");
+			String apellido = rs.getString("apellido");
+			String telefono = rs.getString("telefono");
+			String fecha_nacimiento = (rs.getString("fecha_nacimiento"));
+			String posicion = rs.getString("posicion");
+			int salario = rs.getInt("salario");
+			boolean esDeportivo = rs.getBoolean("es_deportivo");
 			result.add(new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
 					esDeportivo).formateaEmpleado());
 		}
