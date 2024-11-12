@@ -107,6 +107,7 @@ public class SwingJardineros extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingJardineros(EmpleadosService empleadosService) {
+		setTitle("Innovazione Progretti Sportiva - Asignar tareas jardineros");
 		this.service = empleadosService;
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingJardineros.class.getResource("/ips/img/logo.png")));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
