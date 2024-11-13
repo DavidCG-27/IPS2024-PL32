@@ -23,6 +23,9 @@ public class Main {
 		SwingInicio sw = new SwingInicio();
 		sw.run();
 		
+//		SwingVenderJugadores sw = new SwingVenderJugadores(null, new EmpleadosService());
+//		sw.setVisible(true);
+		
 		
 
 	}

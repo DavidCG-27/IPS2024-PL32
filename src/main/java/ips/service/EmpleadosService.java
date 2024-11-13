@@ -595,4 +595,13 @@ public class EmpleadosService {
 		return gestEmpl.findTareasByJardineroId(jardinero_id);
 	}
 
+	public List<String[]> getJugadoresParaEquipo(String id_equipo) {
+		return gestEquipos.getJugadores(id_equipo);
+	}
+
+	public boolean venderJugador(String id_jugador) {
+		return gestEquipos.venderJugador(id_jugador);
+		
+	}
+
 }
