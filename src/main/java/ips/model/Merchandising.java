@@ -5,24 +5,24 @@ public class Merchandising {
 	private String nombre;
 	private TipoProducto tipo;
 	private double precio;
-	
-	
-	
+	private int unidades;
 	
 	public Merchandising(int id, String nombre, TipoProducto tipo, double precio) {
-		super();
+		this(id, nombre, tipo, precio, 0);
+	}
+	
+	public Merchandising(int id, String nombre, TipoProducto tipo, double precio, int unidades) {
 		this.id = id;
 		this.nombre = nombre;
 		this.tipo = tipo;
 		this.precio = precio;
+		this.unidades=unidades;
 	}
 
 	
 	public int getId() {
 		return id;
 	}
-
-
 
 
 	public String getNombre() {
@@ -37,13 +37,13 @@ public class Merchandising {
 	}
 
 
-
-
 	public TipoProducto getTipo() {
 		return tipo;
 	}
 
-
+	public int getUnidades() {
+		return unidades;
+	}
 
 
 	public enum TipoProducto {

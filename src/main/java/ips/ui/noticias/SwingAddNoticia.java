@@ -57,7 +57,7 @@ public class SwingAddNoticia extends JDialog {
         setBackground(Color.WHITE);
         this.sw = sw;
         sw.setVisible(false);
-        setTitle("Añadir Noticia");
+        setTitle("Innovazione Progretti Sportiva - Añadir Noticia");
         setSize(400, 400);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);

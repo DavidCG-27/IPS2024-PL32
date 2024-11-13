@@ -101,9 +101,13 @@ public class SwingInicio extends JFrame {
         String nombreUsuario = getTxtNombreUsuario().getText().trim();
         String contrasena = new String(getTxtContrasena().getPassword()).trim();
         Credenciales c = service.inicioSesion(nombreUsuario, contrasena);
-        if (c != null) {
+        if (c != null) { 
             procesar(c.getRol());
-        } else {
+        }else if(service.verificar(nombreUsuario)) {
+            JOptionPane.showMessageDialog(SwingInicio.this, "El campo de contraseña no coincide.\nCompruebe la contraseña introducida", "Info", JOptionPane.INFORMATION_MESSAGE);
+
+        }
+        else {
             JOptionPane.showMessageDialog(SwingInicio.this, "Este usuario no esta registrado.\nCompruebe la informacion introducida", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
