@@ -55,6 +55,11 @@ public class SwingJardineros extends JDialog {
 	private String dniYNombreEmpleado;
 	private String nombreInstalacion;
 
+	private int horaIni;
+	private int minIni;
+	private int horaFin;
+	private int minFin;
+	
 	private JPanel contentPane;
 	private JPanel pnIzquierdo;
 	private JPanel pnCentral;
@@ -97,16 +102,13 @@ public class SwingJardineros extends JDialog {
 	private JPanel pnTareas;
 	private JLabel lbTareas;
 	private JScrollPane scrTareas;
-	private int horaIni;
-	private int minIni;
-	private int horaFin;
-	private int minFin;
 	private JTable tablaTareas;
 
 	/**
 	 * Create the frame.
 	 */
 	public SwingJardineros(EmpleadosService empleadosService) {
+		setTitle("Innovazione Progretti Sportiva - Asignar tareas jardineros");
 		this.service = empleadosService;
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingJardineros.class.getResource("/ips/img/logo.png")));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -826,7 +828,7 @@ public class SwingJardineros extends JDialog {
 		return btActualizarVista;
 	}
 
-	private JPanel getPnDia() {
+	private JPanel getPnDia() {	
 		if (pnDia == null) {
 			pnDia = new JPanel();
 			pnDia.setBackground(Color.WHITE);

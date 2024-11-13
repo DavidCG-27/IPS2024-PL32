@@ -55,7 +55,6 @@ INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES
 (20, 'Jugador', 2000.00, 1),
 (21, 'Entrenador', 2500.00, 1),
 (22, 'Entrenador', 2500.00, 1);
-
 -- Insertar en la tabla Accionistas (asumiendo que el usuario con id = 2 es accionista)
 INSERT INTO Accionistas (id, estado) VALUES 
 (5, 1);
@@ -159,3 +158,31 @@ INSERT INTO Noticias (titulo, contenido, imagen) VALUES
 ('Desarrollo de una vacuna innovadora', 'Científicos anuncian avances en una nueva vacuna que podría mejorar la inmunización contra diversas enfermedades.', 'src/main/resources/img/imagen2.jpg'),
 ('Aumento de empleos en tecnología', 'La industria tecnológica experimenta un crecimiento que ha generado más empleos y nuevas oportunidades laborales.', NULL),
 ('Festival de cine internacional', 'El festival reúne a cineastas de todo el mundo y presenta estrenos exclusivos.', NULL);
+
+
+-- Ejemplos para Tareas de Jardineros
+
+-- Insertamos jardineros (tanto en la tabla Usuarios como en Empleados)
+INSERT INTO Usuarios (id, dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES 
+(900, '1A', 'Paco', 'Fran', '984989452', 'Plaza Mayor 303', '1895-05-30'),
+(901, '2A', 'Carmen', 'Polo', '984989452', 'Plaza Mayor 303', '1900-05-30');
+
+INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES 
+(900, 'Jardinería', 3500.00, 0),
+(901, 'Jardinería', 3000.00, 0);
+
+-- Insertamos sus horarios de trabajo
+INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES 
+(1000, '08:00', '10:00', 'Lunes'),
+(1001, '10:00', '18:00', '2024-11-30'),
+(1002, '15:00', '16:00', 'Martes');
+
+INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
+(900, 1000, 'TRABAJO', 'SEMANAL'),
+(901, 1001, 'TRABAJO', 'DIARIO'),
+(901, 1002, 'TRABAJO', 'SEMANAL');
+
+--Insertamos un entrenamiento en una instalación para un equipo en un horario asignado a un jardinero
+-- Entrenamiento del Sporting en 'Campo de entrenamiento 2' de 15:00 - 16:00
+INSERT INTO Asignacion_entrenamiento (horario_id, equipo_id, instalacion_id) VALUES
+(1002, 1, 5);

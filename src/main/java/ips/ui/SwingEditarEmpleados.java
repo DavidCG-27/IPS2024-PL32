@@ -8,6 +8,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -77,6 +78,8 @@ public class SwingEditarEmpleados extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingEditarEmpleados(EmpleadosService service) {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingEditarEmpleados.class.getResource("/ips/img/logoPqn.png")));
+		setTitle("Innovazione Progretti Sportiva - Modificar Empleados");
 		id_empleado=-1;
 		this.service=service;
 		setModal(true);

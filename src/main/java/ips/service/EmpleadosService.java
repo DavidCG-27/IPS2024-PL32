@@ -4,9 +4,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
+import ips.model.Credenciales;
 import ips.model.Empleado;
 import ips.model.Merchandising;
-import ips.model.NuevasCredenciales;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
@@ -83,7 +83,7 @@ public class EmpleadosService {
 			String nombre,	String apellido, String telefono, String fecha_nacimiento, String posicion, int salario,
 			boolean esDeportivo) {
 
-		NuevasCredenciales nuevasCredenciales = new NuevasCredenciales(username, password, posicion);
+		Credenciales nuevasCredenciales = new Credenciales(username, password, posicion);
 		Empleado nuevoEmpleado = crearEmpleado(dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario,
 				esDeportivo);
 		return this.gestEmpl.aniadirEmpleados(service, nuevasCredenciales, nuevoEmpleado);
