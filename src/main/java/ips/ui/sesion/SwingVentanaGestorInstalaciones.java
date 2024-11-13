@@ -217,7 +217,7 @@ public class SwingVentanaGestorInstalaciones extends JFrame {
             panelBotonesGeneral.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGeneral.add(createButtonGeneral("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
             panelBotonesGeneral.add(createButtonGeneral("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService), Color.orange));
             panelBotonesGeneral.add(createButtonGeneral("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
             panelBotonesGeneral.add(createButtonGeneral("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
         }

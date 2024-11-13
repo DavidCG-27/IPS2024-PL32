@@ -1,7 +1,5 @@
 package ips.service;
 
-import java.util.List;
-
 import ips.model.Campaña;
 import ips.repository.GestionAcciones;
 import ips.repository.GestionCampañas;
@@ -20,9 +18,7 @@ public class CampañaService {
 	public void lanzarCampaña(int acciones) {
 		int id = gestCampañas.insertCampaña(1, acciones);
 		this.campaña = new Campaña(id, acciones, acciones, 1);
-		List<Integer> ids = gestAcciones.findNumAcciones(campaña.getId(), acciones);
-		gestAcciones.linkCampaña(ids, campaña.getId());
-		ids.clear();
+		gestAcciones.crearAcciones(id, acciones);
 	}
 
 	public int getFase() {

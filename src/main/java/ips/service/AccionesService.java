@@ -38,10 +38,6 @@ public class AccionesService {
 		gestAcciones.quitarVenta(ids);
 	}
 
-	public int getAccionistaId() {
-		return accionista.getId();
-	}
-
 	public void setPrecampaña(int idPrecampaña) {
 		accionista.setPrecampaña(idPrecampaña);
 	}
@@ -81,8 +77,8 @@ public class AccionesService {
 		return gestAcciones.insertarAccionista(id);
 	}
 
-	public int getTotalAcciones() {
-		return gestAcciones.getNumeroAcciones(getAccionistaId());
+	public int getTotalAcciones(int id) {
+		return gestAcciones.getNumeroAcciones(id);
 	}
 
 }

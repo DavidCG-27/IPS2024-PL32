@@ -50,7 +50,7 @@ public class GestionCredenciales {
      * @return
      */
     public Credenciales findCredenciales(String usuario, String contrasena) {
-        String sentencia = "SELECT rol, contrasena FROM Credenciales WHERE usuario = ?";
+        String sentencia = "SELECT * from credenciales WHERE usuario = ?";
         try (Connection con = db.getConnection(); 
              PreparedStatement pst = con.prepareStatement(sentencia)) {
             
@@ -60,9 +60,9 @@ public class GestionCredenciales {
             if (rs.next()) {
                 String rol = rs.getString("rol");
                 String contrasenaGuardada = rs.getString("contrasena");
-                
+                int id = rs.getInt("id");                
                 if (verificarContrasena(contrasena, contrasenaGuardada)) {
-                    return new Credenciales(usuario, contrasena, rol);
+                    return new Credenciales(usuario, contrasena, rol, id);
                 }
             }
         } catch (SQLException e) {

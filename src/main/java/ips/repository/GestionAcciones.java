@@ -48,6 +48,8 @@ public class GestionAcciones {
 	private static final String SQL_UPDATE_ESTADO = "update accionistas set "
 			+ " estado = ? where id = ?";
 	
+	private static final String SQL_INSERT_ACCIONES = "insert into acciones (campaña_id) values (?)";
+	
 	 
 	private static Database db = new Database();
 
@@ -353,6 +355,26 @@ public class GestionAcciones {
 			pst.setInt(1, estado);
 			pst.setInt(2, id);
 			pst.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+
+	public void crearAcciones(int id, int acciones) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_INSERT_ACCIONES);
+			for (int i = 0; i < acciones; i++){
+				pst.setInt(1, id);
+				pst.executeUpdate();
+			}
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {

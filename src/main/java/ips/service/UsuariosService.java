@@ -1,6 +1,5 @@
 package ips.service;
 
-import ips.model.Accionista;
 import ips.repository.GestionUsuarios;
 
 public class UsuariosService {
@@ -21,9 +20,6 @@ private GestionUsuarios gestUser;
 		return idUsuario;
 	}
 	
-	public Accionista logIn(int id) {
-		return gestUser.logged(id);
-	}
 
 	public boolean existeUsuario(String dni) {
 		return gestUser.existeUsuario(dni);

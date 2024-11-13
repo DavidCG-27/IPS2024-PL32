@@ -138,6 +138,13 @@ INSERT INTO VentasMerchandising (factura_id, merch_id, cantidad) VALUES
 (1, 1, 2),
 (1, 2, 1);
 
+insert into acciones (accionista_id) values (5),(5),(5);
+insert into campañas (acciones_totales, acciones_disponibles, estado, fase_actual) values
+	(9, 9, 1, 1);
+insert into acciones (campaña_id) values (1),(1),(1),(1),(1),(1),(1),(1),(1);
+
+
+
 INSERT INTO Noticias (titulo, contenido, imagen) VALUES
 ('Nuevas medidas en educación', 'El gobierno ha propuesto una serie de reformas educativas que prometen mejorar el sistema de enseñanza a nivel nacional.', 'src/main/resources/img/imagen1.jpg'),
 ('Exposición de arte moderno', 'La galería de arte local albergará una exposición de arte moderno hasta el próximo mes.', 'src/main/resources/img/imagen2.jpg'),

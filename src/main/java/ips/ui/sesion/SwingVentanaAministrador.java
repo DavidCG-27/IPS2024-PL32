@@ -42,7 +42,6 @@ import ips.ui.SwingHistorialVentas;
 import ips.ui.SwingHorarioEmpleados;
 import ips.ui.SwingJardineros;
 import ips.ui.SwingLanzarCampañas;
-import ips.ui.SwingLogin;
 import ips.ui.SwingTienda;
 import ips.ui.noticias.SwingCrearNoticias;
 import ips.ui.noticias.SwingMostrarNoticias;
@@ -169,7 +168,7 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
-            panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.orange));
+            //panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.orange));
         }
         return panelBotonesGestion;
     }
@@ -235,7 +234,7 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGeneral.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGeneral.add(createButtonGeneral("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
             panelBotonesGeneral.add(createButtonGeneral("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService), Color.orange));
             panelBotonesGeneral.add(createButtonGeneral("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
             panelBotonesGeneral.add(createButtonGeneral("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
         }

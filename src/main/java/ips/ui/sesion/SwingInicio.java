@@ -143,6 +143,7 @@ public class SwingInicio extends JFrame {
                 this.setVisible(false);
                 break;
             default:
+            	service.reset();
                 new SwingVentanaSinUsuario(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;

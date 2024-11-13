@@ -111,36 +111,51 @@ public class SwingComprarCampaña extends JDialog {
 	
 	private void comprobarUsuario() {
 		if (existeCampaña()) {
-			if (!credencialesService.getUsuarioActual().getRol().equals("Accionista")
-					&& campañaService.getFase() != 3) {
-				JOptionPane.showMessageDialog(null, "No eres Accionista no puedes comprar hasta la fase 3", "Info", JOptionPane.INFORMATION_MESSAGE);
-				getBtnConfirmarCampaña_1().setEnabled(true);
+			if (credencialesService.getUsuarioActual() != null && campañaService.getFase() != 3) {
+				if (credencialesService.getUsuarioActual().getRol().equals("Accionista")
+						&& campañaService.getFase() != 3) {
+					JOptionPane.showMessageDialog(null, "No eres Accionista no puedes comprar hasta la fase 3", "Info", JOptionPane.INFORMATION_MESSAGE);
+				}
+				else if (!credencialesService.getUsuarioActual().getRol().equals("Accionista")
+						&& campañaService.getFase() == 3) {
+					getBtnRegistro().setVisible(true);
+				}
+				else {
+					accionesService.setAccionista(new Accionista(credencialesService.getUsuarioActual().getUsuarioId()));
+					getBtnConfirmarCampaña_1().setEnabled(true);
+					precampaña();
+				}
+				this.setVisible(true);
+				actualizarVista();
 			}
-			else if (!credencialesService.getUsuarioActual().getRol().equals("Accionista")
-					&& campañaService.getFase() == 3) {
-				getBtnRegistro().setVisible(true);
+			else {
+				if (campañaService.getFase() == 3) {
+					getBtnRegistro().setVisible(true);
+					actualizarVista();
+					this.setVisible(true);
+				} else {
+					JOptionPane.showMessageDialog(null, "Hasta la 3 fase de la campaña no puedes registrarte \n"
+							+ "La fase actual es: " + campañaService.getFase(), "Info", JOptionPane.INFORMATION_MESSAGE);
+				
+				}
 			}
 		} else {
 			JOptionPane.showMessageDialog(null, "No hay ninguna campaña activa", "Info", JOptionPane.INFORMATION_MESSAGE);
-
 		}
 	}
 
 	public void cambioComprar() {
-		if (existeCampaña()) {
-			CardLayout cl = (CardLayout) (contentPane.getLayout());
-	        cl.show(contentPane, "ventanaCompra");
-	        actualizarVista();
-	        precampaña();
-		}
-		else {
-		}
+		CardLayout cl = (CardLayout) (contentPane.getLayout());
+	    cl.show(contentPane, "ventanaCompra");
+	    actualizarVista();
+	    getBtnConfirmarCampaña_1().setEnabled(true);
+	    precampaña();
 	}
 	
 	protected void precampaña() {
-		int idPrecampaña = campañaService.findPrecampaña(accionesService.getAccionistaId());
+		int idPrecampaña = campañaService.findPrecampaña(credencialesService.getUsuarioActual().getUsuarioId());
 		if (idPrecampaña == -1) {
-			idPrecampaña = campañaService.crearPrecampaña(accionesService.getAccionistaId(),
+			idPrecampaña = campañaService.crearPrecampaña(credencialesService.getUsuarioActual().getUsuarioId(),
 					accionesService.getTotal());
 		}
 		accionesService.setPrecampaña(idPrecampaña);
@@ -327,13 +342,10 @@ public class SwingComprarCampaña extends JDialog {
 		if (camposCorrectos()) {
 			userService.insertarUsuario(getTfDni().getText(), getTfNombre().getText(),
 					getTfApellido().getText());
-			int id = accionesService.registrarAccionista(userService.getId());
-			accionesService.setAccionista(new Accionista(id));
+			credencialesService.registro(userService.getId(), getTxtUsuario().getText(), 
+					new String(this.getPasswordField_1().getPassword()).trim(), "Accionista");
+			accionesService.registrarAccionista(userService.getId());
 			cambioComprar();
-			if (existeCampaña() && campañaService.getFase() != 3) {
-				JOptionPane.showMessageDialog(null, "Tienes que esperar a la fase 3 \n" +
-						 "para poder comprar acciones", "info", JOptionPane.INFORMATION_MESSAGE);
-			}
 		}
 	}
 	
@@ -554,10 +566,54 @@ public class SwingComprarCampaña extends JDialog {
 	private JButton getBtnConfirmarCampaña_1() {
 		if (btnConfirmarCampaña_1 == null) {
 			btnConfirmarCampaña_1 = new JButton("Comprar");
+			btnConfirmarCampaña_1.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					comprar();
+				}
+			});
 			btnConfirmarCampaña_1.setEnabled(false);
 			btnConfirmarCampaña_1.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return btnConfirmarCampaña_1;
+	}
+	
+	private void comprar() {
+		if (suficientesAccionesDisponibles() && tengoSuficienteAcciones()) {
+			comprarAcciones();
+			facturaService.finalizarCompraAcciones((int)spinner.getValue() * 100);
+			getLblAccionesDispReales().setText(""+campañaService.getAccionesDisponibles());
+			spinner.setValue(1);
+			JOptionPane.showMessageDialog(null, "La compra se ha realizado con éxito", "info", JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
+	
+	private void comprarAcciones() {
+		int total = (int)spinner.getValue();
+		accionesService.comprarAccionesCampaña(campañaService.getCampañaId(),
+				credencialesService.getUsuarioActual().getUsuarioId(), total);
+		campañaService.restarAcciones(accionesService.getPrecampañaId(), total);
+	}
+	
+	private boolean suficientesAccionesDisponibles() {
+		if (campañaService.suficientesAccionesDisponibles(
+				(int) spinner.getValue())) {
+			return true;
+		}
+		JOptionPane.showMessageDialog(null, "No hay disponibles tantas acciones", "Error", JOptionPane.ERROR_MESSAGE);
+		return false;
+	}
+	
+	private boolean tengoSuficienteAcciones() {
+		if (campañaService.suficientesAcciones(accionesService.getPrecampañaId(),
+				credencialesService.getUsuarioActual().getUsuarioId(), (int) spinner.getValue())) {
+			return true;
+		}
+		else {
+			JOptionPane.showMessageDialog(null, "No puedes comprar más acciones "
+					+ "de las que tenias en \n propiedad antes de comenzar la campaña", "Error", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
 	}
 	private JButton getBtnSalir2_1() {
 		if (btnSalir2_1 == null) {

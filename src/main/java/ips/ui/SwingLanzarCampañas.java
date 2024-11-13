@@ -193,27 +193,17 @@ public class SwingLanzarCampañas extends JDialog {
 			btnLanzarCampaña.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
-					if (tieneAcciones()) {
-						int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro?\n");
-						if(value==JOptionPane.OK_OPTION) {
-							lanzarCampaña();
-							cambiarPantalla("card2");
-							spinner.setValue(1);
-						}
+					int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro?\n");
+					if(value==JOptionPane.OK_OPTION) {
+						lanzarCampaña();
+						cambiarPantalla("card2");
+						spinner.setValue(1);	
 					}
 				}
 			});
 			btnLanzarCampaña.setHorizontalTextPosition(SwingConstants.CENTER);
 		}
 		return btnLanzarCampaña;
-	}
-	
-	private boolean tieneAcciones() {
-		if (service.getAccionesTotales(1) > (int) getSpinner().getValue()) {
-			return true;
-		}
-		JOptionPane.showMessageDialog(null, "No tienes tantas acciones", "Información", JOptionPane.INFORMATION_MESSAGE);
-		return false;
 	}
 	
 	private void cambiarPantalla(String pantalla) {

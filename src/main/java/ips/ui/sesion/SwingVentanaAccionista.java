@@ -29,7 +29,6 @@ import ips.service.UsuariosService;
 import ips.ui.SwingCompraAbonos;
 import ips.ui.SwingCompraEntradas;
 import ips.ui.SwingComprarCampaña;
-import ips.ui.SwingLogin;
 import ips.ui.SwingTienda;
 import ips.ui.noticias.SwingMostrarNoticias;
 
@@ -140,7 +139,7 @@ public class SwingVentanaAccionista extends JFrame {
             panelBotonesGestion = new JPanel(new GridLayout(4, 3, 10, 10));
             panelBotonesGestion.setBackground(Color.WHITE);
             panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
-            panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.orange));
+            //panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService), Color.orange));
 }
         return panelBotonesGestion;
     }
@@ -206,7 +205,7 @@ public class SwingVentanaAccionista extends JFrame {
             panelBotonesGeneral.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGeneral.add(createButtonGeneral("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
             panelBotonesGeneral.add(createButtonGeneral("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service,userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service,userService, campañaService, accionesService, facturaService), Color.orange));
             panelBotonesGeneral.add(createButtonGeneral("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
             panelBotonesGeneral.add(createButtonGeneral("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
         }
