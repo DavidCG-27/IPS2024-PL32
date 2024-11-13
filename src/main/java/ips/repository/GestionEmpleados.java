@@ -10,8 +10,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import ips.model.Credenciales;
 import ips.model.Empleado;
-import ips.model.NuevasCredenciales;
 import ips.service.CredencialesService;
 import ips.util.Database;
 
@@ -88,7 +88,7 @@ public class GestionEmpleados {
 	 * @param empleado Empleado a añadir
 	 * @return true si se añadió correctamente o false en caso contrario
 	 */
-	public boolean aniadirEmpleados(CredencialesService service, NuevasCredenciales nc, Empleado empleado) {
+	public boolean aniadirEmpleados(CredencialesService service, Credenciales c, Empleado empleado) {
 		try (Connection con = db.getConnection();
 				PreparedStatement pst1 = con.prepareStatement(INSERT_USUARIO); 
 				PreparedStatement pst2 = con.prepareStatement(INSERT_EMPLEADO);
@@ -121,7 +121,7 @@ public class GestionEmpleados {
 						throw new SQLException("Fallo en la inserción de empleado.");
 					}
 					
-					if (!service.registro(id, nc.getUsername(), nc.getPassword(), nc.getRol())) {
+					if (!service.registro(id, c.getUsername(), c.getPassword(), c.getRol())) {
 						throw new SQLException("Fallo en la inserción de las credenciales");
 					}
 				} else {
