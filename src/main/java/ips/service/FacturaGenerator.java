@@ -45,10 +45,10 @@ public class FacturaGenerator {
 	public boolean generarFactura() {
 		String codigoFactura = generarCodigoFactura(15);
 		String facturaPath = "src/main/resources/plantilla_factura.docx";
-//		String pdfPath = "src/main/resources/factura" + codigoFactura + ".pdf";
+		String pdfPath = "src/main/resources/factura" + codigoFactura + ".pdf";
 
-		// String outputPath = System.getProperty("user.home") + File.separator +
-		// "Desktop" + File.separator + "factura_"+codigoFactura+".docx";
+//		 String outputPath = System.getProperty("user.home") + File.separator +
+//		 "Escritorio" + File.separator + "factura_"+codigoFactura+".docx";
 		String outputPath = "src/main/resources/factura" + codigoFactura + ".docx";
 		Map<String, String> replacements = new HashMap<>();
 		replacements.put("{FECHA_ACTUAL}", getFechaHoy(0));
@@ -57,9 +57,8 @@ public class FacturaGenerator {
 		replacements.put("{DIRECCION}", datosCliente[1]);
 		replacements.put("{TELEFONO}", datosCliente[2]);
 		replacements.put("{DNI_CLIENTE}", datosCliente[3]);
-		replacements.put("{FECHA_ENTREGA_FACTURA}", getFechaHoy(5));
-		replacements.put("{FECHA_ENTREGA_ENVIO}", getFechaHoy(15));
-		replacements.put("{FECHA_ENTREGA_ENVIO}", getFechaHoy(15));
+		replacements.put("{FECHA_ENTREGA_FACTURA}", getFechaHoy(0));
+		replacements.put("{FECHA_ENTREGA_ENVIO}", getFechaHoy(10));
 		replacements.put("{SUBTOTAL}", getSubtotal());
 		replacements.put("{IMPUESTOS}", getImpuestos());
 		replacements.put("{TOTAL}", getTotal());
@@ -116,7 +115,7 @@ public class FacturaGenerator {
 				row.getCell(0).setText(merch.getUnidades() + "");
 				row.getCell(1).setText(merch.getId() + "");
 				row.getCell(2).setText(merch.getNombre());
-				row.getCell(3).setText(merch.getPrecio() + "");
+				row.getCell(3).setText((merch.getPrecio()/merch.getUnidades()) + "");
 				row.getCell(4).setText(getPrecioTotalArticulo(merch));
 
 			}
@@ -136,8 +135,7 @@ public class FacturaGenerator {
 	}
 
 	private String getPrecioTotalArticulo(Merchandising merch) {
-		double p = merch.getPrecio() * (merch.getUnidades());
-		double pRedondeado = Math.round(p * 100) / 100;
+		double pRedondeado = Math.round(merch.getPrecio() * 100) / 100;
 		return (pRedondeado) + "";
 	}
 
