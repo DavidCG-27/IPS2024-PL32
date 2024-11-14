@@ -300,8 +300,7 @@ public class SwingTienda extends JFrame {
 		for (int i = 0; i < tableCesta.getRowCount(); i++) {
             String nombre = (String) tableCesta.getValueAt(i, 0); 
             String tipo = (String) tableCesta.getValueAt(i, 1); 
-            System.out.println(tableCesta.getValueAt(i, 2));
-            int unidades = Integer.parseInt((String)tableCesta.getValueAt(i, 2)); 
+            int unidades = Integer.parseInt(tableCesta.getValueAt(i, 2).toString()); 
             String precioSinFormato = ((String)tableCesta.getValueAt(i, 3));
             double precio = Double.parseDouble(precioSinFormato.replace(',', '.')); 
             

@@ -123,16 +123,23 @@ public class SwingFactura extends JDialog {
 	private void generarFactura() {
 		generadorFactura = new FacturaGenerator(getDatosCliente(), this.listMerch);
 		if(generadorFactura.generarFactura()) {
-			JOptionPane.showConfirmDialog(contentPane, "¡Factura generada con éxito!\nPodrá encontrarla en el escritorio de su dispositivo");
+			JOptionPane.showMessageDialog(contentPane, "¡Factura generada con éxito!\nPodrá encontrarla en el escritorio de su dispositivo");
 			dispose();
+			return;
 		}
-		JOptionPane.showConfirmDialog(contentPane, "ERROR\nAlgo ha salido mal","ERROR",JOptionPane.ERROR_MESSAGE);
+		JOptionPane.showMessageDialog(contentPane, "ERROR\nAlgo ha salido mal","ERROR",JOptionPane.ERROR_MESSAGE);
+		dispose();
+		return;
 
 	}
 
 	private String[] getDatosCliente() {
-		// TODO Auto-generated method stub
-		return null;
+		String[] datos = new String[5];
+		datos[0] = getTxNombre().getText();
+		datos[1] = getTxDireccion().getText();
+		datos[2] = getTxTlf().getText();
+		datos[3] = getTxNif().getText();
+		return datos;
 	}
 
 	private boolean comprobarDatos() {
