@@ -132,6 +132,7 @@ public class FacturaGenerator {
 			e.printStackTrace();
 			return false;
 		}
+		
 	}
 
 	private String getPrecioTotalArticulo(Merchandising merch) {
