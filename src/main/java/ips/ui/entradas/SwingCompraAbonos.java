@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.entradas;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

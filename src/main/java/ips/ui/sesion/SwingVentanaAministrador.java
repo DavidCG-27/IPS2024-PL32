@@ -27,24 +27,24 @@ import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
-import ips.ui.SwingAnadirEquipos;
-import ips.ui.SwingAnadirPartidos;
 import ips.ui.SwingAniadirEmpleados;
-import ips.ui.SwingAsignaFranjas;
-import ips.ui.SwingCompraAbonos;
-import ips.ui.SwingCompraEntradas;
-import ips.ui.SwingComprarCampaña;
-import ips.ui.SwingCreacionFranjas;
 import ips.ui.SwingEditarEmpleados;
-import ips.ui.SwingGestionarEntrenamientos;
 import ips.ui.SwingGestionarInstalaciones;
-import ips.ui.SwingHistorialVentas;
-import ips.ui.SwingHorarioEmpleados;
-import ips.ui.SwingJardineros;
-import ips.ui.SwingLanzarCampañas;
-import ips.ui.SwingTienda;
+import ips.ui.acciones.SwingComprarCampaña;
+import ips.ui.acciones.SwingLanzarCampañas;
+import ips.ui.entradas.SwingCompraAbonos;
+import ips.ui.entradas.SwingCompraEntradas;
+import ips.ui.equipos.SwingAnadirEquipos;
+import ips.ui.equipos.SwingGestionarEntrenamientos;
+import ips.ui.horarios.SwingAsignaFranjas;
+import ips.ui.horarios.SwingCreacionFranjas;
+import ips.ui.horarios.SwingHorarioEmpleados;
+import ips.ui.horarios.SwingJardineros;
 import ips.ui.noticias.SwingCrearNoticias;
 import ips.ui.noticias.SwingMostrarNoticias;
+import ips.ui.partidos.SwingAnadirPartidos;
+import ips.ui.tienda.SwingHistorialVentas;
+import ips.ui.tienda.SwingTienda;
 
 public class SwingVentanaAministrador extends JFrame {
 

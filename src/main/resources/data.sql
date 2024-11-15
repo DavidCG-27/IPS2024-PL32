@@ -81,6 +81,24 @@ INSERT INTO Instalaciones (nombre_instalacion) VALUES
 INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, id_primer_entrenador, id_segundo_entrenador) VALUES 
 ('Real Sporting Gijon', 1, 1, 9, 10);
 
+INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, id_primer_entrenador, id_segundo_entrenador) VALUES 
+('FC Barcelona', 1, 1, 9, 10),
+('Real Madrid', 1, 1, 9, 10),
+('Atlético de Madrid', 1, 1, 9, 10),
+('Sevilla FC', 1, 1, 9, 10),
+('Valencia CF', 1, 1, 9, 10),
+('Real Betis', 1, 1, 9, 10),
+('Villarreal CF', 1, 1, 9, 10),
+('Athletic Bilbao', 1, 1, 9, 10),
+('Real Sociedad', 1, 1, 9, 10),
+('Celta Vigo', 1, 1, 9, 10),
+('Granada CF', 1, 1, 9, 10),
+('Osasuna', 1, 1, 9, 10),
+('Espanyol', 1, 1, 9, 10),
+('Getafe', 1, 1, 9, 10),
+('Rayo Vallecano', 1, 1, 9, 10);
+
+
 -- Insertar en la tabla Asignacion_Empleados
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
 (23, 1, 'TRABAJO', 'DIARIO'),

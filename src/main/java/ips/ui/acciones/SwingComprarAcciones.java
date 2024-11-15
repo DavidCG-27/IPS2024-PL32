@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.acciones;
 
 
 import java.awt.BorderLayout;

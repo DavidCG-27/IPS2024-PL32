@@ -27,13 +27,13 @@ import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
-import ips.ui.SwingCompraAbonos;
-import ips.ui.SwingCompraEntradas;
-import ips.ui.SwingComprarCampaña;
-import ips.ui.SwingCreacionFranjas;
-import ips.ui.SwingGestionarEntrenamientos;
-import ips.ui.SwingTienda;
+import ips.ui.acciones.SwingComprarCampaña;
+import ips.ui.entradas.SwingCompraAbonos;
+import ips.ui.entradas.SwingCompraEntradas;
+import ips.ui.equipos.SwingGestionarEntrenamientos;
+import ips.ui.horarios.SwingCreacionFranjas;
 import ips.ui.noticias.SwingMostrarNoticias;
+import ips.ui.tienda.SwingTienda;
 
 public class SwingVentanaEntrenador extends JFrame {
 

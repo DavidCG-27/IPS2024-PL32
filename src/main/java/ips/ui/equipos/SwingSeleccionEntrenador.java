@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.equipos;
 
 
 import javax.swing.JFrame;
@@ -7,6 +7,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import ips.service.EmpleadosService;
+import ips.ui.horarios.SwingCreacionFranjas;
+
 import java.awt.Dialog.ModalExclusionType;
 import java.util.List;
 import java.awt.BorderLayout;
