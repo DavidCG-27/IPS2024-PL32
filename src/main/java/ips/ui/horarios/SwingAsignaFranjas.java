@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.horarios;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;

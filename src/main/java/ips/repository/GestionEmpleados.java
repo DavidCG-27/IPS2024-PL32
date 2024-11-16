@@ -24,8 +24,11 @@ public class GestionEmpleados {
 			"Director de comunicaciones", "Administrador", "Director deportivo" };
 
 	private static final String UPDATE_HORARIO = "UPDATE Horarios SET h_inicio = ?, h_fin = ? WHERE id = ?";
+	
 	private static final String INSERT_ASIGNACION_EMPLEADOS = "INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES (?, ?, ?, ?)";
+	
 	private static final String INSERT_HORARIO = "INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES (?, ?, ?)";
+	
 	private static final String SELECT_HORARIO_SEMANAL = "SELECT h.h_inicio, h.h_fin, h.id, h.fecha"
 			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
 			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
@@ -35,16 +38,16 @@ public class GestionEmpleados {
 	private static final String SELECT_EMPLEADOS = "SELECT * FROM Usuarios u JOIN Empleados e ON u.id = e.id";
 
 	private static final String SELECT_HORARIO_DIARIO = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
-			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
+			+ " FROM Usuarios e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
 			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
-			+ "  AND ae.tipo_horario = 'DIARIO'";
+			+ " AND ae.tipo_horario = 'DIARIO'";
 	private static final String SELECT_HORARIO_DIARIO_ANADIR = "SELECT h.h_inicio, h.h_fin, h.fecha, h.id"
 			+ " FROM Empleados e" + " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id"
 			+ " JOIN Horarios h ON ae.horario_id = h.id" + " WHERE e.id = ?" + "  AND ae.tipo_reserva = 'TRABAJO'"
 			+ "  AND ae.tipo_horario = 'DIARIO' AND h.fecha = ?";
 	private static final String DELETE_HORARIO = "DELETE FROM Asignacion_Empleados WHERE empleado_id = ? AND horario_id = ?";
 
-	private static final String FIND_ALL_BY_POSICION = "SELECT * FROM Empleados WHERE posicion = ?";
+	private static final String FIND_ALL_BY_POSICION = "SELECT * FROM Empleados e JOIN Usuarios u ON e.id = u.id WHERE posicion = ?";
 
 	private static final String FIND_HORARIO_DIARIO = "SELECT h.id, h.h_inicio, h.h_fin, h.fecha" + " FROM Empleados e"
 			+ " JOIN Asignacion_Empleados ae ON e.id = ae.empleado_id" + " JOIN Horarios h ON ae.horario_id = h.id"
@@ -57,28 +60,44 @@ public class GestionEmpleados {
 			+ "  AND ae.tipo_horario = 'SEMANAL' AND h.fecha = ?";
 
 	private static final String FIND_INSTALACIONES_LIBRES = "SELECT i.id, i.nombre_instalacion "
-			+ "FROM Instalaciones i " + "WHERE i.id NOT IN ( " + "    SELECT ae.instalacion_id "
-			+ "    FROM Asignacion_entrenamiento ae " + "	 JOIN Horarios h ON ae.horario_id = h.id"
-			+ "    WHERE h.h_inicio = ? AND h.h_fin = ?" + ") " + "OR i.id NOT IN ( " + "    SELECT aj.instalacion_id "
-			+ "    FROM Asignacion_Jardineros aj " + "    WHERE aj.h_inicio = ? AND aj.h_fin = ?"
-			+ "	 AND aj.empleado_id = ?" + ")";
-
+	+ "	   FROM Instalaciones i WHERE i.id NOT IN "
+	+ "	   (SELECT ae.instalacion_id "
+	+ "    FROM Asignacion_entrenamiento ae JOIN Horarios h ON ae.horario_id = h.id "
+	+ "		WHERE (h.h_inicio <= ? AND h.h_fin >= ?)"
+	+ "		OR (h.h_inicio <= ? AND h.h_fin >= ?)"
+	+ "		OR (? <= h.h_inicio AND ? >= h.h_fin))"
+	+ "	   AND i.id NOT IN "
+	+ "    (SELECT aj.instalacion_id FROM Asignacion_Jardineros aj "
+	+ "		WHERE (aj.h_inicio <= ? AND aj.h_fin >= ?)"
+	+ "		OR (aj.h_inicio <= ? AND aj.h_fin >= ?)"
+	+ "		OR (? <= aj.h_inicio AND ? >= aj.h_fin)"
+	+ "		AND aj.empleado_id = ?)";
+	
 	private static final String INSERT_ASIGNACION_JARDINEROS = "INSERT INTO Asignacion_Jardineros (empleado_id, h_inicio, h_fin, instalacion_id) "
 			+ "VALUES (?, ?, ?, ?)";
 
 	private static final String DELETE_HORARIO_FECHA = "DELETE FROM Asignacion_Empleados " + "WHERE horario_id IN ("
 			+ "    SELECT h.id FROM Horarios h WHERE h.fecha = ?" + ") AND empleado_id = ?";
-	private static final String FIND_TAREAS_BY_JARDINERO_ID = "SELECT e.dni, e.nombre, i.nombre_instalacion, a.h_inicio, a.h_fin "
-			+ "FROM Asignacion_Jardineros a " + "JOIN Empleados e ON e.id = a.empleado_id "
+	
+	private static final String FIND_TAREAS_BY_JARDINERO_ID = "SELECT u.dni, u.nombre, i.nombre_instalacion, a.h_inicio, a.h_fin "
+			+ "FROM Asignacion_Jardineros a " + "JOIN Empleados e ON e.id = a.empleado_id JOIN Usuarios u ON u.id = e.id "
 			+ "JOIN Instalaciones i ON i.id = a.instalacion_id " + "WHERE a.empleado_id = ?";
+	
 	private static final String SELECT_EMPLEADO = "SELECT u.nombre, u.apellido, u.telefono, u.fecha_nacimiento, e.salario FROM Usuarios u JOIN Empleados e ON e.id=u.id WHERE e.id = ?";
+	
 	private static final String DELETE_EMPLEADOS = "DELETE FROM Empleados WHERE id = ?";
+	
 	private static final String DELETE_USUARIO = "DELETE FROM Usuarios WHERE id = ?";
+	
 	private static final String UPDATE_EMPLEADO = "UPDATE Empleados SET salario = ? WHERE id = ?";
+	
 	private static final String UPDATE_USUARIO = "UPDATE Usuarios SET dni = ?, nombre = ?, apellido = ?, telefono = ?, "
 			+ "fecha_nacimiento = ? WHERE id = ?";
+	
 	private static final String INSERT_USUARIO = "INSERT INTO Usuarios (dni, nombre, apellido, telefono, fecha_nacimiento) VALUES (?,?,?,?,?)";
+	
 	private static final String INSERT_CREDENCIALES = "INSERT INTO Credenciales (id, usuario, contrasena, rol) VALUES (?,?,?,?)";
+	
 	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?)";
 	/**
@@ -616,11 +635,21 @@ public class GestionEmpleados {
 		try {
 			con = db.getConnection();
 			pst = con.prepareStatement(FIND_INSTALACIONES_LIBRES);
+//			pst.setString(1, horaIni);
+//			pst.setString(2, horaFin);
+//			pst.setString(3, horaIni);
+//			pst.setString(4, horaFin);
+//			pst.setInt(5, jardinero_id);
+			
 			pst.setString(1, horaIni);
 			pst.setString(2, horaFin);
 			pst.setString(3, horaIni);
 			pst.setString(4, horaFin);
-			pst.setInt(5, jardinero_id);
+			pst.setString(5, horaIni);
+			pst.setString(6, horaFin);
+			pst.setString(7, horaIni);
+			pst.setString(8, horaFin);
+			pst.setInt(9, jardinero_id);
 			ResultSet rs = pst.executeQuery();
 			return toInstalacionesList(rs);
 		} catch (SQLException e) {

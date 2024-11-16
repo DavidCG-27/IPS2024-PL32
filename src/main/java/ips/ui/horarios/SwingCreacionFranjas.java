@@ -1,39 +1,40 @@
-package ips.ui;
-
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import com.toedter.calendar.JCalendar;
-
-import ips.service.EmpleadosService;
+package ips.ui.horarios;
 
 import java.awt.BorderLayout;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JButton;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.FlowLayout;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.ActionEvent;
-import javax.swing.JSpinner;
-import javax.swing.JTable;
-import javax.swing.SpinnerDateModel;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.Calendar;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ScrollPaneConstants;
+import javax.swing.SpinnerDateModel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.event.ChangeEvent;
-import javax.swing.JScrollPane;
-import javax.swing.ScrollPaneConstants;
+
+import com.toedter.calendar.JCalendar;
+
+import ips.service.EmpleadosService;
+import ips.ui.equipos.SwingSeleccionEntrenador;
 
 public class SwingCreacionFranjas extends JFrame {
 	
@@ -108,6 +109,7 @@ public class SwingCreacionFranjas extends JFrame {
 		if (btnCerrar == null) {
 			btnCerrar = new JButton("Cancelar");
 			btnCerrar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					dispose();
 				}
@@ -120,6 +122,7 @@ public class SwingCreacionFranjas extends JFrame {
 		if (btnConfirmar == null) {
 			btnConfirmar = new JButton("Confirmar");
 			btnConfirmar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					intentoDeAgregarFranja();
 				}
@@ -314,7 +317,7 @@ public class SwingCreacionFranjas extends JFrame {
 	   
 	}
 	
-	void cargarJugadores(String entrenadorDNI) {
+	public void cargarJugadores(String entrenadorDNI) {
 			DefaultTableModel model = new DefaultTableModel();
 			String[] columnas = new String[] { "DNI", "Nombre", "Apellido", "Fecha Nacimiento", "Salario" };
 			for (String col : columnas) {
@@ -358,6 +361,7 @@ public class SwingCreacionFranjas extends JFrame {
 		if (btnSeleccionEntrenador == null) {
 			btnSeleccionEntrenador = new JButton("Selecciona Entrenador");
 			btnSeleccionEntrenador.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					creaVentanaSeleccionEntrenador();
 				}

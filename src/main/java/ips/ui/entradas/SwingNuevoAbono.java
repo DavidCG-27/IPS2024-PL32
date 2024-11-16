@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.entradas;
 
 import javax.swing.*;
 import com.toedter.calendar.JDateChooser;

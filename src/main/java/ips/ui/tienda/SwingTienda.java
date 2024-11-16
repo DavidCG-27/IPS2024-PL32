@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.tienda;
 
 
 import java.awt.BorderLayout;
@@ -10,6 +10,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
@@ -28,12 +29,15 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import ips.model.Merchandising;
+import ips.model.Merchandising.TipoProducto;
 import ips.service.FacturaService;
 import ips.service.TiendaService;
 
 public class SwingTienda extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	private List<Merchandising> listaMerchandising;
+	
 	private JPanel contentPane;
 	private TiendaService tiendaService;
 	private FacturaService facturaService;
@@ -90,7 +94,8 @@ public class SwingTienda extends JFrame {
 		contentPane.add(getPanelProductos(), BorderLayout.WEST);
 		contentPane.add(getPanelAction(), BorderLayout.CENTER);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		rellenarTablaProductos(tiendaService.getMerchandising());
+		listaMerchandising = tiendaService.getMerchandising();
+		rellenarTablaProductos(listaMerchandising);
 	}
 	
 	private void rellenarTablaProductos(List<Merchandising> lista) {
@@ -273,6 +278,11 @@ public class SwingTienda extends JFrame {
 								JOptionPane.showMessageDialog(null, "Se ha enviado el correo");
 							}
 						}
+						value = JOptionPane.showConfirmDialog(contentPane, "¿Desea generar una factura de la compra?");
+						if(value==JOptionPane.OK_OPTION) {
+							SwingFactura sw = new SwingFactura(getArticulosComprados());
+							sw.setVisible(true);
+						}
 						inicializarInterfaz();
 						inicializarLogica();
 						
@@ -285,6 +295,33 @@ public class SwingTienda extends JFrame {
 		return btnFinalizar;
 	}
 	
+	private List<Merchandising> getArticulosComprados() {
+		List<Merchandising> articuloComprados = new ArrayList<>();
+		for (int i = 0; i < tableCesta.getRowCount(); i++) {
+            String nombre = (String) tableCesta.getValueAt(i, 0); 
+            String tipo = (String) tableCesta.getValueAt(i, 1); 
+            int unidades = Integer.parseInt(tableCesta.getValueAt(i, 2).toString()); 
+            String precioSinFormato = ((String)tableCesta.getValueAt(i, 3));
+            double precio = Double.parseDouble(precioSinFormato.replace(',', '.')); 
+            
+            Merchandising merch = new Merchandising(getIdPorNombre(nombre), nombre, toTipoMerch(tipo), precio, unidades);
+            articuloComprados.add(merch);
+        }
+		return articuloComprados;
+	}
+	
+	private TipoProducto toTipoMerch(String tipo) {
+		return TipoProducto.valueOf(tipo);
+	}
+
+	private int getIdPorNombre(String nombre) {
+		for(Merchandising m : listaMerchandising) {
+			if(m.getNombre().equals(nombre))
+				return m.getId();
+		}
+		return 0;
+	}
+
 	private void inicializarLogica() {
 		tiendaService.inicializarListas();
 	}

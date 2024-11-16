@@ -1,5 +1,5 @@
 
-package ips.ui;
+package ips.ui.horarios;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -195,6 +195,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingHorarioEmpleados(EmpleadosService service) {
+		setTitle("Innovazione Progretti Sportiva - Añadir Horarios");
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingHorarioEmpleados.class.getResource("/ips/img/logo.png")));
 		id_empleado = -1;
 		id_horario_diario = -1;

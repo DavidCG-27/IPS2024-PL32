@@ -1,5 +1,4 @@
-package ips.ui;
-
+package ips.ui.acciones;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -26,7 +25,6 @@ import javax.swing.table.DefaultTableModel;
 
 import ips.service.AccionesService;
 import ips.service.CredencialesService;
-
 
 public class SwingComprarAcciones extends JDialog {
 
@@ -688,3 +686,4 @@ public class SwingComprarAcciones extends JDialog {
 		return btnAtras2;
 	}
 }
+

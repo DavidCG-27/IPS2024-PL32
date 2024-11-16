@@ -1,5 +1,5 @@
 
-package ips.ui;
+package ips.ui.partidos;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -89,6 +89,7 @@ public class SwingAnadirPartidos extends JDialog {
 	private JRadioButton rbEsImportanteSi;
 	private JRadioButton rbEsImportanteNo;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private JButton btImportarPartidos;
 
 	/**
 	 * Create the frame.
@@ -559,6 +560,7 @@ public class SwingAnadirPartidos extends JDialog {
 			panelBotones.setBackground(Color.WHITE);
 			panelBotones.add(getBtnsalir());
 			panelBotones.add(getBtnContinuar());
+			panelBotones.add(getBtImportarPartidos());
 		}
 		return panelBotones;
 	}
@@ -626,5 +628,26 @@ public class SwingAnadirPartidos extends JDialog {
 			buttonGroup.add(rbEsImportanteNo);
 		}
 		return rbEsImportanteNo;
+	}
+	private JButton getBtImportarPartidos() {
+		if (btImportarPartidos == null) {
+			btImportarPartidos = new JButton("Importar");
+			btImportarPartidos.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					importarPartidos();
+				}
+			});
+		}
+		return btImportarPartidos;
+	}
+	
+	private void importarPartidos() {
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de importar partidos desde un archivo externo?\nLos datos no añadidos se perderán", "Importar partidos", JOptionPane.QUESTION_MESSAGE);
+		if(value==JOptionPane.OK_OPTION) {
+			SwingImportarPartidos sw = new SwingImportarPartidos();
+			sw.setVisible(true);
+			dispose();
+		}
 	}
 }
