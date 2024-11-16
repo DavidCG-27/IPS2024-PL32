@@ -28,6 +28,7 @@ import ips.service.TiendaService;
 import ips.service.UsuariosService;
 import ips.ui.SwingCompraAbonos;
 import ips.ui.SwingCompraEntradas;
+import ips.ui.SwingComprarAcciones;
 import ips.ui.SwingComprarCampaña;
 import ips.ui.SwingTienda;
 import ips.ui.noticias.SwingMostrarNoticias;
@@ -139,7 +140,7 @@ public class SwingVentanaAccionista extends JFrame {
             panelBotonesGestion = new JPanel(new GridLayout(4, 3, 10, 10));
             panelBotonesGestion.setBackground(Color.WHITE);
             panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
-            //panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService), Color.orange));
+            panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingComprarAcciones(accionesService, service).setVisible(true), Color.orange));
 }
         return panelBotonesGestion;
     }

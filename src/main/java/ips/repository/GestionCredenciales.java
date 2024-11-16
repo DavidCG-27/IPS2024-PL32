@@ -29,7 +29,7 @@ public class GestionCredenciales {
             
             String contrasenaHasheada = hashContrasena(contrasena);
             
-            pst.setInt(2, id);
+            pst.setInt(1, id);
             pst.setString(2, usuario);
             pst.setString(3, contrasenaHasheada);
             pst.setString(4, rol);

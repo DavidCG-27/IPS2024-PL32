@@ -229,6 +229,11 @@ public class SwingLanzarCampañas extends JDialog {
 		int acciones = (int) spinner.getValue();
 		service.lanzarCampaña(acciones);
 		getLbAccionesDispReales().setText(""+service.getAccionesDisponibles());
+		precampaña();
+	}
+	
+	private void precampaña() {
+		service.crearPrecampaña();
 	}
 	
 	private JPanel getVentana2() {
@@ -527,6 +532,7 @@ public class SwingLanzarCampañas extends JDialog {
 					int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de terminar la campaña?\n");
 					if(value==JOptionPane.OK_OPTION) {
 						cambiarPantalla("card1");
+						service.terminarCampaña();
 					}
 				}
 			});

@@ -58,7 +58,7 @@ INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES
 
 -- Insertar en la tabla Accionistas (asumiendo que el usuario con id = 2 es accionista)
 INSERT INTO Accionistas (id, estado) VALUES 
-(5, 1);
+(5, 0);
 
 -- Insertar en la tabla Horarios
 INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES 
@@ -139,8 +139,10 @@ INSERT INTO VentasMerchandising (factura_id, merch_id, cantidad) VALUES
 (1, 2, 1);
 
 insert into acciones (accionista_id) values (5),(5),(5);
+
 insert into campañas (acciones_totales, acciones_disponibles, estado, fase_actual) values
-	(9, 9, 1, 1);
+	(9, 9, 1, 3);
+insert into precampañas (campaña_id, accionista_id, acciones_restantes) values (1, 5, 3);
 insert into acciones (campaña_id) values (1),(1),(1),(1),(1),(1),(1),(1),(1);
 
 

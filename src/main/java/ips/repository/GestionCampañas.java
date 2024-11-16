@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 
 import ips.model.Campaña;
 import ips.util.Database;
@@ -19,11 +20,8 @@ public class GestionCampañas {
 	
 	private static final String SQL_EXISTE_CAMPAÑA = "select * from campañas "
 			+ " where estado = 1";
-
-	private static final String SQL_INSERT_PRECAMPAÑAS = "INSERT INTO Precampañas "
-			+ "(campaña_id, accionista_id, acciones_restantes) VALUES (?, ?, ?)";
 	
-	private static final String SQL_FIND_PRECAMPAÑAS = "select acciones_restantes from precampañas"
+	private static final String SQL_FIND_PRECAMPAÑAS = "select id from precampañas"
 			+ " where campaña_id = ? and accionista_id = ?";
 	
 	private static final String SQL_RESTAR_ACCIONES = "update campañas set "
@@ -34,6 +32,12 @@ public class GestionCampañas {
 	
 	private static final String SQL_UPDATE_FASE = "update campañas set "
 			+ " fase_actual = ? where id = ?";
+	
+	private static final String SQL_INSERT_PRECAMPAÑAS = "insert into precampañas "
+			+ "(campaña_id, accionista_id, acciones_restantes) values (?, ?, ?) ";
+	
+	private static final String SQL_GET_PRECAMPAÑA_ACCIONES = "select acciones_restantes"
+			+ " from precampañas where campaña_id = ? and accionista_id = ?";
 	
 	private static Database db = new Database();
 	
@@ -102,32 +106,6 @@ public class GestionCampañas {
 			if (con != null) {try{con.close(); }catch (Exception e) {}}
 		}
 		return null;
-	}
-
-	public int crearPrecampaña(int id, int accionistaId, int total) {
-		Connection con = null;
-		PreparedStatement pst = null;
-		ResultSet rs = null;
-		try {
-			con = DriverManager.getConnection(db.getUrl());
-			pst = con.prepareStatement(SQL_INSERT_PRECAMPAÑAS, 
-					PreparedStatement.RETURN_GENERATED_KEYS);			
-			pst.setInt(1, id);
-			pst.setInt(2, accionistaId);
-			pst.setInt(3, total);
-			pst.executeUpdate();
-			ResultSet generatedKeys = pst.getGeneratedKeys();
-			if (generatedKeys.next()) {
-                return generatedKeys.getInt(1);
-            }
-		} catch (SQLException e) {
-			e.printStackTrace();
-		} finally {
-			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
-			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
-			if (con != null) {try{con.close(); }catch (Exception e) {}}
-		}
-		return -1;
 	}
 
 	public int findPrecampaña(int campañaId, int accionistaId) {
@@ -218,6 +196,52 @@ public class GestionCampañas {
 			con = DriverManager.getConnection(db.getUrl());
 			pst = con.prepareStatement(SQL_FIND_PRECAMPAÑAS);			
 			pst.setInt(1, accionistaId);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+                return rs.getInt(1);
+            }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return -1;
+	}
+
+	public void crearPrecampaña(int campaña_id, List<Integer> accionistas_id, List<Integer> total_acciones) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_INSERT_PRECAMPAÑAS);	
+			for (int i = 0; i < accionistas_id.size(); i++) {
+				pst.setInt(1, campaña_id);
+				pst.setInt(2, accionistas_id.get(i));
+				pst.setInt(1, total_acciones.get(i));
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		 
+	}
+
+	public int getPrecampañasAcciones(int campaña_id, int accionistaId) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_PRECAMPAÑA_ACCIONES);			
+			pst.setInt(1, campaña_id);
+			pst.setInt(2, accionistaId);
 			rs = pst.executeQuery();
 			if (rs.next()) {
                 return rs.getInt(1);

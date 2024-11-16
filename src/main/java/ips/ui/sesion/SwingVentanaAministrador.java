@@ -33,6 +33,7 @@ import ips.ui.SwingAniadirEmpleados;
 import ips.ui.SwingAsignaFranjas;
 import ips.ui.SwingCompraAbonos;
 import ips.ui.SwingCompraEntradas;
+import ips.ui.SwingComprarAcciones;
 import ips.ui.SwingComprarCampaña;
 import ips.ui.SwingCreacionFranjas;
 import ips.ui.SwingEditarEmpleados;
@@ -168,7 +169,7 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
-            //panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.orange));
+            panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingComprarAcciones(accionesService, service).setVisible(true), Color.orange));
         }
         return panelBotonesGestion;
     }

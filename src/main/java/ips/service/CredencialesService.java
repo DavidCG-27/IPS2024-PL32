@@ -14,7 +14,7 @@ public class CredencialesService {
 	}
 
 	public boolean registro(int id, String usuario, String contrasena, String rol) {
-		return gestCred.aniadirCredenciales(id,usuario, contrasena, rol);
+		return gestCred.aniadirCredenciales(id, usuario, contrasena, rol);
 	}
 
 	public Credenciales inicioSesion(String usuario, String contrasena) {

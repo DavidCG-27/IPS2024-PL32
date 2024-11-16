@@ -1,5 +1,8 @@
 package ips.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import ips.model.Campaña;
 import ips.repository.GestionAcciones;
 import ips.repository.GestionCampañas;
@@ -59,19 +62,24 @@ public class CampañaService {
 	return campaña != null;
 	}
 
-	public int crearPrecampaña(int accionistaId, int total) {
-		return gestCampañas.crearPrecampaña(campaña.getId(), accionistaId, total);
+	public void crearPrecampaña() {
+		List<Integer> accionistas_id = gestAcciones.getAccionistas();
+		List<Integer> total_acciones = new ArrayList<Integer>();
+		for (int a: accionistas_id) {
+			total_acciones.add(gestAcciones.getNumeroAcciones(a));
+		}
+		gestCampañas.crearPrecampaña(campaña.getId(), accionistas_id, total_acciones);
 	}
 
 	public int getAccionesRestantes(int accionistaId) {
-		return findPrecampaña(accionistaId);
+		return gestCampañas.getPrecampañasAcciones(campaña.getId(), accionistaId);
 	}
 
 	public int findPrecampaña(int accionistaId) {
 		return gestCampañas.findPrecampaña(campaña.getId(), accionistaId);
 	}
 	
-	public boolean suficientesAcciones(int precampañaId, int accionistaId, int total) {
+	public boolean suficientesAcciones(int accionistaId, int total) {
 		if (getFase() == 1) {
 			if (getAccionesRestantes(accionistaId) >= total) {
 				return true;
@@ -94,7 +102,7 @@ public class CampañaService {
 			gestCampañas.restarAcciones(campaña.getAccionesDisponibles(),
 					campaña.getId());
 		}
-		gestCampañas.restarAccionesPrecampaña(id, total);
+		gestCampañas.restarAccionesPrecampaña(findPrecampaña(id), total);
 	}
 	
 }

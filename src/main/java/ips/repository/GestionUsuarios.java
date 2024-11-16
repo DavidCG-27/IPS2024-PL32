@@ -27,6 +27,7 @@ public class GestionUsuarios {
 			pst.setString(1, strings[0]);
 			pst.setString(2, strings[1]);
 			pst.setString(3, strings[2]);
+			pst.executeUpdate();
 			ResultSet generatedKeys = pst.getGeneratedKeys();
 			if (generatedKeys.next()) {
                 return generatedKeys.getInt(1);

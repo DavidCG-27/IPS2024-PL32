@@ -3,7 +3,6 @@ package ips.model;
 public class Accionista {
 	
 	private int id = -1;
-	private int precampañaId;
 	private int acciones_totales;
 	private int estado = 0;
 	
@@ -12,6 +11,13 @@ public class Accionista {
 		this.id = id;
 	}
 	
+
+	public Accionista(int id, int estado) {
+		this.id = id;
+		this.estado = estado;
+	}
+
+
 	public void cambiarEstado(int estado) {
 		this.estado = estado;
 	}
@@ -26,14 +32,6 @@ public class Accionista {
 
 	public int getAccionesTotales() {
 		return acciones_totales;
-	}
-	
-	public void setPrecampaña(int id) {
-		this.precampañaId = id;
-	}
-	
-	public int getPrecampaña() {
-		return this.precampañaId;
 	}
 	
 	public int getEstado() {
