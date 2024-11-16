@@ -104,6 +104,23 @@ public class Util {
     }
 	
 	/**
+	 * Comprueba si una fecha tiene el formato correcto y si es superior a la fecha actual.
+	 * @param fecha Fecha a comprobar
+	 * @return true si lo cumple o false en caso contrario
+	 */
+	public static boolean esFechaValida(String fecha) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        try {
+            LocalDate fechaParseada = LocalDate.parse(fecha, formatter);
+            return fechaParseada.isAfter(LocalDate.now());
+
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+	
+	/**
 	 * Devuelve true si es mayor de edad
 	 * @return
 	 */

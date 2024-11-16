@@ -2,10 +2,12 @@ package ips.service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import ips.model.Credenciales;
 import ips.model.Empleado;
+import ips.model.Equipo;
 import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntrenamientos;
@@ -593,6 +595,10 @@ public class EmpleadosService {
 
 	public List<String[]> findTareasJardinerosById(int jardinero_id) {
 		return gestEmpl.findTareasByJardineroId(jardinero_id);
+	}
+
+	public Optional<Equipo> findEquipo(int id) {
+		return gestEquipos.findEquipoById(id);
 	}
 
 }
