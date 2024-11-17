@@ -27,18 +27,11 @@ import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
-<<<<<<< HEAD
-import ips.ui.SwingCompraAbonos;
-import ips.ui.SwingCompraEntradas;
-import ips.ui.SwingComprarCampaña;
-import ips.ui.SwingTienda;
+import ips.ui.acciones.SwingComprarCampaña;
 import ips.ui.director_deportivo.SwingComprarJugadores;
 import ips.ui.director_deportivo.SwingVenderJugadores;
-=======
-import ips.ui.acciones.SwingComprarCampaña;
 import ips.ui.entradas.SwingCompraAbonos;
 import ips.ui.entradas.SwingCompraEntradas;
->>>>>>> refs/heads/main
 import ips.ui.noticias.SwingMostrarNoticias;
 import ips.ui.tienda.SwingTienda;
 
