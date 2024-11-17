@@ -2,6 +2,7 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -364,5 +365,84 @@ public class GestionEquipos {
         Equipo eq =new Equipo(idEquipo, nombre, esProfesional, esPrimerEquipo, categoria, idPrimerEntrenador, idSegundoEntrenador);
         return Optional.of(eq);
 	}
+
+	/**
+	 * Devuelve todos los jugadores disponibles para la venta
+	 * @return
+	 */
+	public List<String[]> getJugadoresEnVenta() {
+	    String sentencia = "SELECT * FROM Jugador_En_Venta";
+
+	    List<String[]> result = new ArrayList<>();
+	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia)) {
+	        ResultSet rs = pst.executeQuery();
+	        while (rs.next()) {
+	            String dni = rs.getString("dni");
+	            String nombre = rs.getString("nombre");
+	            String apellido = rs.getString("apellido");
+
+	            String fechaStr = rs.getString("fecha_nacimiento");
+	            Date fecha = null;
+	            if (fechaStr != null) {
+	                try {
+	                    fecha = Date.valueOf(fechaStr); 
+	                } catch (IllegalArgumentException e) {
+	                    // Manejo de errores si la conversión falla
+	                    System.out.println("Formato de fecha inválido: " + fechaStr);
+	                }
+	            }
+
+	            String telefono = rs.getString("telefono"); 
+	            double sueldo = rs.getDouble("salario");
+	            double precio = rs.getDouble("precio");
+	            String equipo = rs.getString("Equipo");
+
+	            String[] item = new String[8];
+	            item[0] = dni;
+	            item[1] = nombre;
+	            item[2] = apellido;
+	            item[3] = (fecha != null) ? fecha.toString() : ""; 
+	            item[4] = telefono;
+	            item[5] = String.valueOf(sueldo);
+	            item[6] = String.valueOf(precio);
+	            item[7] = equipo;
+
+	            result.add(item);
+	        }
+	        return result;
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	    }
+	    return result;
+	}
+
+	
+	/**
+	 * Elimina un jugador en venta en caso de ser comprado
+	 * @param dni
+	 * @return
+	 */
+	public boolean eliminarJugadorPorDni(String dni) {
+	    String sentencia = "DELETE FROM Jugador_En_Venta WHERE dni = ?";
+
+	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia)) {
+	        pst.setString(1, dni);
+
+	        int filasAfectadas = pst.executeUpdate();
+
+	        if (filasAfectadas > 0) {
+	            return true;
+	        } else {
+	            return false;
+	        }
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al eliminar el jugador");
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+
+
 
 }

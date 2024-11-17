@@ -226,3 +226,22 @@ INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_ho
 -- Entrenamiento del Sporting en 'Campo de entrenamiento 2' de 15:00 - 16:00
 INSERT INTO Asignacion_entrenamiento (horario_id, equipo_id, instalacion_id) VALUES
 (1002, 1, 5);
+
+--Jugadores disponibles para su compra online 
+INSERT INTO Jugador_En_Venta (dni, nombre, apellido, fecha_nacimiento, telefono, salario, precio, Equipo) VALUES
+('1234567890JV', 'Carlos', 'Ramírez', '1995-04-12', '612345678', 1500000.0, 5000000.0, 'Real Madrid'),
+('2345678901JV', 'Juan', 'González', '1993-08-19', '623456789', 1200000.0, 4500000.0, 'Barcelona'),
+('3456789012JV', 'Pedro', 'Pérez', '1996-02-25', '634567890', 1800000.0, 7000000.0, 'Atlético Madrid'),
+('4567890123JV', 'Luis', 'López', '1994-11-07', '645678901', 1600000.0, 5500000.0, 'Sevilla FC'),
+('5678901234JV', 'José', 'Martínez', '1997-01-15', '656789012', 1400000.0, 4000000.0, 'Valencia CF'),
+('6789012345JV', 'Marta', 'Fernández', '1994-03-30', '667890123', 1100000.0, 3500000.0, 'Real Betis'),
+('7890123456JV', 'Alberto', 'García', '1998-07-22', '678901234', 1250000.0, 3000000.0, 'Villarreal CF'),
+('8901234567JV', 'Sofía', 'Rodríguez', '1995-12-04', '689012345', 1000000.0, 4200000.0, 'Athletic Bilbao'),
+('9012345678JV', 'Antonio', 'Hernández', '1992-05-17', '690123456', 2000000.0, 7500000.0, 'Real Sociedad'),
+('0123456789JV', 'Isabel', 'Álvarez', '1996-10-03', '701234567', 1300000.0, 4500000.0, 'Celta Vigo'),
+('1239874560JV', 'Ricardo', 'Castro', '1994-12-12', '712345678', 1700000.0, 6000000.0, 'Espanyol'),
+('2349875671JV', 'Fernando', 'Vázquez', '1993-09-09', '723456789', 1450000.0, 4600000.0, 'Getafe CF'),
+('3459876782JV', 'Patricia', 'Gómez', '1997-06-21', '734567890', 1050000.0, 3800000.0, 'Granada CF'),
+('4569877893JV', 'Miguel', 'Torres', '1992-11-02', '745678901', 1900000.0, 8000000.0, 'Real Valladolid'),
+('5679878904JV', 'Cristina', 'Morales', '1998-05-30', '756789012', 1100000.0, 3500000.0, 'Mazorca');
+

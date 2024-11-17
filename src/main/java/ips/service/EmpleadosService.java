@@ -610,4 +610,8 @@ public class EmpleadosService {
 		
 	}
 
+	public List<String[]> getJugadoresALaVenta() {
+		return gestEquipos.getJugadoresEnVenta();
+	}
+
 }

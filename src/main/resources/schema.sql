@@ -22,6 +22,7 @@ DROP TABLE IF EXISTS Partidos;
 DROP TABLE IF EXISTS Abonos;
 DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
+DROP TABLE IF EXISTS Jugador_En_Venta;
 
 CREATE TABLE Credenciales (
 	id INTEGER PRIMARY KEY,
@@ -244,4 +245,15 @@ CREATE TABLE Asignacion_Jardineros (
     h_fin TEXT,
     instalacion_id INTEGER,
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
+);
+
+CREATE TABLE Jugador_En_Venta (
+    dni TEXT unique,
+    nombre TEXT,
+    apellido TEXT,
+    fecha_nacimiento DATE,
+    telefono TEXT,
+    salario REAL,
+    precio REAL,
+    Equipo TEXT  
 );
