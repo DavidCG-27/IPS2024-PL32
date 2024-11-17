@@ -103,7 +103,7 @@ public class SwingComprarJugadores extends JDialog {
 		setMinimumSize(new Dimension(900, 300)); 
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España : Añadir partidos");
+		setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername()+" : Comprar Jugadores");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

@@ -91,7 +91,7 @@ public class SwingVentanaDirectorDeportivo extends JFrame {
 		setBounds(100, 100, 1200, 400);
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(SwingVentanaDirectorDeportivo.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España : Menu director deportivo");
+		setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername());
 
 		contentPane = new JPanel(new BorderLayout(10, 10));
 		contentPane.setBackground(Color.WHITE);

@@ -82,7 +82,7 @@ public class SwingVenderJugadores extends JDialog {
 		setMinimumSize(new Dimension(1400, 390));
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España : Vender Jugadores");
+		setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername()+" : Vender Jugadores");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

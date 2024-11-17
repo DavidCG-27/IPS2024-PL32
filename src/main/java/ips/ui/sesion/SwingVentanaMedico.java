@@ -75,7 +75,7 @@ public class SwingVentanaMedico extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 1200, 400);
         setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaMedico.class.getResource("/ips/img/logo.png")));
-        setTitle("Innovazione Progretti Sportiva España : Menu medico");
+        setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername());
 
         contentPane = new JPanel(new BorderLayout(10, 10));
         contentPane.setBackground(Color.WHITE);

@@ -94,7 +94,7 @@ public class SwingVentanaAministrador extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 1200, 400);
         setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-        setTitle("Innovazione Progretti Sportiva España : Menu administrador");
+        setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername());
 
         contentPane = new JPanel(new BorderLayout(10, 10));
         contentPane.setBackground(Color.WHITE);
@@ -159,14 +159,14 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion.setBackground(Color.WHITE);
             panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGestion.add(createButton("Añadir Empleados", e -> new SwingAniadirEmpleados(service,empleadosService).setVisible(true), Color.green));
-            panelBotonesGestion.add(createButton("Añadir Equipos", e -> new SwingAnadirEquipos(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Añadir Equipos", e -> new SwingAnadirEquipos(empleadosService,service).setVisible(true), Color.BLUE));
             panelBotonesGestion.add(createButton("Añadir Horarios", e -> new SwingHorarioEmpleados(empleadosService).setVisible(true), Color.green));
-            panelBotonesGestion.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService).setVisible(true), Color.BLUE));
-            panelBotonesGestion.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Añadir Partidos", e -> new SwingAnadirPartidos(empleadosService,service).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService,service).setVisible(true), Color.BLUE));
             panelBotonesGestion.add(createButton("Asignar Entrevistas", e -> new SwingAsignaFranjas(empleadosService).setVisible(true), Color.red));
             panelBotonesGestion.add(createButton("Crear Franjas Entrevista", e -> new SwingCreacionFranjas(empleadosService).setVisible(true), Color.red));
             panelBotonesGestion.add(createButton("Crear Noticias", e -> new SwingCrearNoticias(noticiasService).setVisible(true), Color.green));
-            panelBotonesGestion.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Gestionar reservas instalaciones", e -> new SwingGestionarInstalaciones(empleadosService,service).setVisible(true), Color.BLUE));
             panelBotonesGestion.add(createButton("Historial de Ventas", e -> new SwingHistorialVentas(facturaService).setVisible(true), Color.orange));
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
