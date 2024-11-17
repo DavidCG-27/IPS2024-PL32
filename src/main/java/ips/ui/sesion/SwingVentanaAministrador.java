@@ -30,19 +30,11 @@ import ips.service.UsuariosService;
 import ips.ui.SwingAniadirEmpleados;
 import ips.ui.SwingEditarEmpleados;
 import ips.ui.SwingGestionarInstalaciones;
-<<<<<<< HEAD
-import ips.ui.SwingHistorialVentas;
-import ips.ui.SwingHorarioEmpleados;
-import ips.ui.SwingJardineros;
-import ips.ui.SwingLanzarCampañas;
-import ips.ui.SwingLogin;
-import ips.ui.SwingTienda;
-import ips.ui.director_deportivo.SwingComprarJugadores;
-import ips.ui.director_deportivo.SwingVenderJugadores;
-=======
 import ips.ui.acciones.SwingComprarAcciones;
 import ips.ui.acciones.SwingComprarCampaña;
 import ips.ui.acciones.SwingLanzarCampañas;
+import ips.ui.director_deportivo.SwingComprarJugadores;
+import ips.ui.director_deportivo.SwingVenderJugadores;
 import ips.ui.entradas.SwingCompraAbonos;
 import ips.ui.entradas.SwingCompraEntradas;
 import ips.ui.equipos.SwingAnadirEquipos;
@@ -51,7 +43,6 @@ import ips.ui.horarios.SwingAsignaFranjas;
 import ips.ui.horarios.SwingCreacionFranjas;
 import ips.ui.horarios.SwingHorarioEmpleados;
 import ips.ui.horarios.SwingJardineros;
->>>>>>> refs/heads/main
 import ips.ui.noticias.SwingCrearNoticias;
 import ips.ui.noticias.SwingMostrarNoticias;
 import ips.ui.partidos.SwingAnadirPartidos;
@@ -180,7 +171,6 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
-            panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.orange));
             panelBotonesGestion.add(createButton("Comprar Jugadores",
 					e -> new SwingComprarJugadores(service,empleadosService).setVisible(true), Color.BLUE));
 			panelBotonesGestion.add(createButton("Vender Jugadores",
