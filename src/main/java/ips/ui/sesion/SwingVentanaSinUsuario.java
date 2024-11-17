@@ -25,11 +25,11 @@ import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
-import ips.ui.SwingCompraAbonos;
-import ips.ui.SwingCompraEntradas;
-import ips.ui.SwingComprarCampaña;
-import ips.ui.SwingTienda;
+import ips.ui.acciones.SwingComprarCampaña;
+import ips.ui.entradas.SwingCompraAbonos;
+import ips.ui.entradas.SwingCompraEntradas;
 import ips.ui.noticias.SwingMostrarNoticias;
+import ips.ui.tienda.SwingTienda;
 
 public class SwingVentanaSinUsuario extends JFrame {
 
@@ -109,7 +109,7 @@ public class SwingVentanaSinUsuario extends JFrame {
 			panelBotones.setBorder(new EmptyBorder(10, 10, 10, 10));
 			panelBotones.add(createButton("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
 			panelBotones.add(createButton("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+			panelBotones.add(createButton("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService), Color.orange));
 			panelBotones.add(createButton("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
 			panelBotones.add(createButton("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
 		}

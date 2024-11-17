@@ -1,5 +1,4 @@
-package ips.ui;
-
+package ips.ui.acciones;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -25,7 +24,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import ips.service.AccionesService;
-
+import ips.service.CredencialesService;
 
 public class SwingComprarAcciones extends JDialog {
 
@@ -85,7 +84,7 @@ public class SwingComprarAcciones extends JDialog {
 	/**
 	 * Create the frame
 	 */
-	public SwingComprarAcciones(AccionesService service) {
+	public SwingComprarAcciones(AccionesService service, CredencialesService credencialesService) {
 		setModal(true);
 		this.accionesService = service;
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -99,6 +98,7 @@ public class SwingComprarAcciones extends JDialog {
 		contentPane.add(getVentana1(), "ventana1");
 		contentPane.add(getVentana2(), "ventana2");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		accionesService.setAccionista(credencialesService.getUsuarioActual().getUsuarioId());
 		rellenaTablaMisAcciones();
 		añadirAccionesAVenta();
 		ponerTotal();
@@ -686,3 +686,4 @@ public class SwingComprarAcciones extends JDialog {
 		return btnAtras2;
 	}
 }
+

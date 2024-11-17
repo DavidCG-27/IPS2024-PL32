@@ -1,4 +1,4 @@
-package ips.ui;
+package ips.ui.tienda;
 
 
 import javax.swing.JFrame;

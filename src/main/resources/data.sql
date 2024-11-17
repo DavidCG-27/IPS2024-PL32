@@ -70,7 +70,7 @@ INSERT INTO Es_Jugador(id_jugador, id_equipo) VALUES
 
 -- Insertar en la tabla Accionistas (asumiendo que el usuario con id = 2 es accionista)
 INSERT INTO Accionistas (id, estado) VALUES 
-(5, 1);
+(5, 0);
 
 -- Insertar en la tabla Horarios
 INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES 
@@ -93,6 +93,24 @@ INSERT INTO Instalaciones (nombre_instalacion) VALUES
 -- Insertar en la tabla Equipos (usando los IDs de los empleados entrenadores)
 INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, id_primer_entrenador, id_segundo_entrenador) VALUES 
 ('Real Sporting Gijon', 1, 1, 9, 10);
+
+INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, id_primer_entrenador, id_segundo_entrenador) VALUES 
+('FC Barcelona', 1, 1, 9, 10),
+('Real Madrid', 1, 1, 9, 10),
+('Atlético de Madrid', 1, 1, 9, 10),
+('Sevilla FC', 1, 1, 9, 10),
+('Valencia CF', 1, 1, 9, 10),
+('Real Betis', 1, 1, 9, 10),
+('Villarreal CF', 1, 1, 9, 10),
+('Athletic Bilbao', 1, 1, 9, 10),
+('Real Sociedad', 1, 1, 9, 10),
+('Celta Vigo', 1, 1, 9, 10),
+('Granada CF', 1, 1, 9, 10),
+('Osasuna', 1, 1, 9, 10),
+('Espanyol', 1, 1, 9, 10),
+('Getafe', 1, 1, 9, 10),
+('Rayo Vallecano', 1, 1, 9, 10);
+
 
 -- Insertar en la tabla Asignacion_Empleados
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
@@ -149,6 +167,15 @@ INSERT INTO Merchandising (nombre, tipo, precio) VALUES
 INSERT INTO VentasMerchandising (factura_id, merch_id, cantidad) VALUES 
 (1, 1, 2),
 (1, 2, 1);
+
+insert into acciones (accionista_id) values (5),(5),(5);
+
+insert into campañas (acciones_totales, acciones_disponibles, estado, fase_actual) values
+	(9, 9, 1, 3);
+insert into precampañas (campaña_id, accionista_id, acciones_restantes) values (1, 5, 3);
+insert into acciones (campaña_id) values (1),(1),(1),(1),(1),(1),(1),(1),(1);
+
+
 
 INSERT INTO Noticias (titulo, contenido, imagen) VALUES
 ('Nuevas medidas en educación', 'El gobierno ha propuesto una serie de reformas educativas que prometen mejorar el sistema de enseñanza a nivel nacional.', 'src/main/resources/img/imagen1.jpg'),

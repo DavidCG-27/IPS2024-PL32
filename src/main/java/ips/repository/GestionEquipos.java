@@ -8,7 +8,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+import ips.model.Equipo;
 import ips.util.Database;
 
 public class GestionEquipos {
@@ -326,6 +328,41 @@ public class GestionEquipos {
 			e.printStackTrace();
 		}
 		return exito;
+	}
+	
+	public Optional<Equipo> findEquipoById(int id) {
+		String query = "SELECT * FROM Equipos WHERE id_equipo = ?";
+		try {
+			Connection con = db.getConnection();
+			PreparedStatement pst = con.prepareStatement(query);
+			pst.setInt(1, (id));
+			return toEquipo(pst.executeQuery());
+		} catch (NumberFormatException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return Optional.empty();
+	}
+
+	private Optional<Equipo> toEquipo(ResultSet rs) throws SQLException {
+		if(!rs.next()) {
+			return Optional.empty();
+		}
+        int idEquipo = rs.getInt("id_equipo");
+        String nombre = rs.getString("nombre");
+        boolean esProfesional = rs.getInt("es_profesional") == 1;
+        
+        Boolean esPrimerEquipo = rs.getObject("es_primer_equipo") != null 
+                                 ? rs.getInt("es_primer_equipo") == 1 
+                                 : null;
+        
+        String categoria = rs.getString("categoria");
+        int idPrimerEntrenador = rs.getInt("id_primer_entrenador");
+        int idSegundoEntrenador = rs.getInt("id_segundo_entrenador");
+
+        Equipo eq =new Equipo(idEquipo, nombre, esProfesional, esPrimerEquipo, categoria, idPrimerEntrenador, idSegundoEntrenador);
+        return Optional.of(eq);
 	}
 
 }

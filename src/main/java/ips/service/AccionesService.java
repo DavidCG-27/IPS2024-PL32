@@ -38,51 +38,49 @@ public class AccionesService {
 		gestAcciones.quitarVenta(ids);
 	}
 
-	public int getAccionistaId() {
-		return accionista.getId();
-	}
-
-	public void setPrecampaña(int idPrecampaña) {
-		accionista.setPrecampaña(idPrecampaña);
-	}
-	
-	public int getPrecampañaId() {
-		return accionista.getPrecampaña();
-	}
-
-	public void comprarAccionesCampaña(int campañaId, int accionistaId, int value) {
+	public void comprarAccionesCampaña(int campañaId, int value) {
 		List<Integer> ids = gestAcciones.getAccionesAComprarCampaña(campañaId, value);
-		gestAcciones.comprarAccionesCampaña(accionistaId, ids);
+		gestAcciones.comprarAccionesCampaña(accionista.getId(), ids);
 		accionista.cambiarEstado(0);
 		gestAcciones.actualizarEstadoAccionista(accionista.getId(), 0);
 	}
 
-	public void setAccionista(Accionista accionista) {
-		this.accionista = accionista;
+	public void setAccionista(int id) {
+		this.accionista = gestAcciones.findAccionistas(id);
+		this.accionista.setAccionesTotales(gestAcciones.getNumeroAcciones(id));
 	}
 
 	public List<Integer> getAccionesAComprar() {
 		return gestAcciones.getAccionesAComprar(accionista.getId());
 	}
 
+	
+	public int getEstado() {
+		return accionista.getEstado();
+	}
 	public void comprarAcciones(List<Integer> ids) {
 		List<Integer> accionistas = gestAcciones.findAccionistas(ids);
 		gestAcciones.comprarAcciones(ids, accionista.getId());
 		for (int id: accionistas) {
 			int total = gestAcciones.getNumeroAcciones(id);
 			if (total == 0) {
-				accionista.cambiarEstado(0);
+				accionista.cambiarEstado(1);
 				gestAcciones.actualizarEstadoAccionista(id, 1);
 			}
 		}
 	}
 
-	public int registrarAccionista(int id) {
-		return gestAcciones.insertarAccionista(id);
+	public void registrarAccionista(int id) {
+		gestAcciones.insertarAccionista(id);
+		setAccionista(id);
 	}
 
 	public int getTotalAcciones() {
 		return gestAcciones.getNumeroAcciones(getAccionistaId());
+	}
+	
+	public int getAccionistaId() {
+		return accionista.getId();
 	}
 
 }

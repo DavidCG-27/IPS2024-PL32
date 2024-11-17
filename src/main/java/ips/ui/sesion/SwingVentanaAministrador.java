@@ -27,17 +27,10 @@ import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
-import ips.ui.SwingAnadirEquipos;
-import ips.ui.SwingAnadirPartidos;
 import ips.ui.SwingAniadirEmpleados;
-import ips.ui.SwingAsignaFranjas;
-import ips.ui.SwingCompraAbonos;
-import ips.ui.SwingCompraEntradas;
-import ips.ui.SwingComprarCampaña;
-import ips.ui.SwingCreacionFranjas;
 import ips.ui.SwingEditarEmpleados;
-import ips.ui.SwingGestionarEntrenamientos;
 import ips.ui.SwingGestionarInstalaciones;
+<<<<<<< HEAD
 import ips.ui.SwingHistorialVentas;
 import ips.ui.SwingHorarioEmpleados;
 import ips.ui.SwingJardineros;
@@ -46,8 +39,24 @@ import ips.ui.SwingLogin;
 import ips.ui.SwingTienda;
 import ips.ui.director_deportivo.SwingComprarJugadores;
 import ips.ui.director_deportivo.SwingVenderJugadores;
+=======
+import ips.ui.acciones.SwingComprarAcciones;
+import ips.ui.acciones.SwingComprarCampaña;
+import ips.ui.acciones.SwingLanzarCampañas;
+import ips.ui.entradas.SwingCompraAbonos;
+import ips.ui.entradas.SwingCompraEntradas;
+import ips.ui.equipos.SwingAnadirEquipos;
+import ips.ui.equipos.SwingGestionarEntrenamientos;
+import ips.ui.horarios.SwingAsignaFranjas;
+import ips.ui.horarios.SwingCreacionFranjas;
+import ips.ui.horarios.SwingHorarioEmpleados;
+import ips.ui.horarios.SwingJardineros;
+>>>>>>> refs/heads/main
 import ips.ui.noticias.SwingCrearNoticias;
 import ips.ui.noticias.SwingMostrarNoticias;
+import ips.ui.partidos.SwingAnadirPartidos;
+import ips.ui.tienda.SwingHistorialVentas;
+import ips.ui.tienda.SwingTienda;
 
 public class SwingVentanaAministrador extends JFrame {
 
@@ -171,11 +180,15 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
+<<<<<<< HEAD
             panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingLogin(userService, accionesService).setVisible(true), Color.orange));
             panelBotonesGestion.add(createButton("Comprar Jugadores",
 					e -> new SwingComprarJugadores(service,empleadosService).setVisible(true), Color.BLUE));
 			panelBotonesGestion.add(createButton("Vender Jugadores",
 					e -> new SwingVenderJugadores(service,empleadosService).setVisible(true), Color.BLUE));
+=======
+            panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingComprarAcciones(accionesService, service).setVisible(true), Color.orange));
+>>>>>>> refs/heads/main
         }
         return panelBotonesGestion;
     }
@@ -241,7 +254,7 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGeneral.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGeneral.add(createButtonGeneral("Comprar Entradas", e -> new SwingCompraEntradas(entradasService).setVisible(true), Color.red));
             panelBotonesGeneral.add(createButtonGeneral("Tienda", e -> new SwingTienda(tiendaService, facturaService).setVisible(true), Color.orange));
-            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService).setVisible(true), Color.orange));
+            panelBotonesGeneral.add(createButtonGeneral("Acciones de Campañas", e -> new SwingComprarCampaña(service, userService, campañaService, accionesService, facturaService), Color.orange));
             panelBotonesGeneral.add(createButtonGeneral("Mostrar noticias", e -> new SwingMostrarNoticias(noticiasService).setVisible(true), Color.green));
             panelBotonesGeneral.add(createButtonGeneral("Abonos", e -> new SwingCompraAbonos(entradasService).setVisible(true), Color.red));
         }
