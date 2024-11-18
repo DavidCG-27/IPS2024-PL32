@@ -6,10 +6,13 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
@@ -17,7 +20,9 @@ import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.table.DefaultTableModel;
 
+import ips.model.Jugador;
 import ips.model.Partido;
+import ips.service.NoticiasService;
 import ips.service.PartidosService;
 
 public class SwingCronicaPartidos extends JDialog {
@@ -38,8 +43,8 @@ public class SwingCronicaPartidos extends JDialog {
 	private JPanel panel_6;
 	private JPanel panel_7;
 	private JPanel panel_8;
-	private JLabel lblPartido_1;
-	private JLabel lblPartidoAct_1;
+	private JLabel lblPartido;
+	private JLabel lblPartidoAct;
 	private JLabel lblResultado;
 	private JSpinner spinnerLocal;
 	private JLabel lblNewLabel;
@@ -52,14 +57,13 @@ public class SwingCronicaPartidos extends JDialog {
 	private JScrollPane scrollPane_1;
 	private JTable tableJugadores;
 	private JPanel panel_11;
-	private JButton btnSeleccionaJugador;
 	private JPanel panel_12;
 	private JPanel panel_13;
 	private JLabel lblMinutos;
 	private JSpinner spinnerMinutos;
 	private JPanel panel_14;
 	private JLabel lblGoles;
-	private JSpinner spinnerMinutos_1;
+	private JSpinner spinnerGoles;
 	private JPanel panel_15;
 	private JPanel panel_16;
 	private JPanel panel_17;
@@ -69,28 +73,38 @@ public class SwingCronicaPartidos extends JDialog {
 	private JButton btnConfirmar;
 	private JButton btnSalir;
 	private JLabel lblFaltasProvocadas;
-	private JSpinner spinnerMinutos_5;
+	private JSpinner spinnerFaltasProvocadas;
 	private JLabel lblFaltasRecibidas;
-	private JSpinner spinnerMinutos_4;
+	private JSpinner spinnerFaltasRecibidas;
 	private JLabel lblRojas;
-	private JSpinner spinnerMinutos_3;
+	private JSpinner spinnerRojas;
 	private JLabel lblAmarillas;
-	private JSpinner spinnerMinutos_2;
+	private JSpinner spinnerAmarillas;
 	private JLabel lblAsistencias;
-	private JSpinner spinnerMinutos_2_1;
+	private JSpinner spinnerAsistencias;
 	private PartidosService partidosService;
+	private JPanel panel_21;
+	private JPanel panel_22;
+	private JButton btnSeleccionaJugador;
+	private JLabel lblJugador;
+	private JLabel lblJugadorReal;
+	private JButton btnGrabadDatos;
+	private NoticiasService noticiasService;
 
 
 	/**
 	 * Create the dialog.
 	 */
-	public SwingCronicaPartidos(PartidosService partidosService) {
+	public SwingCronicaPartidos(PartidosService partidosService, NoticiasService noticiasService) {
+		this.noticiasService = noticiasService;
 		this.partidosService = partidosService;
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 600, 400);
+		setBounds(100, 100, 743, 400);
+		setMinimumSize(new Dimension(400, 300));
 		setLocationRelativeTo(null);
 		getContentPane().add(getPanel(), BorderLayout.NORTH);
 		getContentPane().add(getPanel_1(), BorderLayout.CENTER);
+		partidosService.inicializar();
 		rellenarPartidosDisputados();
 	}
 
@@ -107,7 +121,7 @@ public class SwingCronicaPartidos extends JDialog {
 	            tableModel.addRow(rowData);  
 		}
 	}
-
+	
 	private JPanel getPanel() {
 		if (panel == null) {
 			panel = new JPanel();
@@ -126,8 +140,8 @@ public class SwingCronicaPartidos extends JDialog {
 		if (panel_1 == null) {
 			panel_1 = new JPanel();
 			panel_1.setLayout(new CardLayout(0, 0));
-			panel_1.add(getVentana1(), "name_31300408383100");
-			panel_1.add(getVentana2(), "name_32957258851000");
+			panel_1.add(getVentana1(), "ventana1");
+			panel_1.add(getVentana2(), "ventana2");
 		}
 		return panel_1;
 	}
@@ -153,7 +167,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JScrollPane getScrollPane() {
 		if (scrollPane == null) {
 			scrollPane = new JScrollPane();
-			scrollPane.setPreferredSize(new Dimension(350, 200));
+			scrollPane.setPreferredSize(new Dimension(550, 200));
 			scrollPane.setViewportView(getTablePartidos());
 		}
 		return scrollPane;
@@ -204,9 +218,25 @@ public class SwingCronicaPartidos extends JDialog {
 	private JButton getBtnSeleeccionarPartido() {
 		if (btnSeleeccionarPartido == null) {
 			btnSeleeccionarPartido = new JButton("Seleeccionar Partido");
+			btnSeleeccionarPartido.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					seleccionarPartido();
+				}
+			});
 			btnSeleeccionarPartido.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return btnSeleeccionarPartido;
+	}
+	
+	public void seleccionarPartido() {
+		 int filaSeleccionada = getTablePartidos().getSelectedRow(); 
+		 if (filaSeleccionada != -1) {
+			 getBtnSiguiente().setEnabled(true);
+			 Partido partido = partidosService.partidoSeleccionado(filaSeleccionada);
+			 getLblPartidoAct().setText(partido.getEquipoLocal().getNombre()
+					 + " vs " + partido.getEquipoVisitante().getNombre());
+		 }
 	}
 	private JPanel getPanel_5() {
 		if (panel_5 == null) {
@@ -231,8 +261,8 @@ public class SwingCronicaPartidos extends JDialog {
 	private JPanel getPanel_7() {
 		if (panel_7 == null) {
 			panel_7 = new JPanel();
-			panel_7.add(getLblPartido_1());
-			panel_7.add(getLblPartidoAct_1());
+			panel_7.add(getLblPartido());
+			panel_7.add(getLblPartidoAct());
 		}
 		return panel_7;
 	}
@@ -246,20 +276,20 @@ public class SwingCronicaPartidos extends JDialog {
 		}
 		return panel_8;
 	}
-	private JLabel getLblPartido_1() {
-		if (lblPartido_1 == null) {
-			lblPartido_1 = new JLabel("Partido:");
-			lblPartido_1.setPreferredSize(new Dimension(45, 13));
-			lblPartido_1.setFont(new Font("Tahoma", Font.PLAIN, 12));
+	private JLabel getLblPartido() {
+		if (lblPartido == null) {
+			lblPartido = new JLabel("Partido:");
+			lblPartido.setPreferredSize(new Dimension(45, 13));
+			lblPartido.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
-		return lblPartido_1;
+		return lblPartido;
 	}
-	private JLabel getLblPartidoAct_1() {
-		if (lblPartidoAct_1 == null) {
-			lblPartidoAct_1 = new JLabel("");
-			lblPartidoAct_1.setFont(new Font("Tahoma", Font.PLAIN, 12));
+	private JLabel getLblPartidoAct() {
+		if (lblPartidoAct == null) {
+			lblPartidoAct = new JLabel("");
+			lblPartidoAct.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
-		return lblPartidoAct_1;
+		return lblPartidoAct;
 	}
 	private JLabel getLblResultado() {
 		if (lblResultado == null) {
@@ -293,7 +323,7 @@ public class SwingCronicaPartidos extends JDialog {
 		if (panel_9 == null) {
 			panel_9 = new JPanel();
 			FlowLayout flowLayout = (FlowLayout) panel_9.getLayout();
-			flowLayout.setVgap(35);
+			flowLayout.setVgap(50);
 			panel_9.add(getBtnSiguiente());
 			panel_9.add(getBtnAtras());
 		}
@@ -302,10 +332,35 @@ public class SwingCronicaPartidos extends JDialog {
 	private JButton getBtnSiguiente() {
 		if (btnSiguiente == null) {
 			btnSiguiente = new JButton("Siguiente");
+			btnSiguiente.setEnabled(false);
+			btnSiguiente.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					CardLayout cl = (CardLayout) (getPanel_1().getLayout());
+				    cl.show(getPanel_1(), "ventana2");
+				    rellenarTablaJugadores();
+					partidosService.grabarResultado((int)getSpinnerLocal().getValue(),
+							(int)getSpinnerVisitante().getValue());
+				}
+			});
 			btnSiguiente.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return btnSiguiente;
 	}
+	
+	private void rellenarTablaJugadores() {
+		DefaultTableModel tableModel = (DefaultTableModel) getTableJugadores().getModel();
+		tableModel.setRowCount(0);
+		for (Jugador jugador: partidosService.getPartidoSeleccionado().getEquipoLocal().getJugadores()) {
+			Object[] rowData = {
+	                jugador.getDni(),
+	                jugador.getNombre(), 
+	                jugador.getApellido() 
+	            };
+	            tableModel.addRow(rowData);  
+		}
+	}
+	
 	private JButton getBtnAtras() {
 		if (btnAtras == null) {
 			btnAtras = new JButton("Atras");
@@ -334,7 +389,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JScrollPane getScrollPane_1() {
 		if (scrollPane_1 == null) {
 			scrollPane_1 = new JScrollPane();
-			scrollPane_1.setPreferredSize(new Dimension(350, 200));
+			scrollPane_1.setPreferredSize(new Dimension(550, 200));
 			scrollPane_1
 			.setViewportView(getTableJugadores());
 		}
@@ -367,16 +422,11 @@ public class SwingCronicaPartidos extends JDialog {
 	private JPanel getPanel_11() {
 		if (panel_11 == null) {
 			panel_11 = new JPanel();
-			panel_11.add(getBtnSeleccionaJugador());
+			panel_11.setLayout(new GridLayout(0, 2, 0, 0));
+			panel_11.add(getPanel_21());
+			panel_11.add(getPanel_22());
 		}
 		return panel_11;
-	}
-	private JButton getBtnSeleccionaJugador() {
-		if (btnSeleccionaJugador == null) {
-			btnSeleccionaJugador = new JButton("Seleccionar Jugador");
-			btnSeleccionaJugador.setFont(new Font("Tahoma", Font.PLAIN, 12));
-		}
-		return btnSeleccionaJugador;
 	}
 	private JPanel getPanel_12() {
 		if (panel_12 == null) {
@@ -420,7 +470,7 @@ public class SwingCronicaPartidos extends JDialog {
 		if (panel_14 == null) {
 			panel_14 = new JPanel();
 			panel_14.add(getLblGoles());
-			panel_14.add(getSpinnerMinutos_1());
+			panel_14.add(getSpinnerGoles());
 		}
 		return panel_14;
 	}
@@ -432,18 +482,18 @@ public class SwingCronicaPartidos extends JDialog {
 		}
 		return lblGoles;
 	}
-	private JSpinner getSpinnerMinutos_1() {
-		if (spinnerMinutos_1 == null) {
-			spinnerMinutos_1 = new JSpinner();
-			spinnerMinutos_1.setModel(new SpinnerNumberModel(0, 0, 90, 1));
+	private JSpinner getSpinnerGoles() {
+		if (spinnerGoles == null) {
+			spinnerGoles = new JSpinner();
+			spinnerGoles.setModel(new SpinnerNumberModel(0, 0, 90, 1));
 		}
-		return spinnerMinutos_1;
+		return spinnerGoles;
 	}
 	private JPanel getPanel_15() {
 		if (panel_15 == null) {
 			panel_15 = new JPanel();
 			panel_15.add(getLblAmarillas_1_1());
-			panel_15.add(getSpinnerMinutos_2_1_1());
+			panel_15.add(getSpinnerAsistencias());
 		}
 		return panel_15;
 	}
@@ -451,7 +501,7 @@ public class SwingCronicaPartidos extends JDialog {
 		if (panel_16 == null) {
 			panel_16 = new JPanel();
 			panel_16.add(getLblAmarillas_1());
-			panel_16.add(getSpinnerMinutos_2_1());
+			panel_16.add(getSpinnerAmarillas());
 		}
 		return panel_16;
 	}
@@ -459,7 +509,7 @@ public class SwingCronicaPartidos extends JDialog {
 		if (panel_17 == null) {
 			panel_17 = new JPanel();
 			panel_17.add(getLblRojas_1());
-			panel_17.add(getSpinnerMinutos_3_1());
+			panel_17.add(getSpinnerRojas());
 		}
 		return panel_17;
 	}
@@ -467,7 +517,7 @@ public class SwingCronicaPartidos extends JDialog {
 		if (panel_18 == null) {
 			panel_18 = new JPanel();
 			panel_18.add(getLblFaltasRecibidas_1());
-			panel_18.add(getSpinnerMinutos_4_1());
+			panel_18.add(getSpinnerFaltasRecibidas());
 		}
 		return panel_18;
 	}
@@ -477,28 +527,91 @@ public class SwingCronicaPartidos extends JDialog {
 			FlowLayout flowLayout = (FlowLayout) panel_19.getLayout();
 			flowLayout.setVgap(10);
 			panel_19.add(getLblFaltasProvocadas_1());
-			panel_19.add(getSpinnerMinutos_5_1());
+			panel_19.add(getSpinnerFaltasProvocadas());
 		}
 		return panel_19;
 	}
 	private JPanel getPanel_20() {
 		if (panel_20 == null) {
 			panel_20 = new JPanel();
-			panel_20.add(getBtnConfirmar_1());
+			FlowLayout flowLayout = (FlowLayout) panel_20.getLayout();
+			flowLayout.setVgap(10);
+			panel_20.add(getBtnGrabadDatos());
 			panel_20.add(getBtnSalir_1());
 		}
 		return panel_20;
 	}
-	private JButton getBtnConfirmar_1() {
+	private JButton getBtnConfirmar() {
 		if (btnConfirmar == null) {
 			btnConfirmar = new JButton("Confirmar");
+			btnConfirmar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					if (((int)getSpinnerLocal().getValue() >= partidosService.golesEquipo() + 
+							(int)getSpinnerGoles().getValue())){
+						if ((int)getSpinnerMinutos().getValue() == 0 &&
+							    ((int)getSpinnerGoles().getValue() > 0 ||
+							     (int)getSpinnerAsistencias().getValue() > 0 ||
+							     (int)getSpinnerAmarillas().getValue() > 0 ||
+							     (int)getSpinnerRojas().getValue() > 0 ||
+							     (int)getSpinnerFaltasProvocadas().getValue() > 0 ||
+							     (int)getSpinnerFaltasRecibidas().getValue() > 0)) {
+							JOptionPane.showMessageDialog(null, "No es posible que un jugador tenga varias estadísticas\n"
+									+ "con 0 minutos jugados", "error", JOptionPane.ERROR_MESSAGE);
+						}
+						else {
+							getBtnGrabadDatos().setEnabled(true);
+							JOptionPane.showMessageDialog(null, "Se han registrado las estadísticas");
+							Jugador jugador = partidosService.getJugadorSeleccionado();
+							jugador.setMinutos((int)getSpinnerMinutos().getValue());
+							jugador.setGoles((int)getSpinnerGoles().getValue());
+							jugador.setAsistencias((int)getSpinnerAsistencias().getValue());
+							jugador.setAmarillas((int)getSpinnerAmarillas().getValue());
+							jugador.setRojas((int)getSpinnerRojas().getValue());
+							jugador.setFaltasProvocadas((int)getSpinnerFaltasProvocadas().getValue());
+							jugador.setFaltasRecibidas((int)getSpinnerFaltasRecibidas().getValue());
+							partidosService.jugadorRegistrado();
+							getBtnConfirmar().setEnabled(false);
+						}
+						
+					} else {
+						int goles = (int)getSpinnerGoles().getValue() + partidosService.golesEquipo();
+						JOptionPane.showMessageDialog(null, "No es posible que el resultado del partido sea " 
+								+ partidosService.getPartidoSeleccionado().getResultado() +"\n"
+								+ "y que el equipo local marcará "  +  goles, "error", JOptionPane.ERROR_MESSAGE);
+					}
+							
+				}
+			});
+			btnConfirmar.setEnabled(false);
 			btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return btnConfirmar;
 	}
+	
+	public void inicializarSpinners() {
+		getSpinnerLocal().setValue(0);
+		getSpinnerVisitante().setValue(0);
+		getSpinnerMinutos().setValue(0);
+		getSpinnerGoles().setValue(0);
+		getSpinnerAsistencias().setValue(0);
+		getSpinnerAmarillas().setValue(0);
+		getSpinnerRojas().setValue(0);
+		getSpinnerFaltasProvocadas().setValue(0);
+		getSpinnerFaltasRecibidas().setValue(0);
+	}
 	private JButton getBtnSalir_1() {
 		if (btnSalir == null) {
 			btnSalir = new JButton("Salir");
+			btnSalir.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					int value = JOptionPane.showConfirmDialog(getPanel_1(), "¿Está seguro de salir?\nVolverá al menú principal");
+					if(value==JOptionPane.OK_OPTION) {
+						dispose();
+					}
+				}
+			});
 			btnSalir.setFont(new Font("Tahoma", Font.PLAIN, 12));
 		}
 		return btnSalir;
@@ -511,11 +624,11 @@ public class SwingCronicaPartidos extends JDialog {
 		}
 		return lblFaltasProvocadas;
 	}
-	private JSpinner getSpinnerMinutos_5_1() {
-		if (spinnerMinutos_5 == null) {
-			spinnerMinutos_5 = new JSpinner();
+	private JSpinner getSpinnerFaltasProvocadas() {
+		if (spinnerFaltasProvocadas == null) {
+			spinnerFaltasProvocadas = new JSpinner();
 		}
-		return spinnerMinutos_5;
+		return spinnerFaltasProvocadas;
 	}
 	private JLabel getLblFaltasRecibidas_1() {
 		if (lblFaltasRecibidas == null) {
@@ -525,11 +638,11 @@ public class SwingCronicaPartidos extends JDialog {
 		}
 		return lblFaltasRecibidas;
 	}
-	private JSpinner getSpinnerMinutos_4_1() {
-		if (spinnerMinutos_4 == null) {
-			spinnerMinutos_4 = new JSpinner();
+	private JSpinner getSpinnerFaltasRecibidas() {
+		if (spinnerFaltasRecibidas == null) {
+			spinnerFaltasRecibidas = new JSpinner();
 		}
-		return spinnerMinutos_4;
+		return spinnerFaltasRecibidas;
 	}
 	private JLabel getLblRojas_1() {
 		if (lblRojas == null) {
@@ -539,11 +652,11 @@ public class SwingCronicaPartidos extends JDialog {
 		}
 		return lblRojas;
 	}
-	private JSpinner getSpinnerMinutos_3_1() {
-		if (spinnerMinutos_3 == null) {
-			spinnerMinutos_3 = new JSpinner();
+	private JSpinner getSpinnerRojas() {
+		if (spinnerRojas == null) {
+			spinnerRojas = new JSpinner();
 		}
-		return spinnerMinutos_3;
+		return spinnerRojas;
 	}
 	private JLabel getLblAmarillas_1() {
 		if (lblAmarillas == null) {
@@ -553,11 +666,11 @@ public class SwingCronicaPartidos extends JDialog {
 		}
 		return lblAmarillas;
 	}
-	private JSpinner getSpinnerMinutos_2_1() {
-		if (spinnerMinutos_2 == null) {
-			spinnerMinutos_2 = new JSpinner();
+	private JSpinner getSpinnerAmarillas() {
+		if (spinnerAmarillas == null) {
+			spinnerAmarillas = new JSpinner();
 		}
-		return spinnerMinutos_2;
+		return spinnerAmarillas;
 	}
 	private JLabel getLblAmarillas_1_1() {
 		if (lblAsistencias == null) {
@@ -567,11 +680,103 @@ public class SwingCronicaPartidos extends JDialog {
 		}
 		return lblAsistencias;
 	}
-	private JSpinner getSpinnerMinutos_2_1_1() {
-		if (spinnerMinutos_2_1 == null) {
-			spinnerMinutos_2_1 = new JSpinner();
-			spinnerMinutos_2_1.setModel(new SpinnerNumberModel(0, 0, 30, 1));
+	private JSpinner getSpinnerAsistencias() {
+		if (spinnerAsistencias == null) {
+			spinnerAsistencias = new JSpinner();
+			spinnerAsistencias.setModel(new SpinnerNumberModel(0, 0, 30, 1));
 		}
-		return spinnerMinutos_2_1;
+		return spinnerAsistencias;
+	}
+	private JPanel getPanel_21() {
+		if (panel_21 == null) {
+			panel_21 = new JPanel();
+			panel_21.add(getBtnSeleccionaJugador_1());
+			panel_21.add(getBtnConfirmar());
+		}
+		return panel_21;
+	}
+	private JPanel getPanel_22() {
+		if (panel_22 == null) {
+			panel_22 = new JPanel();
+			FlowLayout flowLayout = (FlowLayout) panel_22.getLayout();
+			flowLayout.setAlignment(FlowLayout.LEFT);
+			flowLayout.setVgap(10);
+			panel_22.add(getLblJugador());
+			panel_22.add(getLblJugadorReal());
+		}
+		return panel_22;
+	}
+	private JButton getBtnSeleccionaJugador_1() {
+		if (btnSeleccionaJugador == null) {
+			btnSeleccionaJugador = new JButton("Seleccionar Jugador");
+			btnSeleccionaJugador.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					seleccionarJugador();
+				}
+			});
+			btnSeleccionaJugador.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return btnSeleccionaJugador;
+	}
+	
+	private void seleccionarJugador() {
+		int filaSeleccionada = getTableJugadores().getSelectedRow(); 
+		if (filaSeleccionada != -1) {		
+			getBtnConfirmar().setEnabled(true);
+			Jugador jugador = partidosService.jugadorSeleccionado(filaSeleccionada);
+			getLblJugadorReal().setText(jugador.getNombre() + " " + jugador.getApellido());
+			setSpinners();
+		}
+	}
+	private void setSpinners() {
+		Jugador jugador = partidosService.getJugadorSeleccionado();
+		getSpinnerMinutos().setValue(jugador.getMinutos());
+		getSpinnerGoles().setValue(jugador.getGoles());
+		getSpinnerAsistencias().setValue(jugador.getAsistencias());
+		getSpinnerAmarillas().setValue(jugador.getAmarillas());
+		getSpinnerRojas().setValue(jugador.getRojas());
+		getSpinnerFaltasProvocadas().setValue(jugador.getFaltasProvocadas());
+		getSpinnerFaltasRecibidas().setValue(jugador.getFaltasRecibidas());
+	}
+
+	private JLabel getLblJugador() {
+		if (lblJugador == null) {
+			lblJugador = new JLabel("Jugador:");
+			lblJugador.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return lblJugador;
+	}
+	private JLabel getLblJugadorReal() {
+		if (lblJugadorReal == null) {
+			lblJugadorReal = new JLabel("");
+			lblJugadorReal.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return lblJugadorReal;
+	}
+	private JButton getBtnGrabadDatos() {
+		if (btnGrabadDatos == null) {
+			btnGrabadDatos = new JButton("Grabar");
+			btnGrabadDatos.setEnabled(false);
+			btnGrabadDatos.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					if (partidosService.golesEquipo() < (int)getSpinnerLocal().getValue()) {
+							JOptionPane.showMessageDialog(null, "El equipo local ha metido " + (int)getSpinnerLocal().getValue()
+									+ " goles.\nY solo se han registrado estos goles " + partidosService.golesEquipo()
+									+ " de jugadores del equipo", "error", JOptionPane.ERROR_MESSAGE);
+					} else {
+						JOptionPane.showMessageDialog(null, "Se ha creado una crónica del partido");
+						partidosService.grabarEstadisticas();
+						noticiasService.addNoticia(partidosService.getPartidoSeleccionado().getEquipoLocal().getNombre() +
+								 " vs " + partidosService.getPartidoSeleccionado().getEquipoVisitante().getNombre(), 
+								 partidosService.getCronica(), "/main/java/ips/img/logo.png");
+						inicializarSpinners();
+					}	
+				}
+			});
+			btnGrabadDatos.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return btnGrabadDatos;
 	}
 }

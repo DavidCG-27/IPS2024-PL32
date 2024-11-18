@@ -181,7 +181,7 @@ public class SwingVentanaAministrador extends JFrame {
 			panelBotonesGestion.add(createButton("Vender Jugadores",
 					e -> new SwingVenderJugadores(service,empleadosService).setVisible(true), Color.BLUE));
             panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingComprarAcciones(accionesService, service).setVisible(true), Color.orange));
-            panelBotonesGestion.add(createButtonGeneral("Crónica partidos", e -> new SwingCronicaPartidos(partidosService).setVisible(true),Color.orange ));
+            panelBotonesGestion.add(createButtonGeneral("Crónica partidos", e -> new SwingCronicaPartidos(partidosService, noticiasService).setVisible(true),Color.orange ));
         }
         return panelBotonesGestion;
     }

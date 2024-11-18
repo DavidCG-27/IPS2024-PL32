@@ -3,13 +3,15 @@ package ips.model;
 import java.time.LocalDate;
 
 public class Partido {
+	private int id;
 	private Equipo equipoLocal;
 	private Equipo equipoVisitante;
 	private String resultado;
 	private LocalDate fecha;
 	private String hora;
 	
-	public Partido(Equipo equipoLocal, Equipo equipoVisitante, LocalDate fecha, String hora) {
+	public Partido(int id, Equipo equipoLocal, Equipo equipoVisitante, LocalDate fecha, String hora) {
+		this.id = id;
 		this.equipoLocal = equipoLocal;
 		this.equipoVisitante = equipoVisitante;
 		this.fecha = fecha;
@@ -17,6 +19,12 @@ public class Partido {
 	}
 	
 	
+
+	public int getId() {
+		return id;
+	}
+
+
 
 	public LocalDate getFecha() {
 		return fecha;

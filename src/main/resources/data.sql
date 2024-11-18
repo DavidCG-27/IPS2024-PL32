@@ -80,7 +80,7 @@ INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
 ('14:00', '16:00', '2024-12-1'),
 ('16:00', '18:00', '2024-12-1'),
 ('18:00', '20:00', '2024-12-1'),
-('21:00', '23:00', '2024-1-1');
+('21:00', '23:00', '2024-01-01');
 
 -- Insertar en la tabla Instalaciones
 INSERT INTO Instalaciones (nombre_instalacion) VALUES 

@@ -10,6 +10,7 @@ public class Jugador extends Usuario {
 
 	private int minutos;
 	private int goles;
+	private int asistencias;
 	private int amarillas;
 	private int rojas;
 	private int faltasRecibidas;
@@ -63,6 +64,14 @@ public class Jugador extends Usuario {
 
 	public void setFaltasProvocadas(int faltasProvocadas) {
 		this.faltasProvocadas = faltasProvocadas;
+	}
+
+	public int getAsistencias() {
+		return asistencias;
+	}
+
+	public void setAsistencias(int asistencias) {
+		this.asistencias = asistencias;
 	}	
 	
 

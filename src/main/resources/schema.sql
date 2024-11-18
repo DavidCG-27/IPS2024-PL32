@@ -43,7 +43,7 @@ CREATE TABLE Partidos (
     FOREIGN KEY (id_horario) REFERENCES Horarios(id)
 );
 
-CREATE TABLE JUGADOR_ESTADISTICAS_PARTIDO (
+CREATE TABLE jugador_estadisticas_partido (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	jugador_id integer not null,
 	partido_id integer not null,

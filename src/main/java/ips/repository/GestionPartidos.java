@@ -21,13 +21,16 @@ public class GestionPartidos {
 			"select p.id"
 			+ " from partidos p"
 			+ " join horarios h on p.id_horario =  h.id"
-			+ " where h.fecha < ? ";
+			+ " where h.fecha < ? and p.id not in (select p.partido_id from jugador_estadisticas_partido p)";
 	private static final String SQL_GET_PARTIDOS_FECHA_HORA = 
 			"select h.*"
 			+ " from partidos p"
-			+ "join horarios h on p.id_horario =  h.id"
+			+ " join horarios h on p.id_horario =  h.id"
 			+ " where p.id = ? ";
-	
+	private static final String SQL_UPDATE_RESULTADO_PARTIDO = 
+			"update partidos "
+			+ " set resultado = ?"
+			+ " where id = ? ";
 
 	/**
 	 * Registra en la base de datos el partido creado.
@@ -168,6 +171,23 @@ public class GestionPartidos {
 			if (con != null) {try{con.close(); }catch (Exception e) {}}
 		}
 		return data;
+	}
+
+	public void grabarResultado(int id, String resultado) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_UPDATE_RESULTADO_PARTIDO);	
+			pst.setString(1, resultado);
+			pst.setInt(2, id);
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
 	}
 	
 }
