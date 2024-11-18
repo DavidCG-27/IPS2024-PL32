@@ -42,6 +42,14 @@ public class FacturaService {
 		
 	}
 	
+	public void finalizarCompraJugador(double importe) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String fechaFormateada = fechaHoy.format(formatter);
+        gestVentas.insertFactura(importe, fechaFormateada, "FICHAJE");
+		
+	}
+	
 	public int finalizarCompraEntradas(int precio) {
 		LocalDate fechaHoy = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -80,5 +88,7 @@ public class FacturaService {
 		}
 		return lista;
 	}
+
+	
 
 }

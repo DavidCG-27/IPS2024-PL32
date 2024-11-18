@@ -443,6 +443,91 @@ public class GestionEquipos {
 	    }
 	}
 
+	/**
+	 * Método para fichar un jugador en el sistema.
+	 * Este método realiza los siguientes pasos:
+	 * 1. Inserta un nuevo registro en la tabla `Usuarios`.
+	 * 2. Inserta un nuevo registro en la tabla `Empleados` como "Jugador".
+	 * 3. Asocia al jugador con un equipo en la tabla `Es_Jugador`.
+	 * 4. Elimina al jugador de la tabla `Jugador_En_Venta` si su DNI coincide con el valor de `nif`.
+	 * 
+	 * El proceso se realiza dentro de una transacción. Si alguna operación falla, se revierte la transacción.
+	 *
+	 * @param nif             DNI del jugador.
+	 * @param nombre          Nombre del jugador.
+	 * @param apellido        Apellido del jugador.
+	 * @param fecha_nacimiento Fecha de nacimiento del jugador.
+	 * @param telefono        Teléfono del jugador.
+	 * @param precio          Precio del jugador.
+	 * @param id_equipo       ID del equipo al que se asocia el jugador.
+	 * @param salario         Salario del jugador.
+	 * @return true si la operación fue exitosa, false en caso contrario.
+	 */
+	public boolean ficharJugador(String nif, String nombre, String apellido, String fecha_nacimiento, String telefono,
+	                             double precio, int id_equipo, double salario) {
+	    boolean exito = false;
+	    String insertEsJugador = "INSERT INTO Es_Jugador (id_jugador, id_equipo) VALUES (?, ?)";
+	    String insertUsuario = "INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES (?, ?, ?, ?, ?, ?)";
+	    String insertEmpleado = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES (?, ?, ?, ?)";
+	    String deleteJugadorEnVenta = "DELETE FROM Jugador_En_Venta WHERE dni = ?";
 
+	    try (Connection con = db.getConnection()) {
+	        con.setAutoCommit(false); 
+
+	        try (PreparedStatement pstUsuario = con.prepareStatement(insertUsuario, Statement.RETURN_GENERATED_KEYS);
+	             PreparedStatement pstEmpleado = con.prepareStatement(insertEmpleado);
+	             PreparedStatement pstJugadores = con.prepareStatement(insertEsJugador);
+	             PreparedStatement pstEliminarVenta = con.prepareStatement(deleteJugadorEnVenta)) {
+
+	            pstUsuario.setString(1, nif);
+	            pstUsuario.setString(2, nombre);
+	            pstUsuario.setString(3, apellido);
+	            pstUsuario.setString(4, telefono);
+	            pstUsuario.setString(5, null); 
+	            pstUsuario.setString(6, fecha_nacimiento);
+	            int filasAfectadas = pstUsuario.executeUpdate();
+
+	            if (filasAfectadas > 0) {
+	                ResultSet rs = pstUsuario.getGeneratedKeys();
+	                if (rs.next()) {
+	                    int id = rs.getInt(1);
+	                    pstEmpleado.setInt(1, id);
+	                    pstEmpleado.setString(2, "Jugador"); 
+	                    pstEmpleado.setDouble(3, salario);
+	                    pstEmpleado.setInt(4, 1);
+	                    filasAfectadas = pstEmpleado.executeUpdate();
+
+	                    if (filasAfectadas > 0) {
+	                        pstJugadores.setInt(1, id);
+	                        pstJugadores.setInt(2, id_equipo);
+	                        filasAfectadas = pstJugadores.executeUpdate();
+
+	                        if (filasAfectadas > 0) {
+	                            pstEliminarVenta.setString(1, nif);
+	                            pstEliminarVenta.executeUpdate();
+	                            exito = true;
+	                        }
+	                    }
+	                }
+	            }
+	         
+	            if (exito) {
+	                con.commit(); 
+	            } else {
+	                con.rollback(); 
+	            }
+
+	        } catch (SQLException e) {
+	            con.rollback(); 
+	            System.out.println("Error al añadir al jugador a la base de datos.");
+	            e.printStackTrace();
+	        }
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al conectar con la base de datos.");
+	        e.printStackTrace();
+	    }
+
+	    return exito;
+	}
 
 }
