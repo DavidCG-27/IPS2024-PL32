@@ -164,7 +164,7 @@ CREATE TABLE Facturas (
     importe REAL NOT NULL,
     fecha_venta TEXT NOT NULL,
     concepto TEXT,
-    CHECK (concepto IN ('MERCHANDISING', 'ENTRADA', 'INSTALACION', 'ACCIONES'))
+    CHECK (concepto IN ('MERCHANDISING', 'ENTRADA', 'INSTALACION', 'ACCIONES', 'TRASPASO', 'FICHAJE'))
 );
 
 CREATE TABLE Entradas (

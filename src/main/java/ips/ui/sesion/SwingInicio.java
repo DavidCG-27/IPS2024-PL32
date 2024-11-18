@@ -125,7 +125,7 @@ public class SwingInicio extends JFrame {
                 this.setVisible(false);
                 break;
             case "Director deportivo":
-            	new SwingVentanaDirectorDeportivo(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
+            	new SwingVentanaDirectorDeportivo(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Medico":

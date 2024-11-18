@@ -88,7 +88,7 @@ public class SwingVentanaEntrenador extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 1200, 400);
         setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaEntrenador.class.getResource("/ips/img/logo.png")));
-        setTitle("Innovazione Progretti Sportiva España : Menu entrenador");
+        setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername());
 
         contentPane = new JPanel(new BorderLayout(10, 10));
         contentPane.setBackground(Color.WHITE);
@@ -152,7 +152,7 @@ public class SwingVentanaEntrenador extends JFrame {
             panelBotonesGestion = new JPanel(new GridLayout(4, 3, 10, 10));
             panelBotonesGestion.setBackground(Color.WHITE);
             panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
-            panelBotonesGestion.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService).setVisible(true), Color.BLUE));
+            panelBotonesGestion.add(createButton("Asignar Entrenamientos", e -> new SwingGestionarEntrenamientos(empleadosService,service).setVisible(true), Color.BLUE));
             panelBotonesGestion.add(createButton("Crear Franjas Entrevista", e -> new SwingCreacionFranjas(empleadosService).setVisible(true), Color.red));
            }
         return panelBotonesGestion;

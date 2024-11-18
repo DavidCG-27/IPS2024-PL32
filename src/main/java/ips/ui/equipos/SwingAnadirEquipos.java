@@ -30,6 +30,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
+import ips.service.CredencialesService;
 import ips.service.EmpleadosService;
 import ips.ui.sesion.SwingVentanaAministrador;
 import net.miginfocom.swing.MigLayout;
@@ -84,19 +85,21 @@ public class SwingAnadirEquipos extends JDialog {
 	private JLabel lblTableElegido;
 	private JTable tableEntrenadores;
 	private JButton btnSalir;
+	private CredencialesService credenciales;
 
 	/**
 	 * Create the frame.
 	 * 
 	 * @param serviceManager
 	 */
-	public SwingAnadirEquipos(EmpleadosService serviceManager) {
+	public SwingAnadirEquipos(EmpleadosService serviceManager, CredencialesService cred) {
+		this.credenciales = cred;
 		this.serviceManager = serviceManager;
 		crearCategorias();
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España : Añadir equipos deportivos");
+		setTitle("Innovazione Progretti Sportiva España : Menu "+credenciales.getUsuarioActual().getUsername()+" : Añadir equipos deportivos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

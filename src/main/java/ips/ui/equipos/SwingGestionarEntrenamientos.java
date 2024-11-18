@@ -38,6 +38,7 @@ import javax.swing.table.DefaultTableModel;
 
 import com.toedter.calendar.JDateChooser;
 
+import ips.service.CredencialesService;
 import ips.service.EmpleadosService;
 import ips.ui.sesion.SwingVentanaAministrador;
 import net.miginfocom.swing.MigLayout;
@@ -82,18 +83,20 @@ public class SwingGestionarEntrenamientos extends JDialog {
 	private JPanel panelInstalacionElegida;
 	private JLabel lblInstalacionElegida;
 	private JTextField txtInstalacionElegida;
+	private CredencialesService credenciales;
 
 	/**
 	 * Create the frame.
 	 * 
 	 * @param serviceManager
 	 */
-	public SwingGestionarEntrenamientos(EmpleadosService serviceManager) {
+	public SwingGestionarEntrenamientos(EmpleadosService serviceManager, CredencialesService cred) {
+		this.credenciales = cred;
 		this.service = serviceManager;
 		setBounds(100, 100, 900, 350);
 		setMinimumSize(new Dimension(900, 300));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España : Gestion de entrenamientos");
+		setTitle("Innovazione Progretti Sportiva España : Menu "+credenciales.getUsuarioActual().getUsername()+" : Gestion de entrenamientos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

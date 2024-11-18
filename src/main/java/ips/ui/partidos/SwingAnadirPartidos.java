@@ -43,6 +43,7 @@ import javax.swing.table.DefaultTableModel;
 
 import com.toedter.calendar.JDateChooser;
 
+import ips.service.CredencialesService;
 import ips.service.EmpleadosService;
 import ips.ui.sesion.SwingVentanaAministrador;
 import net.miginfocom.swing.MigLayout;
@@ -90,19 +91,21 @@ public class SwingAnadirPartidos extends JDialog {
 	private JRadioButton rbEsImportanteNo;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
 	private JButton btImportarPartidos;
+	private CredencialesService credenciales;
 
 	/**
 	 * Create the frame.
 	 * 
 	 * @param serviceManager
 	 */
-	public SwingAnadirPartidos(EmpleadosService serviceManager) {
+	public SwingAnadirPartidos(EmpleadosService serviceManager, CredencialesService cred) {
+		this.credenciales = cred;
 		this.service = serviceManager;
 		setBounds(100, 100, 900, 350);
 		setMinimumSize(new Dimension(900, 300));
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva España : Añadir partidos");
+		setTitle("Innovazione Progretti Sportiva España : Menu "+credenciales.getUsuarioActual().getUsername()+" : Añadir partidos");
 		contentPane = new JPanel();
 		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

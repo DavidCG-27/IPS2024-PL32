@@ -41,7 +41,7 @@ public class GestionVentas {
 			pstFactura.setDouble(1, precioTotal);
 			pstFactura.setString(2, fechaFormateada);
 			pstFactura.setString(3, concepto);
-			pstFactura.executeUpdate();
+			pstFactura.executeUpdate(); 
 	        ResultSet generatedKeys = pstFactura.getGeneratedKeys();
             if (generatedKeys.next()) {
                 return generatedKeys.getInt(1);
