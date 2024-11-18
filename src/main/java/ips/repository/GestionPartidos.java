@@ -1,10 +1,15 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 import ips.util.Database;
 
@@ -12,6 +17,17 @@ public class GestionPartidos {
 
 	
 	private static Database db = new Database();
+	private static final String SQL_GET_PARTIDOS_DISPUTADOS = 
+			"select p.id"
+			+ " from partidos p"
+			+ " join horarios h on p.id_horario =  h.id"
+			+ " where h.fecha < ? ";
+	private static final String SQL_GET_PARTIDOS_FECHA_HORA = 
+			"select h.*"
+			+ " from partidos p"
+			+ "join horarios h on p.id_horario =  h.id"
+			+ " where p.id = ? ";
+	
 
 	/**
 	 * Registra en la base de datos el partido creado.
@@ -100,6 +116,58 @@ public class GestionPartidos {
 			e.printStackTrace();
 			return false;
 		}
+	}
+
+	public List<Integer> getPartidosDisputados() {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<Integer> ids = new ArrayList<Integer>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_PARTIDOS_DISPUTADOS);	
+			DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+			String fecha = LocalDate.now().format(dateFormat);
+			pst.setString(1, fecha);
+			rs = pst.executeQuery();
+			while(rs.next()) {
+				ids.add(rs.getInt(1));
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+	
+	public List<String> getPartidosFechaHora(int id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<String> data = new ArrayList<String>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_PARTIDOS_FECHA_HORA);	
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				data.add(rs.getString("h_inicio"));
+				data.add(rs.getString("h_fin"));
+				data.add(rs.getString("fecha"));
+			}
+			return data;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return data;
 	}
 	
 }

@@ -1,15 +1,19 @@
 package ips.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Equipo {
     private int idEquipo;
     private String nombre;
     private boolean esProfesional;
-    private Boolean esPrimerEquipo; 
+    private boolean esPrimerEquipo; 
     private String categoria; 
     private int idPrimerEntrenador;
     private int idSegundoEntrenador;
+    private List<Jugador> jugadores = new ArrayList<Jugador>();
 
-    public Equipo(int idEquipo, String nombre, boolean esProfesional, Boolean esPrimerEquipo,
+    public Equipo(int idEquipo, String nombre, boolean esProfesional, boolean esPrimerEquipo,
                   String categoria, int idPrimerEntrenador, int idSegundoEntrenador) {
         this.idEquipo = idEquipo;
         this.nombre = nombre;
@@ -18,6 +22,18 @@ public class Equipo {
         this.categoria = categoria;
         this.idPrimerEntrenador = idPrimerEntrenador;
         this.idSegundoEntrenador = idSegundoEntrenador;
+    }
+    
+    public Equipo(String nombre) {
+    	this.nombre = nombre;
+    }
+    
+    public void setJugadores(List<Jugador> jugadores) {
+    	this.jugadores = jugadores;
+    }
+    
+    public List<Jugador> getJugadores(){
+    	return this.jugadores;
     }
 
     public Equipo(String nombre, boolean esProfesional, Boolean esPrimerEquipo,

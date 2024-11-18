@@ -2,6 +2,7 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -11,11 +12,27 @@ import java.util.List;
 import java.util.Optional;
 
 import ips.model.Equipo;
+import ips.model.Jugador;
 import ips.util.Database;
 
 public class GestionEquipos {
 
 	private static Database db = new Database();
+	private static final String SQL_GET_EQUIPOLOCAL_BY_PARTIDO = 
+			"select e.*"
+			+ " from partidos p"
+			+ " join equipos e on p.id_equipo_local = e.id_equipo"
+			+ " where p.id = ?";
+	private static final String SQL_GET_EQUIPOVISITANTE_BY_PARTIDO = 
+			"select nombre_equipo_visitante"
+			+ " from partidos p"
+			+ " where p.id = ?";
+	
+	private static final String SQL_GET_JUGADORES_BY_EQUIPO = 
+			"select u.*"
+			+ " from es_jugador e"
+			+ " join usuarios u on e.id_jugador =  u.id"
+			+ " where e.id_equipo = ?";
 
 	/**
 	 * Solicita la lista de empleados que sean entrenadores, como forma de
@@ -265,4 +282,76 @@ public class GestionEquipos {
         return Optional.of(eq);
 	}
 
+	public Equipo getEquipoLocalByPartidoId(int id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_EQUIPOLOCAL_BY_PARTIDO);	
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				boolean esPro = rs.getInt("es_profesional") == 1;
+				boolean primerEquipo = rs.getInt("es_primer_equipo") == 1;
+				return new Equipo(rs.getInt("id_equipo"), rs.getString("nombre"), esPro, primerEquipo,
+						rs.getString("categoria"), rs.getInt("id_primer_entrenador"), rs.getInt("id_segundo_entrenador"));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return null;
+	}
+
+	public Equipo getEquipoVisitanteByPartiodId(Integer id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_EQUIPOVISITANTE_BY_PARTIDO);	
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				return new Equipo(rs.getString(1));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return null;
+	}
+
+	public List<Jugador> getJugadoresByEquipoId(int idEquipo) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<Jugador> jugadores = new ArrayList<Jugador>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_JUGADORES_BY_EQUIPO);	
+			pst.setInt(1, idEquipo);
+			rs = pst.executeQuery();
+			while(rs.next()) {
+				jugadores.add(new Jugador(rs.getInt(1), rs.getString(2), rs.getString(3),
+						rs.getString(4), rs.getString(5),
+						rs.getDate(6).toLocalDate()));
+			}
+			return jugadores;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return jugadores;
+	}
 }
