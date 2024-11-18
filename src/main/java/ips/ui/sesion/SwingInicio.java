@@ -10,6 +10,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -263,6 +265,7 @@ public class SwingInicio extends JFrame {
                     layout.show(panelPaneles, "datos");
                     getTxtContrasena().setText("");
                     getTxtNombreUsuario().setText("");
+                    getTxtNombreUsuario().requestFocusInWindow();
                 }
             });
             btnLogIn.setToolTipText("Inicia sesión en la aplicación para disponer de tus funciones reservadas.");
@@ -350,6 +353,7 @@ public class SwingInicio extends JFrame {
     private JButton getBtnIniciarSesion() {
         if (btnIniciarSesion == null) {
             btnIniciarSesion = new JButton("Iniciar sesión");
+
             btnIniciarSesion.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -366,7 +370,26 @@ public class SwingInicio extends JFrame {
                     }
                 }
             });
+
+            getTxtNombreUsuario().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                        btnIniciarSesion.doClick(); 
+                    }
+                }
+            });
+
+            getTxtContrasena().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                        btnIniciarSesion.doClick(); 
+                    }
+                }
+            });
         }
         return btnIniciarSesion;
     }
+
 }

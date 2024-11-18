@@ -610,4 +610,13 @@ public class EmpleadosService {
 		
 	}
 
+	public List<String[]> getJugadoresALaVenta() {
+		return gestEquipos.getJugadoresEnVenta();
+	}
+
+	public boolean ficharJugador(String nif, String nombre, String apellido, String fecha_nacimiento, String telefono,
+			double precio, String id_equipo, double salario) {
+		return gestEquipos.ficharJugador(nif,nombre,apellido,fecha_nacimiento,telefono,precio,Integer.parseInt(id_equipo),salario);
+	}
+
 }

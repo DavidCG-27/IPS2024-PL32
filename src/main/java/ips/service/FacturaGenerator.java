@@ -1,11 +1,8 @@
 package ips.service;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
@@ -13,9 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-import org.apache.poi.xwpf.converter.core.XWPFConverterException;
-import org.apache.poi.xwpf.converter.pdf.PdfConverter;
-import org.apache.poi.xwpf.converter.pdf.PdfOptions;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
 import org.apache.poi.xwpf.usermodel.XWPFParagraph;
 import org.apache.poi.xwpf.usermodel.XWPFRun;
@@ -34,6 +28,8 @@ public class FacturaGenerator {
 	private double impuestos;
 	private double total;
 
+	private DecimalFormat df = new DecimalFormat("#.##");
+	
 	public FacturaGenerator(String[] datosCliente, List<Merchandising> listaProductos) {
 		if (datosCliente == null || listaProductos == null)
 			throw new IllegalArgumentException("Arguments null");
@@ -44,12 +40,10 @@ public class FacturaGenerator {
 
 	public boolean generarFactura() {
 		String codigoFactura = generarCodigoFactura(15);
-		String facturaPath = "src/main/resources/plantilla_factura.docx";
-		String pdfPath = "src/main/resources/factura" + codigoFactura + ".pdf";
+		String facturaPath = "src/main/resources/facturas/plantilla_factura.docx";
+//		String pdfPath = "src/main/resources/factura" + codigoFactura + ".pdf";
 
-//		 String outputPath = System.getProperty("user.home") + File.separator +
-//		 "Escritorio" + File.separator + "factura_"+codigoFactura+".docx";
-		String outputPath = "src/main/resources/factura" + codigoFactura + ".docx";
+		String outputPath = "src/main/resources/facturas/factura" + codigoFactura + ".docx";
 		Map<String, String> replacements = new HashMap<>();
 		replacements.put("{FECHA_ACTUAL}", getFechaHoy(0));
 		replacements.put("{NUM_FACTURA}", codigoFactura);
@@ -59,9 +53,9 @@ public class FacturaGenerator {
 		replacements.put("{DNI_CLIENTE}", datosCliente[3]);
 		replacements.put("{FECHA_ENTREGA_FACTURA}", getFechaHoy(0));
 		replacements.put("{FECHA_ENTREGA_ENVIO}", getFechaHoy(10));
-		replacements.put("{SUBTOTAL}", getSubtotal());
-		replacements.put("{IMPUESTOS}", getImpuestos());
-		replacements.put("{TOTAL}", getTotal());
+		replacements.put("{SUBTOTAL}", df.format(getSubtotal())+"€");
+		replacements.put("{IMPUESTOS}", df.format(getImpuestos())+"€");
+		replacements.put("{TOTAL}", df.format(getTotal())+"€");
 
 		try (FileInputStream fis = new FileInputStream(facturaPath); XWPFDocument document = new XWPFDocument(fis)) {
 
@@ -113,9 +107,9 @@ public class FacturaGenerator {
 			for (Merchandising merch : listaProductos) {
 				XWPFTableRow row = table.createRow();
 				row.getCell(0).setText(merch.getUnidades() + "");
-				row.getCell(1).setText(merch.getId() + "");
+				row.getCell(1).setText(merch.getId() + ""); 
 				row.getCell(2).setText(merch.getNombre());
-				row.getCell(3).setText((merch.getPrecio()/merch.getUnidades()) + "");
+				row.getCell(3).setText(getPrecioUnitario(merch) + "€");
 				row.getCell(4).setText(getPrecioTotalArticulo(merch));
 
 			}
@@ -124,9 +118,6 @@ public class FacturaGenerator {
 				document.write(fos);
 			}
 			
-			// FALTA CONVERTIR A PDF
-			
-			System.out.println("Factura generada con éxito en " + outputPath);
 			return true;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -135,32 +126,34 @@ public class FacturaGenerator {
 		
 	}
 
+	private String getPrecioUnitario(Merchandising merch) {
+		return df.format(merch.getPrecio()/merch.getUnidades());
+	}
+
 	private String getPrecioTotalArticulo(Merchandising merch) {
-		double pRedondeado = Math.round(merch.getPrecio() * 100) / 100;
-		return (pRedondeado) + "";
+		return df.format(merch.getPrecio())+ "€" ;
 	}
 
-	private String getTotal() {
-		return total + "";
+	private double getTotal() {
+		return total;
 	}
 
-	private String getImpuestos() {
-		return impuestos + "";
+	private double getImpuestos() {
+		return impuestos;
 	}
 
-	private String getSubtotal() {
-		return subtotal + "";
+	private double getSubtotal() {
+		return subtotal;
 	}
 
 	private void calcularResultados() {
 		for (Merchandising merch : listaProductos) {
 			total += merch.getPrecio();
 		}
+				
 		impuestos = total * 0.21;
-		impuestos = Math.round(impuestos * 100) / 100;
 
 		subtotal = total - (total * 0.21);
-		subtotal = Math.round(subtotal * 100) / 100;
 	}
 
 	private String getFechaHoy(int plusDays) {
@@ -180,40 +173,4 @@ public class FacturaGenerator {
 
 		return codigo.toString();
 	}
-	
-	 private XWPFDocument leerDocx(File archivoWord) {
-	        XWPFDocument documentoWord = null;
-	        try {
-	            InputStream texto = new FileInputStream(archivoWord);
-	 
-	            documentoWord = new XWPFDocument(texto);
-	 
-	        } catch (IOException e) {
-	            System.out.println("Error leyendo el fichero de Word");
-	            e.printStackTrace();
-	        }
-	        return documentoWord;
-	 
-	    }
-	 
-	    private boolean convertirPDF(File archivoPDF, XWPFDocument documentWord) {
-	        boolean exito;
-	        try {
-	            OutputStream out = new FileOutputStream(archivoPDF);
-	            PdfOptions options = PdfOptions.create();
-	            PdfConverter.getInstance().convert(documentWord, out, options);
-	            exito = true;
-	 
-	        } catch (XWPFConverterException e) {
-	            exito = false;
-	            System.out.println("Error en la conversión");
-	            e.printStackTrace();
-	        } catch (IOException e) {
-	            exito = false;
-	            System.out.println("Error creando el fichero PDF");
-	            e.printStackTrace();
-	        }
-	        return exito;
-	    }
-
 }

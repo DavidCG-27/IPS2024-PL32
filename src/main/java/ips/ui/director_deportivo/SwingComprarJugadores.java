@@ -5,26 +5,18 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.Date;
 import java.util.List;
 
-import javax.swing.ButtonGroup;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
@@ -34,17 +26,14 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
-import com.toedter.calendar.JDateChooser;
-
 import ips.service.CredencialesService;
 import ips.service.EmpleadosService;
+import ips.service.FacturaService;
 import ips.ui.sesion.SwingVentanaAministrador;
 import net.miginfocom.swing.MigLayout;
 
@@ -58,49 +47,40 @@ public class SwingComprarJugadores extends JDialog {
 	private JPanel contentPane;
 	private CardLayout layout;
 	private JPanel panelPrincipal;
-	private JPanel panelDatos;
-	private JDateChooser dcFechaInicio;
-	private JLabel lblSelecionarDiaPartido;
-	private JPanel panelHoraInicioSpinner;
-	private JSpinner spHoraIni;
-	private JLabel lb1;
-	private JSpinner spMinIni;
-	private JLabel lblHoraInicio;
-	private JLabel lblHoraFinal;
-	private JPanel panelHoraFinSpinner;
-	private JSpinner spHoraFin;
-	private JLabel lb1_1;
-	private JSpinner spMinFin;
-	private JPanel panelEquipos;
-	private JScrollPane panelTablaEquipos;
+	private JPanel panelJugadoresVenta;
+	private JScrollPane panelTablaJugadoresVenta;
+	private JTable tableJugadoresVenta;
+	private JLabel lblJugadorElegido;
+	private JTextField txtJugadorElegido;
+	private JLabel lblJugadoresALaVentaDisponibles;
+	private JPanel panelEquiposDisponibles;
+	private JScrollPane panelEquipos;
 	private JTable tableEquipos;
-	private JPanel panelEquipoElegido;
+	private JLabel lblEquiposDisponibles;
 	private JLabel lblEquipoElegido;
 	private JTextField txtEquipoElegido;
-	private JLabel lblEquiposDisponibles;
-	private JLabel lblNombreVisitante;
-	private JTextField txtNombreVisitante;
-	private JPanel panelDatosYBotones;
-	private JLabel lblDatosPartido;
+	private JPanel panelDatosVenta;
+	private JLabel lblDatos;
+	private JPanel panelDatos;
 	private JPanel panelBotones;
-	private JButton btnContinuar;
-	private JButton btnsalir;
-	private JLabel lblPartidoImportante;
-	private JPanel panelBotonesSINO;
-	private JRadioButton rbEsImportanteSi;
-	private JRadioButton rbEsImportanteNo;
-	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private JButton btnAtras;
+	private JLabel lblPrecio;
+	private JButton btnCompra;
+	private JTextField txtPrecioFinal;
+	private JSpinner spinnerSalario;
+	private JLabel lblSalario;
 
 	/**
 	 * Create the frame.
-	 * @param service 
+	 * 
+	 * @param entradasService
 	 * 
 	 * @param serviceManager
 	 */
 	public SwingComprarJugadores(CredencialesService service, EmpleadosService serviceManager) {
 		this.service = serviceManager;
-		setBounds(100, 100, 900, 350);
-		setMinimumSize(new Dimension(900, 300)); 
+		setBounds(100, 100, 1400, 400);
+		setMinimumSize(new Dimension(1400, 390));
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
 		setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername()+" : Comprar Jugadores");
@@ -114,24 +94,55 @@ public class SwingComprarJugadores extends JDialog {
 		this.layout = new CardLayout(0, 0);
 		contentPane.setLayout(layout);
 		contentPane.add(getPanelPrincipal(), "panelPrincipal");
-		mostrarHorarios();
-		configurarSpinners();
-		actualizarHoraFin();
-		this.rellenaEquiposDisponibles();
+		this.rellenaJugadoresALaVenta();
+
+		getPanelJugadoresVenta().setPreferredSize(new Dimension(400, 0));
+		getPanelDatos().setPreferredSize(new Dimension(400, 0));
+
 	}
 
 	/////////////////////////////////////////////////////////////////////////////
-
-	/**
-	 * Rellena la tabla de equipos disponibles con todos los equipos disponibles a
-	 * disposicion del entrenador para asignar los horarios.
-	 */
-	private void rellenaEquiposDisponibles() {
+	
+	private void rellenaJugadoresALaVenta() {
+		getTxtJugadorElegido().setText("Ningun jugador seleccionado");
+		getTxtPrecioFinal().setText("x€");
 		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "ID", "Nombre", "Categoría" };
+		String[] columnas = new String[] { "NIF", "Nombre", "Apellido", "Fecha Nacimiento", "Telefono", "Sueldo Actual", "Precio", "Equipo Actual" };
 		for (String col : columnas) {
 			model.addColumn(col);
 		}
+		List<String[]> jugadores = service.getJugadoresALaVenta();
+		for (String[] jugador : jugadores) {
+			model.addRow(jugador);
+		}
+
+		getTableJugadoresVenta().setModel(model);
+
+		DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+		centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+		getTableJugadoresVenta().getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
+		getTableJugadoresVenta().getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
+		getTableJugadoresVenta().getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
+		getTableJugadoresVenta().getColumnModel().getColumn(3).setCellRenderer(centerRenderer);
+		getTableJugadoresVenta().getColumnModel().getColumn(4).setCellRenderer(centerRenderer);
+		getTableJugadoresVenta().getColumnModel().getColumn(5).setCellRenderer(centerRenderer);
+		getTableJugadoresVenta().getColumnModel().getColumn(6).setCellRenderer(centerRenderer);
+		getTableJugadoresVenta().getColumnModel().getColumn(7).setCellRenderer(centerRenderer);
+
+	}
+
+	private void rellenarEquipos() {
+		getTxtEquipoElegido().setText("Ningun equipo seleccionado");
+
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "ID", "Nombre", "Categoria"};
+		for (String col : columnas) {
+			model.addColumn(col);
+		}
+
+		int selectedRow = tableJugadoresVenta.getSelectedRow();
+		String fecha_nacimiento = (String) tableJugadoresVenta.getValueAt(selectedRow, 3);
+
 		List<String[]> equipos = service.getEquipos();
 		for (String[] equipo : equipos) {
 			model.addRow(equipo);
@@ -144,72 +155,6 @@ public class SwingComprarJugadores extends JDialog {
 		getTableEquipos().getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
 		getTableEquipos().getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
 		getTableEquipos().getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
-
-	}
-
-	private void configurarSpinners() {
-		spHoraIni.addChangeListener(e -> actualizarHoraFin());
-		spMinIni.addChangeListener(e -> actualizarHoraFin());
-	}
-
-	private void actualizarHoraFin() {
-	    int horaIni = (Integer) spHoraIni.getValue();
-	    int minIni = (Integer) spMinIni.getValue();
-
-	    int totalMinutos = 120;
-
-	    int totalMin = minIni + totalMinutos;
-	    int nuevaHoraFin = horaIni + totalMin / 60; 
-	    int nuevosMinFin = totalMin % 60; 
-
-	    if (nuevaHoraFin >= 24) {
-	        nuevaHoraFin -= 24; 
-	    }
-
-	    getSpHoraFin().setModel(new SpinnerNumberModel(nuevaHoraFin, 0, 23, 1));
-	    JSpinner.DefaultEditor editor1 = (JSpinner.DefaultEditor) getSpHoraFin().getEditor();
-	    editor1.getTextField().setEditable(false);
-	    getSpHoraFin().setEditor(editor1);
-
-	    getSpMinFin().setModel(new SpinnerNumberModel(nuevosMinFin, 0, 59, 1));
-	    JSpinner.DefaultEditor editor2 = (JSpinner.DefaultEditor) getSpMinFin().getEditor();
-	    editor2.getTextField().setEditable(false);
-	    getSpMinFin().setEditor(editor2);
-	}
-
-
-	private void finalizarPartido() {
-		int id_equipo = Integer
-				.parseInt(getTableEquipos().getValueAt(getTableEquipos().getSelectedRow(), 0).toString());
-		String nombreEquipoVisitante = getTxtNombreVisitante().getText();
-		String fechaEntrenamiento = obtenerDatosDelDia(dcFechaInicio.getDate());
-		String horaInicio = String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue());
-		String horaFinal = String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue());
-		boolean importante = getRbEsImportanteSi().isSelected() ? true : false;
-		boolean result = this.service.registrarPartido(id_equipo, nombreEquipoVisitante, fechaEntrenamiento, horaInicio,
-				horaFinal, importante);
-		if (result) {
-			JOptionPane.showMessageDialog(contentPane, "¡El partido se ha registrado con exito!", "Aviso",
-					JOptionPane.INFORMATION_MESSAGE);
-			this.dispose();
-		} else {
-			JOptionPane.showMessageDialog(contentPane, "No se ha podido registrar el partido", "Error",
-					JOptionPane.ERROR_MESSAGE);
-		}
-
-	}
-
-	/**
-	 * Comprueba si hay un equipo y una instalacion seleccionada para formalizar el
-	 * entrenamiento.
-	 */
-	private void comprobarBotonContinuar() {
-		if (getTableEquipos().getSelectedRow() != -1 && !getTxtNombreVisitante().getText().isEmpty()
-				&& getDcFechaInicio().getDate() != null) {
-			getBtnContinuar().setEnabled(true);
-		} else {
-			getBtnContinuar().setEnabled(false);
-		}
 	}
 
 	//////////////////////////////////////////////////////////////////////////////
@@ -219,219 +164,84 @@ public class SwingComprarJugadores extends JDialog {
 			panelPrincipal = new JPanel();
 			panelPrincipal.setBackground(Color.WHITE);
 			panelPrincipal.setLayout(new BorderLayout(0, 0));
-			panelPrincipal.add(getPanelEquipos(), BorderLayout.WEST);
-			panelPrincipal.add(getPanelDatosYBotones(), BorderLayout.EAST);
+			panelPrincipal.add(getPanelJugadoresVenta(), BorderLayout.WEST);
+			panelPrincipal.add(getPanelEquiposDisponibles(), BorderLayout.CENTER);
+			panelPrincipal.add(getPanelDatosVenta(), BorderLayout.EAST);
+			panelPrincipal.add(getPanelBotones(), BorderLayout.SOUTH);
 		}
 		return panelPrincipal;
 	}
 
-	private void mostrarHorarios() {
-		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion", "ID" };
-		for (String col : columnas) {
-			model.addColumn(col);
+	private JPanel getPanelJugadoresVenta() {
+		if (panelJugadoresVenta == null) {
+			panelJugadoresVenta = new JPanel();
+			panelJugadoresVenta.setBackground(Color.WHITE);
+			panelJugadoresVenta.setLayout(new BorderLayout(0, 0));
+			panelJugadoresVenta.add(getPanelTabla_1());
+			panelJugadoresVenta.add(getLblEquiposDisponibles_1(), BorderLayout.NORTH);
 		}
-		List<String[]> horarios = service.getHorariosInstalaciones();
-		for (String[] horario : horarios) {
-			model.addRow(horario);
-		}
-	}
-
-	private JPanel getPanelDatos() {
-		if (panelDatos == null) {
-			panelDatos = new JPanel();
-			panelDatos.setBackground(Color.WHITE);
-			panelDatos.setLayout(new MigLayout("", "[grow][grow][grow][grow]",
-					"[][][grow][][grow][grow][][][][][][][grow][grow][][][][][][][][][][][][]"));
-			panelDatos.add(getLblSelecionarDiaPartido(), "cell 1 0,grow");
-			panelDatos.add(getDcFechaInicio(), "cell 1 1,grow");
-			panelDatos.add(getLblHoraInicio(), "cell 1 2,grow");
-			panelDatos.add(getPanelHoraInicioSpinner(), "cell 1 3,growx,aligny center");
-			panelDatos.add(getLblHoraFinal(), "cell 1 4,grow");
-			panelDatos.add(getPanelHoraFinSpinner(), "cell 1 5,growx,aligny center");
-			panelDatos.add(getLblNombreVisitante(), "cell 1 6");
-			panelDatos.add(getTxtNombreVisitante(), "cell 1 7,growx");
-			panelDatos.add(getLblPartidoImportante(), "cell 1 8,grow");
-			panelDatos.add(getPanelBotonesSINO(), "cell 1 9,grow");
-		}
-		return panelDatos;
-	}
-
-	private JDateChooser getDcFechaInicio() {
-		if (dcFechaInicio == null) {
-			dcFechaInicio = new JDateChooser();
-
-			dcFechaInicio.addPropertyChangeListener("date", new PropertyChangeListener() {
-				@Override
-				public void propertyChange(PropertyChangeEvent evt) {
-					Date selectedDate = (Date) evt.getNewValue();
-					if (selectedDate != null) {
-						LocalDate selectedLocalDate = new java.sql.Date(selectedDate.getTime()).toLocalDate();
-						LocalDate today = LocalDate.now();
-
-						if (selectedLocalDate.isEqual(today)) {
-							LocalTime now = LocalTime.now();
-							int hora = now.getHour();
-							int minutos = now.getMinute();
-
-							getSpHoraIni().setModel(new SpinnerNumberModel(hora, hora, 21, 1));
-							getSpMinIni().setModel(new SpinnerNumberModel(minutos, minutos, 59, 1));
-							actualizarHoraFin();
-							
-						} else {
-							getSpHoraIni().setModel(new SpinnerNumberModel(8, 0, 23, 1));
-							getSpMinIni().setModel(new SpinnerNumberModel(0, 0, 59, 1));
-							actualizarHoraFin();
-						}
-
-						comprobarBotonContinuar();
-					}
-				}
-			});
-
-			dcFechaInicio.setDateFormatString("dd/MM/yyyy");
-			dcFechaInicio.setMinSelectableDate(new java.util.Date());
-		}
-		return dcFechaInicio;
-	}
-
-	private String obtenerDatosDelDia(Date fecha) {
-		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-		return sdf.format(fecha);
-	}
-
-	private JLabel getLblSelecionarDiaPartido() {
-		if (lblSelecionarDiaPartido == null) {
-			lblSelecionarDiaPartido = new JLabel("Seleccione el dia del partido:");
-			lblSelecionarDiaPartido.setHorizontalAlignment(SwingConstants.CENTER);
-			lblSelecionarDiaPartido.setLabelFor(getDcFechaInicio());
-		}
-		return lblSelecionarDiaPartido;
-	}
-
-	private JPanel getPanelHoraInicioSpinner() {
-		if (panelHoraInicioSpinner == null) {
-			panelHoraInicioSpinner = new JPanel();
-			panelHoraInicioSpinner.setBackground(Color.WHITE);
-			panelHoraInicioSpinner.add(getSpHoraIni());
-			panelHoraInicioSpinner.add(getLb1());
-			panelHoraInicioSpinner.add(getSpMinIni());
-		}
-		return panelHoraInicioSpinner;
-	}
-
-	private JSpinner getSpHoraIni() {
-		if (spHoraIni == null) {
-			spHoraIni = new JSpinner();
-			spHoraIni.setModel(new SpinnerNumberModel(8, 0, 23, 1));
-			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraIni.getEditor();
-			editor.getTextField().setEditable(false);
-			spHoraIni.setEditor(editor);
-		}
-		return spHoraIni;
-	}
-
-	private JLabel getLb1() {
-		if (lb1 == null) {
-			lb1 = new JLabel(":");
-		}
-		return lb1;
-	}
-
-	private JSpinner getSpMinIni() {
-		if (spMinIni == null) {
-			spMinIni = new JSpinner();
-			spMinIni.setModel(new SpinnerNumberModel(0, 0, 59, 1));
-			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinIni.getEditor();
-			editor.getTextField().setEditable(false);
-			spMinIni.setEditor(editor);
-		}
-		return spMinIni;
-	}
-
-	private JLabel getLblHoraInicio() {
-		if (lblHoraInicio == null) {
-			lblHoraInicio = new JLabel("Selecciona la hora de inicio del partido:");
-			lblHoraInicio.setHorizontalAlignment(SwingConstants.CENTER);
-			lblHoraInicio.setLabelFor(getPanelHoraInicioSpinner());
-		}
-		return lblHoraInicio;
-	}
-
-	private JLabel getLblHoraFinal() {
-		if (lblHoraFinal == null) {
-			lblHoraFinal = new JLabel("Hora final estimada del partido:");
-			lblHoraFinal.setHorizontalAlignment(SwingConstants.CENTER);
-			lblHoraFinal.setLabelFor(getPanelHoraFinSpinner());
-		}
-		return lblHoraFinal;
-	}
-
-	private JPanel getPanelHoraFinSpinner() {
-		if (panelHoraFinSpinner == null) {
-			panelHoraFinSpinner = new JPanel();
-			panelHoraFinSpinner.setBackground(Color.WHITE);
-			panelHoraFinSpinner.add(getSpHoraFin());
-			panelHoraFinSpinner.add(getLb1_1());
-			panelHoraFinSpinner.add(getSpMinFin());
-
-		}
-		return panelHoraFinSpinner;
-	}
-
-	private JSpinner getSpHoraFin() {
-		if (spHoraFin == null) {
-			spHoraFin = new JSpinner();
-			spHoraFin.setEnabled(false);
-			spHoraFin.setFocusable(false);
-			spHoraFin.setModel(new SpinnerNumberModel(9, 0, 23, 1));
-			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spHoraFin.getEditor();
-			editor.getTextField().setEditable(false);
-			spHoraFin.setEditor(editor);
-		}
-		return spHoraFin;
-	}
-
-	private JLabel getLb1_1() {
-		if (lb1_1 == null) {
-			lb1_1 = new JLabel(":");
-		}
-		return lb1_1;
-	}
-
-	private JSpinner getSpMinFin() {
-		if (spMinFin == null) {
-			spMinFin = new JSpinner();
-			spMinFin.setEnabled(false);
-			spMinFin.setFocusable(false);
-			spMinFin.setModel(new SpinnerNumberModel(0, 0, 59, 1));
-			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spMinFin.getEditor();
-			editor.getTextField().setEditable(false);
-			spMinFin.setEditor(editor);
-		}
-		return spMinFin;
-	}
-
-	private JPanel getPanelEquipos() {
-		if (panelEquipos == null) {
-			panelEquipos = new JPanel();
-			panelEquipos.setBackground(Color.WHITE);
-			panelEquipos.setLayout(new BorderLayout(0, 0));
-			panelEquipos.add(getPanelTabla_1());
-			panelEquipos.add(getPanelEquipoElegido(), BorderLayout.SOUTH);
-			panelEquipos.add(getLblEquiposDisponibles_1(), BorderLayout.NORTH);
-		}
-		return panelEquipos;
+		return panelJugadoresVenta;
 	}
 
 	private JScrollPane getPanelTabla_1() {
-		if (panelTablaEquipos == null) {
-			panelTablaEquipos = new JScrollPane();
-			panelTablaEquipos.setPreferredSize(new Dimension(600, 100));
-			panelTablaEquipos.setBorder(new LineBorder(new Color(0, 0, 0)));
-			panelTablaEquipos.setViewportView(getTableEquipos());
+		if (panelTablaJugadoresVenta == null) {
+			panelTablaJugadoresVenta = new JScrollPane();
+			panelTablaJugadoresVenta.setBackground(Color.WHITE);
+			panelTablaJugadoresVenta.setPreferredSize(new Dimension(600, 100));
+			panelTablaJugadoresVenta.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelTablaJugadoresVenta.setViewportView(getTableJugadoresVenta());
 		}
-		return panelTablaEquipos;
+		return panelTablaJugadoresVenta;
+	}
+
+	private JLabel getLblJugadorElegido() {
+		if (lblJugadorElegido == null) {
+			lblJugadorElegido = new JLabel("Jugador elegido:");
+			lblJugadorElegido.setLabelFor(getTxtJugadorElegido());
+		}
+		return lblJugadorElegido;
+	}
+
+	private JTextField getTxtJugadorElegido() {
+		if (txtJugadorElegido == null) {
+			txtJugadorElegido = new JTextField();
+			txtJugadorElegido.setFocusable(false);
+			txtJugadorElegido.setBackground(new Color(255, 255, 255));
+			txtJugadorElegido.setEditable(false);
+			txtJugadorElegido.setText("Ningun jugador seleccionado");
+			txtJugadorElegido.setColumns(20);
+		}
+		return txtJugadorElegido;
+	}
+
+	private JLabel getLblEquiposDisponibles_1() {
+		if (lblJugadoresALaVentaDisponibles == null) {
+			lblJugadoresALaVentaDisponibles = new JLabel("Jugadores a la venta disponibles:");
+			lblJugadoresALaVentaDisponibles.setFont(new Font("Arial Black", Font.BOLD, 12));
+			lblJugadoresALaVentaDisponibles.setBackground(Color.WHITE);
+		}
+		return lblJugadoresALaVentaDisponibles;
+	}
+
+	private JPanel getPanelEquiposDisponibles() {
+		if (panelEquiposDisponibles == null) {
+			panelEquiposDisponibles = new JPanel();
+			panelEquiposDisponibles.setBackground(Color.WHITE);
+			panelEquiposDisponibles.setLayout(new BorderLayout(0, 0));
+			panelEquiposDisponibles.add(getPanelEquipos());
+			panelEquiposDisponibles.add(getLblEquiposDisponibles_1_1(), BorderLayout.NORTH);
+			panelEquiposDisponibles.setBorder(new EmptyBorder(0, 10, 0, 0));
+		}
+		return panelEquiposDisponibles;
+	}
+
+	private JScrollPane getPanelEquipos() {
+		if (panelEquipos == null) {
+			panelEquipos = new JScrollPane();
+			panelEquipos.setBackground(Color.WHITE);
+			panelEquipos.setViewportView(getTableEquipos());
+		}
+		return panelEquipos;
 	}
 
 	private JTable getTableEquipos() {
@@ -447,35 +257,64 @@ public class SwingComprarJugadores extends JDialog {
 					if (!event.getValueIsAdjusting()) {
 						int selectedRow = tableEquipos.getSelectedRow();
 						if (selectedRow != -1) {
-							String nombreEquipo = (String) tableEquipos.getValueAt(selectedRow, 1);
-							getTxtEquipoElegido().setText(nombreEquipo);
+							String nombre = (String) tableEquipos.getValueAt(selectedRow, 1);
+							String apellido = (String) tableEquipos.getValueAt(selectedRow, 2);
+							getTxtEquipoElegido().setText(nombre+" "+apellido);
+							getBtnCompra().setEnabled(true);
 						} else {
-							getTxtEquipoElegido().setText("Ningun equipo seleccionado");
+							getTxtEquipoElegido().setText("Ningun jugador seleccionado");
 						}
 					}
 
-					comprobarBotonContinuar();
+					// comprobarBotonContinuar();
 				}
 			});
 		}
 		return tableEquipos;
 	}
 
-	private JPanel getPanelEquipoElegido() {
-		if (panelEquipoElegido == null) {
-			panelEquipoElegido = new JPanel();
-			panelEquipoElegido.setBackground(new Color(255, 255, 255));
-			panelEquipoElegido.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
-			panelEquipoElegido.add(getLblEquipoElegido());
-			panelEquipoElegido.add(getTxtEquipoElegido());
+	private JTable getTableJugadoresVenta() {
+		if (tableJugadoresVenta == null) {
+			tableJugadoresVenta = new JTable();
+			tableJugadoresVenta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+			tableJugadoresVenta.setBackground(Color.WHITE);
+			tableJugadoresVenta.getTableHeader().setReorderingAllowed(false);
+			tableJugadoresVenta.setDefaultEditor(Object.class, null);
+			tableJugadoresVenta.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+				@Override
+				public void valueChanged(ListSelectionEvent event) {
+					if (!event.getValueIsAdjusting()) {
+						int selectedRow = tableJugadoresVenta.getSelectedRow();
+						if (selectedRow != -1) {
+							String nombreEquipo = (String) tableJugadoresVenta.getValueAt(selectedRow, 1);
+							String precio = (String) tableJugadoresVenta.getValueAt(selectedRow, 6);
+							getTxtJugadorElegido().setText(nombreEquipo);
+							getTxtPrecioFinal().setText(precio+"€");
+							rellenarEquipos();
+							getBtnCompra().setEnabled(false);
+						} else {
+							getTxtJugadorElegido().setText("Ningun jugador seleccionado");
+							getTxtPrecioFinal().setText("x€");
+						}
+					}
+				}
+			});
 		}
-		return panelEquipoElegido;
+		return tableJugadoresVenta;
+	}
+
+	private JLabel getLblEquiposDisponibles_1_1() {
+		if (lblEquiposDisponibles == null) {
+			lblEquiposDisponibles = new JLabel("Equipos disponibles para el jugador:");
+			lblEquiposDisponibles.setFont(new Font("Arial Black", Font.BOLD, 12));
+			lblEquiposDisponibles.setBackground(Color.WHITE);
+		}
+		return lblEquiposDisponibles;
 	}
 
 	private JLabel getLblEquipoElegido() {
 		if (lblEquipoElegido == null) {
-			lblEquipoElegido = new JLabel("Equipo elegido:     ");
-			lblEquipoElegido.setLabelFor(getTxtEquipoElegido());
+			lblEquipoElegido = new JLabel("Equipo elegido:");
 		}
 		return lblEquipoElegido;
 	}
@@ -483,150 +322,140 @@ public class SwingComprarJugadores extends JDialog {
 	private JTextField getTxtEquipoElegido() {
 		if (txtEquipoElegido == null) {
 			txtEquipoElegido = new JTextField();
-			txtEquipoElegido.setFocusable(false);
-			txtEquipoElegido.setBackground(new Color(255, 255, 255));
-			txtEquipoElegido.setEditable(false);
 			txtEquipoElegido.setText("Ningun equipo seleccionado");
+			txtEquipoElegido.setFocusable(false);
+			txtEquipoElegido.setEditable(false);
 			txtEquipoElegido.setColumns(20);
+			txtEquipoElegido.setBackground(Color.WHITE);
 		}
 		return txtEquipoElegido;
 	}
 
-	private JLabel getLblEquiposDisponibles_1() {
-		if (lblEquiposDisponibles == null) {
-			lblEquiposDisponibles = new JLabel("Equipos locales disponibles:");
-			lblEquiposDisponibles.setFont(new Font("Arial Black", Font.BOLD, 12));
-			lblEquiposDisponibles.setBackground(Color.WHITE);
+	private JPanel getPanelDatosVenta() {
+		if (panelDatosVenta == null) {
+			panelDatosVenta = new JPanel();
+			panelDatosVenta.setBackground(Color.WHITE);
+			panelDatosVenta.setLayout(new BorderLayout(0, 0));
+			panelDatosVenta.add(getLblDatos(), BorderLayout.NORTH);
+			panelDatosVenta.add(getPanelDatos(), BorderLayout.CENTER);
+			panelDatosVenta.setBorder(new EmptyBorder(0, 10, 0, 0));
 		}
-		return lblEquiposDisponibles;
+		return panelDatosVenta;
 	}
 
-	private JLabel getLblNombreVisitante() {
-		if (lblNombreVisitante == null) {
-			lblNombreVisitante = new JLabel("Introduzca el nombre del equipo rival:");
-			lblNombreVisitante.setLabelFor(getTxtNombreVisitante());
-			lblNombreVisitante.setHorizontalAlignment(SwingConstants.CENTER);
+	private JLabel getLblDatos() {
+		if (lblDatos == null) {
+			lblDatos = new JLabel("Datos de la compra");
+			lblDatos.setFont(new Font("Arial Black", Font.BOLD, 12));
 		}
-		return lblNombreVisitante;
+		return lblDatos;
 	}
 
-	private JTextField getTxtNombreVisitante() {
-	    if (txtNombreVisitante == null) {
-	        txtNombreVisitante = new JTextField();
-	        txtNombreVisitante.getDocument().addDocumentListener(new DocumentListener() {
-	            @Override
-				public void insertUpdate(DocumentEvent e) {
-	                comprobarBotonContinuar();
-	            }
-	            @Override
-				public void removeUpdate(DocumentEvent e) {
-	                comprobarBotonContinuar();
-	            }
-	            @Override
-				public void changedUpdate(DocumentEvent e) {
-	                comprobarBotonContinuar();
-	            }
-	        });
-	        txtNombreVisitante.setHorizontalAlignment(SwingConstants.CENTER);
-	        txtNombreVisitante.setColumns(10);
-	    }
-	    return txtNombreVisitante;
-	}
-
-
-	private JPanel getPanelDatosYBotones() {
-		if (panelDatosYBotones == null) {
-			panelDatosYBotones = new JPanel();
-			panelDatosYBotones.setBackground(Color.WHITE);
-			panelDatosYBotones.setLayout(new BorderLayout(0, 0));
-			panelDatosYBotones.add(getPanelDatos(), BorderLayout.CENTER);
-			panelDatosYBotones.add(getLblDiaEntramiento_1(), BorderLayout.NORTH);
-			panelDatosYBotones.add(getPanelBotones(), BorderLayout.SOUTH);
+	private JPanel getPanelDatos() {
+		if (panelDatos == null) {
+			panelDatos = new JPanel();
+			panelDatos.setBackground(Color.WHITE);
+			panelDatos.setLayout(new MigLayout("", "[grow][grow][grow][grow][grow]", "[][][grow][][][][][grow][][grow][][][][][][][][][][][grow][grow][][][][][][][][][][][][]"));
+			panelDatos.add(getLblJugadorElegido(), "cell 2 1,aligny center");
+			panelDatos.add(getTxtJugadorElegido(), "cell 3 1");
+			panelDatos.add(getLblEquipoElegido(), "cell 2 3,aligny center");
+			panelDatos.add(getTxtEquipoElegido(), "cell 3 3");
+			panelDatos.add(getLblPrecio(), "cell 2 5,alignx left,aligny center");
+			panelDatos.add(getTxtPrecioFinal(), "cell 3 5,growx");
+			panelDatos.add(getLblSalario(), "cell 2 10");
+			panelDatos.add(getSpinnerSalario(), "cell 3 10,grow");
+			panelDatos.add(getBtnCompra(), "cell 3 14,growx");
 		}
-		return panelDatosYBotones;
-	}
-
-	private JLabel getLblDiaEntramiento_1() {
-		if (lblDatosPartido == null) {
-			lblDatosPartido = new JLabel("Datos del partido:");
-			lblDatosPartido.setBackground(Color.WHITE);
-			lblDatosPartido.setFont(new Font("Arial Black", Font.BOLD, 12));
-		}
-		return lblDatosPartido;
+		return panelDatos;
 	}
 
 	private JPanel getPanelBotones() {
 		if (panelBotones == null) {
 			panelBotones = new JPanel();
 			panelBotones.setBackground(Color.WHITE);
-			panelBotones.add(getBtnsalir());
-			panelBotones.add(getBtnContinuar());
+			panelBotones.setLayout(new BoxLayout(panelBotones, BoxLayout.X_AXIS));
+			panelBotones.add(getBtnAtras());
+			panelBotones.setBorder(new EmptyBorder(10, 0, 0, 0));
 		}
 		return panelBotones;
 	}
 
-	private JButton getBtnContinuar() {
-		if (btnContinuar == null) {
-			btnContinuar = new JButton("Agregar partido");
-			btnContinuar.addActionListener(new ActionListener() {
-				@Override
-				public void actionPerformed(ActionEvent e) {
-					finalizarPartido();
-				}
-			});
-			btnContinuar.setEnabled(false);
-		}
-		return btnContinuar;
-	}
-
-	private JButton getBtnsalir() {
-		if (btnsalir == null) {
-			btnsalir = new JButton("Salir");
-			btnsalir.addActionListener(new ActionListener() {
+	private JButton getBtnAtras() {
+		if (btnAtras == null) {
+			btnAtras = new JButton("Volver");
+			btnAtras.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					dispose();
 				}
 			});
 		}
-		return btnsalir;
+		return btnAtras;
 	}
 
-	private JLabel getLblPartidoImportante() {
-		if (lblPartidoImportante == null) {
-			lblPartidoImportante = new JLabel("¿Es partido importante?");
-			lblPartidoImportante.setLabelFor(getPanelBotonesSINO());
-			lblPartidoImportante.setHorizontalAlignment(SwingConstants.CENTER);
+	private JLabel getLblPrecio() {
+		if (lblPrecio == null) {
+			lblPrecio = new JLabel("Precio de compra:");
 		}
-		return lblPartidoImportante;
+		return lblPrecio;
 	}
 
-	private JPanel getPanelBotonesSINO() {
-		if (panelBotonesSINO == null) {
-			panelBotonesSINO = new JPanel();
-			panelBotonesSINO.setBackground(Color.WHITE);
-			panelBotonesSINO.add(getRbEsImportanteSi());
-			panelBotonesSINO.add(getRbEsImportanteNo());
-		}
-		return panelBotonesSINO;
-	}
+	private JButton getBtnCompra() {
+		if (btnCompra == null) {
+			btnCompra = new JButton("Comprar Jugador");
+			btnCompra.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					int selectedRow = getTableJugadoresVenta().getSelectedRow();
+					String nif = (String) getTableJugadoresVenta().getValueAt(selectedRow, 0);
+					String nombre = (String) getTableJugadoresVenta().getValueAt(selectedRow, 1);
+					String apellido = (String) getTableJugadoresVenta().getValueAt(selectedRow, 2);
+					String fecha_nacimiento = (String) getTableJugadoresVenta().getValueAt(selectedRow, 3);
+					String telefono = (String) getTableJugadoresVenta().getValueAt(selectedRow, 4);
+					double precio = Double.parseDouble((String)getTableJugadoresVenta().getValueAt(selectedRow, 6));
+					selectedRow = getTableEquipos().getSelectedRow();
+					String id_equipo = (String) getTableEquipos().getValueAt(selectedRow, 0);
+					double salario = (double) getSpinnerSalario().getValue();
 
-	private JRadioButton getRbEsImportanteSi() {
-		if (rbEsImportanteSi == null) {
-			rbEsImportanteSi = new JRadioButton("Si");
-			rbEsImportanteSi.setSelected(true);
-			rbEsImportanteSi.setBackground(Color.WHITE);
-			buttonGroup.add(rbEsImportanteSi);
+					boolean result = service.ficharJugador(nif,nombre,apellido,fecha_nacimiento,telefono,precio,id_equipo,salario);
+					if(result) {
+					    JOptionPane.showMessageDialog(null, "La compra se ha efectuado con éxito.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+					    FacturaService fs = new FacturaService();
+						fs.finalizarCompraJugador(precio);
+						rellenaJugadoresALaVenta();
+						btnCompra.setEnabled(false);
+					}else{
+					    JOptionPane.showMessageDialog(null, "Error: No se ha podido efectuar la compra.", "Error", JOptionPane.ERROR_MESSAGE);
+					}
+					
+				}
+			});
+			btnCompra.setEnabled(false);
 		}
-		return rbEsImportanteSi;
+		return btnCompra;
 	}
-
-	private JRadioButton getRbEsImportanteNo() {
-		if (rbEsImportanteNo == null) {
-			rbEsImportanteNo = new JRadioButton("No");
-			rbEsImportanteNo.setBackground(Color.WHITE);
-			buttonGroup.add(rbEsImportanteNo);
+	private JTextField getTxtPrecioFinal() {
+		if (txtPrecioFinal == null) {
+			txtPrecioFinal = new JTextField();
+			txtPrecioFinal.setHorizontalAlignment(SwingConstants.CENTER);
+			txtPrecioFinal.setEditable(false);
+			txtPrecioFinal.setColumns(10);
+			txtPrecioFinal.setBackground(Color.WHITE);
 		}
-		return rbEsImportanteNo;
+		return txtPrecioFinal;
+	}
+	private JSpinner getSpinnerSalario() {
+		if (spinnerSalario == null) {
+			spinnerSalario = new JSpinner();
+			spinnerSalario.setModel(new SpinnerNumberModel(Double.valueOf(0), Double.valueOf(0), null, Double.valueOf(1)));
+		}
+		return spinnerSalario;
+	}
+	private JLabel getLblSalario() {
+		if (lblSalario == null) {
+			lblSalario = new JLabel("Introduzca su nuevo salario:");
+			lblSalario.setLabelFor(getSpinnerSalario());
+		}
+		return lblSalario;
 	}
 }
