@@ -73,6 +73,10 @@ public class SwingImportarPartidos extends JDialog {
 	private EmpleadosService service;
 	private List<Map<String, Object>> datos;
 
+	
+	
+	
+	
 	/**
 	 * Create the frame.
 	 */
@@ -431,7 +435,6 @@ public class SwingImportarPartidos extends JDialog {
 					es_importante)) {
 				return false;
 			}
-
 		}
 		return true;
 	}
