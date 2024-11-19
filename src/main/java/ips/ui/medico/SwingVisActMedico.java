@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -88,11 +87,24 @@ public class SwingVisActMedico extends JDialog {
 		this.layout = new CardLayout(0, 0);
 		contentPane.setLayout(layout);
 		contentPane.add(getPanelPrincipal(), "panelPrincipal");
-		mostrarHorarios();
+		mostrarJugadoresLesionados();
 //		cargarLesionados();
 	}
 
 	/////////////////////////////////////////////////////////////////////////////
+	
+	private void mostrarJugadoresLesionados() {
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "DNI", "Nombre", "Apellidos"};
+		for (String col : columnas) {
+			model.addColumn(col);
+		}
+//		List<String[]> jugadores = service.getJugadoresLesionados();
+//		for (String[] jugador : jugadores) {
+//			model.addRow(jugador);
+//		}
+		getTableJugadoresLesionados().setModel(model);
+	}
 
 //	private void cargarInstalaciones() {
 //		List<String> instalaciones = service.obtenerInstalaciones();
@@ -175,19 +187,6 @@ public class SwingVisActMedico extends JDialog {
 			tableJugadoresLesionados.setDefaultEditor(Object.class, null);
 		}
 		return tableJugadoresLesionados;
-	}
-
-	private void mostrarHorarios() {
-		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion"};
-		for (String col : columnas) {
-			model.addColumn(col);
-		}
-		List<String[]> horarios = service.getHorariosInstalaciones();
-		for (String[] horario : horarios) {
-			model.addRow(horario);
-		}
-		getTableJugadoresLesionados().setModel(model);
 	}
 
 	private JButton getBtnContinuar() {
@@ -281,6 +280,7 @@ public class SwingVisActMedico extends JDialog {
 			panelDatos.add(getBtnContinuar(), BorderLayout.SOUTH);
 			panelDatos.add(getPanelDatosPrefijos(), BorderLayout.NORTH);
 			panelDatos.add(getPanelAnotaciones(), BorderLayout.CENTER);
+			panelDatos.setBorder(new EmptyBorder(0, 10, 0, 0));
 		}
 		return panelDatos;
 	}
