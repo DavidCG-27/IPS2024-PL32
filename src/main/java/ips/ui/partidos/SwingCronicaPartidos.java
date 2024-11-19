@@ -770,7 +770,7 @@ public class SwingCronicaPartidos extends JDialog {
 						partidosService.grabarEstadisticas();
 						noticiasService.addNoticia(partidosService.getPartidoSeleccionado().getEquipoLocal().getNombre() +
 								 " vs " + partidosService.getPartidoSeleccionado().getEquipoVisitante().getNombre(), 
-								 partidosService.getCronica(), "/main/java/ips/img/logo.png");
+								 partidosService.getCronica(), "src/main/java/ips/img/logo.png");
 						inicializarSpinners();
 					}	
 				}
