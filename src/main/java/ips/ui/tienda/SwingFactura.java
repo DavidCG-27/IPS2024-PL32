@@ -84,7 +84,7 @@ public class SwingFactura extends JDialog {
 			lbDatos = new JLabel("Datos");
 			lbDatos.setBackground(Color.WHITE);
 			lbDatos.setHorizontalAlignment(SwingConstants.CENTER);
-			lbDatos.setFont(new Font("Arial", Font.BOLD, 32));
+			lbDatos.setFont(new Font("Arial", Font.BOLD, 28));
 		}
 		return lbDatos;
 	}
@@ -102,8 +102,8 @@ public class SwingFactura extends JDialog {
 	private JButton getBtConfirmar() {
 		if (btConfirmar == null) {
 			btConfirmar = new JButton("Confirmar");
-			btConfirmar.setBackground(new Color(0, 215, 0));
-			btConfirmar.setFont(new Font("Arial", Font.BOLD, 14));
+			btConfirmar.setBackground(new Color(30, 217, 53));
+			btConfirmar.setFont(new Font("Arial", Font.BOLD, 12));
 			btConfirmar.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
@@ -166,8 +166,8 @@ public class SwingFactura extends JDialog {
 		if (btCancelar == null) {
 			btCancelar = new JButton("Cancelar");
 			btCancelar.setForeground(new Color(255, 255, 255));
-			btCancelar.setBackground(new Color(240, 0, 0));
-			btCancelar.setFont(new Font("Arial", Font.BOLD, 14));
+			btCancelar.setBackground(new Color(251, 65, 60));
+			btCancelar.setFont(new Font("Arial", Font.BOLD, 12));
 		}
 		return btCancelar;
 	}
@@ -192,7 +192,7 @@ public class SwingFactura extends JDialog {
 			pnNombreLabel = new JPanel();
 			pnNombreLabel.setBackground(Color.WHITE);
 			pnNombreLabel.setLayout(new BorderLayout(0, 0));
-			pnNombreLabel.add(getLbNombre(), BorderLayout.EAST);
+			pnNombreLabel.add(getLbNombre(), BorderLayout.CENTER);
 		}
 		return pnNombreLabel;
 	}
@@ -209,7 +209,7 @@ public class SwingFactura extends JDialog {
 			pnDireccionLabel = new JPanel();
 			pnDireccionLabel.setBackground(Color.WHITE);
 			pnDireccionLabel.setLayout(new BorderLayout(0, 0));
-			pnDireccionLabel.add(getLbDireccion(), BorderLayout.EAST);
+			pnDireccionLabel.add(getLbDireccion(), BorderLayout.CENTER);
 		}
 		return pnDireccionLabel;
 	}
@@ -226,7 +226,7 @@ public class SwingFactura extends JDialog {
 			pnNifLabel = new JPanel();
 			pnNifLabel.setBackground(Color.WHITE);
 			pnNifLabel.setLayout(new BorderLayout(0, 0));
-			pnNifLabel.add(getLbNif(), BorderLayout.EAST);
+			pnNifLabel.add(getLbNif(), BorderLayout.CENTER);
 		}
 		return pnNifLabel;
 	}
@@ -243,7 +243,7 @@ public class SwingFactura extends JDialog {
 			pnTlfLabel = new JPanel();
 			pnTlfLabel.setBackground(Color.WHITE);
 			pnTlfLabel.setLayout(new BorderLayout(0, 0));
-			pnTlfLabel.add(getLbTlf(), BorderLayout.EAST);
+			pnTlfLabel.add(getLbTlf(), BorderLayout.CENTER);
 		}
 		return pnTlfLabel;
 	}
@@ -258,6 +258,7 @@ public class SwingFactura extends JDialog {
 	private JLabel getLbNombre() {
 		if (lbNombre == null) {
 			lbNombre = new JLabel("Nombre completo o razón social:");
+			lbNombre.setHorizontalAlignment(SwingConstants.CENTER);
 			lbNombre.setFont(new Font("Arial", Font.PLAIN, 15));
 		}
 		return lbNombre;
@@ -273,6 +274,7 @@ public class SwingFactura extends JDialog {
 	private JLabel getLbDireccion() {
 		if (lbDireccion == null) {
 			lbDireccion = new JLabel("Dirección de facturación");
+			lbDireccion.setHorizontalAlignment(SwingConstants.CENTER);
 			lbDireccion.setFont(new Font("Arial", Font.PLAIN, 15));
 		}
 		return lbDireccion;
@@ -280,6 +282,7 @@ public class SwingFactura extends JDialog {
 	private JLabel getLbNif() {
 		if (lbNif == null) {
 			lbNif = new JLabel("DNI o NIF de empresa");
+			lbNif.setHorizontalAlignment(SwingConstants.CENTER);
 			lbNif.setFont(new Font("Arial", Font.PLAIN, 15));
 		}
 		return lbNif;
@@ -287,6 +290,7 @@ public class SwingFactura extends JDialog {
 	private JLabel getLbTlf() {
 		if (lbTlf == null) {
 			lbTlf = new JLabel("Teléfono de contacto:");
+			lbTlf.setHorizontalAlignment(SwingConstants.CENTER);
 			lbTlf.setFont(new Font("Arial", Font.PLAIN, 15));
 		}
 		return lbTlf;
