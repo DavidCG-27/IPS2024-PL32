@@ -10,6 +10,7 @@ import ips.model.Credenciales;
 import ips.model.Empleado;
 import ips.model.Equipo;
 import ips.model.Merchandising;
+import ips.model.Partido;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
@@ -626,4 +627,11 @@ public class EmpleadosService {
 		return b;
 		
 	}
+
+	public Partido[] getJugadoresLesionados() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	
 }

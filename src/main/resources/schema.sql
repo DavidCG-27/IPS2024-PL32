@@ -280,8 +280,9 @@ CREATE TABLE Jugador_En_Venta (
 create table lesion (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	jugador_id integer,
-	lugar integer,
+	lugar text,
 	tipo text,
+	tiempo integer,
 	fecha date,
 	FOREIGN KEY (jugador_id) REFERENCES usuarios(id)
 );
