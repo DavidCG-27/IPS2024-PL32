@@ -36,6 +36,7 @@ public class Empleado {
 		setEsDeportivo(esDeportivo);
 		setTelefono(telefono);
 	}
+	
 
 	public String getId() {
 		return id;
@@ -122,6 +123,7 @@ public class Empleado {
 		return result;
 	}
 
+	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
 		sb.append("DNI: "+getDni());

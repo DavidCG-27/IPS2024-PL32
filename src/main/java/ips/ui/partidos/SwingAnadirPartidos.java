@@ -646,7 +646,7 @@ public class SwingAnadirPartidos extends JDialog {
 	}
 	
 	private void importarPartidos() {
-		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de importar partidos desde un archivo externo?\nLos datos no añadidos se perderán", "Importar partidos", JOptionPane.QUESTION_MESSAGE);
+		int value = JOptionPane.showConfirmDialog(contentPane, "¿Estás seguro de importar partidos desde un archivo externo?\nLos datos no añadidos se perderán");
 		if(value==JOptionPane.OK_OPTION) {
 			SwingImportarPartidos sw = new SwingImportarPartidos();
 			sw.setVisible(true);

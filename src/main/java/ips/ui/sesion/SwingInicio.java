@@ -10,6 +10,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -31,6 +33,7 @@ import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
+import ips.service.PartidosService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
 
@@ -62,6 +65,7 @@ public class SwingInicio extends JFrame {
 	private EntradasService entradasService;
 	private UsuariosService userService;
 	private AccionesService accionesService;
+	private PartidosService partidosService;
 
     public void run() {
         setVisible(true);
@@ -91,7 +95,7 @@ public class SwingInicio extends JFrame {
         entradasService = new EntradasService();
         accionesService = new AccionesService();
         userService = new UsuariosService();
- 
+        partidosService = new PartidosService();
         service = new CredencialesService();
     }
 
@@ -115,7 +119,7 @@ public class SwingInicio extends JFrame {
     private void procesar(String rol) {
         switch (rol) {
             case "Administrador":
-                new SwingVentanaAministrador(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
+                new SwingVentanaAministrador(this.partidosService,this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
                 this.setVisible(false);
                 break;
             case "Gerente":
@@ -261,6 +265,7 @@ public class SwingInicio extends JFrame {
                     layout.show(panelPaneles, "datos");
                     getTxtContrasena().setText("");
                     getTxtNombreUsuario().setText("");
+                    getTxtNombreUsuario().requestFocusInWindow();
                 }
             });
             btnLogIn.setToolTipText("Inicia sesión en la aplicación para disponer de tus funciones reservadas.");
@@ -348,6 +353,7 @@ public class SwingInicio extends JFrame {
     private JButton getBtnIniciarSesion() {
         if (btnIniciarSesion == null) {
             btnIniciarSesion = new JButton("Iniciar sesión");
+
             btnIniciarSesion.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -364,7 +370,26 @@ public class SwingInicio extends JFrame {
                     }
                 }
             });
+
+            getTxtNombreUsuario().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                        btnIniciarSesion.doClick(); 
+                    }
+                }
+            });
+
+            getTxtContrasena().addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                        btnIniciarSesion.doClick(); 
+                    }
+                }
+            });
         }
         return btnIniciarSesion;
     }
+
 }

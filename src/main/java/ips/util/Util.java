@@ -3,6 +3,9 @@
 package ips.util;
 
 import java.lang.reflect.InvocationTargetException;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
 import java.text.Format;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -31,6 +34,31 @@ public class Util {
 		throw new IllegalStateException("Utility class");
 	}
 
+	/**
+	 * Imprime por pantalla el resultado de un SELECT contenido en el ResultSet
+	 * (para pruebas)
+	 * 
+	 * @param resultSet
+	 * @throws SQLException
+	 */
+	public static void printResultSet(ResultSet resultSet) throws SQLException {
+		ResultSetMetaData metaData = resultSet.getMetaData();
+		int columnCount = metaData.getColumnCount();
+
+		for (int i = 1; i <= columnCount; i++) {
+			System.out.print(metaData.getColumnName(i) + "\t");
+		}
+		System.out.println();
+
+		while (resultSet.next()) {
+			for (int i = 1; i <= columnCount; i++) {
+				System.out.print(resultSet.getObject(i) + "\t");
+			}
+			System.out.println();
+		}
+		System.out.println("----------------------");
+	}
+	
 	/**
 	 * Retorna true si esta vacio o blanco el string pasado como parámetro
 	 * 

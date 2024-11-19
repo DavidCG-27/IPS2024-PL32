@@ -2,21 +2,43 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import ips.model.Equipo;
+import ips.model.Jugador;
 import ips.util.Database;
 
 public class GestionEquipos {
 
 	private static Database db = new Database();
-
+	private static final String SQL_GET_EQUIPOLOCAL_BY_PARTIDO = 
+			"select e.*"
+			+ " from partidos p"
+			+ " join equipos e on p.id_equipo_local = e.id_equipo"
+			+ " where p.id = ?";
+	private static final String SQL_GET_EQUIPOVISITANTE_BY_PARTIDO = 
+			"select nombre_equipo_visitante"
+			+ " from partidos p"
+			+ " where p.id = ?";
+	
+	private static final String SQL_GET_JUGADORES_BY_EQUIPO = 
+			"select u.*"
+			+ " from es_jugador e"
+			+ " join usuarios u on e.id_jugador =  u.id"
+			+ " where e.id_equipo = ?";
+	private static final String SQL_INSERT_JUGADORES_ESTADISTICA = 
+			"insert into JUGADOR_ESTADISTICAS_PARTIDO"
+			+ " (jugador_id, partido_id, minutos, goles, asistencias, amarillas, rojas, faltas_provocadas, faltas_recibidas)"
+			+ " values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 	/**
 	 * Solicita la lista de empleados que sean entrenadores, como forma de
 	 * ofrecerlos como opcion a ser el primer o segundo entrenador del equipo.
@@ -365,4 +387,269 @@ public class GestionEquipos {
         return Optional.of(eq);
 	}
 
+	public Equipo getEquipoLocalByPartidoId(int id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_EQUIPOLOCAL_BY_PARTIDO);	
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				boolean esPro = rs.getInt("es_profesional") == 1;
+				boolean primerEquipo = rs.getInt("es_primer_equipo") == 1;
+				return new Equipo(rs.getInt("id_equipo"), rs.getString("nombre"), esPro, primerEquipo,
+						rs.getString("categoria"), rs.getInt("id_primer_entrenador"), rs.getInt("id_segundo_entrenador"));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return null;
+	}
+
+	public Equipo getEquipoVisitanteByPartiodId(Integer id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_EQUIPOVISITANTE_BY_PARTIDO);	
+			pst.setInt(1, id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				return new Equipo(rs.getString(1));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return null;
+	}
+
+	public List<Jugador> getJugadoresByEquipoId(int idEquipo) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<Jugador> jugadores = new ArrayList<Jugador>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_JUGADORES_BY_EQUIPO);	
+			pst.setInt(1, idEquipo);
+			rs = pst.executeQuery();
+			while(rs.next()) {
+				String date = rs.getString("fecha_nacimiento");
+				jugadores.add(new Jugador(rs.getInt(1), rs.getString(2), rs.getString(3),
+						rs.getString(4), rs.getString(5),
+						LocalDate.parse(date)));
+			}
+			return jugadores;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return jugadores;
+	}
+
+	public void grabarJugadores(int id, List<Jugador> jugadores) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_INSERT_JUGADORES_ESTADISTICA);	
+			for (Jugador j: jugadores) {
+				pst.setInt(1, j.getId());
+				pst.setInt(2, id);
+				pst.setInt(3, j.getMinutos());
+				pst.setInt(4, j.getGoles());
+				pst.setInt(5, j.getAsistencias());
+				pst.setInt(6, j.getAmarillas());
+				pst.setInt(7, j.getRojas());
+				pst.setInt(8, j.getFaltasProvocadas());
+				pst.setInt(9, j.getFaltasRecibidas());
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+	
+	/**
+	 * Devuelve todos los jugadores disponibles para la venta
+	 * @return
+	 */
+	public List<String[]> getJugadoresEnVenta() {
+	    String sentencia = "SELECT * FROM Jugador_En_Venta";
+
+	    List<String[]> result = new ArrayList<>();
+	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia)) {
+	        ResultSet rs = pst.executeQuery();
+	        while (rs.next()) {
+	            String dni = rs.getString("dni");
+	            String nombre = rs.getString("nombre");
+	            String apellido = rs.getString("apellido");
+
+	            String fechaStr = rs.getString("fecha_nacimiento");
+	            Date fecha = null;
+	            if (fechaStr != null) {
+	                try {
+	                    fecha = Date.valueOf(fechaStr); 
+	                } catch (IllegalArgumentException e) {
+	                    // Manejo de errores si la conversión falla
+	                    System.out.println("Formato de fecha inválido: " + fechaStr);
+	                }
+	            }
+
+	            String telefono = rs.getString("telefono"); 
+	            double sueldo = rs.getDouble("salario");
+	            double precio = rs.getDouble("precio");
+	            String equipo = rs.getString("Equipo");
+
+	            String[] item = new String[8];
+	            item[0] = dni;
+	            item[1] = nombre;
+	            item[2] = apellido;
+	            item[3] = (fecha != null) ? fecha.toString() : ""; 
+	            item[4] = telefono;
+	            item[5] = String.valueOf(sueldo);
+	            item[6] = String.valueOf(precio);
+	            item[7] = equipo;
+
+	            result.add(item);
+	        }
+	        return result;
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	    }
+	    return result;
+	}
+
+	
+	/**
+	 * Elimina un jugador en venta en caso de ser comprado
+	 * @param dni
+	 * @return
+	 */
+	public boolean eliminarJugadorPorDni(String dni) {
+	    String sentencia = "DELETE FROM Jugador_En_Venta WHERE dni = ?";
+
+	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia)) {
+	        pst.setString(1, dni);
+
+	        int filasAfectadas = pst.executeUpdate();
+
+	        if (filasAfectadas > 0) {
+	            return true;
+	        } else {
+	            return false;
+	        }
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al eliminar el jugador");
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
+
+	/**
+	 * Método para fichar un jugador en el sistema.
+	 * Este método realiza los siguientes pasos:
+	 * 1. Inserta un nuevo registro en la tabla `Usuarios`.
+	 * 2. Inserta un nuevo registro en la tabla `Empleados` como "Jugador".
+	 * 3. Asocia al jugador con un equipo en la tabla `Es_Jugador`.
+	 * 4. Elimina al jugador de la tabla `Jugador_En_Venta` si su DNI coincide con el valor de `nif`.
+	 * 
+	 * El proceso se realiza dentro de una transacción. Si alguna operación falla, se revierte la transacción.
+	 *
+	 * @param nif             DNI del jugador.
+	 * @param nombre          Nombre del jugador.
+	 * @param apellido        Apellido del jugador.
+	 * @param fecha_nacimiento Fecha de nacimiento del jugador.
+	 * @param telefono        Teléfono del jugador.
+	 * @param precio          Precio del jugador.
+	 * @param id_equipo       ID del equipo al que se asocia el jugador.
+	 * @param salario         Salario del jugador.
+	 * @return true si la operación fue exitosa, false en caso contrario.
+	 */
+	public boolean ficharJugador(String nif, String nombre, String apellido, String fecha_nacimiento, String telefono,
+	                             double precio, int id_equipo, double salario) {
+	    boolean exito = false;
+	    String insertEsJugador = "INSERT INTO Es_Jugador (id_jugador, id_equipo) VALUES (?, ?)";
+	    String insertUsuario = "INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES (?, ?, ?, ?, ?, ?)";
+	    String insertEmpleado = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES (?, ?, ?, ?)";
+	    String deleteJugadorEnVenta = "DELETE FROM Jugador_En_Venta WHERE dni = ?";
+
+	    try (Connection con = db.getConnection()) {
+	        con.setAutoCommit(false); 
+
+	        try (PreparedStatement pstUsuario = con.prepareStatement(insertUsuario, Statement.RETURN_GENERATED_KEYS);
+	             PreparedStatement pstEmpleado = con.prepareStatement(insertEmpleado);
+	             PreparedStatement pstJugadores = con.prepareStatement(insertEsJugador);
+	             PreparedStatement pstEliminarVenta = con.prepareStatement(deleteJugadorEnVenta)) {
+
+	            pstUsuario.setString(1, nif);
+	            pstUsuario.setString(2, nombre);
+	            pstUsuario.setString(3, apellido);
+	            pstUsuario.setString(4, telefono);
+	            pstUsuario.setString(5, null); 
+	            pstUsuario.setString(6, fecha_nacimiento);
+	            int filasAfectadas = pstUsuario.executeUpdate();
+
+	            if (filasAfectadas > 0) {
+	                ResultSet rs = pstUsuario.getGeneratedKeys();
+	                if (rs.next()) {
+	                    int id = rs.getInt(1);
+	                    pstEmpleado.setInt(1, id);
+	                    pstEmpleado.setString(2, "Jugador"); 
+	                    pstEmpleado.setDouble(3, salario);
+	                    pstEmpleado.setInt(4, 1);
+	                    filasAfectadas = pstEmpleado.executeUpdate();
+
+	                    if (filasAfectadas > 0) {
+	                        pstJugadores.setInt(1, id);
+	                        pstJugadores.setInt(2, id_equipo);
+	                        filasAfectadas = pstJugadores.executeUpdate();
+
+	                        if (filasAfectadas > 0) {
+	                            pstEliminarVenta.setString(1, nif);
+	                            pstEliminarVenta.executeUpdate();
+	                            exito = true;
+	                        }
+	                    }
+	                }
+	            }
+	         
+	            if (exito) {
+	                con.commit(); 
+	            } else {
+	                con.rollback(); 
+	            }
+
+	        } catch (SQLException e) {
+	            con.rollback(); 
+	            System.out.println("Error al añadir al jugador a la base de datos.");
+	            e.printStackTrace();
+	        }
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al conectar con la base de datos.");
+	        e.printStackTrace();
+	    }
+
+	    return exito;
+	}
 }

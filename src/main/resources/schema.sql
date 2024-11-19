@@ -22,6 +22,9 @@ DROP TABLE IF EXISTS Partidos;
 DROP TABLE IF EXISTS Abonos;
 DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
+DROP TABLE IF EXISTS JUGADOR_ESTADISTICAS_PARTIDO;
+DROP TABLE IF EXISTS Jugador_En_Venta;
+
 
 CREATE TABLE Credenciales (
 	id INTEGER PRIMARY KEY,
@@ -37,10 +40,25 @@ CREATE TABLE Partidos (
     id_equipo_local INTEGER NOT NULL,
     id_horario INTEGER NOT NULL,
     es_importante INTEGER DEFAULT 0,
+    resultado text,
     FOREIGN KEY (id_equipo_local) REFERENCES Equipos(id_equipo),
     FOREIGN KEY (id_horario) REFERENCES Horarios(id)
 );
 
+CREATE TABLE jugador_estadisticas_partido (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	jugador_id integer not null,
+	partido_id integer not null,
+	minutos integer,
+	goles integer,
+	asistencias integer,
+	amarillas integer,
+	rojas integer,
+	faltas_provocadas integer,
+	faltas_recibidas integer,
+	FOREIGN KEY (jugador_id) REFERENCES Empleados(id),
+	FOREIGN KEY (partido_id) REFERENCES Partidos(id)
+);
 
 CREATE TABLE Empleados (
     id INTEGER PRIMARY KEY,
@@ -117,7 +135,7 @@ CREATE TABLE Asignacion_entrenamiento (
     instalacion_id INTEGER,
     PRIMARY KEY (equipo_id, horario_id,instalacion_id),
     FOREIGN KEY (horario_id) REFERENCES Horarios(id),
-    FOREIGN KEY (equipo_id) REFERENCES Equipos(id)
+    FOREIGN KEY (equipo_id) REFERENCES Equipos(id),
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
 );
 
@@ -244,4 +262,15 @@ CREATE TABLE Asignacion_Jardineros (
     h_fin TEXT,
     instalacion_id INTEGER,
     FOREIGN KEY (instalacion_id) REFERENCES Instalaciones(id)
+);
+
+CREATE TABLE Jugador_En_Venta (
+    dni TEXT unique,
+    nombre TEXT,
+    apellido TEXT,
+    fecha_nacimiento DATE,
+    telefono TEXT,
+    salario REAL,
+    precio REAL,
+    Equipo TEXT  
 );
