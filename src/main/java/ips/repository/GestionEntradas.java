@@ -45,7 +45,7 @@ public class GestionEntradas {
 
 	private static final String GUARDAR_ASIENTOS = "INSERT INTO Entradas (tribuna,seccion,fila,asientos,asientoInicial,asientoFinal,precio,id_partido) values (?,?,?,?,?,?,?,?)";
 
-	private static final String TABLA_MOSTRAR = "Select * from usuarios";
+	private static final String TABLA_MOSTRAR = "Select * from facturas";
 
 	private static final String TABLA_MOSTRAR2 = "Select * from abonos";
 	
@@ -178,10 +178,6 @@ public class GestionEntradas {
 			
 			while (rs.next()) {
 				int asiento = rs.getInt("asientoNumero");
-				System.out.println("Fila: " + fila);
-				System.out.println("Ocupados: " + asientosOcupados);
-				System.out.println("Ocupados mas nuevos: " + asientosOcupados + asientosReserva);
-				System.out.println("Asiento con abono: " + asiento);
 				if(asiento > asientosOcupados && asiento <= asientosReserva + asientosOcupados) {
 					return true;
 				}
@@ -327,7 +323,7 @@ public class GestionEntradas {
 		if(checkData(selectedDni,nombre,apellidos,telefono,direccion,fechaNacimiento,tribuna,seccion,precio,fila,asiento)) {
 			creaUsuario(selectedDni,nombre,apellidos,telefono,direccion,fechaNacimiento);
 			compraAbono(selectedDni,tribuna,seccion,precio,fila,asiento);
-			facturaAbono();
+			facturaAbono(precio);
 			return true;
 		}
 		return false;
@@ -382,10 +378,12 @@ public class GestionEntradas {
 	
 	
 
-	private void facturaAbono() {
-		// TODO Auto-generated method stub
-		
+	private void facturaAbono(double precio) {
+		FacturaService fs = new FacturaService();
+		fs.finalizarCompraAbonos(precio);
 	}
+		
+	
 		
 
 	private boolean checkData(String dni,String nombre, String apellidos, String telefono, String direccion, Date fechaNacimiento,
@@ -673,8 +671,17 @@ public class GestionEntradas {
 			    } catch (SQLException e) {
 			        e.printStackTrace();
 			    }
+			guardarSuplemento(precio);
+			mostrarTabla();
 			
 		}
+
+		private void guardarSuplemento(float precio) {
+			FacturaService fs = new FacturaService();
+			fs.finalizarCompraSuplemento(precio);		
+		}
+			
+		
 
 }
 

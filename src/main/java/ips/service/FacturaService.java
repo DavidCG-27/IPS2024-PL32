@@ -63,6 +63,19 @@ public class FacturaService {
         String fechaFormateada = fechaHoy.format(formatter);
         return gestVentas.insertFactura(precio, fechaFormateada, "ACCIONES");
 	}
+	
+	public int finalizarCompraAbonos(double precio) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String fechaFormateada = fechaHoy.format(formatter);
+        return gestVentas.insertFactura(precio, fechaFormateada, "ABONO");
+	}
+	public int finalizarCompraSuplemento(double precio) {
+		LocalDate fechaHoy = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String fechaFormateada = fechaHoy.format(formatter);
+        return gestVentas.insertFactura(precio, fechaFormateada, "SUPLEMENTO");
+	}
 
 	public List<Factura> getFacturas() {
 		facturas = gestVentas.getFacturas();
