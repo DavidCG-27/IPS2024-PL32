@@ -632,6 +632,4 @@ public class EmpleadosService {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	
 }
