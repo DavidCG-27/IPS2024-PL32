@@ -29,6 +29,7 @@ import javax.swing.table.DefaultTableModel;
 
 import ips.service.CredencialesService;
 import ips.service.EmpleadosService;
+import ips.service.UsuariosService;
 import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingVisActMedico extends JDialog {
@@ -37,8 +38,6 @@ public class SwingVisActMedico extends JDialog {
 	 * 
 	 */
 	private EmpleadosService service;
-	private int importe;
-	private boolean campoElegido;
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private CardLayout layout;
@@ -63,15 +62,18 @@ public class SwingVisActMedico extends JDialog {
 	private JPanel panelAnotaciones;
 	private JLabel lblAnotaciones;
 	private JTextArea textArea;
+	private UsuariosService usuarios;
 
 	/**
 	 * Create the frame.
+	 * @param userService 
 	 * 
-	 * @param serviceManager
+	 * @param partidosService
 	 */
-	public SwingVisActMedico(EmpleadosService serviceManager, CredencialesService cred) {
+	public SwingVisActMedico(UsuariosService userService, EmpleadosService empl, CredencialesService cred) {
+		this.usuarios = userService;
 		this.credenciales = cred;
-		this.service = serviceManager;
+		this.service = empl;
 		setBounds(100, 100, 1000, 350);
 		setMinimumSize(new Dimension(1100, 300));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
@@ -88,7 +90,6 @@ public class SwingVisActMedico extends JDialog {
 		contentPane.add(getPanelPrincipal(), "panelPrincipal");
 		mostrarHorarios();
 //		cargarLesionados();
-		campoElegido = false;
 	}
 
 	/////////////////////////////////////////////////////////////////////////////
