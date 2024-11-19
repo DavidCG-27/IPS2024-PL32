@@ -24,6 +24,8 @@ DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
 DROP TABLE IF EXISTS JUGADOR_ESTADISTICAS_PARTIDO;
 DROP TABLE IF EXISTS Jugador_En_Venta;
+DROP TABLE IF EXISTS lesion;
+DROP TABLE IF EXISTS lesion_evolucion;
 
 
 CREATE TABLE Credenciales (
@@ -273,4 +275,22 @@ CREATE TABLE Jugador_En_Venta (
     salario REAL,
     precio REAL,
     Equipo TEXT  
+);
+
+create table lesion (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	jugador_id integer,
+	lugar integer,
+	tipo text,
+	fecha date,
+	FOREIGN KEY (jugador_id) REFERENCES usuarios(id)
+);
+
+create table lesion_evolucion (
+	id INTEGER PRIMARY KEY AUTOINCREMENT,
+	lesion_id integer,
+	estado text,
+	explicación text,
+	fecha date,
+	FOREIGN KEY (lesion_id) REFERENCES lesion(id)
 );
