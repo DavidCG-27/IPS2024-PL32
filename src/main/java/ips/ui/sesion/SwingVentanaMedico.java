@@ -21,6 +21,7 @@ import javax.swing.border.LineBorder;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
 import ips.service.CredencialesService;
+import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
@@ -29,6 +30,7 @@ import ips.service.UsuariosService;
 import ips.ui.acciones.SwingComprarCampaña;
 import ips.ui.entradas.SwingCompraAbonos;
 import ips.ui.entradas.SwingCompraEntradas;
+import ips.ui.medico.SwingVisActMedico;
 import ips.ui.noticias.SwingMostrarNoticias;
 import ips.ui.tienda.SwingTienda;
 
@@ -54,6 +56,7 @@ public class SwingVentanaMedico extends JFrame {
     private JLabel lblSubTitulo;
     private JPanel panelBotonesGeneral;
 	private SwingInicio swingInicio;
+	private EmpleadosService empleadosService;
 
     /**
      * Create the frame.
@@ -61,7 +64,9 @@ public class SwingVentanaMedico extends JFrame {
      * @param service 
      */
     public SwingVentanaMedico(SwingInicio swingInicio, CredencialesService service, TiendaService tienda, FacturaService factura,
-    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user,
+    		EmpleadosService empleados) {
+    	empleadosService = empleados;
     	tiendaService = tienda;
         facturaService = factura;
         campañaService = campaña;
@@ -139,17 +144,19 @@ public class SwingVentanaMedico extends JFrame {
             panelBotonesGestion = new JPanel(new GridLayout(4, 3, 10, 10));
             panelBotonesGestion.setBackground(Color.WHITE);
             panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
+            panelBotonesGestion.add(createButton("Visualizar y Actualizar Lesiones", e -> new SwingVisActMedico(userService,empleadosService, service).setVisible(true),Color.orange ));
+
             }
         return panelBotonesGestion;
     }
 
-//    private JButton createButton(String text, ActionListener action, Color color) {
-//        JButton button = new JButton(text);
-//        button.setFont(new Font("Arial Black", Font.BOLD, 12));
-//        button.setBorder(new LineBorder(color, 2));
-//        button.addActionListener(action);
-//        return button;
-//    }
+    private JButton createButton(String text, ActionListener action, Color color) {
+        JButton button = new JButton(text);
+        button.setFont(new Font("Arial Black", Font.BOLD, 12));
+        button.setBorder(new LineBorder(color, 2));
+        button.addActionListener(action);
+        return button;
+    }
 
     private Component createButtonGeneral(String text, ActionListener action, Color color) {
         JButton button = new JButton(text);
