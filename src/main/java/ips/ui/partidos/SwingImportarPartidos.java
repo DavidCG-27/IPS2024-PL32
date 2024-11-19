@@ -2,7 +2,6 @@ package ips.ui.partidos;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.EventQueue;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -39,6 +38,7 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.filechooser.FileSystemView;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 import javax.swing.table.TableRowSorter;
@@ -72,23 +72,6 @@ public class SwingImportarPartidos extends JDialog {
 	private JTable tablaPartidos;
 	private EmpleadosService service;
 	private List<Map<String, Object>> datos;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			@Override
-			public void run() {
-				try {
-					SwingImportarPartidos frame = new SwingImportarPartidos();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
 
 	/**
 	 * Create the frame.
@@ -185,6 +168,7 @@ public class SwingImportarPartidos extends JDialog {
 	}
 	
 	private void openFileChooser() {
+		getBtImportar().setEnabled(false);
 	    JFileChooser fileChooser = new JFileChooser();
 
 	    fileChooser.setFileFilter(new javax.swing.filechooser.FileFilter() {
@@ -203,7 +187,7 @@ public class SwingImportarPartidos extends JDialog {
 	        }
 	    });
 
-	    fileChooser.setCurrentDirectory(new File(System.getProperty("user.home"), "/Desktop"));
+	    fileChooser.setCurrentDirectory(FileSystemView.getFileSystemView().getHomeDirectory());
 
 	    int result = fileChooser.showOpenDialog(this);
 
@@ -239,7 +223,7 @@ public class SwingImportarPartidos extends JDialog {
         	e.printStackTrace();
         	dispose();
 		}
-        
+        getBtImportar().setEnabled(true);
     }
 	
 	public boolean validarFormatoDeLista(List<Map<String, Object>> lista) {
@@ -390,10 +374,26 @@ public class SwingImportarPartidos extends JDialog {
 	private JButton getBtImportar() {
 		if (btImportar == null) {
 			btImportar = new JButton("Importar");
+			btImportar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					importar();
+				}
+			});
 			btImportar.setEnabled(false);
 		}
 		return btImportar;
 	}
+	
+	private void importar() {
+		boolean res = service.registrarMultiplesPartidos(datos);
+		if(res)
+			JOptionPane.showMessageDialog(contentPane, "¡Se han añadido "+datos.size()+" partidos correctamente!");
+		else
+			JOptionPane.showMessageDialog(contentPane, "Ha ocurrido un error, vuelva a intentarlo más tarde", "ERROR", JOptionPane.ERROR_MESSAGE);
+		dispose();
+	}
+
 	private JButton getBtCancelar() {
 		if (btCancelar == null) {
 			btCancelar = new JButton("Cancelar");
