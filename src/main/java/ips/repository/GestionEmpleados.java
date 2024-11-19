@@ -4,7 +4,6 @@ package ips.repository;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
@@ -100,6 +99,7 @@ public class GestionEmpleados {
 	
 	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?)";
+	
 	/**
 	 * Añade empleados a la base de datos
 	 * 
@@ -154,31 +154,7 @@ public class GestionEmpleados {
 		return true;
 	}
 
-	/**
-	 * Imprime por pantalla el resultado de un SELECT contenido en el ResultSet
-	 * (para pruebas)
-	 * 
-	 * @param resultSet
-	 * @throws SQLException
-	 */
-	public static void printResultSet(ResultSet resultSet) throws SQLException {
-		ResultSetMetaData metaData = resultSet.getMetaData();
-		int columnCount = metaData.getColumnCount();
-
-		for (int i = 1; i <= columnCount; i++) {
-			System.out.print(metaData.getColumnName(i) + "\t");
-		}
-		System.out.println();
-
-		while (resultSet.next()) {
-			for (int i = 1; i <= columnCount; i++) {
-				System.out.print(resultSet.getObject(i) + "\t");
-			}
-			System.out.println();
-		}
-		System.out.println("----------------------");
-	}
-
+	
 	/**
 	 * Devuelve una lista con los puestos disponibles según si es deportivo o no
 	 * 
