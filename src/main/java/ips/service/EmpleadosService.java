@@ -2,7 +2,6 @@ package ips.service;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -608,13 +607,6 @@ public class EmpleadosService {
 
 	public boolean venderJugador(String id_jugador) {
 		return gestEquipos.venderJugador(id_jugador);
-		
-	}
-
-	public boolean registrarMultiplesPartidos(List<Map<String, Object>> datos) {
-		boolean b = gestPartidos.registrarMultiplesPartidos(datos);
-		gestPartidos.showPartidos();
-		return b;
 		
 	}
 }
