@@ -29,6 +29,7 @@ import ips.model.Credenciales;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
 import ips.service.CredencialesService;
+import ips.service.EconomiaService;
 import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
@@ -66,6 +67,7 @@ public class SwingInicio extends JFrame {
 	private UsuariosService userService;
 	private AccionesService accionesService;
 	private PartidosService partidosService;
+	private EconomiaService economiaService;
 
     public void run() {
         setVisible(true);
@@ -97,6 +99,7 @@ public class SwingInicio extends JFrame {
         userService = new UsuariosService();
         partidosService = new PartidosService();
         service = new CredencialesService();
+        economiaService = new EconomiaService();
     }
 
     /////////////////////////////////////////////////////////////////
@@ -123,7 +126,7 @@ public class SwingInicio extends JFrame {
                 this.setVisible(false);
                 break;
             case "Gerente":
-            	new SwingVentanaGerente(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
+            	new SwingVentanaGerente(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService,economiaService).run();
                 this.setVisible(false);
                 break;
             case "Director deportivo":

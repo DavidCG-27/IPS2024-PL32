@@ -21,6 +21,7 @@ import javax.swing.border.LineBorder;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
 import ips.service.CredencialesService;
+import ips.service.EconomiaService;
 import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
@@ -31,6 +32,7 @@ import ips.ui.SwingAniadirEmpleados;
 import ips.ui.SwingEditarEmpleados;
 import ips.ui.acciones.SwingComprarCampaña;
 import ips.ui.acciones.SwingLanzarCampañas;
+import ips.ui.economia.SwingSelectorGrafica;
 import ips.ui.entradas.SwingCompraAbonos;
 import ips.ui.entradas.SwingCompraEntradas;
 import ips.ui.equipos.SwingAnadirEquipos;
@@ -64,6 +66,7 @@ public class SwingVentanaGerente extends JFrame {
     private JLabel lblSubTitulo;
     private JPanel panelBotonesGeneral;
 	private SwingInicio swingInicio;
+	private EconomiaService economiaService;
 
     /**
      * Create the frame.
@@ -71,7 +74,7 @@ public class SwingVentanaGerente extends JFrame {
      * @param service 
      */
     public SwingVentanaGerente(SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
-    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user,EconomiaService economia) {
     	empleadosService = empleados;
         tiendaService = tienda;
         facturaService = factura;
@@ -80,6 +83,7 @@ public class SwingVentanaGerente extends JFrame {
         entradasService = entradas;
         accionesService = acciones;
         userService = user;
+        economiaService = economia;
         this.service = service;
         this.swingInicio = swingInicio;
 
@@ -158,6 +162,7 @@ public class SwingVentanaGerente extends JFrame {
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
+            panelBotonesGestion.add(createButton("Visualizar Evolución Económica", e -> new SwingSelectorGrafica(economiaService).setVisible(true), Color.red));
         }
         return panelBotonesGestion;
     }

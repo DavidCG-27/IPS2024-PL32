@@ -672,7 +672,6 @@ public class GestionEntradas {
 			        e.printStackTrace();
 			    }
 			guardarSuplemento(precio);
-			mostrarTabla();
 			
 		}
 
