@@ -36,6 +36,7 @@ import ips.service.NoticiasService;
 import ips.service.PartidosService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
+import ips.util.Logger;
 
 public class SwingInicio extends JFrame {
 
@@ -279,6 +280,7 @@ public class SwingInicio extends JFrame {
             btnNotLog.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                	Logger.setUsuario(Logger.DEFAULT_USER);
                     procesar("no-rol");
                 }
             });
@@ -366,6 +368,7 @@ public class SwingInicio extends JFrame {
                     } else if (contrasena.isEmpty()) {
                         JOptionPane.showMessageDialog(SwingInicio.this, "El campo de contraseña no puede estar vacío.", "Error", JOptionPane.ERROR_MESSAGE);
                     } else {
+                    	Logger.setUsuario(nombreUsuario);
                         iniciarSesion();
                     }
                 }

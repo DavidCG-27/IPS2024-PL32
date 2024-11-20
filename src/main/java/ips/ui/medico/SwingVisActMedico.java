@@ -12,7 +12,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -42,7 +41,7 @@ public class SwingVisActMedico extends JDialog {
 	private JPanel contentPane;
 	private CardLayout layout;
 	private JPanel panelPrincipal;
-	private JScrollPane panelTabla;
+	private JScrollPane panelTablaJugadores;
 	private JTable tableJugadoresLesionados;
 	private JButton btnContinuar;
 	private JPanel panelRegistroLesion;
@@ -63,6 +62,9 @@ public class SwingVisActMedico extends JDialog {
 	private JLabel lblAnotaciones;
 	private JTextArea textArea;
 	private UsuariosService usuarios;
+	private JLabel lblRegistroLesion;
+	private JScrollPane panelTablaRegistros;
+	private JTable table;
 
 	/**
 	 * Create the frame.
@@ -88,11 +90,24 @@ public class SwingVisActMedico extends JDialog {
 		this.layout = new CardLayout(0, 0);
 		contentPane.setLayout(layout);
 		contentPane.add(getPanelPrincipal(), "panelPrincipal");
-		mostrarHorarios();
+		mostrarJugadoresLesionados();
 //		cargarLesionados();
 	}
 
 	/////////////////////////////////////////////////////////////////////////////
+	
+	private void mostrarJugadoresLesionados() {
+		DefaultTableModel model = new DefaultTableModel();
+		String[] columnas = new String[] { "DNI", "Nombre", "Apellidos"};
+		for (String col : columnas) {
+			model.addColumn(col);
+		}
+//		List<String[]> jugadores = service.getJugadoresLesionados();
+//		for (String[] jugador : jugadores) {
+//			model.addRow(jugador);
+//		}
+		getTableJugadoresLesionados().setModel(model);
+	}
 
 //	private void cargarInstalaciones() {
 //		List<String> instalaciones = service.obtenerInstalaciones();
@@ -149,7 +164,7 @@ public class SwingVisActMedico extends JDialog {
 			panelPrincipal = new JPanel();
 			panelPrincipal.setBackground(Color.WHITE);
 			panelPrincipal.setLayout(new BorderLayout(0, 0));
-			getPanelTabla().setPreferredSize(new Dimension(600, 100));
+			getPanelTablaJugadores().setPreferredSize(new Dimension(600, 100));
 			panelPrincipal.add(getPanelRegistroLesion(), BorderLayout.EAST);
 			panelPrincipal.add(getPanelJugadoresLesionados(), BorderLayout.WEST);
 			panelPrincipal.add(getPanelDatosLesion(), BorderLayout.CENTER);
@@ -157,13 +172,13 @@ public class SwingVisActMedico extends JDialog {
 		return panelPrincipal;
 	}
 
-	private JScrollPane getPanelTabla() {
-		if (panelTabla == null) {
-			panelTabla = new JScrollPane();
-			panelTabla.setBorder(new LineBorder(new Color(0, 0, 0)));
-			panelTabla.setViewportView(getTableJugadoresLesionados());
+	private JScrollPane getPanelTablaJugadores() {
+		if (panelTablaJugadores == null) {
+			panelTablaJugadores = new JScrollPane();
+			panelTablaJugadores.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelTablaJugadores.setViewportView(getTableJugadoresLesionados());
 		}
-		return panelTabla;
+		return panelTablaJugadores;
 	}
 
 	private JTable getTableJugadoresLesionados() {
@@ -175,19 +190,6 @@ public class SwingVisActMedico extends JDialog {
 			tableJugadoresLesionados.setDefaultEditor(Object.class, null);
 		}
 		return tableJugadoresLesionados;
-	}
-
-	private void mostrarHorarios() {
-		DefaultTableModel model = new DefaultTableModel();
-		String[] columnas = new String[] { "Hora inicio", "Hora final", "Dia", "Propietario", "Instalacion"};
-		for (String col : columnas) {
-			model.addColumn(col);
-		}
-		List<String[]> horarios = service.getHorariosInstalaciones();
-		for (String[] horario : horarios) {
-			model.addRow(horario);
-		}
-		getTableJugadoresLesionados().setModel(model);
 	}
 
 	private JButton getBtnContinuar() {
@@ -211,6 +213,8 @@ public class SwingVisActMedico extends JDialog {
 			panelRegistroLesion.setBorder(new LineBorder(new Color(0, 0, 0)));
 			panelRegistroLesion.setBackground(Color.WHITE);
 			panelRegistroLesion.setLayout(new BorderLayout(0, 0));
+			panelRegistroLesion.add(getLblRegistroLesion(), BorderLayout.NORTH);
+			panelRegistroLesion.add(getPanelTablaRegistros(), BorderLayout.CENTER);
 			panelRegistroLesion.setVisible(false);
 		}
 		return panelRegistroLesion;
@@ -242,7 +246,7 @@ public class SwingVisActMedico extends JDialog {
 			panelJugadoresLesionados = new JPanel();
 			panelJugadoresLesionados.setBackground(Color.WHITE);
 			panelJugadoresLesionados.setLayout(new BorderLayout(0, 0));
-			panelJugadoresLesionados.add(getPanelTabla(), BorderLayout.CENTER);
+			panelJugadoresLesionados.add(getPanelTablaJugadores(), BorderLayout.CENTER);
 			panelJugadoresLesionados.add(getLblJugadoresLesionados(), BorderLayout.NORTH);
 		}
 		return panelJugadoresLesionados;
@@ -281,6 +285,7 @@ public class SwingVisActMedico extends JDialog {
 			panelDatos.add(getBtnContinuar(), BorderLayout.SOUTH);
 			panelDatos.add(getPanelDatosPrefijos(), BorderLayout.NORTH);
 			panelDatos.add(getPanelAnotaciones(), BorderLayout.CENTER);
+			panelDatos.setBorder(new EmptyBorder(0, 10, 0, 0));
 		}
 		return panelDatos;
 	}
@@ -349,7 +354,31 @@ public class SwingVisActMedico extends JDialog {
 	private JTextArea getTextArea() {
 		if (textArea == null) {
 			textArea = new JTextArea();
+			textArea.setBorder(new LineBorder(new Color(0, 0, 0)));
 		}
 		return textArea;
+	}
+	private JLabel getLblRegistroLesion() {
+		if (lblRegistroLesion == null) {
+			lblRegistroLesion = new JLabel("New label");
+		}
+		return lblRegistroLesion;
+	}
+	private JScrollPane getPanelTablaRegistros() {
+		if (panelTablaRegistros == null) {
+			panelTablaRegistros = new JScrollPane();
+			panelTablaRegistros.setPreferredSize(new Dimension(600, 100));
+			panelTablaRegistros.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelTablaRegistros.setViewportView(getTable());
+		}
+		return panelTablaRegistros;
+	}
+	private JTable getTable() {
+		if (table == null) {
+			table = new JTable();
+			table.setEnabled(false);
+			table.setBackground(Color.WHITE);
+		}
+		return table;
 	}
 }

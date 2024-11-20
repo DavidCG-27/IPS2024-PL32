@@ -10,6 +10,7 @@ import java.util.List;
 
 import ips.model.Campaña;
 import ips.util.Database;
+import ips.util.Logger;
 
 public class GestionCampañas {
 	private static final String SQL_INSERT_CAMPAÑAS = "INSERT INTO Campañas "
@@ -42,6 +43,8 @@ public class GestionCampañas {
 	private static Database db = new Database();
 	
 	public int insertCampaña(int fase, int acciones) {
+		Logger.getInstance().logEscritura("Campañas", "Inserta nueva campaña con fase "+fase+" y "+acciones+" acciones");
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -69,6 +72,8 @@ public class GestionCampañas {
 	}
 
 	public void terminarCamapaña(int id) {
+		Logger.getInstance().logEscritura("Campañas", "Termina campaña con id "+id);
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -87,6 +92,8 @@ public class GestionCampañas {
 	}
 
 	public Campaña existeCampaña() {
+		Logger.getInstance().logLectura("Campañas", "Comprueba si existe campaña con estado 1");
+		
 		Connection con = null;
 		Statement pst = null;
 		ResultSet rs = null;
@@ -109,6 +116,8 @@ public class GestionCampañas {
 	}
 
 	public int findPrecampaña(int campañaId, int accionistaId) {
+		Logger.getInstance().logEscritura("Precampañas", "Precampaña con id "+campañaId+" y con accionista_id "+accionistaId);
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -132,6 +141,8 @@ public class GestionCampañas {
 	}
 
 	public void restarAcciones(int accionesDisponibles, int id) {
+		Logger.getInstance().logEscritura("Campañas", "Actualiza acciones de la campaña con id "+id+"a "+accionesDisponibles+" acciones disponibles");
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -151,6 +162,8 @@ public class GestionCampañas {
 	}
 
 	public void restarAccionesPrecampaña(int id, int total) {
+		Logger.getInstance().logEscritura("Precampañas", "Actualiza acciones de la precampaña con id "+id+"a restándole "+total+" acciones a las acciones restantes");
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -170,6 +183,8 @@ public class GestionCampañas {
 	}
 
 	public void updateFase(int id, int fase) {
+		Logger.getInstance().logEscritura("Campañas", "Actualiza la fase de la campaña con id "+id+" a la fase "+fase);
+
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -189,6 +204,8 @@ public class GestionCampañas {
 	}
 
 	public int existePreCampaña(int campañaId, int accionistaId) {
+		Logger.getInstance().logLectura("Precampañas", "Comprueba si existe la campaña con id "+campañaId+" y con accionistaId "+accionistaId);
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -211,6 +228,7 @@ public class GestionCampañas {
 	}
 
 	public void crearPrecampaña(int campaña_id, List<Integer> accionistas_id, List<Integer> total_acciones) {
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;
@@ -222,6 +240,7 @@ public class GestionCampañas {
 				pst.setInt(2, accionistas_id.get(i));
 				pst.setInt(1, total_acciones.get(i));
 				pst.executeUpdate();
+				Logger.getInstance().logEscritura("Precampaña", "Crea precampaña con campaña_id "+campaña_id+", accionista_id "+accionistas_id.get(i)+" y total_acciones "+total_acciones.get(i));
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -234,6 +253,8 @@ public class GestionCampañas {
 	}
 
 	public int getPrecampañasAcciones(int campaña_id, int accionistaId) {
+		Logger.getInstance().logLectura("Precampañas", "Precampaña con campaña_id "+campaña_id+" y accionistaId "+ accionistaId);
+		
 		Connection con = null;
 		PreparedStatement pst = null;
 		ResultSet rs = null;

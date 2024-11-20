@@ -2,8 +2,8 @@
 package ips.repository;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.Date;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -354,15 +354,25 @@ public class GestionEquipos {
 	
 	public Optional<Equipo> findEquipoById(int id) {
 		String query = "SELECT * FROM Equipos WHERE id_equipo = ?";
+		Connection con = null;
+		PreparedStatement pst = null;
 		try {
-			Connection con = db.getConnection();
-			PreparedStatement pst = con.prepareStatement(query);
+			con = db.getConnection();
+			pst = con.prepareStatement(query);
 			pst.setInt(1, (id));
 			return toEquipo(pst.executeQuery());
 		} catch (NumberFormatException e) {
 			e.printStackTrace();
 		} catch (SQLException e) {
 			e.printStackTrace();
+		}
+		finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
 		}
 		return Optional.empty();
 	}
