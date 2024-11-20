@@ -34,7 +34,7 @@ public class GestionEquipos {
 			"select u.*"
 			+ " from es_jugador e"
 			+ " join usuarios u on e.id_jugador =  u.id"
-			+ " where e.id_equipo = ?";
+			+ " where e.id_equipo = ? and e.id_jugador not in (select jugador_id from lesion)";
 	private static final String SQL_INSERT_JUGADORES_ESTADISTICA = 
 			"insert into JUGADOR_ESTADISTICAS_PARTIDO"
 			+ " (jugador_id, partido_id, minutos, goles, asistencias, amarillas, rojas, faltas_provocadas, faltas_recibidas)"

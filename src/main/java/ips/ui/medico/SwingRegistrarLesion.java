@@ -2,17 +2,20 @@ package ips.ui.medico;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
@@ -21,7 +24,8 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 import ips.model.Jugador;
-import ips.service.EmpleadosService;
+import ips.model.Partido;
+import ips.service.PartidosService;
 
 public class SwingRegistrarLesion extends JDialog {
 
@@ -43,7 +47,7 @@ public class SwingRegistrarLesion extends JDialog {
 	private JPanel panel_8;
 	private JLabel lblLesion;
 	private JPanel panel_9;
-	private JTextField textField;
+	private JTextField textFieldLesion;
 	private JPanel panel_10;
 	private JLabel lblTiempo;
 	private JSpinner spinnerTiempo;
@@ -55,28 +59,51 @@ public class SwingRegistrarLesion extends JDialog {
 	private JPanel panel_13;
 	private JScrollPane scrollPane_1;
 	private JTable tableLugar;
-	private EmpleadosService empleadoService;
+	private PartidosService partidosService;
 	private JComboBox<String> comboBox;
+	private JLabel lblLugarAct;
+	private JLabel lblProducidaEn;
+	private JPanel panel_14;
+	private JButton btnSeleccionarLugar;
+	private JPanel panel_15;
+	private JButton btnRegistrar;
+	private JButton btnSalir;
 
 
 	/**
 	 * Create the dialog.
 	 */
-	public SwingRegistrarLesion(EmpleadosService empleadoService) {
-		this.empleadoService = empleadoService;
+	public SwingRegistrarLesion(PartidosService partidosService) {
+		this.partidosService = partidosService;
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 947, 405);
+		setBounds(100, 100, 1024, 405);
 		setMinimumSize(new Dimension(400, 300));
 		setLocationRelativeTo(null);
 		getContentPane().add(getPanel(), BorderLayout.NORTH);
 		getContentPane().add(getPanel_1(), BorderLayout.CENTER);
 		rellenarJugadoresLesionados();
+		cargarPartidos();
+	}
+
+	private void cargarPartidos() {
+		List<Partido> partidos = partidosService.getPartidosDisputados();
+		DefaultTableModel tableModel = (DefaultTableModel) getTableLugar().getModel();
+		tableModel.setRowCount(0);
+		for (Partido partido: partidos) {
+			Object[] rowData = {
+	                partido.getEquipoLocal().getNombre(), 
+	                partido.getEquipoVisitante().getNombre(),  
+	                partido.getFecha(),
+	                partido.getHora()
+	            };
+	            tableModel.addRow(rowData);  
+		}
 	}
 
 	private void rellenarJugadoresLesionados() {
 		DefaultTableModel tableModel = (DefaultTableModel) getTableJugadores().getModel();
 		tableModel.setRowCount(0);
-		for (Jugador jugador: empleadoService.getJugadoresLesionados()) {
+		for (Jugador jugador: partidosService.getJugadores()) {
 			Object[] rowData = {
 	                jugador.getDni(), 
 	                jugador.getNombre(),  
@@ -186,6 +213,7 @@ public class SwingRegistrarLesion extends JDialog {
 			btnSeleccionarJugador.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
+					seleccionarJugador();
 				}
 			});
 			btnSeleccionarJugador.setFont(new Font("Tahoma", Font.PLAIN, 12));
@@ -193,6 +221,13 @@ public class SwingRegistrarLesion extends JDialog {
 		return btnSeleccionarJugador;
 	}
 	
+	private void seleccionarJugador() {
+		int index = getTableJugadores().getSelectedRow();
+		if (index != -1) {
+			Jugador jugador = partidosService.jugadorLesion(index);
+			getLblJugadorAct().setText(jugador.getNombre() + " " + jugador.getApellido());
+		}
+	}
 	
 	private JPanel getPanel_5() {
 		if (panel_5 == null) {
@@ -203,7 +238,7 @@ public class SwingRegistrarLesion extends JDialog {
 	}
 	private JLabel getLblTitulo2() {
 		if (lblTitulo2 == null) {
-			lblTitulo2 = new JLabel("Jugadores Lesionados");
+			lblTitulo2 = new JLabel("Jugadores");
 			lblTitulo2.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
 		return lblTitulo2;
@@ -226,8 +261,8 @@ public class SwingRegistrarLesion extends JDialog {
 	private JPanel getPanel_8() {
 		if (panel_8 == null) {
 			panel_8 = new JPanel();
-			panel_8.add(getLblLesion());
-			panel_8.add(getTextField());
+			panel_8.add(getLblJugador_1_1());
+			panel_8.add(getLblProducidaEn());
 		}
 		return panel_8;
 	}
@@ -242,23 +277,25 @@ public class SwingRegistrarLesion extends JDialog {
 	private JPanel getPanel_9() {
 		if (panel_9 == null) {
 			panel_9 = new JPanel();
-			panel_9.add(getLabel_2());
-			panel_9.add(getSpinnerTiempo());
+			panel_9.add(getLblLesion());
+			panel_9.add(getTextFieldLesion());
 		}
 		return panel_9;
 	}
 	
-	private JTextField getTextField() {
-		if (textField == null) {
-			textField = new JTextField();
-			textField.setPreferredSize(new Dimension(200, 20));
-			textField.setColumns(30);
+	private JTextField getTextFieldLesion() {
+		if (textFieldLesion == null) {
+			textFieldLesion = new JTextField();
+			textFieldLesion.setPreferredSize(new Dimension(200, 20));
+			textFieldLesion.setColumns(30);
 		}
-		return textField;
+		return textFieldLesion;
 	}
 	private JPanel getPanel_10() {
 		if (panel_10 == null) {
 			panel_10 = new JPanel();
+			panel_10.add(getLabel_2());
+			panel_10.add(getSpinnerTiempo());
 		}
 		return panel_10;
 	}
@@ -272,6 +309,7 @@ public class SwingRegistrarLesion extends JDialog {
 	private JSpinner getSpinnerTiempo() {
 		if (spinnerTiempo == null) {
 			spinnerTiempo = new JSpinner();
+			spinnerTiempo.setPreferredSize(new Dimension(50, 20));
 		}
 		return spinnerTiempo;
 	}
@@ -281,6 +319,7 @@ public class SwingRegistrarLesion extends JDialog {
 			panel_11.setLayout(new BorderLayout(0, 0));
 			panel_11.add(getPanel_12(), BorderLayout.NORTH);
 			panel_11.add(getPanel_13(), BorderLayout.CENTER);
+			panel_11.add(getPanel_15(), BorderLayout.SOUTH);
 		}
 		return panel_11;
 	}
@@ -323,8 +362,10 @@ public class SwingRegistrarLesion extends JDialog {
 					String item = (String) comboBox.getSelectedItem();
 					if (item.equals("Partido")) {
 						formatoTablaPartidos();
+						cargarPartidos();
 					}else {
 						formatoTablaEntrenamientos();
+						cargarEntrenamientos();
 					}
 				}
 			});
@@ -333,11 +374,27 @@ public class SwingRegistrarLesion extends JDialog {
 		return comboBox;
 	}
 	
+	private void cargarEntrenamientos() {
+		List<String[]> entrenos = partidosService.entrenamientos();
+		DefaultTableModel tableModel = (DefaultTableModel) getTableLugar().getModel();
+		tableModel.setRowCount(0);
+		for (String[] entreno: entrenos) {
+			Object[] rowData = {
+	                entreno[0], 
+	                entreno[1],  
+	                entreno[2],
+	                entreno[3]
+	            };
+	            tableModel.addRow(rowData);  
+		}
+		
+	}
+	
 	private void formatoTablaEntrenamientos() {
+		DefaultTableModel tableModel = (DefaultTableModel) getTableLugar().getModel();
+		tableModel.setRowCount(0);
 		JTable table = getTableLugar();
-		table = new JTable();
 		table.getTableHeader().setReorderingAllowed(false);
-		table.setPreferredScrollableViewportSize(new Dimension(600, 400));
 		table.setModel(new DefaultTableModel(
 			new Object[][] {
 			},
@@ -355,11 +412,14 @@ public class SwingRegistrarLesion extends JDialog {
 			        return false;  // Ninguna celda es editable
 			    }
 		});
+		
 	}
 	private void formatoTablaPartidos() {
+		DefaultTableModel tableModel = (DefaultTableModel) getTableLugar().getModel();
+		tableModel.setRowCount(0);
 		JTable table = getTableLugar();
-		table = new JTable();
 		table.getTableHeader().setReorderingAllowed(false);
+		scrollPane_1.setPreferredSize(new Dimension(350, 265));
 		table.setPreferredScrollableViewportSize(new Dimension(600, 400));
 		table.setModel(new DefaultTableModel(
 			new Object[][] {
@@ -383,7 +443,9 @@ public class SwingRegistrarLesion extends JDialog {
 	private JPanel getPanel_13() {
 		if (panel_13 == null) {
 			panel_13 = new JPanel();
+			panel_13.setLayout(new BorderLayout(0, 0));
 			panel_13.add(getScrollPane_1());
+			panel_13.add(getPanel_14(), BorderLayout.SOUTH);
 		}
 		return panel_13;
 	}
@@ -398,7 +460,133 @@ public class SwingRegistrarLesion extends JDialog {
 	private JTable getTableLugar() {
 		if (tableLugar == null) {
 			tableLugar = new JTable();
+			formatoTablaPartidos();
 		}
 		return tableLugar;
+	}
+	private JLabel getLblJugador_1_1() {
+		if (lblLugarAct == null) {
+			lblLugarAct = new JLabel("Producida en:");
+			lblLugarAct.setPreferredSize(new Dimension(80, 13));
+			lblLugarAct.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return lblLugarAct;
+	}
+	private JLabel getLblProducidaEn() {
+		if (lblProducidaEn == null) {
+			lblProducidaEn = new JLabel("");
+			lblProducidaEn.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return lblProducidaEn;
+	}
+	private JPanel getPanel_14() {
+		if (panel_14 == null) {
+			panel_14 = new JPanel();
+			panel_14.add(getBtnSeleccionarLugar());
+		}
+		return panel_14;
+	}
+	private JButton getBtnSeleccionarLugar() {
+		if (btnSeleccionarLugar == null) {
+			btnSeleccionarLugar = new JButton("Selecionar Lugar");
+			btnSeleccionarLugar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					seleccionarLugar();
+				}
+			});
+			btnSeleccionarLugar.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return btnSeleccionarLugar;
+	}
+	
+	private void seleccionarLugar() {
+		String item = (String)getComboBox_1().getSelectedItem();
+		if (item.equals("Partido")) {
+			int index = getTableLugar().getSelectedRow();
+			if (index != -1) {
+				getLblProducidaEn().setText(item);
+				Partido partido = partidosService.getPartidosDisputados().get(index);
+				String cadena = "<html>" 
+		                + partido.getEquipoLocal().getNombre() + " vs " + partido.getEquipoVisitante().getNombre() + "<br>"
+		                + " Fecha: " +partido.getFecha().toString() + " Hora: " + partido.getHora() 
+		                + "</html>";
+				getLblProducidaEn().setText(cadena);
+			}
+		}else {
+			int index = getTableLugar().getSelectedRow();
+			if (index != -1) {
+				getLblProducidaEn().setText(item);
+				String[] entreno = partidosService.getEntrenos().get(index);
+				String cadena = "<html>" 
+		                + entreno[0] + "  Instalación: " + entreno[1] + "<br>" 
+		                + "Fecha: " + entreno[2] + " Hora: " + entreno[3] 
+		                + "</html>";
+				getLblProducidaEn().setText(cadena);
+			}
+		}
+	}
+	
+	private JPanel getPanel_15() {
+		if (panel_15 == null) {
+			panel_15 = new JPanel();
+			panel_15.add(getBtnRegistrar());
+			panel_15.add(getBtnSalir());
+		}
+		return panel_15;
+	}
+	private JButton getBtnRegistrar() {
+		if (btnRegistrar == null) {
+			btnRegistrar = new JButton("Registrar");
+			btnRegistrar.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					grabarLesion();
+				}
+			});
+			btnRegistrar.setBackground(Color.GREEN);
+			btnRegistrar.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return btnRegistrar;
+	}
+	
+	private void grabarLesion() {
+		if (comprobarCampos()) {
+			partidosService.grabarLesion(getLblProducidaEn().getText().replaceAll("<[^>]*>", ""), (int)getSpinnerTiempo().getValue()
+					, getTextFieldLesion().getText());
+			JOptionPane.showMessageDialog(null, "Los datos se han registrado con éxito");
+			partidosService.inicializar();
+			inicializarInterfaz();
+		}
+	}
+	
+	private void inicializarInterfaz() {
+		getLblProducidaEn().setText("");
+		getTextFieldLesion().setText("");
+		getSpinnerTiempo().setValue(0);
+		getLblJugadorAct().setText("");
+		rellenarJugadoresLesionados();
+		cargarPartidos();
+		getComboBox_1().setSelectedIndex(0);
+	}
+
+	private boolean comprobarCampos() {
+		if (!getLblProducidaEn().getText().isBlank() &&
+				!getLblJugadorAct().getText().isBlank() &&
+				(int) getSpinnerTiempo().getValue() != 0 &&
+				!getTextFieldLesion().getText().isBlank()) {
+				return true;
+		} else {
+			JOptionPane.showMessageDialog(null, "Rellene los datos correctamente", "error", JOptionPane.ERROR_MESSAGE);
+			return false;
+		}
+	}
+
+	private JButton getBtnSalir() {
+		if (btnSalir == null) {
+			btnSalir = new JButton("Salir");
+			btnSalir.setFont(new Font("Tahoma", Font.PLAIN, 12));
+		}
+		return btnSalir;
 	}
 }

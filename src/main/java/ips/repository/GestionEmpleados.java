@@ -6,13 +6,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import ips.model.Credenciales;
 import ips.model.Empleado;
-import ips.model.Jugador;
 import ips.service.CredencialesService;
 import ips.util.Database;
 
@@ -102,10 +100,7 @@ public class GestionEmpleados {
 	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?)";
 	
-	private static final String GET_JUGADORES_LESIONADOS = 
-			"select *"
-			+ " from empleados e "
-			+ " where e.id in (select jugador_id from lesion)";
+
 	
 	/**
 	 * Añade empleados a la base de datos
@@ -762,25 +757,5 @@ public class GestionEmpleados {
 			tareas.add(tarea);
 		} while (rs.next());
 		return tareas;
-	}
-
-
-	public List<Jugador> getJugadoresLesionados() {
-		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(GET_JUGADORES_LESIONADOS);) {
-			ResultSet rs = pst.executeQuery();
-			List<Jugador> result = new ArrayList<>();
-			while (rs.next()) {
-				int id = rs.getInt(1);
-				String dni = rs.getString(1);
-				String nombre = rs.getString(2);
-				String apellido = rs.getString(3);
-				result.add(new Jugador(id, dni, nombre, apellido, "sin-telefono", LocalDate.now()));
-			}
-			return result;
-		} catch (SQLException e) {
-			System.out.println("ERROR al acceder a la base de datos");
-			e.printStackTrace();
-		}
-		return null;
 	}
 }

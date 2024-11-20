@@ -25,11 +25,13 @@ import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
+import ips.service.PartidosService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
 import ips.ui.acciones.SwingComprarCampaña;
 import ips.ui.entradas.SwingCompraAbonos;
 import ips.ui.entradas.SwingCompraEntradas;
+import ips.ui.medico.SwingRegistrarLesion;
 import ips.ui.medico.SwingVisActMedico;
 import ips.ui.noticias.SwingMostrarNoticias;
 import ips.ui.tienda.SwingTienda;
@@ -44,6 +46,7 @@ public class SwingVentanaMedico extends JFrame {
     private CampañaService campañaService;
     private NoticiasService noticiasService;
     private EntradasService entradasService;
+    private PartidosService partidosService;
     private JLabel lbTitulo;
     private AccionesService accionesService;
     private UsuariosService userService;
@@ -62,10 +65,11 @@ public class SwingVentanaMedico extends JFrame {
      * Create the frame.
      * @param swingInicio 
      * @param service 
+     * @param partidosService 
      */
     public SwingVentanaMedico(SwingInicio swingInicio, CredencialesService service, TiendaService tienda, FacturaService factura,
     		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user,
-    		EmpleadosService empleados) {
+    		EmpleadosService empleados, PartidosService partidosService) {
     	empleadosService = empleados;
     	tiendaService = tienda;
         facturaService = factura;
@@ -73,6 +77,8 @@ public class SwingVentanaMedico extends JFrame {
         noticiasService = noticias;
         entradasService = entradas;
         accionesService = acciones;
+        this.partidosService = partidosService;
+        
         userService = user;
         this.service = service;
         this.swingInicio = swingInicio;
@@ -145,7 +151,7 @@ public class SwingVentanaMedico extends JFrame {
             panelBotonesGestion.setBackground(Color.WHITE);
             panelBotonesGestion.setBorder(new EmptyBorder(10, 10, 10, 10));
             panelBotonesGestion.add(createButton("Visualizar y Actualizar Lesiones", e -> new SwingVisActMedico(userService,empleadosService, service).setVisible(true),Color.orange ));
-
+            panelBotonesGestion.add(createButton("Registrar Lesiones", e -> new SwingRegistrarLesion(partidosService).setVisible(true),Color.orange ));
             }
         return panelBotonesGestion;
     }

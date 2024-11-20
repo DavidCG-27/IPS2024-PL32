@@ -1,10 +1,13 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +16,22 @@ import ips.util.Database;
 public class GestionEntrenamientos {
 
 	private static Database db = new Database();
+	
+	private static final String SQL_GET_ENTRENAMIENTO = 
+			"select *"
+			+ " from Asignacion_entrenamiento a"
+			+ " where a.horario_id in (select id from horarios h where h.fecha <= ?1)";
+	
+	private static final String SQL_GET_HORARIO = 
+			"select fecha, h_inicio, h_fin"
+			+ " from horarios"
+			+ " where id = ?";
+	
+	private static final String SQL_GET_INSTALACION = 
+			"select nombre_instalacion"
+			+ " from instalaciones a"
+			+ " where id = ?";
+			
 
 	/**
 	 * Dado una fecha, hora de inicio y hora de fin. Busca las instalaciones que no
@@ -140,6 +159,84 @@ public class GestionEntrenamientos {
 			e.printStackTrace();
 			return false;
 		}
+	}
+
+	public List<String[]> getEntrenamientos() {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<String[]> ids = new ArrayList<String[]>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_ENTRENAMIENTO);	
+			DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+			String fecha = LocalDate.now().format(dateFormat);
+			pst.setString(1, fecha);
+			rs = pst.executeQuery();
+			while(rs.next()) {
+				String[] array = new String[3];
+				array[0] = String.valueOf(rs.getInt(1));
+				array[1] = String.valueOf(rs.getInt(2));
+				array[2] = String.valueOf(rs.getInt(3));
+				ids.add(array);
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public List<String> getHorario(String id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<String> fechaYhora = new ArrayList<String>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_HORARIO);	
+			pst.setString(1, id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				fechaYhora.add(rs.getString(1));
+				String cadena = rs.getString(2) + " - " + rs.getString(3);
+				fechaYhora.add(cadena);
+			}
+			return fechaYhora;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return fechaYhora;
+	}
+
+	public String getInstalacion(String id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_INSTALACION);	
+			pst.setString(1, id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				return rs.getString(1);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return "";
 	}
 
 }

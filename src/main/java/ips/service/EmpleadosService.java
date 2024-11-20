@@ -8,7 +8,6 @@ import java.util.UUID;
 import ips.model.Credenciales;
 import ips.model.Empleado;
 import ips.model.Equipo;
-import ips.model.Jugador;
 import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntrenamientos;
@@ -612,10 +611,6 @@ public class EmpleadosService {
 			double precio, String id_equipo, double salario) {
 		return gestEquipos.ficharJugador(nif, nombre, apellido, fecha_nacimiento, telefono, precio,
 				Integer.parseInt(id_equipo), salario);
-	}
-
-	public List<Jugador> getJugadoresLesionados() {
-		return gestEmpl.getJugadoresLesionados();
 	}
 
 	public void showPartidos() {

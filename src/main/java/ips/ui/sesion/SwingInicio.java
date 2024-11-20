@@ -132,7 +132,7 @@ public class SwingInicio extends JFrame {
                 this.setVisible(false);
                 break;
             case "Medico":
-            	new SwingVentanaMedico(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService, empleadosService).run();
+            	new SwingVentanaMedico(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService, empleadosService, partidosService).run();
                 this.setVisible(false);
                 break;
             case "Accionista":

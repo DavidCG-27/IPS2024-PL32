@@ -33,7 +33,7 @@ public class GestionPartidos {
 			"select p.id"
 			+ " from partidos p"
 			+ " join horarios h on p.id_horario =  h.id"
-			+ " where h.fecha < ? and p.id not in (select p.partido_id from jugador_estadisticas_partido p)";
+			+ " where h.fecha < ? and p.id not in (select partido_id from jugador_estadisticas_partido)";
 	private static final String SQL_GET_PARTIDOS_FECHA_HORA = 
 			"select h.*"
 			+ " from partidos p"
