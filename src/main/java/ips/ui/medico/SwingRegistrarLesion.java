@@ -20,7 +20,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
-import ips.model.Partido;
+import ips.model.Jugador;
 import ips.service.EmpleadosService;
 
 public class SwingRegistrarLesion extends JDialog {
@@ -76,12 +76,11 @@ public class SwingRegistrarLesion extends JDialog {
 	private void rellenarJugadoresLesionados() {
 		DefaultTableModel tableModel = (DefaultTableModel) getTableJugadores().getModel();
 		tableModel.setRowCount(0);
-		for (Partido partido: empleadoService.getJugadoresLesionados()) {
+		for (Jugador jugador: empleadoService.getJugadoresLesionados()) {
 			Object[] rowData = {
-	                partido.getEquipoLocal().getNombre(), 
-	                partido.getEquipoVisitante().getNombre(),  
-	                partido.getFecha(),
-	                partido.getHora()
+	                jugador.getDni(), 
+	                jugador.getNombre(),  
+	                jugador.getApellido()
 	            };
 	            tableModel.addRow(rowData);  
 		}
@@ -249,9 +248,6 @@ public class SwingRegistrarLesion extends JDialog {
 		return panel_9;
 	}
 	
-	private void rellenarTablaJugadores() {
-		
-	}
 	private JTextField getTextField() {
 		if (textField == null) {
 			textField = new JTextField();
@@ -321,10 +317,69 @@ public class SwingRegistrarLesion extends JDialog {
 	private JComboBox<String> getComboBox_1() {
 		if (comboBox == null) {
 			comboBox = new JComboBox<String>();
+			comboBox.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					String item = (String) comboBox.getSelectedItem();
+					if (item.equals("Partido")) {
+						formatoTablaPartidos();
+					}else {
+						formatoTablaEntrenamientos();
+					}
+				}
+			});
 			comboBox.setModel(new DefaultComboBoxModel<String>(new String[] {"Partido", "Entrenamiento"}));
 		}
 		return comboBox;
 	}
+	
+	private void formatoTablaEntrenamientos() {
+		JTable table = getTableLugar();
+		table = new JTable();
+		table.getTableHeader().setReorderingAllowed(false);
+		table.setPreferredScrollableViewportSize(new Dimension(600, 400));
+		table.setModel(new DefaultTableModel(
+			new Object[][] {
+			},
+			new String[] {
+				"Equipo", "Instalación", "Fecha", "Hora"
+			}
+		){
+			 /**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			    public boolean isCellEditable(int row, int column) {
+			        return false;  // Ninguna celda es editable
+			    }
+		});
+	}
+	private void formatoTablaPartidos() {
+		JTable table = getTableLugar();
+		table = new JTable();
+		table.getTableHeader().setReorderingAllowed(false);
+		table.setPreferredScrollableViewportSize(new Dimension(600, 400));
+		table.setModel(new DefaultTableModel(
+			new Object[][] {
+			},
+			new String[] {
+				"Equipo local", "Equipo visitante", "Fecha", "Hora"
+			}
+		){
+			 /**
+			 * 
+			 */
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			    public boolean isCellEditable(int row, int column) {
+			        return false;  // Ninguna celda es editable
+			    }
+		});
+	}
+	
 	private JPanel getPanel_13() {
 		if (panel_13 == null) {
 			panel_13 = new JPanel();

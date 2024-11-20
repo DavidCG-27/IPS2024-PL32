@@ -9,8 +9,8 @@ import java.util.UUID;
 import ips.model.Credenciales;
 import ips.model.Empleado;
 import ips.model.Equipo;
+import ips.model.Jugador;
 import ips.model.Merchandising;
-import ips.model.Partido;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
@@ -628,9 +628,8 @@ public class EmpleadosService {
 		
 	}
 
-	public Partido[] getJugadoresLesionados() {
-		// TODO Auto-generated method stub
-		return null;
+	public List<Jugador> getJugadoresLesionados() {
+		return gestEmpl.getJugadoresLesionados();
 	}
 
 	
