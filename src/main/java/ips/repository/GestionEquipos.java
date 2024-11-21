@@ -465,7 +465,7 @@ public class GestionEquipos {
 			pst = con.prepareStatement(SQL_GET_JUGADORES_BY_EQUIPO);	
 			pst.setInt(1, idEquipo);
 			rs = pst.executeQuery();
-			LoggerUtil.getInstance().logLectura("Es_jugador", "Recupera jugadores a partir de su equipo con la id "+id);
+			LoggerUtil.getInstance().logLectura("Es_jugador", "Recupera jugadores a partir de su equipo con la id "+idEquipo);
 			while(rs.next()) {
 				String date = rs.getString("fecha_nacimiento");
 				jugadores.add(new Jugador(rs.getInt(1), rs.getString(2), rs.getString(3),
