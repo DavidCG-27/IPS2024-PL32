@@ -10,6 +10,7 @@ import java.util.List;
 
 import ips.model.Noticia;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionNoticias {
 
@@ -24,6 +25,7 @@ public class GestionNoticias {
 		try (Connection con = db.getConnection();){
 			Statement st = con.createStatement();
 			ResultSet rs = st.executeQuery(FINDALL);
+			LoggerUtil.getInstance().logLectura("Noticias", "Recupera todas las noticias");
 			return toListNoticias(rs);
 		}catch(SQLException e) {
 			e.printStackTrace();
@@ -56,6 +58,7 @@ public class GestionNoticias {
 			pst.setString(3, n.getImagen()==Noticia.NOT_IMAGE ? null:n.getImagen());
 			pst.setInt(4, n.getId());
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Noticias", "Actualiza la noticia con id "+n.getId());
 		}catch(SQLException e) {
 			e.printStackTrace();
 		}
@@ -68,6 +71,7 @@ public class GestionNoticias {
 			pst.setString(2, n.getContenido());
 			pst.setString(3, n.getImagen() == Noticia.NOT_IMAGE ? null : n.getImagen());
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Noticias", "Inserta nueva noticia");
 		}catch(SQLException e) {
 			e.printStackTrace();
 		}
@@ -78,6 +82,7 @@ public class GestionNoticias {
 			PreparedStatement pst = con.prepareStatement(FINDBYID);
 			pst.setInt(1,id);
 			ResultSet rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Noticias", "Recupera la noticia con id "+id);
 			return toNoticia(rs);
 		}catch(SQLException e) {
 			e.printStackTrace();
@@ -97,6 +102,7 @@ public class GestionNoticias {
 			PreparedStatement pst = con.prepareStatement(DELETE);
 			pst.setInt(1,id);
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Noticias", "Elimina la noticia con id "+id);
 		}catch(SQLException e) {
 			e.printStackTrace();
 		}		

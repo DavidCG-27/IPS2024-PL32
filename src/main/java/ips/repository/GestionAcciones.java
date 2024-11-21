@@ -10,7 +10,7 @@ import java.util.List;
 
 import ips.model.Accionista;
 import ips.util.Database;
-import ips.util.Logger;
+import ips.util.LoggerUtil;
 
 public class GestionAcciones {
 	private static final String SQL_FIND_NUMBER_ACCIONES = "select id from acciones "
@@ -61,7 +61,7 @@ public class GestionAcciones {
 	private static Database db = new Database();
 
 	public List<Integer> findNumAcciones(int id, int acciones) {
-		Logger.getInstance().logLectura("Acciones", "Id's de acciones a partir del id del accionista");
+		LoggerUtil.getInstance().logLectura("Acciones", "Id's de acciones a partir del id del accionista");
 		
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
@@ -87,7 +87,7 @@ public class GestionAcciones {
 	}
 
 	public int getNumeroAcciones(int id) {	
-		Logger.getInstance().logLectura("Acciones", "Número de acciones a partir del id del accionista");
+		LoggerUtil.getInstance().logLectura("Acciones", "Número de acciones a partir del id del accionista");
 
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -109,7 +109,7 @@ public class GestionAcciones {
 	}
 
 	public void linkCampaña(List<Integer> ids, int campaña_id) {
-		Logger.getInstance().logEscritura("Acciones", "Actualiza la campaña");
+		LoggerUtil.getInstance().logEscritura("Acciones", "Actualiza la campaña");
 		
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -132,7 +132,7 @@ public class GestionAcciones {
 	}
 
 	public List<Integer> findAcciones(int id) {
-		Logger.getInstance().logLectura("Acciones", "Id's de acciones a partir del id del accionista");
+		LoggerUtil.getInstance().logLectura("Acciones", "Id's de acciones a partir del id del accionista");
 		
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
@@ -157,7 +157,7 @@ public class GestionAcciones {
 	}
 
 	public void ponerEnVenta(List<Integer> ids) {
-		Logger.getInstance().logEscritura("Acciones", "Pone en venta las acciones con dichos id's");
+		LoggerUtil.getInstance().logEscritura("Acciones", "Pone en venta las acciones con dichos id's");
 		
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -179,7 +179,7 @@ public class GestionAcciones {
 	}
 
 	public List<Integer> getAccionesVenta(int id) {
-		Logger.getInstance().logLectura("Acciones", "Id's de acciones en venta a partir del id del accionista");
+		LoggerUtil.getInstance().logLectura("Acciones", "Id's de acciones en venta a partir del id del accionista");
 		
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
@@ -204,7 +204,7 @@ public class GestionAcciones {
 	}
 
 	public void quitarVenta(List<Integer> ids) {
-		Logger.getInstance().logEscritura("Acciones", "Actualiza acciones. Quita de estar en venta");
+		LoggerUtil.getInstance().logEscritura("Acciones", "Actualiza acciones. Quita de estar en venta");
 
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -226,7 +226,7 @@ public class GestionAcciones {
 	}
 
 	public List<Integer> getAccionesAComprarCampaña(int campañaId, int value) {
-		Logger.getInstance().logLectura("Acciones", "Id's de acciones de una campaña a partir del id del accionista");
+		LoggerUtil.getInstance().logLectura("Acciones", "Id's de acciones de una campaña a partir del id del accionista");
 		
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
@@ -253,7 +253,7 @@ public class GestionAcciones {
 	}
 
 	public void comprarAccionesCampaña(int accionistaId, List<Integer> ids) {
-		Logger.getInstance().logEscritura("Acciones", "Actualiza acciones de campaña. Compra de acciones");
+		LoggerUtil.getInstance().logEscritura("Acciones", "Actualiza acciones de campaña. Compra de acciones");
 		
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -276,7 +276,7 @@ public class GestionAcciones {
 	}
 
 	public List<Integer> getAccionesAComprar(int id) {
-		Logger.getInstance().logLectura("Acciones", "Id's de acciones a comprar a partir del id del accionista");
+		LoggerUtil.getInstance().logLectura("Acciones", "Id's de acciones a comprar a partir del id del accionista");
 		
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
@@ -302,7 +302,7 @@ public class GestionAcciones {
 	}
 
 	public void comprarAcciones(List<Integer> ids, int accionistaId) {
-		Logger.getInstance().logLectura("Acciones", "Actualiza al accionista con id "+accionistaId+" y le asocia las acciones que ha comprado");
+		LoggerUtil.getInstance().logLectura("Acciones", "Actualiza al accionista con id "+accionistaId+" y le asocia las acciones que ha comprado");
 
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -325,7 +325,7 @@ public class GestionAcciones {
 	}
 
 	public int insertarAccionista(int id) {
-		Logger.getInstance().logEscritura("Accionistas", "Inserta accionista con id "+ id);
+		LoggerUtil.getInstance().logEscritura("Accionistas", "Inserta accionista con id "+ id);
 
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -351,7 +351,7 @@ public class GestionAcciones {
 	}
 	
 	public List<Integer> findAccionistas(List<Integer> accionesId) {
-		Logger.getInstance().logLectura("Accionistas", "Id's de accionistas asociados a dichas acciones");
+		LoggerUtil.getInstance().logLectura("Accionistas", "Id's de accionistas asociados a dichas acciones");
 		
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
@@ -379,7 +379,7 @@ public class GestionAcciones {
 	}
 
 	public void actualizarEstadoAccionista(int id, int estado) {
-		Logger.getInstance().logEscritura("Accionistas", "Actualiza el estado del accionista con id "+id);
+		LoggerUtil.getInstance().logEscritura("Accionistas", "Actualiza el estado del accionista con id "+id);
 		
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -400,7 +400,7 @@ public class GestionAcciones {
 	}
 
 	public void crearAcciones(int id, int acciones) {
-		Logger.getInstance().logEscritura("Accionistas", "Inserta "+acciones+" en la campaña con id "+id);
+		LoggerUtil.getInstance().logEscritura("Accionistas", "Inserta "+acciones+" en la campaña con id "+id);
 
 		Connection con = null;
 		PreparedStatement pst = null;
@@ -422,7 +422,7 @@ public class GestionAcciones {
 	}
 
 	public List<Integer> getAccionistas() {
-		Logger.getInstance().logLectura("Accionistas", "Id's de todos los accionistas");
+		LoggerUtil.getInstance().logLectura("Accionistas", "Id's de todos los accionistas");
 		
 		List<Integer> ids = new ArrayList<>();
 		Connection con = null;
@@ -447,7 +447,7 @@ public class GestionAcciones {
 	}
 
 	public Accionista findAccionistas(int id) {
-		Logger.getInstance().logLectura("Accionistas", "Búsqueda de accionista con id "+id);
+		LoggerUtil.getInstance().logLectura("Accionistas", "Búsqueda de accionista con id "+id);
 
 		Connection con = null;
 		PreparedStatement pst = null;
