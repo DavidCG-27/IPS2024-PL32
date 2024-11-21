@@ -148,4 +148,9 @@ public class PartidosService {
 		jugadorSeleccionado = null;
 	}
 
+	public void insertarEvento(int minuto, String string) {
+		// TODO Auto-generated method stub
+		
+	}
+
 }
