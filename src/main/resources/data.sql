@@ -214,7 +214,7 @@ INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES
 INSERT INTO Horarios (id, h_inicio, h_fin, fecha) VALUES 
 (1000, '08:00', '10:00', 'Lunes'),
 (1001, '10:00', '18:00', '2024-11-30'),
-(1002, '15:00', '16:00', 'Martes');
+(1002, '15:00', '16:00', '2024-11-10');
 
 INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_horario) VALUES 
 (900, 1000, 'TRABAJO', 'SEMANAL'),

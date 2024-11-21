@@ -2,8 +2,8 @@
 package ips.repository;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.Date;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -34,7 +34,7 @@ public class GestionEquipos {
 			"select u.*"
 			+ " from es_jugador e"
 			+ " join usuarios u on e.id_jugador =  u.id"
-			+ " where e.id_equipo = ?";
+			+ " where e.id_equipo = ? and e.id_jugador not in (select jugador_id from lesion)";
 	private static final String SQL_INSERT_JUGADORES_ESTADISTICA = 
 			"insert into JUGADOR_ESTADISTICAS_PARTIDO"
 			+ " (jugador_id, partido_id, minutos, goles, asistencias, amarillas, rojas, faltas_provocadas, faltas_recibidas)"
@@ -354,15 +354,25 @@ public class GestionEquipos {
 	
 	public Optional<Equipo> findEquipoById(int id) {
 		String query = "SELECT * FROM Equipos WHERE id_equipo = ?";
+		Connection con = null;
+		PreparedStatement pst = null;
 		try {
-			Connection con = db.getConnection();
-			PreparedStatement pst = con.prepareStatement(query);
+			con = db.getConnection();
+			pst = con.prepareStatement(query);
 			pst.setInt(1, (id));
 			return toEquipo(pst.executeQuery());
 		} catch (NumberFormatException e) {
 			e.printStackTrace();
 		} catch (SQLException e) {
 			e.printStackTrace();
+		}
+		finally {
+			try {
+				if(pst!=null) pst.close();
+				if(con!=null) con.close();
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
 		}
 		return Optional.empty();
 	}

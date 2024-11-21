@@ -100,6 +100,8 @@ public class GestionEmpleados {
 	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?)";
 	
+
+	
 	/**
 	 * Añade empleados a la base de datos
 	 * 

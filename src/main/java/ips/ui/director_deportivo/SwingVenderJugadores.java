@@ -420,7 +420,6 @@ public class SwingVenderJugadores extends JDialog {
 				public void actionPerformed(ActionEvent e) {
 					int selectedRow = getTableJugadores().getSelectedRow();
 					String id_jugador = (String) getTableJugadores().getValueAt(selectedRow, 0);
-					System.out.println(id_jugador);
 					boolean result = service.venderJugador(id_jugador);
 					if(result) {
 					    JOptionPane.showMessageDialog(null, "La venta se ha efectuado con éxito.", "Éxito", JOptionPane.INFORMATION_MESSAGE);

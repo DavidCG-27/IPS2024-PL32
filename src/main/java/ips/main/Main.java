@@ -19,14 +19,8 @@ public class Main {
 		db.createDatabase(true);
 
 		db.loadDatabase();
-		
 		SwingInicio sw = new SwingInicio();
 		sw.run();
-		
-//		SwingVenderJugadores sw = new SwingVenderJugadores(null, new EmpleadosService());
-//		sw.setVisible(true);
-		
-		
-
+	
 	}
 }

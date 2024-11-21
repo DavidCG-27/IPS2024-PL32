@@ -3,11 +3,6 @@ package ips.model;
 import java.time.LocalDate;
 
 public class Jugador extends Usuario {
-	
-	public Jugador(int id, String dni, String nombre, String apellido, String telefono, LocalDate fechaNacimiento) {
-		super(id, dni, nombre, apellido, telefono, fechaNacimiento);
-	}
-
 	private int minutos;
 	private int goles;
 	private int asistencias;
@@ -16,7 +11,9 @@ public class Jugador extends Usuario {
 	private int faltasRecibidas;
 	private int faltasProvocadas;
 
-	
+	public Jugador(int id, String dni, String nombre, String apellido, String telefono, LocalDate fechaNacimiento) {
+		super(id, dni, nombre, apellido, telefono, fechaNacimiento);
+	}
 	
 	public int getMinutos() {
 		return minutos;
