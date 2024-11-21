@@ -35,10 +35,7 @@ public class GestionEquipos {
 			+ " from es_jugador e"
 			+ " join usuarios u on e.id_jugador =  u.id"
 			+ " where e.id_equipo = ? and e.id_jugador not in (select jugador_id from lesion)";
-	private static final String SQL_INSERT_JUGADORES_ESTADISTICA = 
-			"insert into JUGADOR_ESTADISTICAS_PARTIDO"
-			+ " (jugador_id, partido_id, minutos, goles, asistencias, amarillas, rojas, faltas_provocadas, faltas_recibidas)"
-			+ " values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+	
 	/**
 	 * Solicita la lista de empleados que sean entrenadores, como forma de
 	 * ofrecerlos como opcion a ser el primer o segundo entrenador del equipo.
@@ -469,34 +466,6 @@ public class GestionEquipos {
 			if (con != null) {try{con.close(); }catch (Exception e) {}}
 		}
 		return jugadores;
-	}
-
-	public void grabarJugadores(int id, List<Jugador> jugadores) {
-		Connection con = null;
-		PreparedStatement pst = null;
-		ResultSet rs = null;
-		try {
-			con = DriverManager.getConnection(db.getUrl());
-			pst = con.prepareStatement(SQL_INSERT_JUGADORES_ESTADISTICA);	
-			for (Jugador j: jugadores) {
-				pst.setInt(1, j.getId());
-				pst.setInt(2, id);
-				pst.setInt(3, j.getMinutos());
-				pst.setInt(4, j.getGoles());
-				pst.setInt(5, j.getAsistencias());
-				pst.setInt(6, j.getAmarillas());
-				pst.setInt(7, j.getRojas());
-				pst.setInt(8, j.getFaltasProvocadas());
-				pst.setInt(9, j.getFaltasRecibidas());
-				pst.executeUpdate();
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		} finally {
-			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
-			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
-			if (con != null) {try{con.close(); }catch (Exception e) {}}
-		}
 	}
 	
 	/**

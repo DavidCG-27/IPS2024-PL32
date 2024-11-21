@@ -43,6 +43,23 @@ public class GestionPartidos {
 			"update partidos "
 			+ " set resultado = ?"
 			+ " where id = ? ";
+	private static final String SQL_INSERT_ESTADISTICAS_PARTIDO =
+			"insert into jugador_estadisticas_partido"
+			+ " (jugador_id, partido_id, minutos) values (?, ?, ?)";
+	
+	private static final String SQL_GET_ESTADISTICAS =
+			"select id from jugador_estadisticas_partido"
+			+ " where jugador_id = ? and partido_id = ?";
+	
+	private static final String SQL_GET_MINUTOS_TOTALES =
+			"select minutos from jugador_estadisticas_partido"
+			+ " where jugador_id = ? and partido_id = ?";
+	
+	private static final String SQL_GET_MINUTOS_EVENTO =
+			"select minuto from jugador_evento"
+			+ " where id = ?"
+			+ " order by asc";
+			
 
 	/**
 	 * Registra en la base de datos el partido creado.
@@ -200,5 +217,95 @@ public class GestionPartidos {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
+	}
+
+	public void insertarEstadisticas(int jugador_id, int partido_id, int minutos) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_INSERT_ESTADISTICAS_PARTIDO);			
+			pst.setInt(1, jugador_id);
+			pst.setInt(2, partido_id);
+			pst.setInt(3, minutos);
+			pst.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+
+	public int getEstadisticas(int jugador_id, int partido_id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_ESTADISTICAS);			
+			pst.setInt(1, jugador_id);
+			pst.setInt(2, partido_id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				return rs.getInt(1);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return -1;
+	}
+
+	public int getEventoMinuto(int estadisticasId) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_MINUTOS_EVENTO);			
+			pst.setInt(1, estadisticasId);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				return rs.getInt(1);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return -1;
+	}
+
+	public int getMinutosTotales(int jugador_id, int partido_id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_MINUTOS_TOTALES);			
+			pst.setInt(1, jugador_id);
+			pst.setInt(2, partido_id);
+			rs = pst.executeQuery();
+			if (rs.next()) {
+				return rs.getInt(1);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return -1;
+	}
+
+	public void insertarEvento(int estadisticasId, String evento, int minuto) {
+		
 	}
 }

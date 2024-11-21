@@ -119,11 +119,6 @@ public class PartidosService {
 		return partidoSeleccionado;
 	}
 
-	public void grabarEstadisticas() {
-		repoPartidos.grabarResultado(partidoSeleccionado.getId(),partidoSeleccionado.getResultado());
-		repoEquipos.grabarJugadores(partidoSeleccionado.getId(), jugadoresRegistrado);
-	}
-
 	public String getCronica() {
 		String cadena =  "Resultado: " + partidoSeleccionado.getResultado();
 		for (Jugador j: jugadoresRegistrado) {
@@ -192,9 +187,24 @@ public class PartidosService {
 		repoLesion.insertLesion(jugadorSeleccionado.getId(), lugar, tipo, tiempo);
 	}
 
-	public void insertarEvento(int minuto, String string) {
-		// TODO Auto-generated method stub
-		
+	public boolean insertarEvento(int minuto, String evento) {
+		int partido_id = partidoSeleccionado.getId();
+		int jugador_id = jugadorSeleccionado.getId();
+		int estadisticasId = repoPartidos.getEstadisticas(jugador_id, partido_id);
+		int minutosTotales = repoPartidos.getMinutosTotales(jugador_id, partido_id);
+		int minutoIncial = repoPartidos.getEventoMinuto(estadisticasId);
+		if (minutosTotales > minuto - minutoIncial) {
+			repoPartidos.insertarEvento(estadisticasId, evento, minuto);
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	public void registrarMinutos(int minutos) {
+		int partido_id = partidoSeleccionado.getId();
+		int jugador_id = jugadorSeleccionado.getId();
+		repoPartidos.insertarEstadisticas(jugador_id, partido_id, minutos);
 	}
 
 }
