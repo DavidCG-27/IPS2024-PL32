@@ -2,6 +2,7 @@ package ips.ui.tienda;
 
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -85,6 +86,7 @@ public class SwingTienda extends JFrame {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 553);
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(new BorderLayout(0, 0));
@@ -198,6 +200,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelEtiquetas() {
 		if (panelEtiquetas == null) {
 			panelEtiquetas = new JPanel();
+			panelEtiquetas.setBackground(Color.WHITE);
 			panelEtiquetas.setLayout(new GridLayout(1, 2, 0, 0));
 		}
 		return panelEtiquetas;
@@ -212,6 +215,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelCesta() {
 		if (panelCesta == null) {
 			panelCesta = new JPanel();
+			panelCesta.setBackground(Color.WHITE);
 			panelCesta.setLayout(new BorderLayout(0, 0));
 			panelCesta.add(getPanel_1(), BorderLayout.NORTH);
 			panelCesta.add(getPanelTablaCesta(), BorderLayout.CENTER);
@@ -221,6 +225,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelBotones() {
 		if (panelBotones == null) {
 			panelBotones = new JPanel();
+			panelBotones.setBackground(Color.WHITE);
 			panelBotones.setLayout(new GridLayout(1, 2, 0, 0));
 			panelBotones.add(getPanelPrecio());
 			panelBotones.add(getPanelBoton());
@@ -230,6 +235,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelPrecio() {
 		if (panelPrecio == null) {
 			panelPrecio = new JPanel();
+			panelPrecio.setBackground(Color.WHITE);
 			panelPrecio.add(getLblPrecio());
 			panelPrecio.add(getLbPrecioReal());
 			panelPrecio.add(getLblDolar());
@@ -239,6 +245,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelBoton() {
 		if (panelBoton == null) {
 			panelBoton = new JPanel();
+			panelBoton.setBackground(Color.WHITE);
 			panelBoton.add(getBtnFinalizar());
 			panelBoton.add(getBtnSalir());
 		}
@@ -316,8 +323,9 @@ public class SwingTienda extends JFrame {
 
 	private int getIdPorNombre(String nombre) {
 		for(Merchandising m : listaMerchandising) {
-			if(m.getNombre().equals(nombre))
+			if(m.getNombre().equals(nombre)) {
 				return m.getId();
+			}
 		}
 		return 0;
 	}
@@ -360,6 +368,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelProductos() {
 		if (panelProductos == null) {
 			panelProductos = new JPanel();
+			panelProductos.setBackground(Color.WHITE);
 			panelProductos.setLayout(new BorderLayout(0, 0));
 			panelProductos.add(getPanelProducto(), BorderLayout.NORTH);
 			panelProductos.add(getPanelTablaProductos(), BorderLayout.CENTER);
@@ -369,6 +378,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelProducto() {
 		if (panelProducto == null) {
 			panelProducto = new JPanel();
+			panelProducto.setBackground(Color.WHITE);
 			panelProducto.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
 			panelProducto.add(getLblProductos());
 			panelProducto.add(getComboBox());
@@ -378,6 +388,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelTablaProductos() {
 		if (panelTablaProductos == null) {
 			panelTablaProductos = new JPanel();
+			panelTablaProductos.setBackground(Color.WHITE);
 			panelTablaProductos.setLayout(new BorderLayout(0, 0));
 			panelTablaProductos.add(getScrollPaneProductos(), BorderLayout.CENTER);
 		}
@@ -393,6 +404,7 @@ public class SwingTienda extends JFrame {
 	private JTable getTableProductos() {
 		if (tableProductos == null) {
 			tableProductos = new JTable();
+			tableProductos.setBackground(Color.WHITE);
 			tableProductos.getTableHeader().setReorderingAllowed(false);
 			tableProductos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			tableProductos.setModel(new DefaultTableModel(
@@ -419,6 +431,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanel_1() {
 		if (panelEtCesta == null) {
 			panelEtCesta = new JPanel();
+			panelEtCesta.setBackground(Color.WHITE);
 			panelEtCesta.add(getLblCesta());
 		}
 		return panelEtCesta;
@@ -490,6 +503,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanelAction() {
 		if (panelAction == null) {
 			panelAction = new JPanel();
+			panelAction.setBackground(Color.WHITE);
 			panelAction.setLayout(new BorderLayout(0, 0));
 			panelAction.add(getPanelCenter(), BorderLayout.CENTER);
 		}
@@ -507,6 +521,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanel() {
 		if (panel == null) {
 			panel = new JPanel();
+			panel.setBackground(Color.WHITE);
 			panel.setLayout(new BorderLayout(0, 0));
 			panel.add(getPanel_1_2(), BorderLayout.SOUTH);
 			panel.add(getPanel_2(), BorderLayout.NORTH);
@@ -516,6 +531,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanel_1_1() {
 		if (panelBotonesCenter == null) {
 			panelBotonesCenter = new JPanel();
+			panelBotonesCenter.setBackground(Color.WHITE);
 			panelBotonesCenter.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
 			panelBotonesCenter.add(getBtnAñadir());
 			panelBotonesCenter.add(getBtnEliminar());
@@ -612,6 +628,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanel_1_2() {
 		if (panel_1 == null) {
 			panel_1 = new JPanel();
+			panel_1.setBackground(Color.WHITE);
 			panel_1.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
 			panel_1.add(getLblUnidades_1());
 			panel_1.add(getSpnUnidades());
@@ -628,6 +645,7 @@ public class SwingTienda extends JFrame {
 	private JSpinner getSpnUnidades() {
 		if (spnUnidades == null) {
 			spnUnidades = new JSpinner();
+			spnUnidades.setBackground(Color.WHITE);
 			spnUnidades.setModel(new SpinnerNumberModel(Integer.valueOf(1), Integer.valueOf(1), null, Integer.valueOf(1)));
 			JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) spnUnidades.getEditor();
             editor.getTextField().setEditable(false);
@@ -638,6 +656,7 @@ public class SwingTienda extends JFrame {
 	private JPanel getPanel_2() {
 		if (panel_2 == null) {
 			panel_2 = new JPanel();
+			panel_2.setBackground(Color.WHITE);
 		}
 		return panel_2;
 	}
@@ -651,6 +670,7 @@ public class SwingTienda extends JFrame {
 	private JComboBox<String> getComboBox() {
 		if (comboBox == null) {
 			comboBox = new JComboBox<String>();
+			comboBox.setBackground(Color.WHITE);
 			comboBox.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
