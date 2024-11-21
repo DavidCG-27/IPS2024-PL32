@@ -52,14 +52,16 @@ CREATE TABLE jugador_estadisticas_partido (
 	jugador_id integer not null,
 	partido_id integer not null,
 	minutos integer,
-	goles integer,
-	asistencias integer,
-	amarillas integer,
-	rojas integer,
-	faltas_provocadas integer,
-	faltas_recibidas integer,
 	FOREIGN KEY (jugador_id) REFERENCES Empleados(id),
 	FOREIGN KEY (partido_id) REFERENCES Partidos(id)
+);
+
+CREATE TABLE jugador_evento (
+	id INTEGER,
+	evento text,
+	minuto INTEGER,
+	PRIMARY KEY (id, evento, minuto),
+	FOREIGN KEY (id) REFERENCES jugador_estadisticas_partido(id)	
 );
 
 CREATE TABLE Empleados (
