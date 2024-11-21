@@ -5,7 +5,6 @@ import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.SimpleDateFormat;
@@ -17,6 +16,7 @@ import java.util.Map;
 import ips.model.PedidoEntradas;
 import ips.service.FacturaService;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 import ips.util.Util;
 
 public class GestionEntradas {
@@ -99,6 +99,7 @@ public class GestionEntradas {
 				pst.setInt(8, pedido.getPartido());
 
 				pst.execute();
+		        LoggerUtil.getInstance().logEscritura("Entradas", "Inserta pedido de compra de entradas");
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -128,6 +129,8 @@ public class GestionEntradas {
 				pst.setString(2, seccion);
 				pst.setInt(3, i); // fila
 				pst.setInt(4, id_partido);
+		        LoggerUtil.getInstance().logLectura("Entradas", "Recupera asientos libres de la fila nº"+i);
+
 				ResultSet rs = pst.executeQuery();
 				
 				int asientosOcupados = 0;
@@ -143,7 +146,8 @@ public class GestionEntradas {
 				pstAbonos.setInt(3, i - 1); // fila
 				pstAbonos.setInt(4, asientosOcupados); // fila
 				ResultSet rsAbonos = pstAbonos.executeQuery();
-				
+		        LoggerUtil.getInstance().logLectura("Abonos", "Recupera asientos libres de la fila nº"+i);
+
 				if (rsAbonos.next()) {
 					asientosOcupados += rsAbonos.getInt(1); // Sumar asientos ocupados por abonados
 				}
@@ -174,6 +178,7 @@ public class GestionEntradas {
 			pst.setString(1, tribuna);
 			pst.setString(2, seccion);
 			pst.setInt(3, fila - 1); // fila
+	        LoggerUtil.getInstance().logLectura("Abonos", "Recupera número de asiento de un asiento de un abonado");
 			ResultSet rs = pst.executeQuery();
 			
 			while (rs.next()) {
@@ -194,31 +199,14 @@ public class GestionEntradas {
 		return false;
 	}
 
-	public static void printResultSet(ResultSet resultSet) throws SQLException {
-		// Obtiene los metadatos del ResultSet para obtener el número de columnas
-		ResultSetMetaData metaData = resultSet.getMetaData();
-		int columnCount = metaData.getColumnCount();
-
-		// Imprime los nombres de las columnas
-		for (int i = 1; i <= columnCount; i++) {
-			System.out.print(metaData.getColumnName(i) + "\t");
-		}
-		System.out.println();
-
-		// Recorre el ResultSet e imprime cada fila
-		while (resultSet.next()) {
-			for (int i = 1; i <= columnCount; i++) {
-				System.out.print(resultSet.getObject(i) + "\t");
-			}
-			System.out.println();
-		}
-	}
+	
 
 	public void mostrarTabla() {
 		try(Connection con = db.getConnection()){
 			Statement st = con.createStatement();
 			ResultSet rs = st.executeQuery(TABLA_MOSTRAR);
-			printResultSet(rs);
+	        LoggerUtil.getInstance().logLectura("Usuarios", "Recupera todos los usuarios");
+			Util.printResultSet(rs);
 
 
 		} catch (SQLException e) {
@@ -228,7 +216,8 @@ public class GestionEntradas {
 		try(Connection con = db.getConnection()){
 			Statement st = con.createStatement();
 			ResultSet rs = st.executeQuery(TABLA_MOSTRAR2);
-			printResultSet(rs);
+	        LoggerUtil.getInstance().logLectura("Abonos", "Recupera todos los abonos");
+			Util.printResultSet(rs);
 
 
 		} catch (SQLException e) {
@@ -245,6 +234,7 @@ public class GestionEntradas {
 			pst.setString(1, tribuna);
 			pst.setString(2, seccion);
 			pst.setInt(3, id_partido);
+	        LoggerUtil.getInstance().logLectura("Entradas", "Recupera todas las entradas del partido con id "+id_partido+" con tribuna "+tribuna+" y seccion "+seccion);
 			ResultSet rs = pst.executeQuery();
 			while (rs.next()) {
 				int fila = rs.getInt("fila") - 1;
@@ -259,6 +249,7 @@ public class GestionEntradas {
 			PreparedStatement pst2 = con.prepareStatement(queryAbonados);
 			pst2.setString(1, tribuna);
 			pst2.setString(2, seccion);
+	        LoggerUtil.getInstance().logLectura("Abonos", "Recupera todas las abonos con tribuna "+tribuna+" y seccion "+seccion);
 			ResultSet rs2 = pst2.executeQuery();
 			while (rs2.next()) {
 				int fila = rs2.getInt("fila");
@@ -285,7 +276,6 @@ public class GestionEntradas {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		//mostrarTabla();
 
 		return res;
 	}
@@ -345,6 +335,7 @@ public class GestionEntradas {
 			pst.setString(5, direccion);
 			pst.setDate(6, new java.sql.Date(fechaNacimiento.getTime()));
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Usuarios", "Inserta un usuario con dni "+dni+" y nombre "+nombre);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -361,6 +352,7 @@ public class GestionEntradas {
 			pst.setInt(5, asiento); 
 			pst.setDouble(6, precio);
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Abonos", "Inserta un abono para el usuario con dni "+dni+" en la tribuna "+tribuna+", seccion "+seccion+", fila "+fila+" y asiento "+asiento);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -371,6 +363,7 @@ public class GestionEntradas {
 			PreparedStatement pst = con.prepareStatement("SELECT id FROM Usuarios WHERE dni = ?")) {
 			pst.setString(1, dni);
 			ResultSet rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Usuarios", "Recupera usuario con dni "+dni);
 			if (rs.next()) {
 				return rs.getInt("id");
 			}
@@ -421,6 +414,8 @@ public class GestionEntradas {
 				pst.setInt(3, fila);
 				pst.setInt(4, asiento);
 				ResultSet rs = pst.executeQuery();
+		        LoggerUtil.getInstance().logLectura("Abonos", "Recupera abono libre con tribuna "+tribuna+", seccion "+seccion+", fila "+fila+" y asiento "+asiento);
+
 				if(rs.next()) {
 					return false;
 				}
@@ -439,7 +434,7 @@ public class GestionEntradas {
 			try (Connection con = db.getConnection();
 					Statement st = con.createStatement();
 					ResultSet rs = st.executeQuery(partidos)) {
-
+		       		LoggerUtil.getInstance().logLectura("Partidos", "Recupera todos los Partidos");
 				while (rs.next()) {
 					int idPartido = rs.getInt("id");
 					String nombreEquipoLocal = rs.getString("nombre_equipo_local");
@@ -478,6 +473,7 @@ public class GestionEntradas {
 	            pst.setDate(1, Date.valueOf(fechaActual));
 
 	            ResultSet rs = pst.executeQuery();
+	       		LoggerUtil.getInstance().logLectura("Partidos", "Recupera siguiente partido a la fecha "+fechaActual);
 	            if (rs.next()) {
 	                String nombreEquipoLocal = rs.getString("nombre_equipo_local");
 	                String nombreEquipoVisitante = rs.getString("nombre_equipo_visitante");
@@ -509,6 +505,7 @@ public class GestionEntradas {
 				PreparedStatement pst = con.prepareStatement(queryAsientoOcupado );
 				pst.setInt(1, id);
 				ResultSet rs = pst.executeQuery();
+	       		LoggerUtil.getInstance().logLectura("Abonos", "Recupera todos los abonos de usuario con id "+id);
 				if(rs.next()) {
 					return true;
 				}
@@ -535,6 +532,8 @@ public class GestionEntradas {
 		        pst.setDate(1, Date.valueOf(fechaActual));
 
 		        ResultSet rs = pst.executeQuery();
+	       		LoggerUtil.getInstance().logLectura("Partidos", "Recupera la id del siguiente partido desde la fecha "+fechaActual);
+
 		        if (rs.next()) {
 		            siguientePartidoId = rs.getInt("id");
 		        }
@@ -555,6 +554,7 @@ public class GestionEntradas {
 
 		        pst.setString(1, selectedDni);
 		        ResultSet rs = pst.executeQuery();
+	       		LoggerUtil.getInstance().logLectura("Abonos", "Recupera tribuna del abono del usuario con dni "+selectedDni);
 
 		        if (rs.next()) {
 		            tribuna = rs.getString("tribuna");
@@ -576,6 +576,7 @@ public class GestionEntradas {
 
 		        pst.setString(1, selectedDni);
 		        ResultSet rs = pst.executeQuery();
+	       		LoggerUtil.getInstance().logLectura("Abonos", "Recupera seccion del abono del usuario con dni "+selectedDni);
 
 		        if (rs.next()) {
 		            seccion = rs.getString("seccion");
@@ -597,6 +598,7 @@ public class GestionEntradas {
 
 		        pst.setString(1, selectedDni);
 		        ResultSet rs = pst.executeQuery();
+	       		LoggerUtil.getInstance().logLectura("Abonos", "Recupera fila del abono del usuario con dni "+selectedDni);
 
 		        if (rs.next()) {
 		            fila = rs.getInt("fila");
@@ -618,6 +620,7 @@ public class GestionEntradas {
 
 		        pst.setString(1, selectedDni);
 		        ResultSet rs = pst.executeQuery();
+	       		LoggerUtil.getInstance().logLectura("Abonos", "Recupera asiento del abono del usuario con dni "+selectedDni);
 
 		        if (rs.next()) {
 		            columna = rs.getInt("asientoNumero");
@@ -638,6 +641,7 @@ public class GestionEntradas {
 
 			        pst.setInt(1, partidoId);
 			        ResultSet rs = pst.executeQuery();
+		       		LoggerUtil.getInstance().logLectura("Partidos", "Recupera si el partido con id "+partidoId+" es especial o no");
 
 			        if (rs.next()) {
 			            if(rs.getInt("es_importante") == 1) {
@@ -667,6 +671,7 @@ public class GestionEntradas {
 			        pst.setFloat(1, precio);
 			        pst.setInt(2, id);
 			        pst.executeUpdate();
+		       		LoggerUtil.getInstance().logEscritura("Partidos", "Paga el suplemento del abonado con dni "+selectedDni);
 
 			       
 
