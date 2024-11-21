@@ -16,6 +16,7 @@ import java.util.Optional;
 import ips.model.Equipo;
 import ips.model.Jugador;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionEquipos {
 
@@ -62,6 +63,7 @@ public class GestionEquipos {
 				result.add(item);
 			}
 			rs.close();
+       		LoggerUtil.getInstance().logLectura("Usuarios", "Recupera la lista de empleados que sean entrenadores");
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -101,6 +103,7 @@ public class GestionEquipos {
 				item[4] = salario + "€";
 				result.add(item);
 			}
+       		LoggerUtil.getInstance().logLectura("Usuarios", "Recupera los jugadores de edad entre "+edadMin+" y "+edadMax+" años");
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -153,6 +156,7 @@ public class GestionEquipos {
 				// EJECUTAMOS Y COMPROBAMOS, SI VA PROSEGUIMOS CON LA SIGUIENTE TRANSACCION
 				int filasAfectadasEquipo = pstEquipo.executeUpdate();
 				ResultSet generatedKeys = pstEquipo.getGeneratedKeys();
+				LoggerUtil.getInstance().logEscritura("Equipos", "Inserta nuevo equipo de nombre "+nombre);
 				if (filasAfectadasEquipo > 0) {
 					// REGISTRAMOS AHORA LOS JUGADORES
 					try (PreparedStatement pstJugadores = con.prepareStatement(sentenciaJugadores)) {
@@ -163,6 +167,7 @@ public class GestionEquipos {
 							pstJugadores.setString(1, idJugador);
 							int filasAfectadasJugador = pstJugadores.executeUpdate();
 							if (filasAfectadasJugador > 0) {
+								LoggerUtil.getInstance().logEscritura("Equipos", "Inserta nuevo jugador con id "+idJugador+" al equipo con nombre "+nombre);
 								anadidos++;
 							}
 						}
@@ -236,6 +241,7 @@ public class GestionEquipos {
 
 				result.add(item);
 			}
+			LoggerUtil.getInstance().logLectura("Equipos", "Recupera todos los equipos locales");
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -277,6 +283,7 @@ public class GestionEquipos {
 
 				result.add(item);
 			}
+			LoggerUtil.getInstance().logLectura("Usuarios", "Recupera todos los jugadores del equipo con id "+id_equipo);
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -317,16 +324,20 @@ public class GestionEquipos {
 				int filasAfectadas = pstUsuario.executeUpdate();
 
 				if (filasAfectadas > 0) {
+					LoggerUtil.getInstance().logEscritura("Usuarios", "Elimina usuario con id "+jugadorId);
 					pstJugadores.setInt(1, jugadorId);
 					filasAfectadas = pstJugadores.executeUpdate();
 
 					if (filasAfectadas > 0) {
+						LoggerUtil.getInstance().logEscritura("Es_jugador", "Elimina jugador con id "+jugadorId);
 						pstEmpleado.setInt(1, jugadorId);
 						filasAfectadas = pstEmpleado.executeUpdate();
 
 						if (filasAfectadas > 0) {
+							LoggerUtil.getInstance().logEscritura("Empleados", "Elimina empleado con id "+jugadorId);
 							pstCredenciales.setInt(1, jugadorId);
 							pstCredenciales.executeUpdate();
+							LoggerUtil.getInstance().logEscritura("Credenciales", "Elimina credenciales de usuario con id "+jugadorId);
 							exito = true;
 						}
 					}
@@ -357,6 +368,7 @@ public class GestionEquipos {
 			con = db.getConnection();
 			pst = con.prepareStatement(query);
 			pst.setInt(1, (id));
+			LoggerUtil.getInstance().logLectura("Equipos", "Recupera equipo con id "+id);
 			return toEquipo(pst.executeQuery());
 		} catch (NumberFormatException e) {
 			e.printStackTrace();
@@ -404,6 +416,7 @@ public class GestionEquipos {
 			pst.setInt(1, id);
 			rs = pst.executeQuery();
 			if (rs.next()) {
+				LoggerUtil.getInstance().logLectura("Equipos", "Recupera equipo local a partir de un partido con id "+id);
 				boolean esPro = rs.getInt("es_profesional") == 1;
 				boolean primerEquipo = rs.getInt("es_primer_equipo") == 1;
 				return new Equipo(rs.getInt("id_equipo"), rs.getString("nombre"), esPro, primerEquipo,
@@ -428,6 +441,7 @@ public class GestionEquipos {
 			pst = con.prepareStatement(SQL_GET_EQUIPOVISITANTE_BY_PARTIDO);	
 			pst.setInt(1, id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Equipos", "Recupera equipo visitante a partir de un partido con id "+id);
 			if (rs.next()) {
 				return new Equipo(rs.getString(1));
 			}
@@ -451,6 +465,7 @@ public class GestionEquipos {
 			pst = con.prepareStatement(SQL_GET_JUGADORES_BY_EQUIPO);	
 			pst.setInt(1, idEquipo);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Es_jugador", "Recupera jugadores a partir de su equipo con la id "+id);
 			while(rs.next()) {
 				String date = rs.getString("fecha_nacimiento");
 				jugadores.add(new Jugador(rs.getInt(1), rs.getString(2), rs.getString(3),
@@ -478,6 +493,7 @@ public class GestionEquipos {
 	    List<String[]> result = new ArrayList<>();
 	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia)) {
 	        ResultSet rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Jugador_En_Venta", "Recupera todos los jugadores en venta disponibles");
 	        while (rs.next()) {
 	            String dni = rs.getString("dni");
 	            String nombre = rs.getString("nombre");
@@ -534,6 +550,7 @@ public class GestionEquipos {
 	        int filasAfectadas = pst.executeUpdate();
 
 	        if (filasAfectadas > 0) {
+				LoggerUtil.getInstance().logLectura("Jugador_En_Venta", "Elimina el jugador en venta con dni "+dni);
 	            return true;
 	        } else {
 	            return false;
@@ -590,6 +607,7 @@ public class GestionEquipos {
 	            int filasAfectadas = pstUsuario.executeUpdate();
 
 	            if (filasAfectadas > 0) {
+					LoggerUtil.getInstance().logEscritura("Usuarios", "Inserta usuario con nif"+nif);
 	                ResultSet rs = pstUsuario.getGeneratedKeys();
 	                if (rs.next()) {
 	                    int id = rs.getInt(1);
@@ -600,13 +618,16 @@ public class GestionEquipos {
 	                    filasAfectadas = pstEmpleado.executeUpdate();
 
 	                    if (filasAfectadas > 0) {
+	    					LoggerUtil.getInstance().logEscritura("Empleados", "Inserta empleado con id"+id);
 	                        pstJugadores.setInt(1, id);
 	                        pstJugadores.setInt(2, id_equipo);
 	                        filasAfectadas = pstJugadores.executeUpdate();
 
 	                        if (filasAfectadas > 0) {
+		    					LoggerUtil.getInstance().logEscritura("Es_Jugador", "Inserta jugador con id"+id);
 	                            pstEliminarVenta.setString(1, nif);
 	                            pstEliminarVenta.executeUpdate();
+		    					LoggerUtil.getInstance().logEscritura("Jugador_En_Venta", "Elimina jugador con nif"+nif);
 	                            exito = true;
 	                        }
 	                    }
