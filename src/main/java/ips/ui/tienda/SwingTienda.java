@@ -31,8 +31,6 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-import org.eclipse.wb.swing.FocusTraversalOnArray;
-
 import ips.model.Merchandising;
 import ips.model.Merchandising.TipoProducto;
 import ips.service.FacturaService;
@@ -659,7 +657,6 @@ public class SwingTienda extends JFrame {
 			panelFiltroProductos.setBackground(Color.WHITE);
 			panelFiltroProductos.add(getLblProductos());
 			panelFiltroProductos.add(getComboBox());
-			panelFiltroProductos.setFocusTraversalPolicy(new FocusTraversalOnArray(new Component[]{getLblProductos(), getComboBox()}));
 		}
 		return panelFiltroProductos;
 	}
