@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionEntrenamientos {
 
@@ -73,6 +74,9 @@ public class GestionEntrenamientos {
 			stmt.setString(6, horaInicio);
 
 			ResultSet rs = stmt.executeQuery();
+			
+       		LoggerUtil.getInstance().logLectura("Instalaciones", "Recupera instalaciones para un horario en concreto");
+
 			while (rs.next()) {
 				String[] item = new String[2];
 				item[0] = String.valueOf(rs.getInt("id"));
@@ -119,6 +123,8 @@ public class GestionEntrenamientos {
 				pstDelete.setString(6, horaFinal);
 
 				pstDelete.executeUpdate();
+	       		LoggerUtil.getInstance().logEscritura("Entrevistas", "Elimina las entrevistas que coinciden con entrenamiento");
+
 			}
 
 			int horarioId;
@@ -131,6 +137,7 @@ public class GestionEntrenamientos {
 				if (filasAfectadasHorario > 0) {
 					try (ResultSet rs = pstHorarios.getGeneratedKeys()) {
 						if (rs.next()) {
+				       		LoggerUtil.getInstance().logEscritura("Horarios", "Añade nuevo horario a la tabla con hora de inicio "+horaInicio+", hora de fin "+horaFinal+" y fecha "+fecha_entrenamiento);
 							horarioId = rs.getInt(1);
 						} else {
 							throw new SQLException("No se pudo obtener el horario_id generado.");
@@ -145,9 +152,10 @@ public class GestionEntrenamientos {
 				pst.setInt(1, id_instalacion);
 				pst.setInt(2, horarioId);
 				pst.setInt(3, id_equipo);
-
+				
 				int filasAfectadasReserva = pst.executeUpdate();
 				if (filasAfectadasReserva > 0) {
+		       		LoggerUtil.getInstance().logEscritura("Asignacion_Instalaciones", "Asigna instalacion con id "+id_instalacion+" al equipo con id "+id_equipo+" en el horario con id "+horarioId);
 					con.commit();
 					return true;
 				} else {
@@ -173,6 +181,8 @@ public class GestionEntrenamientos {
 			String fecha = LocalDate.now().format(dateFormat);
 			pst.setString(1, fecha);
 			rs = pst.executeQuery();
+       		LoggerUtil.getInstance().logLectura("Asignacion_Entrenamientos", "Recupera todos los entrenamientos anteriores a "+fecha);
+
 			while(rs.next()) {
 				String[] array = new String[3];
 				array[0] = String.valueOf(rs.getInt(1));
@@ -206,6 +216,7 @@ public class GestionEntrenamientos {
 				String cadena = rs.getString(2) + " - " + rs.getString(3);
 				fechaYhora.add(cadena);
 			}
+       		LoggerUtil.getInstance().logLectura("Horarios", "Recupera horario con id "+id);
 			return fechaYhora;
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -226,6 +237,7 @@ public class GestionEntrenamientos {
 			pst = con.prepareStatement(SQL_GET_INSTALACION);	
 			pst.setString(1, id);
 			rs = pst.executeQuery();
+       		LoggerUtil.getInstance().logLectura("Instalaciones", "Recupera instalación con id "+id);
 			if (rs.next()) {
 				return rs.getString(1);
 			}
