@@ -1,34 +1,36 @@
 package ips.ui.tienda;
 
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.Date;
+import java.util.List;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.table.DefaultTableModel;
 
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
 import com.toedter.calendar.JDateChooser;
 
 import ips.model.Factura;
 import ips.model.Factura.Concepto;
 import ips.service.FacturaService;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
-import java.awt.Font;
-import javax.swing.JButton;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.ListSelectionModel;
-import java.awt.Dimension;
-import java.awt.event.ActionListener;
-import java.util.Date;
-import java.util.List;
-import java.awt.event.ActionEvent;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 
 public class SwingHistorialVentas extends JFrame {
@@ -81,6 +83,10 @@ public class SwingHistorialVentas extends JFrame {
 		contentPane.add(getPanelSur(), BorderLayout.SOUTH);
 		contentPane.add(getPanelCentral(), BorderLayout.CENTER);
 		rellenarTabla();
+		
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Registro de contabilidad");
 	}
 
 	private void rellenarTabla() {
@@ -157,6 +163,7 @@ public class SwingHistorialVentas extends JFrame {
 	private JPanel getPanelSuperior() {
 		if (panelSuperior == null) {
 			panelSuperior = new JPanel();
+			panelSuperior.setBackground(Color.WHITE);
 			panelSuperior.setLayout(new GridLayout(1, 2, 0, 0));
 			panelSuperior.add(getPanelFechas());
 			panelSuperior.add(getPanel_2());
@@ -166,6 +173,7 @@ public class SwingHistorialVentas extends JFrame {
 	private JPanel getPanelFechas() {
 		if (panelFechas == null) {
 			panelFechas = new JPanel();
+			panelFechas.setBackground(Color.WHITE);
 			panelFechas.add(getLblFechaInicio());
 			panelFechas.add(getDcFechaInicio());
 			panelFechas.add(getLblFechaFin());
@@ -177,6 +185,7 @@ public class SwingHistorialVentas extends JFrame {
 	private JPanel getPanel_2() {
 		if (panel_2 == null) {
 			panel_2 = new JPanel();
+			panel_2.setBackground(Color.WHITE);
 		}
 		return panel_2;
 	}
@@ -214,6 +223,7 @@ public class SwingHistorialVentas extends JFrame {
 		if (btnFiltrar == null) {
 			btnFiltrar = new JButton("Filtrar");
 			btnFiltrar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					filtrar();
 					DefaultTableModel model = (DefaultTableModel) getTableExt().getModel();
@@ -275,6 +285,7 @@ public class SwingHistorialVentas extends JFrame {
 	private JPanel getPanelDerecho() {
 		if (panelDerecho == null) {
 			panelDerecho = new JPanel();
+			panelDerecho.setBackground(Color.WHITE);
 			panelDerecho.setLayout(new BorderLayout(0, 0));
 			panelDerecho.add(getScrollPaneExt());
 		}
@@ -283,6 +294,7 @@ public class SwingHistorialVentas extends JFrame {
 	private JPanel getPanelIzq() {
 		if (panelIzq == null) {
 			panelIzq = new JPanel();
+			panelIzq.setBackground(Color.WHITE);
 			panelIzq.setLayout(new BorderLayout(0, 0));
 			panelIzq.add(getScrollPaneFacturas());
 			
@@ -331,12 +343,14 @@ public class SwingHistorialVentas extends JFrame {
 	private JPanel getPanel() {
 		if (panel == null) {
 			panel = new JPanel();
+			panel.setBackground(Color.WHITE);
 		}
 		return panel;
 	}
 	private JPanel getPanelAtras() {
 		if (panelAtras == null) {
 			panelAtras = new JPanel();
+			panelAtras.setBackground(Color.WHITE);
 			panelAtras.add(getBtnAtras());
 		}
 		return panelAtras;
@@ -345,6 +359,7 @@ public class SwingHistorialVentas extends JFrame {
 		if (btnAtras == null) {
 			btnAtras = new JButton("Atras");
 			btnAtras.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					salir();
 				}
@@ -355,12 +370,14 @@ public class SwingHistorialVentas extends JFrame {
 	}
 	private void salir() {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
-		if(value==JOptionPane.OK_OPTION)
+		if(value==JOptionPane.OK_OPTION) {
 			dispose();
+		}
 	}
 	private JPanel getPanelCentral() {
 		if (panelCentral == null) {
 			panelCentral = new JPanel();
+			panelCentral.setBackground(Color.WHITE);
 			panelCentral.setLayout(new GridLayout(3, 1, 0, 0));
 			panelCentral.add(getPanel_1());
 			panelCentral.add(getPanel_3());
@@ -370,12 +387,14 @@ public class SwingHistorialVentas extends JFrame {
 	private JPanel getPanel_1() {
 		if (panel_1 == null) {
 			panel_1 = new JPanel();
+			panel_1.setBackground(Color.WHITE);
 		}
 		return panel_1;
 	}
 	private JPanel getPanel_3() {
 		if (panel_3 == null) {
 			panel_3 = new JPanel();
+			panel_3.setBackground(Color.WHITE);
 			panel_3.add(getLblPrecio());
 			panel_3.add(getLblPrecioReal());
 			panel_3.add(getLbDolar());

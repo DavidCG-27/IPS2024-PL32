@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -22,6 +23,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import ips.service.CampañaService;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingLanzarCampañas extends JDialog {
 
@@ -101,6 +103,10 @@ public class SwingLanzarCampañas extends JDialog {
 		else {
 			pantallaAMostrar();
 		}
+		
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Lanzar Campaña Acciones");
 	}
 	
 	private void pantallaAMostrar() {

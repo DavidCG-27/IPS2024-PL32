@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -25,6 +26,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 
 import ips.repository.GestionEntradas;
 import ips.service.EntradasService;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingCompraAbonos extends JFrame {
     
@@ -62,6 +64,9 @@ public class SwingCompraAbonos extends JFrame {
         getContentPane().setLayout(new BorderLayout());
         getContentPane().add(getMainPanel(), BorderLayout.CENTER);
         setLocationRelativeTo(null); 
+        setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Gestion de abonos");
     }
 
     private JPanel getMainPanel() {
@@ -83,6 +88,7 @@ public class SwingCompraAbonos extends JFrame {
     private JPanel getPanelSesion() {
         if (panelSesion == null) {
             panelSesion = new JPanel();
+            panelSesion.setBackground(Color.WHITE);
             panelSesion.setLayout(new BoxLayout(panelSesion, BoxLayout.Y_AXIS));
             panelSesion.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20)); 
             
@@ -158,6 +164,7 @@ public class SwingCompraAbonos extends JFrame {
     private JPanel getPanelOpciones() {
         if (panelOpciones == null) {
             panelOpciones = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+            panelOpciones.setBackground(Color.WHITE);
             panelOpciones.add(getBtnCancelar());
         }
         return panelOpciones;
@@ -180,6 +187,7 @@ public class SwingCompraAbonos extends JFrame {
     private JPanel getPanelSuperior() {
         if (panelSuperior == null) {
             panelSuperior = new JPanel(new BorderLayout());
+            panelSuperior.setBackground(Color.WHITE);
             panelSuperior.add(getScrollPane(), BorderLayout.CENTER);
         }
         return panelSuperior;
@@ -188,6 +196,7 @@ public class SwingCompraAbonos extends JFrame {
     private JScrollPane getScrollPane() {
         if (scrollPane == null) {
             scrollPane = new JScrollPane();
+            scrollPane.setBackground(Color.WHITE);
             scrollPane.setPreferredSize(new Dimension(500, 300));
         }
         return scrollPane;
@@ -297,6 +306,7 @@ public class SwingCompraAbonos extends JFrame {
 	private JPanel getPanelSuplemento() {
 		if (panelSuplemento == null) {
 			panelSuplemento = new JPanel();
+			panelSuplemento.setBackground(Color.WHITE);
 			panelSuplemento.add(getLblSuplemento());
 			panelSuplemento.add(getBtnSuplemento());
 		}

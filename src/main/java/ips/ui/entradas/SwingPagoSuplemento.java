@@ -1,13 +1,21 @@
 package ips.ui.entradas;
 
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import ips.service.EntradasService;
-
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingPagoSuplemento extends JFrame {
 
@@ -29,6 +37,7 @@ public class SwingPagoSuplemento extends JFrame {
         getContentPane().setLayout(new BorderLayout());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         contentPane = new JPanel();
+        contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		
 
@@ -40,10 +49,15 @@ public class SwingPagoSuplemento extends JFrame {
 		contentPane.add(getPanelBoton(), BorderLayout.SOUTH);
 	
         setLocationRelativeTo(null); 
+        
+        setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Abono : Pagar Suplemento");
     }
     
     private JPanel getPanelPartido() {
         JPanel panelPartido = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelPartido.setBackground(Color.WHITE);
         panelPartido.add(getLblPartido());
         panelPartido.add(getLblPartidoInfo());
         return panelPartido;
@@ -51,6 +65,7 @@ public class SwingPagoSuplemento extends JFrame {
     
     private JPanel getPanelPrecio() {
         JPanel panelPrecio = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelPrecio.setBackground(Color.WHITE);
         panelPrecio.add(getLblPrecio());
         panelPrecio.add(getLblPrecioNum());
         return panelPrecio;
@@ -58,6 +73,7 @@ public class SwingPagoSuplemento extends JFrame {
     
     private JPanel getPanelBoton() {
         JPanel panelBoton = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        panelBoton.setBackground(Color.WHITE);
         panelBoton.add(getBtnPagar());
         return panelBoton;
     }
@@ -94,7 +110,8 @@ public class SwingPagoSuplemento extends JFrame {
         if (btnPagar == null) {
             btnPagar = new JButton("Efectuar pago");
             btnPagar.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
+                @Override
+				public void actionPerformed(ActionEvent e) {
                     pagarSuplemento();
                 }
             });

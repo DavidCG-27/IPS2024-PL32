@@ -36,7 +36,7 @@ public class SwingVerNoticia extends JFrame {
 	 * Create the frame.
 	 */
 	public SwingVerNoticia(Noticia n, SwingMostrarNoticias sw) {
-		setTitle("Innovazione Progretti Sportiva - Ver noticias");
+		setTitle("Innovazione Progretti Sportiva : Ver noticias");
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVerNoticia.class.getResource("/ips/img/logo.png")));
 		addWindowListener(new WindowAdapter() {
 			@Override

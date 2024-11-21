@@ -195,7 +195,7 @@ public class SwingHorarioEmpleados extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingHorarioEmpleados(EmpleadosService service) {
-		setTitle("Innovazione Progretti Sportiva - Añadir Horarios");
+		setTitle("Innovazione Progretti Sportiva : Añadir Horarios Empleados");
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingHorarioEmpleados.class.getResource("/ips/img/logo.png")));
 		id_empleado = -1;
 		id_horario_diario = -1;
@@ -306,8 +306,9 @@ public class SwingHorarioEmpleados extends JDialog {
 		if (getRdHorarioSemanal().isSelected()) {
 			mostrarSemanal();
 			permitirEditar(true);
-		} else
+		} else {
 			mostrarDiario();
+		}
 		getBtEliminar().setEnabled(true);
 	}
 
@@ -457,8 +458,9 @@ public class SwingHorarioEmpleados extends JDialog {
 	 */
 	private void salir() {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
-		if (value == JOptionPane.OK_OPTION)
+		if (value == JOptionPane.OK_OPTION) {
 			dispose();
+		}
 	}
 
 	private JPanel getPanelHorarioSemanal() {
@@ -1220,8 +1222,9 @@ public class SwingHorarioEmpleados extends JDialog {
 		StringBuilder str = new StringBuilder();
 		for (List<String> horario : horarioDiario) {
 			for (int i = 0; i < horario.size(); i++) {
-				if (i != horario.size() - 1)
+				if (i != horario.size() - 1) {
 					str.append(horario.get(i) + " ");
+				}
 			}
 			str.append("\n");
 		}
@@ -1269,10 +1272,11 @@ public class SwingHorarioEmpleados extends JDialog {
 		getBtActualizarVista().setVisible(cond);
 		getBtEliminar().setVisible(cond);
 
-		if (cond)
+		if (cond) {
 			((GridLayout) (getPanelHoraIniFin().getLayout())).setColumns(3);
-		else
+		} else {
 			((GridLayout) (getPanelHoraIniFin().getLayout())).setColumns(2);
+		}
 
 	}
 
@@ -1739,11 +1743,12 @@ public class SwingHorarioEmpleados extends JDialog {
 	private void confirmar() {
 		if (getRdHorarioDiario().isSelected()) {
 			if (validarHoras() && validarEmpleado()) {
-				if (getDcFecha().getDate() != null)
+				if (getDcFecha().getDate() != null) {
 					anadirHorario();
-				else
+				} else {
 					JOptionPane.showMessageDialog(contentPane, "Error\nSeleccione una fecha disponible",
 							"Error al confirmar", JOptionPane.ERROR_MESSAGE);
+				}
 			}
 
 		} else if (comprobarFormatoValido()) {
@@ -1819,11 +1824,12 @@ public class SwingHorarioEmpleados extends JDialog {
 
 		boolean result;
 
-		if (getRdHorarioDiario().isSelected())
+		if (getRdHorarioDiario().isSelected()) {
 			result = service.aniadirHorarioDiario(id_empleado, h_inicio, h_fin,
 					Util.deFechaAString(getDcFecha().getDate()));
-		else
+		} else {
 			result = aniadirHorariosSemanales();
+		}
 		if (result) {
 			JOptionPane.showMessageDialog(contentPane, "Horario añadido con éxito");
 			inicializar();
@@ -1853,40 +1859,47 @@ public class SwingHorarioEmpleados extends JDialog {
 		String hFinSabado = getTxHFinSabado().getText();
 		String hFinDomingo = getTxHFinDomingo().getText();
 
-		if (!comprobarValidez(hIniLunes, hFinLunes))
+		if (!comprobarValidez(hIniLunes, hFinLunes)) {
 			lunes = service.aniadirHorarioSemanal(id_empleado, hIniLunes, hFinLunes, "Lunes");
-		else
+		} else {
 			service.eliminarHorario("Lunes", id_empleado);
+		}
 		
-		if (!comprobarValidez(hIniMartes, hFinMartes))
+		if (!comprobarValidez(hIniMartes, hFinMartes)) {
 			martes = service.aniadirHorarioSemanal(id_empleado, hIniMartes, hFinMartes, "Martes");
-		else
+		} else {
 			service.eliminarHorario("Martes", id_empleado);
+		}
 		
-		if (!comprobarValidez(hIniMiercoles, hFinMiercoles))
+		if (!comprobarValidez(hIniMiercoles, hFinMiercoles)) {
 			miercoles = service.aniadirHorarioSemanal(id_empleado, hIniMiercoles, hFinMiercoles, "Miercoles");
-		else
+		} else {
 			service.eliminarHorario("Miercoles", id_empleado);
+		}
 
-		if (!comprobarValidez(hIniJueves, hFinJueves))
+		if (!comprobarValidez(hIniJueves, hFinJueves)) {
 			jueves = service.aniadirHorarioSemanal(id_empleado, hIniJueves, hFinJueves, "Jueves");
-		else
+		} else {
 			service.eliminarHorario("Jueves", id_empleado);
+		}
 
-		if (!comprobarValidez(hIniViernes, hFinViernes))
+		if (!comprobarValidez(hIniViernes, hFinViernes)) {
 			viernes = service.aniadirHorarioSemanal(id_empleado, hIniViernes, hFinViernes, "Viernes");
-		else
+		} else {
 			service.eliminarHorario("Viernes", id_empleado);
+		}
 
-		if (!comprobarValidez(hIniSabado, hFinSabado))
+		if (!comprobarValidez(hIniSabado, hFinSabado)) {
 			sabado = service.aniadirHorarioSemanal(id_empleado, hIniSabado, hFinSabado, "Sabado");
-		else
+		} else {
 			service.eliminarHorario("Sabado", id_empleado);
+		}
 
-		if (!comprobarValidez(hIniDomingo, hFinDomingo))
+		if (!comprobarValidez(hIniDomingo, hFinDomingo)) {
 			domingo = service.aniadirHorarioSemanal(id_empleado, hIniDomingo, hFinDomingo, "Domingo");
-		else
+		} else {
 			service.eliminarHorario("Domingo", id_empleado);
+		}
 
 		return (lunes || martes || miercoles || jueves || viernes || sabado || domingo);
 	}

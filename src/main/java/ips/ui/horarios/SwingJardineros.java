@@ -108,7 +108,7 @@ public class SwingJardineros extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingJardineros(EmpleadosService empleadosService) {
-		setTitle("Innovazione Progretti Sportiva - Asignar tareas jardineros");
+		setTitle("Innovazione Progretti Sportiva : Asignar tareas jardineros");
 		this.service = empleadosService;
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingJardineros.class.getResource("/ips/img/logo.png")));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -295,8 +295,9 @@ public class SwingJardineros extends JDialog {
 	}
 
 	private void pintarTareasYaAsignadas() {
-		if(jardinero_id<0)
+		if(jardinero_id<0) {
 			return;
+		}
 		String[] columnas = new String[] { "DNI", "Jardinero", "Instalación", "Hora Inicio", "Hora Fin" };
 
 		List<String[]> tareas = service.findTareasJardinerosById(jardinero_id);
@@ -324,8 +325,9 @@ public class SwingJardineros extends JDialog {
 	 * el horario seleccionado para el jardinero seleccionado)
 	 */
 	private void configurarTablaInstalaciones() {
-		if (jardinero_id < 0 || horario_id < 0)
+		if (jardinero_id < 0 || horario_id < 0) {
 			return;
+		}
 		String[] columnas = new String[] { "ID", "Nombre" };
 
 		List<String[]> instalaciones = service.getInstalacionesDisponiblesJardineros(jardinero_id, getHorarioInicio(),
@@ -462,8 +464,9 @@ public class SwingJardineros extends JDialog {
 	}
 
 	private void confirmar() {
-		if (horario_id < 0 || instalacion_id < 0 || jardinero_id < 0)
+		if (horario_id < 0 || instalacion_id < 0 || jardinero_id < 0) {
 			return;
+		}
 		if(!comprobarHorasCorrectas())
 		{
 			JOptionPane.showMessageDialog(contentPane, "Error en el formato de la hora\nEl horario seleccionado debe de estar entre las "+getHorarioInicio()+" y las "+getHorarioFin(), "Error en formato de hora", JOptionPane.ERROR_MESSAGE);
@@ -488,13 +491,15 @@ public class SwingJardineros extends JDialog {
 		boolean hFin = ((int)getSpHoraFin().getValue())<=horaFin;
 		if(((int)getSpHoraInicio().getValue())==horaIni){
 			mIni = ((int)getSpMinInicio().getValue())>=minIni;
-		}else
+		} else {
 			mIni = true;
+		}
 		
 		if(((int)getSpHoraFin().getValue())==horaFin){
 			mFin = ((int)getSpMinFin().getValue())<=minFin;
-		}else
+		} else {
 			mFin = true;
+		}
 		
 		return hIni && hFin && mIni && mFin;
 	}
@@ -514,8 +519,9 @@ public class SwingJardineros extends JDialog {
 
 	private void salir() {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
-		if (value == JOptionPane.OK_OPTION)
+		if (value == JOptionPane.OK_OPTION) {
 			dispose();
+		}
 	}
 
 	private JTextArea getTxHorario() {
@@ -560,8 +566,9 @@ public class SwingJardineros extends JDialog {
 	}
 
 	private String cambiarFormato(String h) {
-		if (h == null)
+		if (h == null) {
 			return null;
+		}
 		StringBuilder str = new StringBuilder();
 		String[] horario = h.split(";");
 		str.append("ID Horario: ");

@@ -51,7 +51,7 @@ public class SwingMostrarNoticias extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingMostrarNoticias(NoticiasService ns) {
-		setTitle("Innovazione Progretti Sportiva - Mostrar noticias");
+		setTitle("Innovazione Progretti Sportiva : Mostrar noticias");
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingMostrarNoticias.class.getResource("/ips/img/logo.png")));
 		setModal(true);
 		id_noticia = -1;
@@ -215,8 +215,9 @@ public class SwingMostrarNoticias extends JDialog {
 	 */
 	private void salir() {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
-		if (value == JOptionPane.OK_OPTION)
+		if (value == JOptionPane.OK_OPTION) {
 			dispose();
+		}
 	}
 	private JPanel getPnPrincipal() {
 		if (pnPrincipal == null) {

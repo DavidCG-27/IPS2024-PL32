@@ -2,10 +2,12 @@ package ips.ui.acciones;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -26,6 +28,7 @@ import ips.service.CampañaService;
 import ips.service.CredencialesService;
 import ips.service.FacturaService;
 import ips.service.UsuariosService;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingComprarCampaña extends JDialog {
 
@@ -96,6 +99,7 @@ public class SwingComprarCampaña extends JDialog {
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 450, 400);
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setLocationRelativeTo(null);
 		setModal(true);
@@ -105,6 +109,10 @@ public class SwingComprarCampaña extends JDialog {
 		contentPane.add(getVentanaRegistro(), "ventanaRegistro");
 
 		comprobarUsuario();
+		
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Acceso Campañas Acciones");
 	}
 	
 	private void comprobarUsuario() {
@@ -159,6 +167,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_5() {
 		if (panel_5 == null) {
 			panel_5 = new JPanel();
+			panel_5.setBackground(Color.WHITE);
 			panel_5.add(getLblTlVentanaRegistro());
 		}
 		return panel_5;
@@ -173,6 +182,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanelCentral2() {
 		if (panelCentral2 == null) {
 			panelCentral2 = new JPanel();
+			panelCentral2.setBackground(Color.WHITE);
 			panelCentral2.setLayout(new GridLayout(6, 2, 0, 0));
 			panelCentral2.add(getPanel_6());
 			panelCentral2.add(getPanel_7());
@@ -190,6 +200,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_6() {
 		if (panel_6 == null) {
 			panel_6 = new JPanel();
+			panel_6.setBackground(Color.WHITE);
 			panel_6.setLayout(new FlowLayout(FlowLayout.RIGHT, 5, 20));
 			panel_6.add(getLblNombre());
 		}
@@ -212,6 +223,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_7() {
 		if (panel_7 == null) {
 			panel_7 = new JPanel();
+			panel_7.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_7.getLayout();
 			flowLayout.setAlignment(FlowLayout.LEFT);
 			flowLayout.setVgap(20);
@@ -239,6 +251,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_8() {
 		if (panel_8 == null) {
 			panel_8 = new JPanel();
+			panel_8.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_8.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.RIGHT);
@@ -263,6 +276,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_9() {
 		if (panel_9 == null) {
 			panel_9 = new JPanel();
+			panel_9.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_9.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.LEFT);
@@ -273,6 +287,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_10() {
 		if (panel_10 == null) {
 			panel_10 = new JPanel();
+			panel_10.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_10.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.RIGHT);
@@ -283,6 +298,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_11() {
 		if (panel_11 == null) {
 			panel_11 = new JPanel();
+			panel_11.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_11.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.LEFT);
@@ -293,6 +309,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_12() {
 		if (panel_12 == null) {
 			panel_12 = new JPanel();
+			panel_12.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_12.getLayout();
 			flowLayout.setAlignment(FlowLayout.RIGHT);
 			panel_12.add(getBtnConfirmar());
@@ -344,6 +361,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getVentanaCompra() {
 		if (ventanaCompra == null) {
 			ventanaCompra = new JPanel();
+			ventanaCompra.setBackground(Color.WHITE);
 			ventanaCompra.setLayout(new BorderLayout(0, 0));
 			ventanaCompra.add(getPanelTl(), BorderLayout.NORTH);
 			ventanaCompra.add(getPanelCompraCampaña(), BorderLayout.CENTER);
@@ -354,6 +372,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanelTl() {
 		if (panelTl == null) {
 			panelTl = new JPanel();
+			panelTl.setBackground(Color.WHITE);
 			panelTl.add(getLblTitulo());
 		}
 		return panelTl;
@@ -368,6 +387,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanelCompraCampaña() {
 		if (panelCompraCampaña == null) {
 			panelCompraCampaña = new JPanel();
+			panelCompraCampaña.setBackground(Color.WHITE);
 			panelCompraCampaña.setLayout(new GridLayout(3, 1, 0, 0));
 			panelCompraCampaña.add(getPanel_6_1());
 			panelCompraCampaña.add(getPanel_7_1());
@@ -378,6 +398,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_6_1() {
 		if (panel_6_1 == null) {
 			panel_6_1 = new JPanel();
+			panel_6_1.setBackground(Color.WHITE);
 			panel_6_1.add(getLblFase());
 			panel_6_1.add(getLblFaseAct());
 		}
@@ -400,6 +421,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_7_1() {
 		if (panel_7_1 == null) {
 			panel_7_1 = new JPanel();
+			panel_7_1.setBackground(Color.WHITE);
 			panel_7_1.add(getLblNumAcciones());
 			panel_7_1.add(getSpinner());
 		}
@@ -423,6 +445,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_3_1() {
 		if (panel_3_1 == null) {
 			panel_3_1 = new JPanel();
+			panel_3_1.setBackground(Color.WHITE);
 			panel_3_1.add(getLblAccionesDisp());
 			panel_3_1.add(getLblAccionesDispReales());
 		}
@@ -460,6 +483,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_15() {
 		if (panel_15 == null) {
 			panel_15 = new JPanel();
+			panel_15.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_15.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.RIGHT);
@@ -472,6 +496,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_16() {
 		if (panel_16 == null) {
 			panel_16 = new JPanel();
+			panel_16.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_16.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.LEFT);
@@ -482,6 +507,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_17() {
 		if (panel_17 == null) {
 			panel_17 = new JPanel();
+			panel_17.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_17.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.RIGHT);
@@ -492,6 +518,7 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_18() {
 		if (panel_18 == null) {
 			panel_18 = new JPanel();
+			panel_18.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) panel_18.getLayout();
 			flowLayout.setVgap(20);
 			flowLayout.setAlignment(FlowLayout.LEFT);
@@ -530,12 +557,14 @@ public class SwingComprarCampaña extends JDialog {
 	private JPanel getPanel_19() {
 		if (panel == null) {
 			panel = new JPanel();
+			panel.setBackground(Color.WHITE);
 		}
 		return panel;
 	}
 	private JPanel getPanel_1_1() {
 		if (panel_1 == null) {
 			panel_1 = new JPanel();
+			panel_1.setBackground(Color.WHITE);
 			panel_1.add(getBtnConfirmarComprar());
 			panel_1.add(getBtnSalir2_1());
 		}
