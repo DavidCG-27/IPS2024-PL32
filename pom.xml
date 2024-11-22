@@ -128,12 +128,6 @@
 			<version>3.0.1-FINAL</version>
 		</dependency>
 
-		<!-- Para generar PDF -->
-		<dependency>
-			<groupId>fr.opensagres.xdocreport</groupId>
-			<artifactId>org.apache.poi.xwpf.converter.pdf</artifactId>
-			<version>1.0.6</version>
-		</dependency>
 
 		<!-- Log4j API -->
 		<dependency>
