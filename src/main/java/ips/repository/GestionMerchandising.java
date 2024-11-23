@@ -13,6 +13,7 @@ import java.util.Map;
 import ips.model.Merchandising;
 import ips.model.Merchandising.TipoProducto;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionMerchandising {
 	private static Database db = new Database();
@@ -27,6 +28,7 @@ public class GestionMerchandising {
 		try(Connection con = DriverManager.getConnection(db.getUrl());
 				Statement st = con.createStatement();
 				ResultSet rs = st.executeQuery(SQL_SELECT);){
+			LoggerUtil.getInstance().logLectura("Merchandising", "Recupera todo el merchandising");
 			while(rs.next()) {
 				 int id = rs.getInt("id");
 		         String nombre = rs.getString("nombre");
@@ -52,6 +54,8 @@ public class GestionMerchandising {
             	pst.setInt(2, id_merch);
             	pst.setInt(3, ventas.get(id_merch));
             	pst.executeUpdate();
+    			LoggerUtil.getInstance().logEscritura("Merchandising", "Inserta "+ventas.size()+" ventas a la factura con id "+id_factura);
+
             }
           
 		} catch (SQLException e) {
@@ -71,6 +75,7 @@ public class GestionMerchandising {
 			pst = con.prepareStatement(SQL_FIND_BY_TIPO);
 			pst.setString(1, filtro.toString());
 	        rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Merchandising", "Recupera todo el merchandising de tipo "+filtro.name());
 	        while(rs.next()) {
 	        	int id = rs.getInt("id");
 		         String nombre = rs.getString("nombre");
