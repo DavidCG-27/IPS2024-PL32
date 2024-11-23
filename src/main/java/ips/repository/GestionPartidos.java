@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ips.util.Database;
+import ips.util.LoggerUtil;
 import ips.util.Util;
 
 public class GestionPartidos {
@@ -106,6 +107,7 @@ public class GestionPartidos {
 				pstDelete.setString(6, horaFinal);
 
 				pstDelete.executeUpdate();
+				LoggerUtil.getInstance().logEscritura("Entrevistas", "Elimina las franjas que coinciden con el partido el dia "+fechaEntrenamiento);
 			}
 			
 			try (PreparedStatement pstDelete = con.prepareStatement(deleteEntrenamientos)) {
@@ -117,6 +119,7 @@ public class GestionPartidos {
 				pstDelete.setString(6, horaFinal);
 
 				pstDelete.executeUpdate();
+				LoggerUtil.getInstance().logEscritura("Asignacion_Instalacion", "Elimina las franjas que coinciden con el entrenamiento el dia "+fechaEntrenamiento);
 			}
 
 			int horarioId;
@@ -126,6 +129,7 @@ public class GestionPartidos {
 				pstHorarios.setString(3, fechaEntrenamiento);
 
 				int filasAfectadasHorario = pstHorarios.executeUpdate();
+				LoggerUtil.getInstance().logEscritura("Horarios", "Inserta un horario con hora de inicio "+horaInicio+", hora de fin "+horaFinal+" y fecha "+fechaEntrenamiento);
 				if (filasAfectadasHorario > 0) {
 					try (ResultSet rs = pstHorarios.getGeneratedKeys()) {
 						if (rs.next()) {
@@ -146,6 +150,7 @@ public class GestionPartidos {
 				pst.setBoolean(4, importante);
 
 				int filasAfectadasReserva = pst.executeUpdate();
+				LoggerUtil.getInstance().logEscritura("Partidos", "Añade un partido entre el equipo con id "+id_equipo+" contra el equipo visitante "+nombreEquipoVisitante+" en el horario con id "+horarioId);
 				if (filasAfectadasReserva > 0) {
 					con.commit();
 					return true;
@@ -172,6 +177,7 @@ public class GestionPartidos {
 			String fecha = LocalDate.now().format(dateFormat);
 			pst.setString(1, fecha);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Partido", "Recupera los partidos disputados");
 			while(rs.next()) {
 				ids.add(rs.getInt(1));
 			}
@@ -196,6 +202,8 @@ public class GestionPartidos {
 			pst = con.prepareStatement(SQL_GET_PARTIDOS_FECHA_HORA);	
 			pst.setInt(1, id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Partido", "Recupera los partidos que se jugaran en el horario con id "+id);
+
 			if (rs.next()) {
 				data.add(rs.getString("h_inicio"));
 				data.add(rs.getString("h_fin"));
@@ -221,6 +229,7 @@ public class GestionPartidos {
 			pst.setString(1, resultado);
 			pst.setInt(2, id);
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Partido", "Actualiza el resultado del partido con id "+id+" a "+resultado);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {
@@ -234,6 +243,7 @@ public class GestionPartidos {
 			Connection con = db.getConnection();
 			Statement st = con.createStatement();
 			Util.printResultSet(st.executeQuery("select * from Partidos"));
+			LoggerUtil.getInstance().logLectura("Partidos", "Recupera todos los partidos");
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -249,6 +259,7 @@ public class GestionPartidos {
 			pst.setInt(2, partido_id);
 			pst.setInt(3, minutos);
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Jugador_estadisticas_partido", "Inserta las estadisticas del partido con id "+partido_id+" al jugador con id "+jugador_id);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {
@@ -267,6 +278,7 @@ public class GestionPartidos {
 			pst.setInt(1, jugador_id);
 			pst.setInt(2, partido_id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logEscritura("Jugador_estadisticas_partido", "Recupera las estadisticas del jugador con id "+jugador_id+" en el partido con id "+partido_id);
 			if (rs.next()) {
 				return rs.getInt(1);
 			}
@@ -289,6 +301,7 @@ public class GestionPartidos {
 			pst = con.prepareStatement(SQL_GET_MINUTOS_EVENTO);			
 			pst.setInt(1, estadisticasId);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Jugador_evento", "Recupera los eventos de las estadisticas con id "+estadisticasId);
 			if (rs.next()) {
 				return rs.getInt(1);
 			}
@@ -312,6 +325,7 @@ public class GestionPartidos {
 			pst.setInt(1, jugador_id);
 			pst.setInt(2, partido_id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Jugador_estadisticas_partido", "Recupera los minutos totales del jugador con id "+jugador_id+" en el partido con id "+partido_id);
 			if (rs.next()) {
 				return rs.getInt(1);
 			}
@@ -335,6 +349,7 @@ public class GestionPartidos {
 			pst.setString(2, evento);
 			pst.setInt(3, minuto);
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Jugador_evento", "Inserta el evento "+evento);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {
@@ -353,6 +368,7 @@ public class GestionPartidos {
 			pst.setInt(1, jugador_id);
 			pst.setInt(2, partido_id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Lesion", "Recupera las lesiones del jugador con id "+jugador_id+" en el partido con id "+partido_id);
 			if (rs.next()) {
 				return true;
 			}
@@ -376,6 +392,7 @@ public class GestionPartidos {
 			pst.setInt(1, jugador_id);
 			pst.setInt(2, partido_id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Jugador_evento", "Recupera las tarjetas amarillas del jugador con id "+jugador_id+" en el partido con id "+partido_id);
 			if (rs.next()) {
 				return true;
 			}
@@ -399,6 +416,7 @@ public class GestionPartidos {
 			pst.setInt(1, jugador_id);
 			pst.setInt(2, partido_id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Jugador_evento", "Recupera las expulsiones del jugador con id "+jugador_id+" en el partido con id "+partido_id);
 			if (rs.next()) {
 				return true;
 			}
@@ -422,6 +440,8 @@ public class GestionPartidos {
 			pst.setInt(1, jugador_id);
 			pst.setInt(2, partido_id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Jugador_evento", "Recupera los minutos jugados del jugador con id "+jugador_id+" en el partido con id "+partido_id);
+
 			if (rs.next()) {
 				return rs.getInt(1);
 			}
@@ -445,6 +465,9 @@ public class GestionPartidos {
 			pst.setInt(1, jugador_id);
 			pst.setInt(2, partido_id);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Jugador_estadisticas_partido", "Recupera las estadisticas del jugador con id "+jugador_id+" en el partido con id "+partido_id);
+
+			
 			if (rs.next()) {
 				return true;
 			}
