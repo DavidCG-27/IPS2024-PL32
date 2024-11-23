@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionLesion {
 	private static final String SQL_INSERT_LESION = 
@@ -31,7 +32,7 @@ public class GestionLesion {
 			pst.setInt(4, tiempo);
 			pst.setDate(5, java.sql.Date.valueOf(LocalDate.now()));
 			pst.executeUpdate();
-			 
+			LoggerUtil.getInstance().logEscritura("Lesion", "Añade la lesion de tipo "+tipo+" al jugador con id "+jugador_id);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {
