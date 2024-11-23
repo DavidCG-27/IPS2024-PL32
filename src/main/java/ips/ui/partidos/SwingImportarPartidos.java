@@ -413,16 +413,21 @@ public class SwingImportarPartidos extends JDialog {
 	}
 
 	private void importar() {
-		boolean res = registrarMultiplesPartidos(datos);
-		if (res)
-			JOptionPane.showMessageDialog(contentPane, "¡Se han añadido " + datos.size() + " partidos correctamente!");
+		int res = registrarMultiplesPartidos(datos);
+		if (res>0 && res==datos.size())
+			JOptionPane.showMessageDialog(contentPane, "¡Se han añadido " + res + " partidos correctamente!");
+		else if(res>0 && res<datos.size()) {
+			JOptionPane.showMessageDialog(contentPane, "No se han insertados los partidos ya que algunos ya existian.\nSe insertaron un total de "+res+" partidos");
+		}
+		else if(res==0)
+			JOptionPane.showMessageDialog(contentPane, "No se han insertados los partidos ya que ya estaban insertados");
 		else
-			JOptionPane.showMessageDialog(contentPane, "Ha ocurrido un error, vuelva a intentarlo más tarde", "ERROR",
-					JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(contentPane, "Ha ocurrido un error\nVuelva a intentarlo más tarde", "ERROR", JOptionPane.ERROR_MESSAGE);
 		dispose();
 	}
 
-	public boolean registrarMultiplesPartidos(List<Map<String, Object>> datos) {
+	public int registrarMultiplesPartidos(List<Map<String, Object>> datos) {
+		int cont = 0;
 		for (Map<String, Object> p : datos) {
 			String nombre_equipo_visitante = p.get("nombre_equipo_visitante").toString();
 			int id_equipo_local = Integer.parseInt(p.get("id_equipo_local").toString());
@@ -431,12 +436,12 @@ public class SwingImportarPartidos extends JDialog {
 			String h_fin = p.get("hora_fin").toString();
 			String fecha = p.get("fecha").toString();
 
-			if (!service.registrarPartido(id_equipo_local, nombre_equipo_visitante, fecha, h_inicio, h_fin,
+			if (service.registrarPartido(id_equipo_local, nombre_equipo_visitante, fecha, h_inicio, h_fin,
 					es_importante)) {
-				return false;
+				cont++;
 			}
 		}
-		return true;
+		return cont;
 	}
 
 	private JButton getBtCancelar() {

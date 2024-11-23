@@ -27,7 +27,10 @@ public class GestionPartidos {
             + "WHERE equipo_id = ? "
             + "AND horario_id IN (SELECT h.id FROM Horarios h WHERE h.fecha = ? "
             + "AND ((h.h_inicio < ? AND h.h_fin > ?) OR (h.h_inicio >= ? AND h.h_inicio < ?)))";
-	
+	private String existePartido = "SELECT * FROM Partidos p "
+	        + "JOIN Horarios h ON p.id_horario = h.id "
+	        + "WHERE p.nombre_equipo_visitante = ? AND p.id_equipo_local = ? "
+	        + "AND h.h_inicio = ? AND h.h_fin = ?";
 	
 	private static Database db = new Database();
 	private static final String SQL_GET_PARTIDOS_DISPUTADOS = 
@@ -97,7 +100,20 @@ public class GestionPartidos {
 		
 		try (Connection con = db.getConnection()) {
 			con.setAutoCommit(false);
+			
+			try(PreparedStatement pstExiste = con.prepareStatement(existePartido)){
+				pstExiste.setString(1, nombreEquipoVisitante);
+				pstExiste.setInt(2, id_equipo);
+				pstExiste.setString(3, horaInicio);
+				pstExiste.setString(4, horaFinal);
+				ResultSet rs = pstExiste.executeQuery();
+				if(rs.next()) {
+					con.commit();
+					return false;
+				}
 
+			}
+			
 			try (PreparedStatement pstDelete = con.prepareStatement(deleteFranjas)) {
 				pstDelete.setInt(1, id_equipo);
 				pstDelete.setString(2, fechaEntrenamiento);
