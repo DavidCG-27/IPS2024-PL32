@@ -80,7 +80,8 @@ INSERT INTO Horarios (h_inicio, h_fin, fecha) VALUES
 ('14:00', '16:00', '2024-12-1'),
 ('16:00', '18:00', '2024-12-1'),
 ('18:00', '20:00', '2024-12-1'),
-('21:00', '23:00', '2024-01-01');
+('21:00', '23:00', '2024-01-01'),
+('21:00', '23:00', '2024-01-02');
 
 -- Insertar en la tabla Instalaciones
 INSERT INTO Instalaciones (nombre_instalacion) VALUES 
@@ -118,7 +119,8 @@ INSERT INTO Asignacion_Empleados (empleado_id, horario_id, tipo_reserva, tipo_ho
 -- Insertar en la tabla Partidos (asumiendo el equipo local con id 1 y horario con id 1)
 INSERT INTO Partidos (nombre_equipo_visitante, id_equipo_local, id_horario, es_importante) VALUES 
 ('Equipo Visitante', 1, 1, 1),
-('Barcelona',1, 7, 1);
+('Barcelona',1, 7, 1),
+('Madrid',1, 8, 1);
 
 -- Insertar en la tabla Facturas
 INSERT INTO Facturas (importe, fecha_venta, concepto) VALUES 

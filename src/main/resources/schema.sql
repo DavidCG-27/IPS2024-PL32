@@ -22,11 +22,12 @@ DROP TABLE IF EXISTS Partidos;
 DROP TABLE IF EXISTS Abonos;
 DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
-DROP TABLE IF EXISTS JUGADOR_ESTADISTICAS_PARTIDO;
-DROP TABLE IF EXISTS jugador_evento;
 DROP TABLE IF EXISTS Jugador_En_Venta;
 DROP TABLE IF EXISTS lesion;
 DROP TABLE IF EXISTS lesion_evolucion;
+DROP TABLE IF EXISTS jugador_estadisticas_partido;
+DROP TABLE IF EXISTS jugador_evento;
+
 
 
 CREATE TABLE Credenciales (
