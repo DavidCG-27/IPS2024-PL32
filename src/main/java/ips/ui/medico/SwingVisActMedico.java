@@ -4,6 +4,7 @@ package ips.ui.medico;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -62,9 +63,9 @@ public class SwingVisActMedico extends JDialog {
 	private JLabel lblAnotaciones;
 	private JTextArea textArea;
 	private UsuariosService usuarios;
-	private JLabel lblRegistroLesion;
 	private JScrollPane panelTablaRegistros;
-	private JTable table;
+	private JTable tableRegistroLesion;
+	private JLabel lblRegistroLesion;
 
 	/**
 	 * Create the frame.
@@ -76,7 +77,7 @@ public class SwingVisActMedico extends JDialog {
 		this.usuarios = userService;
 		this.credenciales = cred;
 		this.service = empl;
-		setBounds(100, 100, 1000, 350);
+		setBounds(100, 100, 1500, 400);
 		setMinimumSize(new Dimension(1100, 300));
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
 		setTitle("Innovazione Progretti Sportiva España : Menu "+credenciales.getUsuarioActual().getUsername()+" : Visualizar y actualizar estado de la lesion");
@@ -86,12 +87,12 @@ public class SwingVisActMedico extends JDialog {
 
 		setContentPane(contentPane);
 		this.setModal(true);
+		setLocationRelativeTo(null);
 
 		this.layout = new CardLayout(0, 0);
 		contentPane.setLayout(layout);
 		contentPane.add(getPanelPrincipal(), "panelPrincipal");
 		mostrarJugadoresLesionados();
-//		cargarLesionados();
 	}
 
 	/////////////////////////////////////////////////////////////////////////////
@@ -138,25 +139,6 @@ public class SwingVisActMedico extends JDialog {
 //		}
 //	}
 
-//	/**
-//	 * En caso de estar todos los datos bien introducidos, formaliza la reserva.
-//	 */
-//	public void finalizarReserva() {
-//		String[] parts = getCbEstado().getSelectedItem().toString().split("\\[|\\]|,");
-//		String idInstalacion = parts[1].trim();
-//		if (service.registrarHorariorReserva(Integer.parseInt(idInstalacion), getTxtNombreReservante().getText(),
-//				Integer.parseInt(getTxtTarjeta().getText()),
-//				String.format("%02d:%02d", getSpHoraIni().getValue(), getSpMinIni().getValue()),
-//				String.format("%02d:%02d", getSpHoraFin().getValue(), getSpMinFin().getValue()),
-//				this.obtenerDatosDelDia(getDcFechaInicio().getDate()))) {
-//			FacturaService fs = new FacturaService();
-//			fs.finalizarReserva(importe);
-//			JOptionPane.showMessageDialog(contentPane, "Se ha añadido la reserva con exito", "Información",
-//					JOptionPane.INFORMATION_MESSAGE);
-//			this.dispose();
-//		}
-//	}
-
 	//////////////////////////////////////////////////////////////////////////////
 
 	private JPanel getPanelPrincipal() {
@@ -164,7 +146,6 @@ public class SwingVisActMedico extends JDialog {
 			panelPrincipal = new JPanel();
 			panelPrincipal.setBackground(Color.WHITE);
 			panelPrincipal.setLayout(new BorderLayout(0, 0));
-			getPanelTablaJugadores().setPreferredSize(new Dimension(600, 100));
 			panelPrincipal.add(getPanelRegistroLesion(), BorderLayout.EAST);
 			panelPrincipal.add(getPanelJugadoresLesionados(), BorderLayout.WEST);
 			panelPrincipal.add(getPanelDatosLesion(), BorderLayout.CENTER);
@@ -210,12 +191,11 @@ public class SwingVisActMedico extends JDialog {
 	private JPanel getPanelRegistroLesion() {
 		if (panelRegistroLesion == null) {
 			panelRegistroLesion = new JPanel();
-			panelRegistroLesion.setBorder(new LineBorder(new Color(0, 0, 0)));
+			panelRegistroLesion.setBorder(null);
 			panelRegistroLesion.setBackground(Color.WHITE);
 			panelRegistroLesion.setLayout(new BorderLayout(0, 0));
 			panelRegistroLesion.add(getLblRegistroLesion(), BorderLayout.NORTH);
 			panelRegistroLesion.add(getPanelTablaRegistros(), BorderLayout.CENTER);
-			panelRegistroLesion.setVisible(false);
 		}
 		return panelRegistroLesion;
 	}
@@ -285,7 +265,7 @@ public class SwingVisActMedico extends JDialog {
 			panelDatos.add(getBtnContinuar(), BorderLayout.SOUTH);
 			panelDatos.add(getPanelDatosPrefijos(), BorderLayout.NORTH);
 			panelDatos.add(getPanelAnotaciones(), BorderLayout.CENTER);
-			panelDatos.setBorder(new EmptyBorder(0, 10, 0, 0));
+			panelDatos.setBorder(new EmptyBorder(0, 10, 0, 10));
 		}
 		return panelDatos;
 	}
@@ -317,6 +297,7 @@ public class SwingVisActMedico extends JDialog {
 	private JLabel getLblTiempoRecuperacion() {
 		if (lblTiempoRecuperacion == null) {
 			lblTiempoRecuperacion = new JLabel("Tiempo de recuperacion en semanas:");
+			lblTiempoRecuperacion.setAlignmentX(Component.CENTER_ALIGNMENT);
 		}
 		return lblTiempoRecuperacion;
 	}
@@ -358,27 +339,29 @@ public class SwingVisActMedico extends JDialog {
 		}
 		return textArea;
 	}
-	private JLabel getLblRegistroLesion() {
-		if (lblRegistroLesion == null) {
-			lblRegistroLesion = new JLabel("New label");
-		}
-		return lblRegistroLesion;
-	}
 	private JScrollPane getPanelTablaRegistros() {
 		if (panelTablaRegistros == null) {
 			panelTablaRegistros = new JScrollPane();
 			panelTablaRegistros.setPreferredSize(new Dimension(600, 100));
 			panelTablaRegistros.setBorder(new LineBorder(new Color(0, 0, 0)));
-			panelTablaRegistros.setViewportView(getTable());
+			panelTablaRegistros.setViewportView(getTableRegistroLesion());
 		}
 		return panelTablaRegistros;
 	}
-	private JTable getTable() {
-		if (table == null) {
-			table = new JTable();
-			table.setEnabled(false);
-			table.setBackground(Color.WHITE);
+	private JTable getTableRegistroLesion() {
+		if (tableRegistroLesion == null) {
+			tableRegistroLesion = new JTable();
+			tableRegistroLesion.setEnabled(false);
+			tableRegistroLesion.setBackground(Color.WHITE);
 		}
-		return table;
+		return tableRegistroLesion;
+	}
+	private JLabel getLblRegistroLesion() {
+		if (lblRegistroLesion == null) {
+			lblRegistroLesion = new JLabel("Registro de la lesion:");
+			lblRegistroLesion.setBackground(new Color(255, 255, 255));
+			lblRegistroLesion.setFont(new Font("Arial Black", Font.BOLD, 12));
+		}
+		return lblRegistroLesion;
 	}
 }
