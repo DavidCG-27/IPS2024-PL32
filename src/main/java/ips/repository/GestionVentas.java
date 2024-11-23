@@ -14,6 +14,7 @@ import java.util.List;
 import ips.model.Factura;
 import ips.model.Factura.Concepto;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionVentas {
 	private static final String SQL_INSERT_FACTURAS = "INSERT INTO Facturas "
@@ -42,6 +43,7 @@ public class GestionVentas {
 			pstFactura.setString(2, fechaFormateada);
 			pstFactura.setString(3, concepto);
 			pstFactura.executeUpdate(); 
+			LoggerUtil.getInstance().logEscritura("Facturas", "Inserta nueva factura con concepto "+concepto);
 	        ResultSet generatedKeys = pstFactura.getGeneratedKeys();
             if (generatedKeys.next()) {
                 return generatedKeys.getInt(1);
@@ -60,6 +62,7 @@ public class GestionVentas {
 		try (Connection con = DriverManager.getConnection(db.getUrl());
 	            PreparedStatement pstmtFactura = con.prepareStatement(SQL_FINDALL);
 	            ResultSet rs = pstmtFactura.executeQuery();){
+			LoggerUtil.getInstance().logLectura("Facturas", "Recupera todas las facturas");
             List<Factura> facturas = new ArrayList<Factura>();
             while(rs.next()) {
             	int id = rs.getInt("id");
@@ -85,6 +88,8 @@ public class GestionVentas {
 			pstFactura.setString(2, fechaFin);
 	        List<Factura> facturas = new ArrayList<Factura>();
 	        rs = pstFactura.executeQuery();
+			LoggerUtil.getInstance().logLectura("Facturas", "Recupera todas las facturas entre "+fechaIncio+" y "+fechaFin);
+
 	        while(rs.next()) {
             	int id = rs.getInt("id");
 		        double importe = rs.getDouble("importe");
@@ -114,6 +119,8 @@ public class GestionVentas {
 			pstFactura = con.prepareStatement(SQL_FIND_MERCH_IDS);
 			pstFactura.setString(1, String.valueOf(id));
 	        rs = pstFactura.executeQuery();
+			LoggerUtil.getInstance().logLectura("VentasMerchandising", "Recupera todas las ventas de la factura con id "+id);
+
 	        while(rs.next()) {
             	int merch_id = rs.getInt(1);
             	int unidades = rs.getInt(2);
@@ -122,6 +129,7 @@ public class GestionVentas {
             	pst = con.prepareStatement(SQL_FIND_MERCH_BY_ID);
             	pst.setInt(1, merch_id);
                 ResultSet rs2 = pst.executeQuery();
+    			LoggerUtil.getInstance().logLectura("Merchandising", "Recupera merchandising con id "+merch_id);
                 while(rs2.next()) {
                 	nombre = rs2.getString(1);
                 	precio = rs2.getDouble(2);
