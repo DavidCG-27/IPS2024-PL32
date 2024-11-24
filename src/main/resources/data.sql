@@ -26,7 +26,9 @@ INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimien
 ('89012345I', 'Patricia', 'Sánchez', '600890124', 'Calle del Carmen 111', '1992-03-19'),
 ('90123456J', 'Javier', 'Jiménez', '600901235', 'Calle de la Luna 222', '1988-08-29'),
 ('01234567K', 'Monica', 'Vega', '600012346', 'Avenida del Sol 333', '1991-12-01'),
-('12345000K', 'Elena', 'Morales', '600123400', 'Calle Estrella 808', '1993-08-08');
+('12345000K', 'Elena', 'Morales', '600123400', 'Calle Estrella 808', '1993-08-08'),
+('71781888S', 'Yeray', 'Rodriguez', '610884132', 'Turón', '2002-08-29');
+
 
 -- Insertar en la tabla Credenciales, usando los IDs generados para Usuarios 
 INSERT INTO Credenciales (id, usuario, contrasena, rol) VALUES
@@ -53,6 +55,7 @@ INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES
 (18, 'Jugador', 2000.00, 1),
 (19, 'Jugador', 2000.00, 1),
 (20, 'Jugador', 2000.00, 1),
+(28, 'Jugador', 2000.00, 1),
 (21, 'Entrenador', 2500.00, 1),
 (22, 'Entrenador', 2500.00, 1);
 
@@ -66,7 +69,14 @@ INSERT INTO Es_Jugador(id_jugador, id_equipo) VALUES
 (17, 1),
 (18, 1),
 (19, 1),
-(20, 1);
+(20, 1),
+(28,1);
+
+INSERT INTO lesion(jugador_id, lugar, tipo, tiempo, fecha) VALUES
+(28, 'Sporting vs Barcelona', 'Esguince', 4,  '2024-01-01');
+
+INSERT INTO lesion_evolucion(lesion_id, estado, explicacion, tiempo, fecha) VALUES
+(1, 'Recuperación', 'Los ligamentos se han recuperadoa buen ritmo', 2,  '2024-01-10');
 
 -- Insertar en la tabla Accionistas (asumiendo que el usuario con id = 2 es accionista)
 INSERT INTO Accionistas (id, estado) VALUES 

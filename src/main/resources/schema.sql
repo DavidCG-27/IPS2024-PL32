@@ -296,7 +296,8 @@ create table lesion_evolucion (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	lesion_id integer,
 	estado text,
-	explicación text,
+	explicacion text,
 	fecha date,
+	tiempo int,
 	FOREIGN KEY (lesion_id) REFERENCES lesion(id)
 );

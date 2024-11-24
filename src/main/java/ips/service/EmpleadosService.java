@@ -1,5 +1,6 @@
 package ips.service;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -14,6 +15,7 @@ import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
 import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
+import ips.repository.GestionLesion;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionPartidos;
 
@@ -33,6 +35,10 @@ public class EmpleadosService {
 
 	private GestionPartidos gestPartidos;
 
+	private GestionLesion gestLesiones;
+
+	private List<Integer> lesionados;
+
 	public EmpleadosService() {
 
 		this.gestEquipos = new GestionEquipos();
@@ -48,6 +54,8 @@ public class EmpleadosService {
 		this.gestEntrenamientos = new GestionEntrenamientos();
 
 		this.gestPartidos = new GestionPartidos();
+		
+		this.gestLesiones = new GestionLesion();
 
 	}
 
@@ -615,5 +623,26 @@ public class EmpleadosService {
 
 	public void showPartidos() {
 		gestPartidos.showPartidos();
+	}
+	
+	public List<String[]> getLesionados() {
+		this.lesionados = gestLesiones.getLesionados();
+		return gestEmpl.getDatosLesionados(lesionados);
+	}
+
+	public List<String[]> getInformacionLesion(int filaSeleccionada) {
+		List<String[]> informacion = new ArrayList<String[]>();
+		String[] infoInicial = gestLesiones.getInfoLesionado(lesionados.get(filaSeleccionada));
+		informacion.add(infoInicial);
+		informacion.addAll(gestLesiones.getEvolucion(Integer.parseInt(infoInicial[0])));
+		return informacion;
+	}
+
+	public void insertarEvolucion(int index, int tiempo, String fecha, String explicacion, String tipo) {
+		gestLesiones.insertarEvolucion(lesionados.get(index), tiempo, fecha, explicacion, tipo);
+	}
+
+	public void removeLesion(int index) {
+		gestLesiones.removeLesion(lesionados.get(index));
 	}
 }

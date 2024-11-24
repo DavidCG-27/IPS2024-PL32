@@ -2,6 +2,7 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -775,5 +776,35 @@ public class GestionEmpleados {
 			tareas.add(tarea);
 		} while (rs.next());
 		return tareas;
+	}
+	
+	public List<String[]> getDatosLesionados(List<Integer> ids){
+		List<String[]> jugadores = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement("select dni, nombre, apellido from usuarios where id = ?");
+			for (int id: ids) {
+				pst.setInt(1, id);
+				rs = pst.executeQuery();
+				if (rs.next()) {
+					String[] jugador = new String[3];
+					jugador[0] = rs.getString(1);
+					jugador[1] = rs.getString(2);
+					jugador[2] = rs.getString(3);
+					jugadores.add(jugador);
+				}
+			}
+			LoggerUtil.getInstance().logEscritura("Lesion", "Buscar los datos de los jugadores lesionados");
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return jugadores;
 	}
 }
