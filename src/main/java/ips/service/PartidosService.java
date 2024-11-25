@@ -45,6 +45,19 @@ public class PartidosService {
 		}
 		return partidos;
 	}
+	
+	public List<Partido> getPartidosDisputadosCronica(){
+		partidos.clear();
+		List<Integer> partidosDisputados = repoPartidos.getPartidosDisputadosCronica();
+		for (Integer id : partidosDisputados) {
+			Equipo local = repoEquipos.getEquipoLocalByPartidoId(id);
+			Equipo visitante = repoEquipos.getEquipoVisitanteByPartiodId(id);
+			local.setJugadores(repoEquipos.getJugadoresByEquipoId(local.getIdEquipo()));
+			List<String> data = repoPartidos.getPartidosFechaHora(id);
+			partidos.add(new Partido(id,local, visitante, LocalDate.parse(data.get(2)),data.get(0)+"-"+data.get(1)));
+		}
+		return partidos;
+	}
 
 	public Partido partidoSeleccionado(int filaSeleccionada) {
 		return partidoSeleccionado = partidos.get(filaSeleccionada);

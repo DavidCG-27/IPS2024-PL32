@@ -140,7 +140,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private void rellenarPartidosDisputados() {
 		DefaultTableModel tableModel = (DefaultTableModel) getTablePartidos().getModel();
 		tableModel.setRowCount(0);
-		for (Partido partido: partidosService.getPartidosDisputados()) {
+		for (Partido partido: partidosService.getPartidosDisputadosCronica()) {
 			Object[] rowData = {
 	                partido.getEquipoLocal().getNombre(), 
 	                partido.getEquipoVisitante().getNombre(),  
@@ -986,6 +986,7 @@ public class SwingCronicaPartidos extends JDialog {
 		getBtnRegistrarAmonestacion().setEnabled(true);
 		getBtnRegistrarLesion().setEnabled(true);
 		getBtnConfirmar().setEnabled(true);
+		getBtnRegistrarMinutos().setEnabled(false);
 		inicio = true;
 	}
 	private JPanel getPanel_1() {
@@ -1082,9 +1083,10 @@ public class SwingCronicaPartidos extends JDialog {
 		String titulo = partido.getEquipoLocal().getNombre() + " vs " + partido.getEquipoVisitante().getNombre();
 		String contenido = "Resultado: " + getTfResultado().getText();
 		DefaultTableModel model = (DefaultTableModel) getTableEventos().getModel();
+		contenido += "\n";
 		for (int i=0; i < model.getRowCount(); i++) {
 			contenido += "\n";
-			contenido += model.getValueAt(i, 1);
+			contenido += "\t-" + model.getValueAt(i, 1);
 		}
 		noticiasService.addNoticia(titulo, contenido, "src/main/java/ips/img/logo.png");
 	}
