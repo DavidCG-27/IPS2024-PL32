@@ -2,6 +2,7 @@
 package ips.repository;
 
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -13,6 +14,7 @@ import ips.model.Credenciales;
 import ips.model.Empleado;
 import ips.service.CredencialesService;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionEmpleados {
 
@@ -100,6 +102,8 @@ public class GestionEmpleados {
 	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?)";
 	
+
+	
 	/**
 	 * Añade empleados a la base de datos
 	 * 
@@ -120,11 +124,11 @@ public class GestionEmpleados {
 			pst1.setString(5, empleado.getFechaNacimiento());
 			
 			int affectedRows = pst1.executeUpdate();
-
+			
 			if (affectedRows == 0) {
 				throw new SQLException("Fallo en la inserción del usuario.");
 			}
-
+            LoggerUtil.getInstance().logEscritura("Usuarios", "Inserta nuevo usuario");
 			try (ResultSet generatedKeys = pst1.getGeneratedKeys()) {
 				if (generatedKeys.next()) {
 					int id = generatedKeys.getInt(1);
@@ -139,7 +143,8 @@ public class GestionEmpleados {
 					if (affectedRows == 0) {
 						throw new SQLException("Fallo en la inserción de empleado.");
 					}
-					
+		            LoggerUtil.getInstance().logEscritura("Empleados", "Inserta nuevo empleado");
+
 					if (!service.registro(id, c.getUsername(), c.getPassword(), c.getRol())) {
 						throw new SQLException("Fallo en la inserción de las credenciales");
 					}
@@ -177,6 +182,7 @@ public class GestionEmpleados {
 	public List<String[]> getEmpleadosListaString() {
 		try (Connection con = db.getConnection(); Statement st = con.createStatement();) {
 			ResultSet rs = st.executeQuery(SELECT_EMPLEADOS);
+            LoggerUtil.getInstance().logLectura("Empleados", "Recupera todos los empleados");
 			return toListEmpleados(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -220,6 +226,7 @@ public class GestionEmpleados {
 			result[2] = rs.getString("telefono");
 			result[3] = rs.getString("fecha_nacimiento");
 			result[4] = rs.getInt("salario") + "";
+            LoggerUtil.getInstance().logLectura("Empleados", "Recupera empleado con id "+id);
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -250,7 +257,11 @@ public class GestionEmpleados {
 			pst1.setInt(2, id);
 
 			pst1.executeUpdate();
+            LoggerUtil.getInstance().logEscritura("Empleados", "Actualiza empleado con id "+id);
+
 			pst2.executeUpdate();
+            LoggerUtil.getInstance().logEscritura("Empleados", "Actualiza usuario con id "+id);
+
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} catch (NumberFormatException e) {
@@ -270,6 +281,7 @@ public class GestionEmpleados {
 			int filasEliminadas = pst1.executeUpdate();
 			pst2.executeUpdate();
 			if (filasEliminadas > 0) {
+	            LoggerUtil.getInstance().logEscritura("Empleados", "Elimina empleado con id "+id);
 				return true;
 			} else {
 				return false;
@@ -291,6 +303,7 @@ public class GestionEmpleados {
 		try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(SELECT_DNI);) {
 			pst.setString(1, dni);
 			ResultSet rs = pst.executeQuery();
+            LoggerUtil.getInstance().logEscritura("Empleados", "Comprueba que existe empleado con dni "+dni);
 			return !rs.next();
 		} catch (SQLException e) {
 			return false;
@@ -308,6 +321,7 @@ public class GestionEmpleados {
 				PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_SEMANAL);) {
 			pst.setInt(1, id);
 			ResultSet rs = pst.executeQuery();
+            LoggerUtil.getInstance().logLectura("Horarios", "Obtiene horario semanal de empleado con id "+id);
 
 			while (rs.next()) {
 				String hInicio = rs.getString("h_inicio");
@@ -352,6 +366,8 @@ public class GestionEmpleados {
 				PreparedStatement pst = con.prepareStatement(SELECT_HORARIO_DIARIO);) {
 			pst.setInt(1, id);
 			ResultSet rs = pst.executeQuery();
+            LoggerUtil.getInstance().logLectura("Horarios", "Obtiene horario diario de empleado con id "+id);
+
 			while (rs.next()) {
 				List<String> horario = new ArrayList<>();
 				horario.add(rs.getString(1));
@@ -375,6 +391,7 @@ public class GestionEmpleados {
 			int filasAfectadas = pst.executeUpdate();
 
 			if (filasAfectadas > 0) {
+	            LoggerUtil.getInstance().logEscritura("Horarios", "Elimina horario con id "+id_horario+" de empleado con id "+id_empleado);
 				return true;
 			} else {
 				return false;
@@ -409,6 +426,7 @@ public class GestionEmpleados {
 			rs = psSelect.executeQuery();
 
 			if (rs.next()) {
+	            LoggerUtil.getInstance().logEscritura("Horarios", "Añade horario diario a empleado con id"+id_empleado);
 				int horarioId = rs.getInt("id");
 				psUpdate = con.prepareStatement(UPDATE_HORARIO);
 				psUpdate.setString(1, h_inicio);
@@ -449,6 +467,7 @@ public class GestionEmpleados {
 	}
 
 	public boolean aniadirHorarioSemanal(int id_empleado, String h_inicio, String h_fin, String diaSemana) {
+        LoggerUtil.getInstance().logEscritura("Horarios", "Añade horario semanal a empleado con id"+id_empleado);
 		PreparedStatement psHorario = null;
 		PreparedStatement psAsignacion = null;
 		PreparedStatement psSelect = null;
@@ -520,6 +539,7 @@ public class GestionEmpleados {
 			pst = con.prepareStatement(FIND_ALL_BY_POSICION);
 			pst.setString(1, posicion);
 			ResultSet rs = pst.executeQuery();
+	        LoggerUtil.getInstance().logLectura("Empleados", "Recupera empleados con posicion de "+posicion);
 			return toListEmpleados(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -547,6 +567,7 @@ public class GestionEmpleados {
 			pst.setInt(1, id);
 			pst.setString(2, fecha);
 			ResultSet rs = pst.executeQuery();
+	        LoggerUtil.getInstance().logLectura("Horarios", "Recupera horario diario con id "+id);
 			return toHorario(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -574,6 +595,7 @@ public class GestionEmpleados {
 			pst.setInt(1, id);
 			pst.setString(2, dia);
 			ResultSet rs = pst.executeQuery();
+	        LoggerUtil.getInstance().logLectura("Horarios", "Recupera horario semanal con id "+id);
 			return toHorario(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -611,11 +633,6 @@ public class GestionEmpleados {
 		try {
 			con = db.getConnection();
 			pst = con.prepareStatement(FIND_INSTALACIONES_LIBRES);
-//			pst.setString(1, horaIni);
-//			pst.setString(2, horaFin);
-//			pst.setString(3, horaIni);
-//			pst.setString(4, horaFin);
-//			pst.setInt(5, jardinero_id);
 			
 			pst.setString(1, horaIni);
 			pst.setString(2, horaFin);
@@ -627,6 +644,7 @@ public class GestionEmpleados {
 			pst.setString(8, horaFin);
 			pst.setInt(9, jardinero_id);
 			ResultSet rs = pst.executeQuery();
+	        LoggerUtil.getInstance().logLectura("Asignacion_Jardineros", "Recupera instalaciones libres para jardinero con id "+jardinero_id);
 			return toInstalacionesList(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -670,6 +688,7 @@ public class GestionEmpleados {
 			pst.setString(3, h_fin);
 			pst.setInt(4, instalacion_id);
 			pst.executeUpdate();
+	        LoggerUtil.getInstance().logEscritura("Asignacion_Jardineros", "Asigna tarea a jardinero con id "+jardinero_id+" en instalación con id "+instalacion_id);
 		} catch (SQLException e) {
 			e.printStackTrace();
 			return false;
@@ -698,6 +717,7 @@ public class GestionEmpleados {
 			pst.setString(1, fecha);
 			pst.setInt(2, id_empleado);
 			pst.executeUpdate();
+	        LoggerUtil.getInstance().logEscritura("Asignacion_Jardineros", "Elimina tarea para jardinero con id "+id_empleado+" en la fecha "+fecha);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {
@@ -722,6 +742,7 @@ public class GestionEmpleados {
 			pst = con.prepareStatement(FIND_TAREAS_BY_JARDINERO_ID);
 			pst.setInt(1, jardinero_id);
 			ResultSet rs = pst.executeQuery();
+	        LoggerUtil.getInstance().logLectura("Asignacion_Jardineros", "Recupera tareas para jardinero con id "+jardinero_id);
 			return toTareasList(rs);
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -755,5 +776,35 @@ public class GestionEmpleados {
 			tareas.add(tarea);
 		} while (rs.next());
 		return tareas;
+	}
+	
+	public List<String[]> getDatosLesionados(List<Integer> ids){
+		List<String[]> jugadores = new ArrayList<>();
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement("select dni, nombre, apellido from usuarios where id = ?");
+			for (int id: ids) {
+				pst.setInt(1, id);
+				rs = pst.executeQuery();
+				if (rs.next()) {
+					String[] jugador = new String[3];
+					jugador[0] = rs.getString(1);
+					jugador[1] = rs.getString(2);
+					jugador[2] = rs.getString(3);
+					jugadores.add(jugador);
+				}
+			}
+			LoggerUtil.getInstance().logEscritura("Lesion", "Buscar los datos de los jugadores lesionados");
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return jugadores;
 	}
 }

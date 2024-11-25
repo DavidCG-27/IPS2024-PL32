@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -35,6 +36,7 @@ import com.toedter.calendar.JCalendar;
 
 import ips.service.EmpleadosService;
 import ips.ui.equipos.SwingSeleccionEntrenador;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingCreacionFranjas extends JFrame {
 	
@@ -75,7 +77,10 @@ public class SwingCreacionFranjas extends JFrame {
 	 */
 	public SwingCreacionFranjas(EmpleadosService serviceManager) {
 		this.serviceManager = serviceManager;
-		setTitle("Creacion de Franjas para Entrevistas");
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Creacion de franjas");
+		
 		setBounds(100, 100, 972, 681);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -327,8 +332,9 @@ public class SwingCreacionFranjas extends JFrame {
 			if (jugadores.isEmpty()) {
 				JOptionPane.showMessageDialog(this, "No se encontraron jugadores para el entrenador seleccionado.");
 			} else {
-			for (String[] jugador : jugadores)
+			for (String[] jugador : jugadores) {
 				model.addRow(jugador);
+			}
 				getTable().setModel(model);
 			}
 		}

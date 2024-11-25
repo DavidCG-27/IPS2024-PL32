@@ -37,6 +37,7 @@ import ips.service.NoticiasService;
 import ips.service.PartidosService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
+import ips.util.LoggerUtil;
 
 public class SwingInicio extends JFrame {
 
@@ -109,6 +110,7 @@ public class SwingInicio extends JFrame {
         String contrasena = new String(getTxtContrasena().getPassword()).trim();
         Credenciales c = service.inicioSesion(nombreUsuario, contrasena);
         if (c != null) { 
+        	LoggerUtil.setUsuario(nombreUsuario);
             procesar(c.getRol());
         }else if(service.verificar(nombreUsuario)) {
             JOptionPane.showMessageDialog(SwingInicio.this, "El campo de contraseña no coincide.\nCompruebe la contraseña introducida", "Info", JOptionPane.INFORMATION_MESSAGE);
@@ -134,7 +136,7 @@ public class SwingInicio extends JFrame {
                 this.setVisible(false);
                 break;
             case "Medico":
-            	new SwingVentanaMedico(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
+            	new SwingVentanaMedico(this,service, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService, empleadosService, partidosService).run();
                 this.setVisible(false);
                 break;
             case "Accionista":
@@ -282,6 +284,7 @@ public class SwingInicio extends JFrame {
             btnNotLog.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                	LoggerUtil.setUsuario(LoggerUtil.DEFAULT_USER);
                     procesar("no-rol");
                 }
             });

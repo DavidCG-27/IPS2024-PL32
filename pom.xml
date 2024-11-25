@@ -1,6 +1,4 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>giis</groupId>
@@ -21,9 +19,9 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		
+
 		<surefire.version>3.5.0</surefire.version>
-		
+
 		<slf4j.version>2.0.16</slf4j.version>
 	</properties>
 
@@ -49,15 +47,15 @@
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-		  <groupId>io.github.javiertuya</groupId>
-		  <artifactId>visual-assert</artifactId>
-		  <version>2.5.0</version>
+			<groupId>io.github.javiertuya</groupId>
+			<artifactId>visual-assert</artifactId>
+			<version>2.5.0</version>
 		</dependency>
 		<dependency>
-        	<groupId>com.toedter</groupId>
-        	<artifactId>jcalendar</artifactId>
-        	<version>1.4</version>
-    	</dependency>
+			<groupId>com.toedter</groupId>
+			<artifactId>jcalendar</artifactId>
+			<version>1.4</version>
+		</dependency>
 
 		<!-- drivers de base de datos -->
 		<dependency>
@@ -67,14 +65,14 @@
 		</dependency>
 		<!-- Logs -->
 		<dependency>
-		    <groupId>org.slf4j</groupId>
-		    <artifactId>slf4j-api</artifactId>
-		    <version>${slf4j.version}</version>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>${slf4j.version}</version>
 		</dependency>
 		<dependency>
-		    <groupId>org.slf4j</groupId>
-		    <artifactId>slf4j-reload4j</artifactId>
-		    <version>${slf4j.version}</version>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-reload4j</artifactId>
+			<version>${slf4j.version}</version>
 		</dependency>
 		<!-- UI swing -->
 		<dependency>
@@ -83,11 +81,11 @@
 			<version>3.7.4</version>
 		</dependency>
 		<!-- Dependencia para lanzar correos electronicos -->
-				<dependency>
-    				<groupId>com.sun.mail</groupId>
-    				<artifactId>javax.mail</artifactId>
-    				<version>1.6.2</version>
-				</dependency>
+		<dependency>
+			<groupId>com.sun.mail</groupId>
+			<artifactId>javax.mail</artifactId>
+			<version>1.6.2</version>
+		</dependency>
 		<!-- utilidades varias para manejo de objetos y json -->
 		<dependency>
 			<groupId>commons-dbutils</groupId>
@@ -104,18 +102,47 @@
 			<artifactId>jackson-databind</artifactId>
 			<version>2.18.0</version>
 		</dependency>
-		<!-- para editar word -->
+		<!-- Para editar word -->
+		<!--
 		<dependency>
-        	<groupId>org.apache.poi</groupId>
-        	<artifactId>poi-ooxml</artifactId>
-        <version>5.2.3</version>
-    	</dependency>
-    	<!-- para generar pdf-->
-    	<dependency>
-        	<groupId>fr.opensagres.xdocreport</groupId>
-        	<artifactId>org.apache.poi.xwpf.converter.pdf</artifactId>
-        <version>1.0.6</version>
-    </dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>5.2.3</version>
+		</dependency>
+		-->
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>3.15</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>3.15</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-scratchpad</artifactId>
+			<version>3.0.1-FINAL</version>
+		</dependency>
+
+
+		<!-- Log4j API -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.20.0</version>
+		</dependency>
+
+		<!-- Log4j Core -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.20.0</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -131,11 +158,11 @@
 					<argLine>${surefireArgLine}</argLine>
 					<redirectTestOutputToFile>true</redirectTestOutputToFile>
 					<!--para evitar fallos con openjdk en linux-->
-                	<useSystemClassLoader>false</useSystemClassLoader>
+					<useSystemClassLoader>false</useSystemClassLoader>
 				</configuration>
 			</plugin>
-			
-			
+
+
 			<!-- jacoco plugin for code coverage, 
 			     Ver: https://www.petrikainulainen.net/programming/maven/creating-code-coverage-reports-for-unit-and-integration-tests-with-the-jacoco-maven-plugin/ -->
 			<plugin>
@@ -226,7 +253,7 @@
 					</dependency>
 				</dependencies>
 			</plugin>
-			
+
 			<!-- Generacion de documentacion javadoc (en fase install) -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -250,7 +277,7 @@
 					</execution>
 				</executions>
 			</plugin>
-			
+
 		</plugins>
 	</build>
 </project>

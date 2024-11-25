@@ -54,7 +54,7 @@ public class SwingCrearNoticias extends JDialog {
 	 * Create the frame.
 	 */
 	public SwingCrearNoticias(NoticiasService ns) {
-		setTitle("Innovazione Progretti Sportiva - Crear noticias");
+		setTitle("Innovazione Progretti Sportiva : Crear noticias");
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingCrearNoticias.class.getResource("/ips/img/logo.png")));
 		setModal(true);
 		id_noticia = -1;
@@ -228,8 +228,9 @@ public class SwingCrearNoticias extends JDialog {
 			btEliminar.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
-					if(id_noticia>0)
+					if(id_noticia>0) {
 						eliminar();
+					}
 				}
 			});
 			btEliminar.setEnabled(false);
@@ -269,8 +270,9 @@ public class SwingCrearNoticias extends JDialog {
 	 */
 	private void salir() {
 		int value = JOptionPane.showConfirmDialog(contentPane, "¿Está seguro de salir?\nVolverá al menú principal");
-		if (value == JOptionPane.OK_OPTION)
+		if (value == JOptionPane.OK_OPTION) {
 			dispose();
+		}
 	}
 	private JPanel getPnPrincipal() {
 		if (pnPrincipal == null) {

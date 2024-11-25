@@ -44,6 +44,7 @@ import ips.ui.horarios.SwingAsignaFranjas;
 import ips.ui.horarios.SwingCreacionFranjas;
 import ips.ui.horarios.SwingHorarioEmpleados;
 import ips.ui.horarios.SwingJardineros;
+import ips.ui.medico.SwingVisActMedico;
 import ips.ui.noticias.SwingCrearNoticias;
 import ips.ui.noticias.SwingMostrarNoticias;
 import ips.ui.partidos.SwingAnadirPartidos;
@@ -181,7 +182,8 @@ public class SwingVentanaAministrador extends JFrame {
 			panelBotonesGestion.add(createButton("Vender Jugadores",
 					e -> new SwingVenderJugadores(service,empleadosService).setVisible(true), Color.BLUE));
             panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingComprarAcciones(accionesService, service).setVisible(true), Color.orange));
-            panelBotonesGestion.add(createButtonGeneral("Crónica partidos", e -> new SwingCronicaPartidos(partidosService, noticiasService).setVisible(true),Color.orange ));
+            panelBotonesGestion.add(createButton("Crónica partidos", e -> new SwingCronicaPartidos(partidosService, noticiasService).setVisible(true),Color.orange ));
+            panelBotonesGestion.add(createButton("Visualizar y Actualizar Lesiones", e -> new SwingVisActMedico(userService, empleadosService, service).setVisible(true),Color.orange ));
         }
         return panelBotonesGestion;
     }

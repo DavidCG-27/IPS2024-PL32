@@ -4,7 +4,6 @@ package ips.repository;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.SimpleDateFormat;
@@ -15,6 +14,8 @@ import java.util.Date;
 import java.util.List;
 
 import ips.util.Database;
+import ips.util.LoggerUtil;
+import ips.util.Util;
 
 public class GestionFranjas {
 	private static final String JUGADORES_DE_UN_ENTRENADOR = "SELECT e.dni, e.nombre, e.apellido, e.fecha_nacimiento, e.salario FROM Empleados e JOIN Es_Jugador ej ON e.dni = ej.id_jugador JOIN Equipos eq ON ej.id_equipo = eq.id_equipo WHERE eq.id_primer_entrenador = ? OR eq.id_segundo_entrenador = ?";
@@ -160,6 +161,7 @@ public class GestionFranjas {
 			PreparedStatement pstEmpleado = con.prepareStatement("SELECT id FROM Empleados WHERE dni = ?");
 			pstEmpleado.setString(1, dni_empleado);
 			ResultSet rsEmpleado = pstEmpleado.executeQuery();
+			LoggerUtil.getInstance().logLectura("Empleados", "Recupera empleado con dni "+dni_empleado);
 			int empleadoId = 0;
 
 			if (rsEmpleado.next()) {
@@ -179,7 +181,8 @@ public class GestionFranjas {
 
 			pst.setInt(1, empleadoId);
 			ResultSet rs = pst.executeQuery();
-
+			LoggerUtil.getInstance().logLectura("Horarios", "Recupera entrevistas para el empleado con dni "+dni_empleado);
+			
 			while (rs.next()) {
 				String fecha = rs.getString("fecha");
 				fechas.add(fecha);
@@ -216,6 +219,7 @@ public class GestionFranjas {
 				item[4] = String.valueOf(salario);
 				result.add(item);
 			}
+			LoggerUtil.getInstance().logLectura("Empleados", "Recupera jugadores de un entrenador con dni "+entrenadorDNI);
 			return result;
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -233,6 +237,7 @@ public class GestionFranjas {
 			PreparedStatement pstEmpleado = con.prepareStatement(obtenerIdEmpleado);
 			pstEmpleado.setString(1, jugadordni);
 			ResultSet rsEmpleado = pstEmpleado.executeQuery();
+			LoggerUtil.getInstance().logLectura("Empleados", "Recupera empleado con dni "+jugadordni);
 			if (rsEmpleado.next()) {
 				int empleadoId = rsEmpleado.getInt(1);
 
@@ -247,6 +252,7 @@ public class GestionFranjas {
 
 				if (rsHorario.next()) {
 					int horarioId = rsHorario.getInt(1);
+					LoggerUtil.getInstance().logLectura("Asignacion_Empleados", "Recupera horario de empleado con id de horario "+horarioId);
 
 
 					String obtenerHoras = "SELECT h_inicio, h_fin FROM Horarios WHERE id = ?";
@@ -255,6 +261,7 @@ public class GestionFranjas {
 					ResultSet rsHoras = pstHoras.executeQuery();
 
 					if (rsHoras.next()) {
+						LoggerUtil.getInstance().logLectura("Horarios", "Recupera hora de inicio y hora de fin de horario con id "+horarioId);
 						result[0] = rsHoras.getString(1); 
 						result[1] = rsHoras.getString(2); 
 					}
@@ -282,7 +289,8 @@ public class GestionFranjas {
 			pst.setString(2, h_fin);
 			pst.setString(3, fechaF);
 			pst.executeUpdate();
-
+			
+			LoggerUtil.getInstance().logEscritura("Horarios", "Inserta nuevo horario con hora de inicio "+h_inicio+", hora de fin "+h_fin+" y fecha "+fecha);
 
 			ResultSet rs = pst.getGeneratedKeys();
 			int horarioId = 0;
@@ -295,6 +303,7 @@ public class GestionFranjas {
 			pstEmpleado.setString(1, selectedJugadorDni);
 			ResultSet rsEmpleado = pstEmpleado.executeQuery();
 			int empleadoId = 0;
+			LoggerUtil.getInstance().logLectura("Empleados", "Recupera empleado con dni "+selectedJugadorDni);
 			if (rsEmpleado.next()) {
 				empleadoId = rsEmpleado.getInt("id");
 			}
@@ -305,11 +314,13 @@ public class GestionFranjas {
 			pstAsignacion.setInt(1, empleadoId);
 			pstAsignacion.setInt(2, horarioId);
 			pstAsignacion.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Asignacion_Empleados", "Asigna nueva franja al empleado con id "+empleadoId+" y le añade el horario con id "+horarioId);
 
 			PreparedStatement pstEntrevista = con.prepareStatement("INSERT INTO Entrevistas (empleado_id, horario_id) VALUES (?, ?)");
 			pstEntrevista.setInt(1, empleadoId);
 			pstEntrevista.setInt(2, horarioId);
 			pstEntrevista.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Entrevistas", "Asigna nueva entrevista al empleado con id "+empleadoId+" y le añade el horario con id "+horarioId);
 
 		} catch (SQLException e) {
 			System.out.println("ERROR al acceder a la base de datos");
@@ -320,7 +331,8 @@ public class GestionFranjas {
 		try(Connection con = db.getConnection()){
 			Statement st = con.createStatement();
 			ResultSet rs = st.executeQuery(TABLA_MOSTRAR2);
-			printResultSet(rs);
+			LoggerUtil.getInstance().logLectura("Entrevistas", "Recupera todas las entrevistas");
+			Util.printResultSet(rs);
 
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -329,31 +341,15 @@ public class GestionFranjas {
 		try(Connection con = db.getConnection()){
 			Statement st = con.createStatement();
 			ResultSet rs = st.executeQuery(TABLA_MOSTRAR);
-			printResultSet(rs);
+			LoggerUtil.getInstance().logLectura("Entrevistas", "Recupera todos los horarios");
+			Util.printResultSet(rs);
 
 
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 	}
-	public static void printResultSet(ResultSet resultSet) throws SQLException {
-		
-		ResultSetMetaData metaData = resultSet.getMetaData();
-		int columnCount = metaData.getColumnCount();
-
-		for (int i = 1; i <= columnCount; i++) {
-			System.out.print(metaData.getColumnName(i) + "\t");
-		}
-		System.out.println();
-
-		while (resultSet.next()) {
-			for (int i = 1; i <= columnCount; i++) {
-				System.out.print(resultSet.getObject(i) + "\t");
-			}
-			System.out.println();
-		}
-	}
-
+	
 	public List<String[]> obtenerEntrevistasNoAsignadas() {
 		List<String[]> entrevistasList = new ArrayList<>();
 
@@ -366,6 +362,7 @@ public class GestionFranjas {
 
 			PreparedStatement pst = con.prepareStatement(query);
 			ResultSet rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Entrevistas", "Recupera todas las entrevistas");
 
 			
 			while (rs.next()) {
@@ -406,7 +403,7 @@ public class GestionFranjas {
 	        PreparedStatement empleadoPst = con.prepareStatement(empleadoQuery);
 	        empleadoPst.setString(1, currentDniEntrevista);  
 	        ResultSet empleadoRs = empleadoPst.executeQuery();
-
+			LoggerUtil.getInstance().logLectura("Empleados", "Recupera empleado con dni "+currentDniEntrevista);
 	        if (empleadoRs.next()) {
 	            empleadoId = String.valueOf(empleadoRs.getInt("id"));
 	        } else {
@@ -430,6 +427,7 @@ public class GestionFranjas {
 	        horarioPst.setString(1, empleadoId);  
 	        horarioPst.setString(2, currentFechaEntrevista); 
 	        ResultSet horarioRs = horarioPst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Horarios", "Recupera horario de empleado con id "+empleadoId+" y con fecha "+currentFechaEntrevista);
 
 	        if (horarioRs.next()) {
 	            horarioId = horarioRs.getInt("id");
@@ -455,7 +453,7 @@ public class GestionFranjas {
 	        updatePst.setString(2, empleadoId);
 	        updatePst.setInt(3, horarioId);  
 	        updatePst.executeUpdate();
-	        
+	        LoggerUtil.getInstance().logEscritura("Entrevistas", "Actualiza entrevistas de un empleado con id "+empleadoId+", y con horario id "+horarioId+" cambiando el medio de comunicación a "+nuevoMedio);
 
 	    } catch (SQLException e) {
 	        System.out.println("ERROR al acceder a la base de datos al actualizar la entrevista");

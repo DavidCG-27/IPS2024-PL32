@@ -2,34 +2,35 @@
 
 package ips.ui.entradas;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dialog.ModalExclusionType;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.Panel;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSpinner;
+import javax.swing.JTable;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 
 import ips.repository.GestionEntradas;
 import ips.service.EntradasService;
-
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
-import java.awt.Font;
-import java.awt.Panel;
-import java.awt.GridLayout;
-import javax.swing.JComboBox;
-import javax.swing.JSpinner;
-import javax.swing.JTable;
-import javax.swing.SpinnerNumberModel;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import java.awt.Dialog.ModalExclusionType;
-import javax.swing.JScrollPane;
-import java.awt.Dimension;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingCompraEntradas extends JFrame {
 
@@ -74,6 +75,7 @@ public class SwingCompraEntradas extends JFrame {
 		setAlwaysOnTop(true);
 		setBounds(100, 100, 944, 530);
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.WHITE);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setContentPane(contentPane);
@@ -84,6 +86,9 @@ public class SwingCompraEntradas extends JFrame {
 		contentPane.add(getPanel_1(), BorderLayout.EAST);
 		setLocationRelativeTo(null); 
 		updateAsientos();
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Compra de entradas");
 	}
 
 	private JLabel getLblCompra() {
@@ -111,6 +116,7 @@ public class SwingCompraEntradas extends JFrame {
 		if (cBTribuna == null) {
 			cBTribuna = new JComboBox<Object>(serviceManage.getTribunas());
 			cBTribuna.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					updateAsientos();
 				}
@@ -123,6 +129,7 @@ public class SwingCompraEntradas extends JFrame {
 		if (cBSeccion == null) {
 			cBSeccion = new JComboBox<Object>(serviceManage.getSecciones());
 			cBSeccion.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					updateAsientos();
 				}
@@ -177,6 +184,7 @@ public class SwingCompraEntradas extends JFrame {
 			btnCancelar = new JButton("Cancelar");
 			btnCancelar.setFont(new Font("Tahoma", Font.PLAIN, 17));
 			btnCancelar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					dispose();
 				}
@@ -189,6 +197,7 @@ public class SwingCompraEntradas extends JFrame {
 			btnConfirmar = new JButton("Confirmar");
 			btnConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 17));
 			btnConfirmar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					if(serviceManage.compraEntradas((String)getCBTribuna().getSelectedItem(),(String)getCBSeccion().getSelectedItem(),(int)getSpinnerNumeroDeAsientos().getValue(),getPartidoID())) {
 						JOptionPane.showMessageDialog(getPanel(), "Entradas compradas", "Compra realizada.",JOptionPane.PLAIN_MESSAGE);
@@ -206,6 +215,7 @@ public class SwingCompraEntradas extends JFrame {
 	private JPanel getPanel_1() {
 		if (panel_1 == null) {
 			panel_1 = new JPanel();
+			panel_1.setBackground(Color.WHITE);
 			panel_1.setLayout(new BorderLayout(0, 0));
 			panel_1.add(getPanel_2(), BorderLayout.SOUTH);
 			panel_1.add(getPanel_3(), BorderLayout.CENTER);
@@ -314,6 +324,7 @@ public class SwingCompraEntradas extends JFrame {
 	private JPanel getPanel_2() {
 		if (panel_2 == null) {
 			panel_2 = new JPanel();
+			panel_2.setBackground(Color.WHITE);
 			panel_2.add(getLblNewLabel_1_1());
 			panel_2.add(getComboPartidos());
 			panel_2.add(getLblWarning());
@@ -333,6 +344,7 @@ public class SwingCompraEntradas extends JFrame {
 			}
 			comboBoxPartidos = new JComboBox<>(serviceManage.cargarPartidos().toArray());
 			comboBoxPartidos.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					updateAsientos();	
 				}
@@ -344,6 +356,7 @@ public class SwingCompraEntradas extends JFrame {
 	private JPanel getPanel_3() {
 		if (panel_3 == null) {
 			panel_3 = new JPanel();
+			panel_3.setBackground(Color.WHITE);
 			panel_3.add(getScrollPane_1());
 		}
 		return panel_3;

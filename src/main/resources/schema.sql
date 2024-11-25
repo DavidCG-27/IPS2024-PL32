@@ -22,10 +22,12 @@ DROP TABLE IF EXISTS Partidos;
 DROP TABLE IF EXISTS Abonos;
 DROP TABLE IF EXISTS Asignacion_Jardineros;
 DROP TABLE IF EXISTS Credenciales;
-DROP TABLE IF EXISTS JUGADOR_ESTADISTICAS_PARTIDO;
 DROP TABLE IF EXISTS Jugador_En_Venta;
 DROP TABLE IF EXISTS lesion;
 DROP TABLE IF EXISTS lesion_evolucion;
+DROP TABLE IF EXISTS jugador_estadisticas_partido;
+DROP TABLE IF EXISTS jugador_evento;
+
 
 
 CREATE TABLE Credenciales (
@@ -52,14 +54,16 @@ CREATE TABLE jugador_estadisticas_partido (
 	jugador_id integer not null,
 	partido_id integer not null,
 	minutos integer,
-	goles integer,
-	asistencias integer,
-	amarillas integer,
-	rojas integer,
-	faltas_provocadas integer,
-	faltas_recibidas integer,
 	FOREIGN KEY (jugador_id) REFERENCES Empleados(id),
 	FOREIGN KEY (partido_id) REFERENCES Partidos(id)
+);
+
+CREATE TABLE jugador_evento (
+	id INTEGER,
+	evento text,
+	minuto INTEGER,
+	PRIMARY KEY (id, evento, minuto),
+	FOREIGN KEY (id) REFERENCES jugador_estadisticas_partido(id)	
 );
 
 CREATE TABLE Empleados (
@@ -91,7 +95,8 @@ CREATE TABLE Horarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     h_inicio TEXT NOT NULL,
     h_fin TEXT NOT NULL,
-    fecha TEXT NOT NULL
+    fecha TEXT,
+    dia TEXT
 );
 
 CREATE TABLE Instalaciones (
@@ -280,8 +285,9 @@ CREATE TABLE Jugador_En_Venta (
 create table lesion (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	jugador_id integer,
-	lugar integer,
+	lugar text,
 	tipo text,
+	tiempo integer,
 	fecha date,
 	FOREIGN KEY (jugador_id) REFERENCES usuarios(id)
 );
@@ -290,7 +296,8 @@ create table lesion_evolucion (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	lesion_id integer,
 	estado text,
-	explicación text,
+	explicacion text,
 	fecha date,
+	tiempo int,
 	FOREIGN KEY (lesion_id) REFERENCES lesion(id)
 );

@@ -13,6 +13,7 @@ import java.util.List;
 
 import ips.model.InstalacionDeportiva;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionInstalaciones {
 
@@ -48,6 +49,7 @@ public class GestionInstalaciones {
 	        pst.setString(3, horaFormateada);
 
 	        ResultSet rs = pst.executeQuery();
+	        LoggerUtil.getInstance().logLectura("Asignacion_Instalacion", "Solicita todos los horarios registrados a cada instalación");
 	        while (rs.next()) {
 	            String nombreInstalacion = rs.getString("nombre_instalacion");
 	            String hInicio = rs.getString("h_inicio");
@@ -115,6 +117,7 @@ public class GestionInstalaciones {
 				pst.setString(10, now.format(DateTimeFormatter.ofPattern("HH:mm")));
 
 				ResultSet rs = pst.executeQuery();
+		        LoggerUtil.getInstance().logLectura("Asignacion_Instalacion", "Solicita los horarios para el día "+date);
 				while (rs.next()) {
 					String nombreInstalacion = rs.getString("nombre_instalacion");
 					String hInicio = rs.getString("h_inicio");
@@ -182,6 +185,8 @@ public class GestionInstalaciones {
 				pst.setString(8, now.format(DateTimeFormatter.ofPattern("HH:mm")));
 
 				ResultSet rs = pst.executeQuery();
+		        LoggerUtil.getInstance().logLectura("Asignacion_Instalacion", "Solicita todos los horarios registrados a cada instalación  el dia "+date);
+
 				while (rs.next()) {
 					String nombreInstalacion = rs.getString("nombre_instalacion");
 					String hInicio = rs.getString("h_inicio");
@@ -249,6 +254,7 @@ public class GestionInstalaciones {
 				pst.setString(8, now.format(DateTimeFormatter.ofPattern("HH:mm")));
 
 				ResultSet rs = pst.executeQuery();
+		        LoggerUtil.getInstance().logLectura("Asignacion_Instalacion", "Solicita todos los horarios registrados de una instalación en concreto");
 				while (rs.next()) {
 					String nombreInstalacion = rs.getString("nombre_instalacion");
 					String hInicio = rs.getString("h_inicio");
@@ -290,7 +296,7 @@ public class GestionInstalaciones {
 
 		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
 			ResultSet rs = st.executeQuery("SELECT i.id AS instalacion_id, i.nombre_instalacion FROM Instalaciones i;");
-
+	        LoggerUtil.getInstance().logLectura("Asignacion_Instalacion", "Recupera todas las instalaciones");
 			while (rs.next()) {
 				int instalacionId = rs.getInt(1);
 				String nombreInstalacion = rs.getString(2);
@@ -318,6 +324,7 @@ public class GestionInstalaciones {
 
 		try (Connection con = db.getConnection(); Statement st = con.createStatement()) {
 			ResultSet rs = st.executeQuery("SELECT i.id AS instalacion_id, i.nombre_instalacion FROM Instalaciones i;");
+	        LoggerUtil.getInstance().logLectura("Asignacion_Instalacion", "Recupera todas las instalaciones");
 
 			while (rs.next()) {
 				int instalacionId = rs.getInt(1);
@@ -365,6 +372,7 @@ public class GestionInstalaciones {
 				pstmt.setString(3, fecha);
 
 				int filasAfectadasHorario = pstmt.executeUpdate();
+				LoggerUtil.getInstance().logEscritura("Horarios", "Inserta horario con hora de inicio "+hInicio+", hora de fin "+hFin+" y fecha "+fecha);
 				if (filasAfectadasHorario > 0) {
 					try (ResultSet rs = pstmt.getGeneratedKeys()) {
 						if (rs.next()) {
@@ -385,6 +393,7 @@ public class GestionInstalaciones {
 				pst.setInt(4, tarjeta);
 
 				int filasAfectadasReserva = pst.executeUpdate();
+				LoggerUtil.getInstance().logEscritura("Asignacion_reserva_instalacion","Registra el horario con id "+horarioId+" a la instalacion con id "+instalacionId+" y al usuario "+nombreUsuario);
 				if (filasAfectadasReserva > 0) {
 					con.commit();
 					return true;
@@ -444,6 +453,7 @@ public class GestionInstalaciones {
 			stmt.setString(8, horaInicio);
 
 			ResultSet rs = stmt.executeQuery();
+			LoggerUtil.getInstance().logEscritura("Horarios", "Recupera los horarios disponibles para la reserva "+id_instalacion);
 			int totalConflictos = 0;
 
 			while (rs.next()) {

@@ -1,18 +1,34 @@
 package ips.ui.entradas;
 
-import javax.swing.*;
-import com.toedter.calendar.JDateChooser;
-
-import ips.service.EntradasService;
-import ips.util.Util;
-
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.time.Instant;
 import java.util.Date;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JSeparator;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
+
+import com.toedter.calendar.JDateChooser;
+
+import ips.service.EntradasService;
+import ips.ui.sesion.SwingVentanaAministrador;
+import ips.util.Util;
 
 public class SwingNuevoAbono extends JFrame {
 
@@ -43,11 +59,16 @@ public class SwingNuevoAbono extends JFrame {
         getContentPane().add(getPanelSesion(), BorderLayout.CENTER);
         
         setLocationRelativeTo(null); 
+        
+        setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Abono : Crear Nuevo Abono");
     }
 
     private JPanel getPanelSesion() {
         if (panelSesion == null) {
             panelSesion = new JPanel();
+            panelSesion.setBackground(Color.WHITE);
             panelSesion.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
             panelSesion.setLayout(new GridLayout(0, 2, 10, 10));
 
@@ -158,7 +179,8 @@ public class SwingNuevoAbono extends JFrame {
         if (btnConfirmar == null) {
             btnConfirmar = new JButton("Confirmar");
             btnConfirmar.addActionListener(new ActionListener() {
-            	public void actionPerformed(ActionEvent e) {
+            	@Override
+				public void actionPerformed(ActionEvent e) {
             		intentoCompra();
             		
             	}
@@ -200,14 +222,26 @@ public class SwingNuevoAbono extends JFrame {
 	}
 
 	private boolean comprobarDatos() {
-        if (Util.vacioOBlanco(txtNombre.getText())) return false;
-        if (Util.vacioOBlanco(txtApellidos.getText())) return false;
-        if (Util.vacioOBlanco(txtTelefono.getText()) || !Util.esNumero(txtTelefono.getText())) return false;
-        if (Util.vacioOBlanco(txtDireccion.getText())) return false;
+        if (Util.vacioOBlanco(txtNombre.getText())) {
+			return false;
+		}
+        if (Util.vacioOBlanco(txtApellidos.getText())) {
+			return false;
+		}
+        if (Util.vacioOBlanco(txtTelefono.getText()) || !Util.esNumero(txtTelefono.getText())) {
+			return false;
+		}
+        if (Util.vacioOBlanco(txtDireccion.getText())) {
+			return false;
+		}
 
-        if (dcFecha.getDate()== null) return false;
+        if (dcFecha.getDate()== null) {
+			return false;
+		}
 
-        if (cBTribuna.getSelectedItem() == null || cBSeccion.getSelectedItem() == null) return false;
+        if (cBTribuna.getSelectedItem() == null || cBSeccion.getSelectedItem() == null) {
+			return false;
+		}
        
         
         return true;
@@ -246,7 +280,9 @@ public class SwingNuevoAbono extends JFrame {
 	private JComboBox<?> getCBTribuna() {
 		if (cBTribuna == null) {
 			cBTribuna = new JComboBox<Object>(serviceManager.getTribunas());
+			cBTribuna.setBackground(Color.WHITE);
 			cBTribuna.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					updatePrecio();
 				}
@@ -260,7 +296,9 @@ public class SwingNuevoAbono extends JFrame {
 	private JComboBox<?> getCBSeccion() {
 		if (cBSeccion == null) {
 			cBSeccion = new JComboBox<Object>(serviceManager.getSecciones());
+			cBSeccion.setBackground(Color.WHITE);
 			cBSeccion.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					updatePrecio();
 				}

@@ -38,7 +38,7 @@ public class SwingModificaNoticias extends JFrame {
 	 * Create the frame.
 	 */
 	public SwingModificaNoticias(Noticia n, SwingCrearNoticias sw) {
-		setTitle("Innovazione Progretti Sportiva - Modifica Noticias");
+		setTitle("Innovazione Progretti Sportiva : Modifica Noticias");
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingModificaNoticias.class.getResource("/ips/img/logo.png")));
 		addWindowListener(new WindowAdapter() {
 			@Override

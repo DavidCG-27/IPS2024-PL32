@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionUsuarios {
 	
@@ -28,6 +29,7 @@ public class GestionUsuarios {
 			pst.setString(2, strings[1]);
 			pst.setString(3, strings[2]);
 			pst.executeUpdate();
+			LoggerUtil.getInstance().logEscritura("Usuarios", "Añade nuevo usuario con dni "+strings[0]);
 			ResultSet generatedKeys = pst.getGeneratedKeys();
 			if (generatedKeys.next()) {
                 return generatedKeys.getInt(1);
@@ -51,6 +53,7 @@ public class GestionUsuarios {
 			pst = con.prepareStatement(SQL_FIND_USER);
 			pst.setString(1, dni);
 			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Usuarios", "Recupera usuario con dni "+dni);
 			if (rs.next()) {
 				return true;
 			}

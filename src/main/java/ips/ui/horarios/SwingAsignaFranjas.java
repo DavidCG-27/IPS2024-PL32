@@ -1,28 +1,30 @@
 package ips.ui.horarios;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import ips.service.EmpleadosService;
-
 import java.awt.BorderLayout;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JButton;
 import java.awt.Font;
 import java.awt.GridLayout;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.ActionEvent;
-import javax.swing.JTable;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+
+import ips.service.EmpleadosService;
+import ips.ui.sesion.SwingVentanaAministrador;
 
 public class SwingAsignaFranjas extends JFrame {
 	
@@ -54,7 +56,9 @@ public class SwingAsignaFranjas extends JFrame {
 	public SwingAsignaFranjas(EmpleadosService serviceManager) {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.serviceManager = serviceManager;
-		setTitle("Asignacion de Franjas para Entrevistas");
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
+		setTitle("Innovazione Progretti Sportiva España : Asignacion de franjas");
 		setBounds(100, 100, 972, 681);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -86,6 +90,7 @@ public class SwingAsignaFranjas extends JFrame {
 		if (btnCerrar == null) {
 			btnCerrar = new JButton("Cancelar");
 			btnCerrar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					dispose();
 				}
@@ -98,6 +103,7 @@ public class SwingAsignaFranjas extends JFrame {
 		if (btnConfirmar == null) {
 			btnConfirmar = new JButton("Confirmar");
 			btnConfirmar.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 					seleccionarFranja();
 				}
@@ -139,8 +145,9 @@ public class SwingAsignaFranjas extends JFrame {
 			if (entrevistas.isEmpty()) {
 				JOptionPane.showMessageDialog(this, "No se encontraron entrevistas sin asignar.");
 			} else {
-			for (String[] entrevista : entrevistas)
+			for (String[] entrevista : entrevistas) {
 				model.addRow(entrevista);
+			}
 				getTable().setModel(model);
 			}
 		}

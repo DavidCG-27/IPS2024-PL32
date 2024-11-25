@@ -9,6 +9,7 @@ import java.sql.SQLException;
 
 import ips.model.Credenciales;
 import ips.util.Database;
+import ips.util.LoggerUtil;
 
 public class GestionCredenciales {
 
@@ -35,6 +36,7 @@ public class GestionCredenciales {
             pst.setString(4, rol);
             
             pst.executeUpdate();
+            LoggerUtil.getInstance().logEscritura("Credenciales", "Añadidas nuevas credenciales para usuario "+ usuario);
             return true;
         } catch (SQLException e) {
             e.printStackTrace();
@@ -83,7 +85,7 @@ public class GestionCredenciales {
             
             pst.setString(1, usuario);
             ResultSet rs = pst.executeQuery();
-            
+            LoggerUtil.getInstance().logLectura("Credenciales", "Recupera credenciales del usuario "+ usuario);
             return rs.next();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -103,7 +105,7 @@ public class GestionCredenciales {
 
             pst.setString(1, usuario);
             ResultSet rs = pst.executeQuery();
-
+            LoggerUtil.getInstance().logLectura("Credenciales", "Recupera id del usuario "+ usuario);
             if (rs.next()) {
                 return rs.getInt("id");  
             }

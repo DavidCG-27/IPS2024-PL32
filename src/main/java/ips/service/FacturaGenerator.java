@@ -24,6 +24,9 @@ public class FacturaGenerator {
 	private String[] datosCliente;
 	private List<Merchandising> listaProductos;
 
+	private String plantillaFacturaPath = "src/main/resources/facturas/plantilla_factura.docx";
+	private String wordPath;
+	
 	private double subtotal;
 	private double impuestos;
 	private double total;
@@ -40,10 +43,9 @@ public class FacturaGenerator {
 
 	public boolean generarFactura() {
 		String codigoFactura = generarCodigoFactura(15);
-		String facturaPath = "src/main/resources/facturas/plantilla_factura.docx";
-//		String pdfPath = "src/main/resources/factura" + codigoFactura + ".pdf";
-
-		String outputPath = "src/main/resources/facturas/factura" + codigoFactura + ".docx";
+		
+		this.wordPath = "src/main/resources/facturas/factura" + codigoFactura + ".docx";
+		
 		Map<String, String> replacements = new HashMap<>();
 		replacements.put("{FECHA_ACTUAL}", getFechaHoy(0));
 		replacements.put("{NUM_FACTURA}", codigoFactura);
@@ -57,7 +59,7 @@ public class FacturaGenerator {
 		replacements.put("{IMPUESTOS}", df.format(getImpuestos())+"€");
 		replacements.put("{TOTAL}", df.format(getTotal())+"€");
 
-		try (FileInputStream fis = new FileInputStream(facturaPath); XWPFDocument document = new XWPFDocument(fis)) {
+		try (FileInputStream fis = new FileInputStream(plantillaFacturaPath); XWPFDocument document = new XWPFDocument(fis)) {
 
 			for (XWPFTable table : document.getTables()) {
 				for (XWPFTableRow row : table.getRows()) {
@@ -114,10 +116,10 @@ public class FacturaGenerator {
 
 			}
 
-			try (FileOutputStream fos = new FileOutputStream(outputPath)) {
+			try (FileOutputStream fos = new FileOutputStream(wordPath)) {
 				document.write(fos);
 			}
-			
+						
 			return true;
 		} catch (Exception e) {
 			e.printStackTrace();

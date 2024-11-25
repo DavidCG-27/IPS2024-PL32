@@ -1,8 +1,8 @@
 package ips.service;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -15,9 +15,9 @@ import ips.repository.GestionEntrenamientos;
 import ips.repository.GestionEquipos;
 import ips.repository.GestionFranjas;
 import ips.repository.GestionInstalaciones;
+import ips.repository.GestionLesion;
 import ips.repository.GestionMerchandising;
 import ips.repository.GestionPartidos;
-
 
 public class EmpleadosService {
 
@@ -35,6 +35,10 @@ public class EmpleadosService {
 
 	private GestionPartidos gestPartidos;
 
+	private GestionLesion gestLesiones;
+
+	private List<Integer> lesionados;
+
 	public EmpleadosService() {
 
 		this.gestEquipos = new GestionEquipos();
@@ -50,13 +54,16 @@ public class EmpleadosService {
 		this.gestEntrenamientos = new GestionEntrenamientos();
 
 		this.gestPartidos = new GestionPartidos();
+		
+		this.gestLesiones = new GestionLesion();
 
 	}
 
 	/**
 	 * 
 	 * Crea un empleado y lo añade a la base de datos directamente.
-	 * @param service 
+	 * 
+	 * @param service
 	 * 
 	 * 
 	 * 
@@ -71,8 +78,8 @@ public class EmpleadosService {
 	 * @param fecha_nacimiento
 	 * 
 	 * @param posicion
-	 * @param string2 
-	 * @param string 
+	 * @param string2
+	 * @param string
 	 * 
 	 * @param salario
 	 * 
@@ -83,7 +90,7 @@ public class EmpleadosService {
 	 */
 
 	public boolean crearYAniadirEmpleado(CredencialesService service, String username, String password, String dni,
-			String nombre,	String apellido, String telefono, String fecha_nacimiento, String posicion, int salario,
+			String nombre, String apellido, String telefono, String fecha_nacimiento, String posicion, int salario,
 			boolean esDeportivo) {
 
 		Credenciales nuevasCredenciales = new Credenciales(username, password, posicion);
@@ -153,8 +160,6 @@ public class EmpleadosService {
 		return gestEmpl.getEmpleadosListaString();
 
 	}
-
-	
 
 	/**
 	 * 
@@ -399,8 +404,6 @@ public class EmpleadosService {
 
 	}
 
-	
-
 	public List<List<String>> getHorarioSemanal(int id) {
 
 		return gestEmpl.getHorarioSemanal(id);
@@ -538,9 +541,6 @@ public class EmpleadosService {
 		return gestEntrenamientos.getInstalacionesParaHorario(fecha, horaIni, minIni, horaFin, minFin);
 	}
 
-
-	
-
 	/**
 	 * Registra un nuevo entrenamiento en la base de datos.
 	 *
@@ -587,7 +587,7 @@ public class EmpleadosService {
 
 	public boolean aniadirTareaAJardinero(int jardinero_id, String h_inicio, String h_fin, int instalacion_id) {
 		return gestEmpl.addAsignacionJardinero(jardinero_id, h_inicio, h_fin, instalacion_id);
-		
+
 	}
 
 	public void eliminarHorario(String fecha, int id_empleado) {
@@ -597,7 +597,7 @@ public class EmpleadosService {
 	public List<String[]> findTareasJardinerosById(int jardinero_id) {
 		return gestEmpl.findTareasByJardineroId(jardinero_id);
 	}
-	
+
 	public Optional<Equipo> findEquipo(int id) {
 		return gestEquipos.findEquipoById(id);
 	}
@@ -608,7 +608,7 @@ public class EmpleadosService {
 
 	public boolean venderJugador(String id_jugador) {
 		return gestEquipos.venderJugador(id_jugador);
-		
+
 	}
 
 	public List<String[]> getJugadoresALaVenta() {
@@ -617,13 +617,32 @@ public class EmpleadosService {
 
 	public boolean ficharJugador(String nif, String nombre, String apellido, String fecha_nacimiento, String telefono,
 			double precio, String id_equipo, double salario) {
-		return gestEquipos.ficharJugador(nif,nombre,apellido,fecha_nacimiento,telefono,precio,Integer.parseInt(id_equipo),salario);
+		return gestEquipos.ficharJugador(nif, nombre, apellido, fecha_nacimiento, telefono, precio,
+				Integer.parseInt(id_equipo), salario);
 	}
 
-	public boolean registrarMultiplesPartidos(List<Map<String, Object>> datos) {
-		boolean b = gestPartidos.registrarMultiplesPartidos(datos);
+	public void showPartidos() {
 		gestPartidos.showPartidos();
-		return b;
-		
+	}
+	
+	public List<String[]> getLesionados() {
+		this.lesionados = gestLesiones.getLesionados();
+		return gestEmpl.getDatosLesionados(lesionados);
+	}
+
+	public List<String[]> getInformacionLesion(int filaSeleccionada) {
+		List<String[]> informacion = new ArrayList<String[]>();
+		String[] infoInicial = gestLesiones.getInfoLesionado(lesionados.get(filaSeleccionada));
+		informacion.add(infoInicial);
+		informacion.addAll(gestLesiones.getEvolucion(Integer.parseInt(infoInicial[0])));
+		return informacion;
+	}
+
+	public void insertarEvolucion(int index, int tiempo, String fecha, String explicacion, String tipo) {
+		gestLesiones.insertarEvolucion(lesionados.get(index), tiempo, fecha, explicacion, tipo);
+	}
+
+	public void removeLesion(int index) {
+		gestLesiones.removeLesion(lesionados.get(index));
 	}
 }

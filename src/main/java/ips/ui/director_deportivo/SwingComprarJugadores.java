@@ -128,6 +128,17 @@ public class SwingComprarJugadores extends JDialog {
 		getTableJugadoresVenta().getColumnModel().getColumn(5).setCellRenderer(centerRenderer);
 		getTableJugadoresVenta().getColumnModel().getColumn(6).setCellRenderer(centerRenderer);
 		getTableJugadoresVenta().getColumnModel().getColumn(7).setCellRenderer(centerRenderer);
+		
+		getTableJugadoresVenta().setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+		getTableJugadoresVenta().getColumnModel().getColumn(0).setPreferredWidth(100); 
+		getTableJugadoresVenta().getColumnModel().getColumn(1).setPreferredWidth(100);
+		getTableJugadoresVenta().getColumnModel().getColumn(2).setPreferredWidth(100);
+		getTableJugadoresVenta().getColumnModel().getColumn(3).setPreferredWidth(100);
+		getTableJugadoresVenta().getColumnModel().getColumn(4).setPreferredWidth(100);
+		getTableJugadoresVenta().getColumnModel().getColumn(5).setPreferredWidth(100);
+		getTableJugadoresVenta().getColumnModel().getColumn(6).setPreferredWidth(100);
+		getTableJugadoresVenta().getColumnModel().getColumn(7).setPreferredWidth(100);
+
 
 	}
 
@@ -140,8 +151,8 @@ public class SwingComprarJugadores extends JDialog {
 			model.addColumn(col);
 		}
 
-		int selectedRow = tableJugadoresVenta.getSelectedRow();
-		String fecha_nacimiento = (String) tableJugadoresVenta.getValueAt(selectedRow, 3);
+//		int selectedRow = getTableJugadoresVenta().getSelectedRow();
+//		String fecha_nacimiento = (String) getTableJugadoresVenta().getValueAt(selectedRow, 3);
 
 		List<String[]> equipos = service.getEquipos();
 		for (String[] equipo : equipos) {
@@ -155,21 +166,28 @@ public class SwingComprarJugadores extends JDialog {
 		getTableEquipos().getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
 		getTableEquipos().getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
 		getTableEquipos().getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
+		
+		getTableEquipos().setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+		getTableEquipos().getColumnModel().getColumn(0).setPreferredWidth(50); 
+		getTableEquipos().getColumnModel().getColumn(1).setPreferredWidth(150);
+		getTableEquipos().getColumnModel().getColumn(2).setPreferredWidth(147);
 	}
 
 	//////////////////////////////////////////////////////////////////////////////
 
 	private JPanel getPanelPrincipal() {
-		if (panelPrincipal == null) {
-			panelPrincipal = new JPanel();
-			panelPrincipal.setBackground(Color.WHITE);
-			panelPrincipal.setLayout(new BorderLayout(0, 0));
-			panelPrincipal.add(getPanelJugadoresVenta(), BorderLayout.WEST);
-			panelPrincipal.add(getPanelEquiposDisponibles(), BorderLayout.CENTER);
-			panelPrincipal.add(getPanelDatosVenta(), BorderLayout.EAST);
-			panelPrincipal.add(getPanelBotones(), BorderLayout.SOUTH);
-		}
-		return panelPrincipal;
+	    if (panelPrincipal == null) {
+	        panelPrincipal = new JPanel();
+	        panelPrincipal.setBackground(Color.WHITE);
+	        panelPrincipal.setLayout(new BorderLayout(0, 0));
+	        panelPrincipal.add(getPanelJugadoresVenta(), BorderLayout.CENTER);
+	        JPanel contenedorCentroDerecha = new JPanel(new BorderLayout());
+	        contenedorCentroDerecha.add(getPanelEquiposDisponibles(), BorderLayout.WEST);
+	        contenedorCentroDerecha.add(getPanelDatosVenta(), BorderLayout.EAST);
+	        panelPrincipal.add(contenedorCentroDerecha, BorderLayout.EAST);
+	        panelPrincipal.add(getPanelBotones(), BorderLayout.SOUTH);
+	    }
+	    return panelPrincipal;
 	}
 
 	private JPanel getPanelJugadoresVenta() {
@@ -177,17 +195,19 @@ public class SwingComprarJugadores extends JDialog {
 			panelJugadoresVenta = new JPanel();
 			panelJugadoresVenta.setBackground(Color.WHITE);
 			panelJugadoresVenta.setLayout(new BorderLayout(0, 0));
-			panelJugadoresVenta.add(getPanelTabla_1());
+			panelJugadoresVenta.setPreferredSize(new Dimension(600, 0)); 
+			panelJugadoresVenta.setMinimumSize(new Dimension(400, 0));
+			panelJugadoresVenta.add(getPanelTablaJugadoresVenta());
 			panelJugadoresVenta.add(getLblEquiposDisponibles_1(), BorderLayout.NORTH);
 		}
 		return panelJugadoresVenta;
 	}
 
-	private JScrollPane getPanelTabla_1() {
+	private JScrollPane getPanelTablaJugadoresVenta() {
 		if (panelTablaJugadoresVenta == null) {
 			panelTablaJugadoresVenta = new JScrollPane();
 			panelTablaJugadoresVenta.setBackground(Color.WHITE);
-			panelTablaJugadoresVenta.setPreferredSize(new Dimension(600, 100));
+			panelTablaJugadoresVenta.setPreferredSize(new Dimension(600, 300)); 
 			panelTablaJugadoresVenta.setBorder(new LineBorder(new Color(0, 0, 0)));
 			panelTablaJugadoresVenta.setViewportView(getTableJugadoresVenta());
 		}
@@ -240,6 +260,7 @@ public class SwingComprarJugadores extends JDialog {
 			panelEquipos = new JScrollPane();
 			panelEquipos.setBackground(Color.WHITE);
 			panelEquipos.setViewportView(getTableEquipos());
+			panelEquipos.setPreferredSize(new Dimension(350,0));
 		}
 		return panelEquipos;
 	}
@@ -260,13 +281,12 @@ public class SwingComprarJugadores extends JDialog {
 							String nombre = (String) tableEquipos.getValueAt(selectedRow, 1);
 							String apellido = (String) tableEquipos.getValueAt(selectedRow, 2);
 							getTxtEquipoElegido().setText(nombre+" "+apellido);
-							getBtnCompra().setEnabled(true);
 						} else {
 							getTxtEquipoElegido().setText("Ningun jugador seleccionado");
 						}
 					}
 
-					// comprobarBotonContinuar();
+					 comprobarBotonContinuar();
 				}
 			});
 		}
@@ -286,12 +306,14 @@ public class SwingComprarJugadores extends JDialog {
 					if (!event.getValueIsAdjusting()) {
 						int selectedRow = tableJugadoresVenta.getSelectedRow();
 						if (selectedRow != -1) {
-							String nombreEquipo = (String) tableJugadoresVenta.getValueAt(selectedRow, 1);
+							String nombreJugador = (String) tableJugadoresVenta.getValueAt(selectedRow, 1);
+							String apellidoJugador = (String) tableJugadoresVenta.getValueAt(selectedRow, 2);
 							String precio = (String) tableJugadoresVenta.getValueAt(selectedRow, 6);
-							getTxtJugadorElegido().setText(nombreEquipo);
+							getTxtJugadorElegido().setText(nombreJugador+" "+apellidoJugador);
 							getTxtPrecioFinal().setText(precio+"€");
-							rellenarEquipos();
-							getBtnCompra().setEnabled(false);
+							rellenarEquipos();							
+
+							comprobarBotonContinuar();
 						} else {
 							getTxtJugadorElegido().setText("Ningun jugador seleccionado");
 							getTxtPrecioFinal().setText("x€");
@@ -301,6 +323,17 @@ public class SwingComprarJugadores extends JDialog {
 			});
 		}
 		return tableJugadoresVenta;
+	}
+	
+	private void comprobarBotonContinuar() {
+		int selectedRowJugadores = getTableJugadoresVenta().getSelectedRow();
+		int selectedRowEquipos = getTableEquipos().getSelectedRow();
+		if (selectedRowJugadores != -1 && selectedRowEquipos != -1) {
+			getBtnCompra().setEnabled(true);
+		}else {
+			getBtnCompra().setEnabled(false);
+		}
+		
 	}
 
 	private JLabel getLblEquiposDisponibles_1_1() {
@@ -423,6 +456,7 @@ public class SwingComprarJugadores extends JDialog {
 					    FacturaService fs = new FacturaService();
 						fs.finalizarCompraJugador(precio);
 						rellenaJugadoresALaVenta();
+						rellenarEquipos();
 						btnCompra.setEnabled(false);
 					}else{
 					    JOptionPane.showMessageDialog(null, "Error: No se ha podido efectuar la compra.", "Error", JOptionPane.ERROR_MESSAGE);
