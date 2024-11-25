@@ -7,7 +7,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +16,6 @@ import ips.model.Jugador;
 import ips.service.CredencialesService;
 import ips.util.Database;
 import ips.util.LoggerUtil;
-import ips.util.Util;
 
 public class GestionEmpleados {
 
