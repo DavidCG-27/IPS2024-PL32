@@ -42,8 +42,6 @@ public class SwingAnadirEquipos extends JDialog {
 	 */
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JLabel lblIDEquipo;
-	private JTextField txtIDEquipo;
 	private JLabel lblNombreEquipo;
 	private JTextField txtNombreEquipo;
 	private JLabel lblEsProfesional;
@@ -73,7 +71,6 @@ public class SwingAnadirEquipos extends JDialog {
 	private JTextField txtSegundoEntrenador;
 	private JButton btnAñadirPrimerEntrenador;
 	private JButton btnAñadirSegundoEntrenador;
-	private String IDEquipo;
 	private JTable tableJugadoresAElegir;
 	private JTable tableJugadoresElegidos;
 	private JPanel panelBotones;
@@ -112,8 +109,6 @@ public class SwingAnadirEquipos extends JDialog {
 		contentPane.add(getPanelDatosEquipo(), "panelDatosEquipo");
 		contentPane.add(getPanelJugadoresEquipo(), "panelJugadoresEquipo");
 
-		IDEquipo = serviceManager.generarIDEquipo();
-		getTxtIDEquipo().setText(IDEquipo);
 		cargarEntrenadores();
 	}
 
@@ -131,23 +126,6 @@ public class SwingAnadirEquipos extends JDialog {
 		equiposFormacion[3] = "Alevin";
 		equiposFormacion[4] = "Benjamin";
 		equiposFormacion[5] = "Pre-Benjamin";
-	}
-
-	private JLabel getLblIDEquipo() {
-		if (lblIDEquipo == null) {
-			lblIDEquipo = new JLabel("ID Equipo:");
-		}
-		return lblIDEquipo;
-	}
-
-	private JTextField getTxtIDEquipo() {
-		if (txtIDEquipo == null) {
-			txtIDEquipo = new JTextField();
-			txtIDEquipo.setBackground(Color.WHITE);
-			txtIDEquipo.setEditable(false);
-			txtIDEquipo.setColumns(10);
-		}
-		return txtIDEquipo;
 	}
 
 	private JLabel getLblNombreEquipo() {
@@ -203,8 +181,6 @@ public class SwingAnadirEquipos extends JDialog {
 					"[][][grow][grow][][][][][][][][][][][][][][][][][][][][][]"));
 			panelDatosEquipo.add(getLblDatosEquipo(), "cell 1 2,alignx center");
 			panelDatosEquipo.add(getLblEntrenadoresAElegir(), "cell 2 2,alignx center,growy");
-			panelDatosEquipo.add(getLblIDEquipo(), "cell 0 3,alignx trailing");
-			panelDatosEquipo.add(getTxtIDEquipo(), "cell 1 3,growx");
 			panelDatosEquipo.add(getScrollPaneListaEntrenadores(), "cell 2 3 1 6,grow");
 			panelDatosEquipo.add(getLblNombreEquipo(), "cell 0 4,alignx trailing");
 			panelDatosEquipo.add(getTxtNombreEquipo(), "cell 1 4,growx");
@@ -406,7 +382,7 @@ public class SwingAnadirEquipos extends JDialog {
 	 * Finaliza el proceso de anadir equipo.
 	 */
 	protected void finalizarAnadirEquipo() {
-		boolean resultadoAnadirEquipo = serviceManager.registrarEquipo(getTxtIDEquipo().getText(),
+		boolean resultadoAnadirEquipo = serviceManager.registrarEquipo(
 				getRbEsProfesionalSi().isSelected(), (String) getCbCategoria().getSelectedItem(),
 				getTxtNombreEquipo().getText(), getTxtPrimerEntrenador().getText(), getTxtSegundoEntrenador().getText(),
 				obtenerDatosJugadoresElegidos());
