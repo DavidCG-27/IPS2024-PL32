@@ -2,25 +2,25 @@
 INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES 
 ('34567890C', 'Diego', 'Jitmuangon', '600345678', 'La Felguera City', '2004-11-12'),
 ('45678901D', 'Nicolas', 'Sälcedo', '600456789', 'La Felguera City', '1992-07-23'),
-('56789012E', 'Oscar', 'Cerebro', '600567890', 'Camino del Rey', '1988-11-14'),
-('67890123F', 'Davit', 'Covian', '600678901', 'Plaza Mayor 303', '1979-05-30'),
-('78901234G', 'Yeray', 'Rodriguez', '600789012', 'Calle Olmos 404', '1995-09-12'),
+('56789012E', 'Oscar', 'Cerebro', '600567890', 'Villapendi 112', '1988-11-14'),
+('67890123F', 'Davit', 'Covian', '600678901', 'Sal de Berbes 202', '1979-05-30'),
+('78901234G', 'Yeray', 'Rodriguez', '600789012', 'Pijo Canalla 404', '1995-09-12'),
 ('89012345H', 'Miguel', 'Gutierrez', '600890123', 'Ronda Norte 505', '1983-04-18'),
 ('90123456I', 'Pablo', 'Suarez-Otero', '600901234', 'Paseo del Parque 606', '1991-03-03'),
-('01234567J', 'Aitor', 'Boom', '600012345', 'Calle Jardines 707', '1987-12-21'),
+('01234567J', 'Aitor', 'Boom', '600012345', 'Calle Models 707', '1987-12-21'),
 ('23456789A', 'Guti', 'Hernandez', '600234567', 'Calle del Sol 123', '1984-03-15'),
 ('34567890B', 'Raul', 'Gonzalez', '600345678', 'Avenida de la Luna 234', '1990-06-22'),
 ('45678901C', 'Pedro', 'Ruiz', '600456789', 'Calle Primavera 345', '1982-11-05'),
-('56789012D', 'Beatriz', 'Jiménez', '600567890', 'Calle de la Paz 456', '1994-01-12'),
-('67890123E', 'Antonio', 'Ramírez', '600678901', 'Calle del Viento 567', '1986-10-29'),
-('78901234F', 'Silvia', 'Martín', '600789012', 'Ronda del Mar 678', '1989-08-17'),
-('89012345G', 'José', 'Álvarez', '600890123', 'Calle de los Olivos 789', '1992-02-02'),
-('90123456H', 'Isabel', 'Serrano', '600901234', 'Plaza de la Luz 890', '1981-04-25'),
-('01234567I', 'David', 'Castro', '600012345', 'Avenida del Río 901', '1990-09-03'),
-('23456789B', 'Sofía', 'Lopez', '600234568', 'Calle de las Flores 123', '1991-07-13'),
-('34567890D', 'Luis', 'Martínez', '600345679', 'Avenida de la Ciencia 456', '1985-02-20'),
-('45678901E', 'Carmen', 'Ortiz', '600456780', 'Camino Real 789', '1990-10-11'),
-('56789012F', 'Carlos', 'Hernandez', '600567891', 'Calle de la Sierra 321', '1987-05-15'),
+('56789012D', 'Juan', 'Otero', '600567890', 'Calle de la Paz 456', '1994-01-12'),
+('67890123E', 'Gaspar', 'Campos', '600678901', 'Calle del Viento 567', '1986-10-29'),
+('78901234F', 'Jonathan', 'Dubasin', '600789012', 'Ronda del Mar 678', '1989-08-17'),
+('89012345G', 'Victor', 'Campuzano', '600890123', 'Calle de los Olivos 789', '1992-02-02'),
+('90123456H', 'Lander', 'Olaetxea', '600901234', 'Plaza de la Luz 890', '1981-04-25'),
+('01234567I', 'Nacho', 'Mendez', '600012345', 'Avenida del Río 901', '1990-09-03'),
+('23456789B', 'Guille', 'Rosas', '600234568', 'Calle de las Flores 123', '1991-07-13'),
+('34567890D', 'Rober', 'Pier', '600345679', 'Avenida de la Ciencia 456', '1985-02-20'),
+('45678901E', 'Cote', 'Valdes', '600456780', 'Camino Real 789', '1990-10-11'),
+('56789012F', 'Ruben', 'Yañez', '600567891', 'Calle de la Sierra 321', '1987-05-15'),
 ('67890123G', 'Laura', 'Pérez', '600678902', 'Avenida del Bosque 654', '1995-06-30'),
 ('78901234H', 'Fernando', 'Garcia', '600789013', 'Paseo del Prado 987', '1983-01-22'),
 ('89012345I', 'Patricia', 'Sánchez', '600890124', 'Calle del Carmen 111', '1992-03-19'),
@@ -28,6 +28,20 @@ INSERT INTO Usuarios (dni, nombre, apellido, telefono, direccion, fecha_nacimien
 ('01234567K', 'Monica', 'Vega', '600012346', 'Avenida del Sol 333', '1991-12-01'),
 ('12345000K', 'Elena', 'Morales', '600123400', 'Calle Estrella 808', '1993-08-08'),
 ('71781888S', 'Yeray', 'Rodriguez', '610884132', 'Turón', '2002-08-29');
+
+-- Insertar en la tabla Usuarios para el sporting atletico
+INSERT INTO Usuarios (id, dni, nombre, apellido, telefono, direccion, fecha_nacimiento) VALUES 
+(701, '12345678Z', 'Carlos', 'Fernandez', '600123456', 'Madrid Centro', '2000-05-14'),
+(702, '23456789Z', 'Luis', 'Martinez', '600234567', 'Barcelona Norte', '2001-06-23'),
+(703, '34513890Z', 'Paco', 'Paquez', '600345678', 'La Felguera City', '2004-11-12'),
+(704, '45678901Z', 'Javier', 'Lopez', '600456789', 'Valencia Este', '1999-12-30'),
+(705, '56789012Z', 'Andres', 'Garcia', '600567890', 'Sevilla Sur', '2003-07-18'),
+(706, '67890123Z', 'Pablo', 'Torres', '600678901', 'Bilbao Oeste', '1998-03-25'),
+(707, '78901234Z', 'Alberto', 'Ruiz', '600789012', 'Zaragoza Centro', '2002-09-10'),
+(708, '89012345Z', 'Sergio', 'Ramirez', '600890123', 'Malaga Costa', '1997-11-04'),
+(709, '90123456Z', 'Daniel', 'Herrera', '600901234', 'Granada Sierra', '2005-01-15'),
+(710, '01234567Z', 'Juan', 'Moreno', '600012345', 'Oviedo Centro', '2000-10-22'),
+(711, '10987654Z', 'Adrian', 'Sanchez', '600987654', 'Santander Playa', '2001-02-28');
 
 
 -- Insertar en la tabla Credenciales, usando los IDs generados para Usuarios 
@@ -55,9 +69,21 @@ INSERT INTO Empleados (id, posicion, salario, es_deportivo) VALUES
 (18, 'Jugador', 2000.00, 1),
 (19, 'Jugador', 2000.00, 1),
 (20, 'Jugador', 2000.00, 1),
+(21, 'Jugador', 2000.00, 1),
 (28, 'Jugador', 2000.00, 1),
-(21, 'Entrenador', 2500.00, 1),
-(22, 'Entrenador', 2500.00, 1);
+(27, 'Entrenador', 2500.00, 1),
+(22, 'Entrenador', 2500.00, 1),
+(701,'Jugador', 2000.00, 1),
+(702, 'Jugador', 2000.00, 1),
+(703,'Jugador', 2000.00, 1),
+(704,'Jugador', 2000.00, 1),
+(705, 'Jugador', 2000.00, 1),
+(706, 'Jugador', 2000.00, 1),
+(707, 'Jugador', 2000.00, 1),
+(708, 'Jugador', 2000.00, 1),
+(709,'Jugador', 2000.00, 1),
+(710,'Jugador', 2000.00, 1),
+(711, 'Jugador', 2000.00, 1);
 
 INSERT INTO Es_Jugador(id_jugador, id_equipo) VALUES
 (11, 1),
@@ -70,7 +96,20 @@ INSERT INTO Es_Jugador(id_jugador, id_equipo) VALUES
 (18, 1),
 (19, 1),
 (20, 1),
-(28,1);
+(21, 1),
+(28,1),
+(701, 2),
+(702, 2),
+(703, 2),
+(704, 2),
+(705, 2),
+(706, 2),
+(707, 2),
+(708, 2),
+(709, 2),
+(710, 2),
+(711, 2);
+
 
 INSERT INTO lesion(jugador_id, lugar, tipo, tiempo, fecha) VALUES
 (28, 'Sporting vs Barcelona', 'Esguince', 4,  '2024-01-01');
@@ -105,7 +144,7 @@ INSERT INTO Instalaciones (nombre_instalacion) VALUES
 -- Insertar en la tabla Equipos (usando los IDs de los empleados entrenadores)
 INSERT INTO Equipos (nombre, es_profesional, es_primer_equipo, id_primer_entrenador, id_segundo_entrenador) VALUES 
 ('Real Sporting Gijon', 1, 1, 9, 10),
-('FC Barcelona', 1, 1, 9, 10),
+('Sporting Atletico', 1, 1, 9, 10),
 ('Real Madrid', 1, 1, 9, 10),
 ('Atlético de Madrid', 1, 1, 9, 10),
 ('Sevilla FC', 1, 1, 9, 10),

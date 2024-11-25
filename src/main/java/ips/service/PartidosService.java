@@ -45,6 +45,19 @@ public class PartidosService {
 		}
 		return partidos;
 	}
+	
+	public List<Partido> getPartidosDisputadosCronica(){
+		partidos.clear();
+		List<Integer> partidosDisputados = repoPartidos.getPartidosDisputadosCronica();
+		for (Integer id : partidosDisputados) {
+			Equipo local = repoEquipos.getEquipoLocalByPartidoId(id);
+			Equipo visitante = repoEquipos.getEquipoVisitanteByPartiodId(id);
+			local.setJugadores(repoEquipos.getJugadoresByEquipoId(local.getIdEquipo()));
+			List<String> data = repoPartidos.getPartidosFechaHora(id);
+			partidos.add(new Partido(id,local, visitante, LocalDate.parse(data.get(2)),data.get(0)+"-"+data.get(1)));
+		}
+		return partidos;
+	}
 
 	public Partido partidoSeleccionado(int filaSeleccionada) {
 		return partidoSeleccionado = partidos.get(filaSeleccionada);
@@ -153,19 +166,25 @@ public class PartidosService {
 		repoLesion.insertLesion(jugadorSeleccionado.getId(), lugar, tipo, tiempo);
 	}
 
-	public boolean insertarEvento(int minuto, String evento) {
+	public void insertarEvento(int minuto, String evento) {
 		int partido_id = partidoSeleccionado.getId();
 		int jugador_id = jugadorSeleccionado.getId();
 		int estadisticasId = repoPartidos.getEstadisticas(jugador_id, partido_id);
+		repoPartidos.insertarEvento(estadisticasId, evento, minuto);
+	}
+	
+	public boolean puedoInsertarEvento(int minuto) {
+		int partido_id = partidoSeleccionado.getId();
+		int jugador_id = jugadorSeleccionado.getId();
 		int minutosTotales = repoPartidos.getMinutosTotales(jugador_id, partido_id);
 		if (minutosTotales >= minuto) {
-			repoPartidos.insertarEvento(estadisticasId, evento, minuto);
 			return true;
 		} else {				
 			JOptionPane.showMessageDialog(null, "El jugador no ha jugado tantos minutos", "error", JOptionPane.ERROR_MESSAGE);
 			return false;
 		}
 	}
+	
 
 	public void registrarMinutos(int minutos) {
 		int partido_id = partidoSeleccionado.getId();
@@ -227,6 +246,11 @@ public class PartidosService {
 	public boolean getEstadisticasJugador(int asistenteIndex) {
 		return repoPartidos.getEstadisticasJugador(partidoSeleccionado.getEquipoLocal().getJugadores().get(asistenteIndex).getId(),
 				partidoSeleccionado.getId());
+	}
+
+	public void eliminarRegistros() {
+		List<Integer> ids = repoPartidos.getEstadisticasByPartido(partidoSeleccionado.getId());
+		repoPartidos.eliminarRegistros(ids);
 	}
 
 }

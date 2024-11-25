@@ -37,7 +37,14 @@ public class GestionPartidos {
 			"select p.id"
 			+ " from partidos p"
 			+ " join horarios h on p.id_horario =  h.id"
+			+ " where h.fecha < ?";
+	
+	private static final String SQL_GET_PARTIDOS_DISPUTADOS_CRONICA = 
+			"select p.id"
+			+ " from partidos p"
+			+ " join horarios h on p.id_horario =  h.id"
 			+ " where h.fecha < ? and p.id not in (select partido_id from jugador_estadisticas_partido)";
+	
 	private static final String SQL_GET_PARTIDOS_FECHA_HORA = 
 			"select h.*"
 			+ " from partidos p"
@@ -495,5 +502,76 @@ public class GestionPartidos {
 			if (con != null) {try{con.close(); }catch (Exception e) {}}
 		}
 		return false;
+	}
+
+	public List<Integer> getEstadisticasByPartido(int partido_id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<Integer> ids = new ArrayList<Integer>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement("select id from jugador_estadisticas_partido where partido_id = ?");	
+			pst.setInt(1, partido_id);
+			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Partido", "Recupera los ids de las estadisticas por partido");
+			while(rs.next()) {
+				ids.add(rs.getInt(1));
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public void eliminarRegistros(List<Integer> ids) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement("delete from jugador_estadisticas_partido where id = ?");	
+			LoggerUtil.getInstance().logLectura("Partido", "Recupera los ids de las estadisticas por partido");
+			for (int id: ids) {
+				pst.setInt(1, id);
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
+
+	public List<Integer> getPartidosDisputadosCronica() {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<Integer> ids = new ArrayList<Integer>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement(SQL_GET_PARTIDOS_DISPUTADOS_CRONICA);	
+			DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+			String fecha = LocalDate.now().format(dateFormat);
+			pst.setString(1, fecha);
+			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Partido", "Recupera los partidos disputados");
+			while(rs.next()) {
+				ids.add(rs.getInt(1));
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
 	}
 }

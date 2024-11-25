@@ -8,6 +8,8 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.List;
 
 import javax.swing.ButtonGroup;
@@ -23,6 +25,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
@@ -102,6 +105,8 @@ public class SwingCronicaPartidos extends JDialog {
 	private JLabel lblGolesContra;
 	private JSpinner spinnerGolesContra;
 	private JButton btnConfirmar;
+	private boolean eliminar = true;
+	private boolean inicio = false;
 
 
 	/**
@@ -118,12 +123,24 @@ public class SwingCronicaPartidos extends JDialog {
 		getContentPane().add(getPanelCard(), BorderLayout.CENTER);
 		partidosService.inicializar();
 		rellenarPartidosDisputados();
+		addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+            	if (eliminar && inicio) {
+                    eliminarRegistro();
+            	}
+            }
+        });
+	}
+	
+	private void eliminarRegistro() {
+		partidosService.eliminarRegistros();
 	}
 
 	private void rellenarPartidosDisputados() {
 		DefaultTableModel tableModel = (DefaultTableModel) getTablePartidos().getModel();
 		tableModel.setRowCount(0);
-		for (Partido partido: partidosService.getPartidosDisputados()) {
+		for (Partido partido: partidosService.getPartidosDisputadosCronica()) {
 			Object[] rowData = {
 	                partido.getEquipoLocal().getNombre(), 
 	                partido.getEquipoVisitante().getNombre(),  
@@ -132,6 +149,7 @@ public class SwingCronicaPartidos extends JDialog {
 	            };
 	            tableModel.addRow(rowData);  
 		}
+		
 	}
 	
 	private JPanel getPanel() {
@@ -186,6 +204,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JTable getTablePartidos() {
 		if (partidos == null) {
 			partidos = new JTable();
+			partidos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			partidos.getTableHeader().setReorderingAllowed(false);
 			partidos.setPreferredScrollableViewportSize(new Dimension(600, 400));
 			partidos.setModel(new DefaultTableModel(
@@ -310,6 +329,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JTable getTableJugadores() {
 		if (tableJugadores == null) {
 			tableJugadores = new JTable();
+			tableJugadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			tableJugadores.getTableHeader().setReorderingAllowed(false);
 			tableJugadores.setModel(new DefaultTableModel(
 				new Object[][] {
@@ -437,6 +457,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JTable getTableEventos() {
 		if (tableEventos == null) {
 			tableEventos = new JTable();
+			tableEventos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			tableEventos.getTableHeader().setReorderingAllowed(false);
 			tableEventos.setModel(new DefaultTableModel(
 				new Object[][] {
@@ -444,7 +465,17 @@ public class SwingCronicaPartidos extends JDialog {
 				new String[] {
 					"Minuto", "Evento"
 				}
-			));
+			){
+				 /**
+				 * 
+				 */
+				private static final long serialVersionUID = 1L;
+
+				@Override
+				    public boolean isCellEditable(int row, int column) {
+				        return false;  // Ninguna celda es editable
+				    }
+			});
 		}
 		return tableEventos;
 	}
@@ -484,6 +515,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JSpinner getSpinnerMinutoGol() {
 		if (spinnerMinutoGol == null) {
 			spinnerMinutoGol = new JSpinner();
+			spinnerMinutoGol.setModel(new SpinnerNumberModel(Integer.valueOf(0), Integer.valueOf(0), null, Integer.valueOf(1)));
 			spinnerMinutoGol.setPreferredSize(new Dimension(40, 20));
 		}
 		return spinnerMinutoGol;
@@ -548,6 +580,10 @@ public class SwingCronicaPartidos extends JDialog {
 	    int minuto = (int) getSpinnerMinutoGol().getValue();
 	    int asistenteIndex = getComboBox().getSelectedIndex();
 	    String goleador = getTfJugador().getText();
+	    
+	    if (!partidosService.puedoInsertarEvento(minuto)) {
+	    	return;
+	    }
 
 	    if (!comprobarMinuto(minuto)) {
 	        return;
@@ -639,7 +675,8 @@ public class SwingCronicaPartidos extends JDialog {
 	}
 
 	private void registrarEvento(String tipo, String jugador, int minuto) {
-	    if (partidosService.insertarEvento(minuto, tipo)) {
+	    if (partidosService.puedoInsertarEvento(minuto)) {
+	    	partidosService.insertarEvento(minuto, tipo);
 		    rellenarTablaEvento(tipo + ": " + jugador, minuto);
 			getBtnConfirmar().setEnabled(true);
 			actualizarResultado();
@@ -729,8 +766,9 @@ public class SwingCronicaPartidos extends JDialog {
 			if (validarJugador(partidosService.getIndexJugadorSeleccionado(), jugador.getNombre() + " " + jugador.getApellido(), minuto)) {
 				if (rdbtnAmarilla.isSelected() && partidosService.dobleAmarilla()) {
 					if ((int)getSpinnerMinutos().getValue() <= minuto) {
-						if (partidosService.insertarEvento(minuto, "Doble Amarilla") &&
-						partidosService.insertarEvento(minuto, "Roja")) {
+						if (partidosService.puedoInsertarEvento(minuto)) {
+							partidosService.insertarEvento(minuto, "Doble Amarilla");
+							partidosService.insertarEvento(minuto, "Roja");
 							rellenarTablaEvento("Doble Amarilla: " + jugador.getNombre() + " " + jugador.getApellido()
 							, minuto);
 							rellenarTablaEvento("Roja: " + jugador.getNombre() + " " + jugador.getApellido()
@@ -743,7 +781,8 @@ public class SwingCronicaPartidos extends JDialog {
 					
 				} else if (rdbtnRoja.isSelected()) {
 					if ((int)getSpinnerMinutos().getValue() <= minuto) {
-						if (partidosService.insertarEvento(minuto, "Roja")) {
+						if (partidosService.puedoInsertarEvento(minuto)) {
+							partidosService.insertarEvento(minuto, "Roja");
 							rellenarTablaEvento("Roja: " + jugador.getNombre() + " " + jugador.getApellido()
 							, minuto);
 							getBtnConfirmar().setEnabled(true);
@@ -754,10 +793,12 @@ public class SwingCronicaPartidos extends JDialog {
 				}
 				
 				else {
-					rellenarTablaEvento("Amarilla: " + jugador.getNombre() + " " + jugador.getApellido()
-					, (int) getSpinnerMinutoAmonestacion().getValue());
-					partidosService.insertarEvento(minuto, "Amarilla");
-					getBtnConfirmar().setEnabled(true);
+					if (partidosService.puedoInsertarEvento(minuto)) {
+						rellenarTablaEvento("Amarilla: " + jugador.getNombre() + " " + jugador.getApellido()
+						, (int) getSpinnerMinutoAmonestacion().getValue());
+						partidosService.insertarEvento(minuto, "Amarilla");
+						getBtnConfirmar().setEnabled(true);
+					}
 				}
 			}
 		}
@@ -772,6 +813,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JSpinner getSpinnerMinutoAmonestacion() {
 		if (spinnerMinutoAmonestacion == null) {
 			spinnerMinutoAmonestacion = new JSpinner();
+			spinnerMinutoAmonestacion.setModel(new SpinnerNumberModel(Integer.valueOf(0), Integer.valueOf(0), null, Integer.valueOf(1)));
 			spinnerMinutoAmonestacion.setPreferredSize(new Dimension(40, 20));
 		}
 		return spinnerMinutoAmonestacion;
@@ -814,6 +856,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JSpinner getSpinnerMinutoLesion() {
 		if (spinnerMinutoLesion == null) {
 			spinnerMinutoLesion = new JSpinner();
+			spinnerMinutoLesion.setModel(new SpinnerNumberModel(Integer.valueOf(0), Integer.valueOf(0), null, Integer.valueOf(1)));
 			spinnerMinutoLesion.setPreferredSize(new Dimension(40, 20));
 		}
 		return spinnerMinutoLesion;
@@ -838,7 +881,8 @@ public class SwingCronicaPartidos extends JDialog {
 		if (comprobarMinuto(minuto)) {
 			if (validarJugador(partidosService.getIndexJugadorSeleccionado(), jugador.getNombre() + " " + jugador.getApellido(), minuto)) {
 				if ((int)getSpinnerMinutos().getValue() <= minuto) {
-					if (partidosService.insertarEvento(minuto, "Lesion")) {
+					if (partidosService.puedoInsertarEvento(minuto)) {
+						partidosService.insertarEvento(minuto, "Lesion");
 						getBtnConfirmar().setEnabled(true);
 						rellenarTablaEvento("Lesion: " + getTfJugador().getText(), minuto);
 					}
@@ -916,6 +960,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JSpinner getSpinnerMinutos() {
 		if (spinnerMinutos == null) {
 			spinnerMinutos = new JSpinner();
+			spinnerMinutos.setModel(new SpinnerNumberModel(Integer.valueOf(0), Integer.valueOf(0), null, Integer.valueOf(1)));
 			spinnerMinutos.setPreferredSize(new Dimension(40, 20));
 		}
 		return spinnerMinutos;
@@ -941,6 +986,8 @@ public class SwingCronicaPartidos extends JDialog {
 		getBtnRegistrarAmonestacion().setEnabled(true);
 		getBtnRegistrarLesion().setEnabled(true);
 		getBtnConfirmar().setEnabled(true);
+		getBtnRegistrarMinutos().setEnabled(false);
+		inicio = true;
 	}
 	private JPanel getPanel_1() {
 		if (panel_1 == null) {
@@ -1026,6 +1073,7 @@ public class SwingCronicaPartidos extends JDialog {
 			    "Aceptar"
 			);
 			if (option == JOptionPane.OK_OPTION) {
+				eliminar = false;
 				dispose();
 			}	
 		}
@@ -1035,9 +1083,10 @@ public class SwingCronicaPartidos extends JDialog {
 		String titulo = partido.getEquipoLocal().getNombre() + " vs " + partido.getEquipoVisitante().getNombre();
 		String contenido = "Resultado: " + getTfResultado().getText();
 		DefaultTableModel model = (DefaultTableModel) getTableEventos().getModel();
+		contenido += "\n";
 		for (int i=0; i < model.getRowCount(); i++) {
 			contenido += "\n";
-			contenido += model.getValueAt(i, 1);
+			contenido += "\t-" + model.getValueAt(i, 1);
 		}
 		noticiasService.addNoticia(titulo, contenido, "src/main/java/ips/img/logo.png");
 	}

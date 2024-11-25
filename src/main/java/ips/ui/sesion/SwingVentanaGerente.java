@@ -26,6 +26,7 @@ import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
+import ips.service.PartidosService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
 import ips.ui.SwingAniadirEmpleados;
@@ -55,6 +56,7 @@ public class SwingVentanaGerente extends JFrame {
     private CampañaService campañaService;
     private NoticiasService noticiasService;
     private EntradasService entradasService;
+    private PartidosService partidosService;
     private JLabel lbTitulo;
     private AccionesService accionesService;
     private UsuariosService userService;
@@ -75,7 +77,7 @@ public class SwingVentanaGerente extends JFrame {
      * @param service 
      */
     public SwingVentanaGerente(SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
-    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user,EconomiaService economia) {
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user,EconomiaService economia,PartidosService partidosService) {
     	empleadosService = empleados;
         tiendaService = tienda;
         facturaService = factura;
@@ -83,6 +85,7 @@ public class SwingVentanaGerente extends JFrame {
         noticiasService = noticias;
         entradasService = entradas;
         accionesService = acciones;
+        this.partidosService = partidosService;
         userService = user;
         economiaService = economia;
         this.service = service;

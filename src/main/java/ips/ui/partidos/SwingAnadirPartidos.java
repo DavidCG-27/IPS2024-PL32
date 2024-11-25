@@ -101,7 +101,7 @@ public class SwingAnadirPartidos extends JDialog {
 	public SwingAnadirPartidos(EmpleadosService serviceManager, CredencialesService cred) {
 		this.credenciales = cred;
 		this.service = serviceManager;
-		setBounds(100, 100, 900, 350);
+		setBounds(100, 100, 931, 350);
 		setMinimumSize(new Dimension(900, 300));
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage(SwingVentanaAministrador.class.getResource("/ips/img/logo.png")));
