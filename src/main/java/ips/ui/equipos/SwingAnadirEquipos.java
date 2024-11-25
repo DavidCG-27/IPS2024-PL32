@@ -244,7 +244,7 @@ public class SwingAnadirEquipos extends JDialog {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					layout.show(contentPane, "panelDatosEquipo");
-					setTitle("Innovazione Progretti Sportiva España : Añadir equipos deportivos");
+					setTitle("Innovazione Progretti Sportiva España : Menu "+credenciales.getUsuarioActual().getUsername()+" : Añadir equipos deportivos");
 				}
 			});
 		}
@@ -452,7 +452,7 @@ public class SwingAnadirEquipos extends JDialog {
 						rellenarTablaJugadoresE();
 						getBtnBorrarJugador().setEnabled(false);
 						getBtnContinuar().setEnabled(false);
-						setTitle("Innovazione Progretti Sportiva España : Añadir equipos deportivos : Asignar jugadores");
+						setTitle("Innovazione Progretti Sportiva España : Menu "+credenciales.getUsuarioActual().getUsername()+" : Añadir equipos deportivos : Asignar jugadores");
 					}
 				}
 			});
