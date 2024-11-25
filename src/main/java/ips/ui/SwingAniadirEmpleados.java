@@ -101,7 +101,7 @@ public class SwingAniadirEmpleados extends JDialog {
 	 */
 	public SwingAniadirEmpleados(CredencialesService service, EmpleadosService serviceManager) {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(SwingAniadirEmpleados.class.getResource("/ips/img/logo.png")));
-		setTitle("Innovazione Progretti Sportiva - Añadir empleados");
+		setTitle("Innovazione Progretti Sportiva España : Menu "+service.getUsuarioActual().getUsername()+" : Añadir empleados");
 		this.serviceManager = serviceManager;
 		this.service = service;
 		setBounds(100, 100, 725, 331);
