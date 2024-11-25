@@ -25,6 +25,7 @@ import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
+import ips.service.PartidosService;
 import ips.service.TiendaService;
 import ips.service.UsuariosService;
 import ips.ui.SwingAniadirEmpleados;
@@ -38,6 +39,7 @@ import ips.ui.horarios.SwingHorarioEmpleados;
 import ips.ui.horarios.SwingJardineros;
 import ips.ui.noticias.SwingMostrarNoticias;
 import ips.ui.partidos.SwingAnadirPartidos;
+import ips.ui.partidos.SwingCronicaPartidos;
 import ips.ui.tienda.SwingHistorialVentas;
 import ips.ui.tienda.SwingTienda;
 
@@ -52,6 +54,7 @@ public class SwingVentanaGerente extends JFrame {
     private CampañaService campañaService;
     private NoticiasService noticiasService;
     private EntradasService entradasService;
+    private PartidosService partidosService;
     private JLabel lbTitulo;
     private AccionesService accionesService;
     private UsuariosService userService;
@@ -71,7 +74,7 @@ public class SwingVentanaGerente extends JFrame {
      * @param service 
      */
     public SwingVentanaGerente(SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
-    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user, PartidosService partidosService) {
     	empleadosService = empleados;
         tiendaService = tienda;
         facturaService = factura;
@@ -79,6 +82,7 @@ public class SwingVentanaGerente extends JFrame {
         noticiasService = noticias;
         entradasService = entradas;
         accionesService = acciones;
+        this.partidosService = partidosService;
         userService = user;
         this.service = service;
         this.swingInicio = swingInicio;
@@ -158,6 +162,8 @@ public class SwingVentanaGerente extends JFrame {
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
+            panelBotonesGestion.add(createButton("Crónica partidos", e -> new SwingCronicaPartidos(partidosService, noticiasService).setVisible(true),Color.orange ));
+
         }
         return panelBotonesGestion;
     }

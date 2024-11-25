@@ -496,4 +496,48 @@ public class GestionPartidos {
 		}
 		return false;
 	}
+
+	public List<Integer> getEstadisticasByPartido(int partido_id) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		ResultSet rs = null;
+		List<Integer> ids = new ArrayList<Integer>();
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement("select id from jugador_estadisticas_partido where partido_id = ?");	
+			pst.setInt(1, partido_id);
+			rs = pst.executeQuery();
+			LoggerUtil.getInstance().logLectura("Partido", "Recupera los ids de las estadisticas por partido");
+			while(rs.next()) {
+				ids.add(rs.getInt(1));
+			}
+			return ids;
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (rs != null) {try{rs.close(); }catch (Exception e) {}}
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+		return ids;
+	}
+
+	public void eliminarRegistros(List<Integer> ids) {
+		Connection con = null;
+		PreparedStatement pst = null;
+		try {
+			con = DriverManager.getConnection(db.getUrl());
+			pst = con.prepareStatement("delete from jugador_estadisticas_partido where id = ?");	
+			LoggerUtil.getInstance().logLectura("Partido", "Recupera los ids de las estadisticas por partido");
+			for (int id: ids) {
+				pst.setInt(1, id);
+				pst.executeUpdate();
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			if (pst != null) {try{pst.close(); }catch (Exception e) {}}
+			if (con != null) {try{con.close(); }catch (Exception e) {}}
+		}
+	}
 }
