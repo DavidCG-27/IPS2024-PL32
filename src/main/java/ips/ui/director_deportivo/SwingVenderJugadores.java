@@ -263,13 +263,15 @@ public class SwingVenderJugadores extends JDialog {
 							String nombre = (String) tableJugadores.getValueAt(selectedRow, 2);
 							String apellido = (String) tableJugadores.getValueAt(selectedRow, 3);
 							getTxtJugadorElegido().setText(nombre + " " + apellido);
-							getBtnVenta().setEnabled(true);
+							if(tableJugadores.getRowCount()>7) {
+								getBtnVenta().setEnabled(true);
+							}else {
+							    JOptionPane.showMessageDialog(null, "Error: No se pueden vender mas jugadores de este equipo.", "Error", JOptionPane.ERROR_MESSAGE);
+							}
 						} else {
 							getTxtJugadorElegido().setText("Ningun Jugador seleccionado");
 						}
 					}
-
-					// comprobarBotonContinuar();
 				}
 			});
 		}

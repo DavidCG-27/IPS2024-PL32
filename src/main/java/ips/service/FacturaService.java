@@ -46,7 +46,7 @@ public class FacturaService {
 		LocalDate fechaHoy = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         String fechaFormateada = fechaHoy.format(formatter);
-        gestVentas.insertFactura(importe, fechaFormateada, "FICHAJE");
+        gestVentas.insertFactura(-importe, fechaFormateada, "FICHAJE");
 		
 	}
 	
