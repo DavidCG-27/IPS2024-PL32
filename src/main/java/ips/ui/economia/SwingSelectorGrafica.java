@@ -4,7 +4,7 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
 import ips.service.EconomiaService;
-import ips.service.EntradasService;
+import ips.service.EmpleadosService;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -15,6 +15,8 @@ public class SwingSelectorGrafica extends JFrame {
     private static final long serialVersionUID = 1L;
     
     private EconomiaService serviceManager;
+    private EmpleadosService serviceEc;
+    
     private JPanel contentPane;
     private JPanel panelBotones;
     private JButton btnIngresos;
@@ -23,8 +25,11 @@ public class SwingSelectorGrafica extends JFrame {
     private JLabel lblSeleccione;
     private JButton btnCancelar;
 
-    public SwingSelectorGrafica(EconomiaService serviceManager) {
+	
+
+    public SwingSelectorGrafica(EconomiaService serviceManager,EmpleadosService serviceEc) {
         this.serviceManager = serviceManager;
+        this.serviceEc = serviceEc;
         setTitle("Graficos");
         getContentPane().setLayout(new BorderLayout());
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -59,7 +64,7 @@ public class SwingSelectorGrafica extends JFrame {
 			btnIngresos = new JButton("Ingresos");
 			btnIngresos.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					crearVentanaGrafico();
+					crearVentanaGraficoIngresos();
 				}
 
 			});
@@ -69,7 +74,7 @@ public class SwingSelectorGrafica extends JFrame {
 	}
 	
 
-	private void crearVentanaGrafico() {
+	private void crearVentanaGraficoIngresos() {
 		SwingMostrarGrafico smg = new SwingMostrarGrafico(serviceManager);
 		smg.setVisible(true);
 		
@@ -78,16 +83,38 @@ public class SwingSelectorGrafica extends JFrame {
 	private JButton getBtnGastos() {
 		if (btnGastos == null) {
 			btnGastos = new JButton("Gastos");
+			btnGastos.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					crearVentanaGraficoGastos();
+				}
+			});
 			btnGastos.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
 		return btnGastos;
 	}
+	
+	private void crearVentanaGraficoGastos() {
+		SwingMostrarGraficoGastos smg = new SwingMostrarGraficoGastos(serviceManager,serviceEc);
+		smg.setVisible(true);
+		
+	}
 	private JButton getBtnTotal() {
 		if (btnTotal == null) {
 			btnTotal = new JButton("Total");
+			btnTotal.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					crearVentanaGraficoTotal();
+				}
+			});
 			btnTotal.setFont(new Font("Tahoma", Font.PLAIN, 18));
 		}
 		return btnTotal;
+	}
+	
+	private void crearVentanaGraficoTotal() {
+		SwingMostrarGraficoTotal smg = new SwingMostrarGraficoTotal(serviceManager, serviceEc);
+		smg.setVisible(true);
+		
 	}
 	private JLabel getLblSeleccione() {
 		if (lblSeleccione == null) {

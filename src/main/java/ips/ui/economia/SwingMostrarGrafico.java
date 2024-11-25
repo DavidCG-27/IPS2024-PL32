@@ -7,6 +7,7 @@ import ips.model.Factura;
 import ips.service.EconomiaService;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class SwingMostrarGrafico extends JFrame {
@@ -27,27 +28,25 @@ public class SwingMostrarGrafico extends JFrame {
     	this.service = service;
         setTitle("Gráfico");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setSize(800, 600);
+        setSize(1300, 600);
         setLocationRelativeTo(null);
 
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         contentPane.setLayout(new BorderLayout(0, 20));
         setContentPane(contentPane);
+        
+        inicializarVista();
+        actualizarGrafica();
     }
 
-    /**
-     * Inicializa el panel superior con los selectores (lazy loading).
-     */
+    
     private JPanel getPanelSuperior() {
         if (panelSuperior == null) {
             panelSuperior = new JPanel();
 
-            // Crear selectores
-            selectorAno = new JComboBox<>(service.getFacturas().stream()
-                    .map(f -> Integer.parseInt(f.getFecha().split("-")[0]))
-                    .distinct()
-                    .toArray(Integer[]::new));
+            selectorAno = new JComboBox<>(service.getAniosUnicos().toArray(new Integer[0]));
+
 
             selectorMes = new JComboBox<>(new String[]{"Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", 
                                                         "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"});
@@ -63,125 +62,186 @@ public class SwingMostrarGrafico extends JFrame {
         return panelSuperior;
     }
 
-    /**
-     * Inicializa el panel de la gráfica (lazy loading).
-     */
+    
     private GraficaPanel getGraficaPanel() {
         if (graficaPanel == null) {
-            graficaPanel = new GraficaPanel(service.getFacturas());
+            graficaPanel = new GraficaPanel();
         }
         return graficaPanel;
     }
 
-    /**
-     * Método para actualizar los datos de la gráfica.
-     */
+    
     private void actualizarGrafica() {
         if (selectorAno != null && selectorMes != null) {
             int anoSeleccionado = (int) selectorAno.getSelectedItem();
-            int mesSeleccionado = selectorMes.getSelectedIndex() + 1; // Meses empiezan en 0
-            getGraficaPanel().actualizarDatos(anoSeleccionado, mesSeleccionado);
+            int mesSeleccionado = selectorMes.getSelectedIndex() + 1; 
+            List<Factura> facturasFiltradas = service.getFacturasPorAnoYMes(anoSeleccionado, mesSeleccionado);
+
+            
+            facturasFiltradas.removeIf(f -> f.getConcepto() == Factura.Concepto.FICHAJE);
+
+            getGraficaPanel().actualizarDatos(facturasFiltradas);
         }
     }
 
-    /**
-     * Método público para inicializar la vista.
-     */
+
+   
     public void inicializarVista() {
         contentPane.add(getPanelSuperior(), BorderLayout.NORTH);
         contentPane.add(getGraficaPanel(), BorderLayout.CENTER);
     }
+    
+   
 
-    /**
-     * Clase interna para manejar la gráfica.
-     */
     private static class GraficaPanel extends JPanel {
-        private List<Factura> facturas;
-        private List<Factura> facturasFiltradas;
 
-        public GraficaPanel(List<Factura> facturas) {
-            this.facturas = facturas;
-            this.facturasFiltradas = new java.util.ArrayList<>();
-        }
+        private static final long serialVersionUID = 1L;
+        private List<Factura> facturas = new ArrayList<>();
+        private static final int PADDING = 50; 
 
-        public void actualizarDatos(int ano, int mes) {
-            facturasFiltradas = facturas.stream()
-                    .filter(f -> {
-                        String[] fechaPartes = f.getFecha().split("-");
-                        int anoFactura = Integer.parseInt(fechaPartes[0]);
-                        int mesFactura = Integer.parseInt(fechaPartes[1]);
-                        return anoFactura == ano && mesFactura == mes;
-                    })
-                    .collect(java.util.stream.Collectors.toList());
+        public void actualizarDatos(List<Factura> facturasFiltradas) {
+            this.facturas = facturasFiltradas;
             repaint();
         }
 
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
+            Graphics2D g2 = (Graphics2D) g;
 
-            if (facturasFiltradas.isEmpty()) {
+            if (facturas.isEmpty()) {
                 g.drawString("No hay datos para mostrar.", getWidth() / 2 - 50, getHeight() / 2);
                 return;
             }
 
-            Graphics2D g2 = (Graphics2D) g;
-            int padding = 50;
-            int anchoGrafica = getWidth() - 2 * padding;
-            int altoGrafica = getHeight() - 2 * padding;
+            int anchoGrafica = getWidth() - 2 * PADDING;
+            int altoGrafica = getHeight() - 2 * PADDING - 50; // Espacio adicional para la leyenda
 
-            // Dibujar ejes
-            g2.drawLine(padding, getHeight() - padding, getWidth() - padding, getHeight() - padding); // Eje X
-            g2.drawLine(padding, getHeight() - padding, padding, padding); // Eje Y
+            dibujarEjesYEtiquetas(g2, anchoGrafica, altoGrafica);
 
-            // Agrupar por día y concepto
-            java.util.Map<Integer, java.util.Map<Factura.Concepto, Double>> datosAgrupados = facturasFiltradas.stream()
-                    .collect(java.util.stream.Collectors.groupingBy(
-                            f -> Integer.parseInt(f.getFecha().split("-")[2]), // Día
-                            java.util.stream.Collectors.groupingBy(
-                                    Factura::getConcepto,
-                                    java.util.stream.Collectors.summingDouble(Factura::getImporte)
-                            )
-                    ));
+            dibujarBarrasApiladas(g2, anchoGrafica, altoGrafica);
 
-            // Escalado
-            double maxImporte = datosAgrupados.values().stream()
-                    .flatMap(m -> m.values().stream())
-                    .max(Double::compareTo)
-                    .orElse(1.0);
+            dibujarLeyenda(g2);
+        }
 
-            int dias = 31; // Suponemos máximo días del mes
-            int anchoBarra = anchoGrafica / (dias * Factura.Concepto.values().length);
+        private void dibujarEjesYEtiquetas(Graphics2D g2, int anchoGrafica, int altoGrafica) {
+            int ejeX = getHeight() - PADDING - 50; 
+            int ejeY = PADDING;
 
-            // Dibujar barras por concepto y día
-            int x = padding;
-            for (int dia = 1; dia <= dias; dia++) {
-                java.util.Map<Factura.Concepto, Double> conceptosDia = datosAgrupados.getOrDefault(dia, new java.util.HashMap<>());
+            g2.drawLine(PADDING, ejeX, getWidth() - PADDING, ejeX); 
+            g2.drawLine(PADDING, ejeX, PADDING, ejeY); 
 
-                for (Factura.Concepto concepto : Factura.Concepto.values()) {
-                    double importe = conceptosDia.getOrDefault(concepto, 0.0);
+            int dias = 31;
+            int intervaloX = anchoGrafica / dias;
+            for (int i = 0; i < dias; i++) {
+                int x = PADDING + i * intervaloX + intervaloX / 2;
+                g2.drawString(String.valueOf(i + 1), x - 5, ejeX + 20);
+            }
+
+            // Etiquetas del eje Y (valores de dinero)
+            int numEtiquetasY = 5;
+            double maxImporte = calcularMaxImporte();
+            for (int i = 0; i <= numEtiquetasY; i++) {
+                int y = ejeX - (i * altoGrafica / numEtiquetasY);
+                String etiqueta = String.format("%.2f", (maxImporte / numEtiquetasY) * i);
+                g2.drawString(etiqueta, PADDING - 40, y + 5);
+                g2.drawLine(PADDING - 5, y, PADDING, y); // Líneas guía
+            }
+        }
+
+        private void dibujarBarrasApiladas(Graphics2D g2, int anchoGrafica, int altoGrafica) {
+            int dias = 31;
+            double maxImporte = calcularMaxImporte();
+            double[][] datosPorDiaYConcepto = agruparDatos();
+
+            int anchoBarra = anchoGrafica / dias;
+            for (int dia = 0; dia < dias; dia++) {
+                int x = PADDING + dia * anchoBarra + anchoBarra / 4; // Centrar la barra
+                int yBase = getHeight() - PADDING - 50; // Base inicial de la barra
+
+                for (int concepto = 0; concepto < Factura.Concepto.values().length; concepto++) {
+                    double importe = datosPorDiaYConcepto[dia][concepto];
                     int alturaBarra = (int) ((importe / maxImporte) * altoGrafica);
 
-                    g2.setColor(getColorPorConcepto(concepto));
-                    g2.fillRect(x, getHeight() - padding - alturaBarra, anchoBarra, alturaBarra);
+                    g2.setColor(getColorPorConcepto(Factura.Concepto.values()[concepto]));
+                    g2.fillRect(x, yBase - alturaBarra, anchoBarra / 2, alturaBarra); // Barra apilada
 
-                    x += anchoBarra;
+                    yBase -= alturaBarra; // Actualizar la base para la siguiente barra
                 }
             }
         }
 
+        private void dibujarLeyenda(Graphics2D g2) {
+            int xInicio = PADDING;
+            int yInicio = getHeight() - PADDING + 10; // Debajo del gráfico
+            int espacioEntreLeyendas = 150; // Mayor separación entre las leyendas
+
+            for (Factura.Concepto concepto : Factura.Concepto.values()) {
+                if (concepto == Factura.Concepto.FICHAJE) {
+                    continue; // Omitir FICHAJE
+                }
+
+                g2.setColor(getColorPorConcepto(concepto));
+                g2.fillRect(xInicio, yInicio, 20, 20);
+                g2.setColor(Color.BLACK);
+                g2.drawString(concepto.name(), xInicio + 30, yInicio + 15);
+
+                xInicio += espacioEntreLeyendas;
+            }
+        }
+
+
+        private double calcularMaxImporte() {
+            double maxImporte = 1.0;
+            double[][] datosPorDiaYConcepto = agruparDatos();
+            for (double[] dia : datosPorDiaYConcepto) {
+                for (double importe : dia) {
+                    if (importe > maxImporte) {
+                        maxImporte = importe;
+                    }
+                }
+            }
+            return maxImporte;
+        }
+
+        private double[][] agruparDatos() {
+            int dias = 31; // Máximo días del mes
+            double[][] datosPorDiaYConcepto = new double[dias][Factura.Concepto.values().length];
+
+            for (Factura factura : facturas) {
+                String[] partesFecha = factura.getFecha().split("/");
+                int dia = Integer.parseInt(partesFecha[0]) - 1;
+                int indiceConcepto = factura.getConcepto().ordinal();
+
+                datosPorDiaYConcepto[dia][indiceConcepto] += factura.getImporte();
+            }
+            return datosPorDiaYConcepto;
+        }
+
         private Color getColorPorConcepto(Factura.Concepto concepto) {
             switch (concepto) {
-                case MERCHANDISING: return Color.BLUE;
-                case ENTRADA: return Color.RED;
-                case INSTALACION: return Color.GREEN;
-                case ACCIONES: return Color.ORANGE;
-                case TRASPASO: return Color.MAGENTA;
-                case FICHAJE: return Color.CYAN;
-                case ABONO: return Color.YELLOW;
-                case SUPLEMENTO: return Color.PINK;
-                default: return Color.GRAY;
+                case MERCHANDISING:
+                    return Color.BLUE;
+                case ENTRADA:
+                    return Color.RED;
+                case INSTALACION:
+                    return Color.GREEN;
+                case ACCIONES:
+                    return Color.ORANGE;
+                case TRASPASO:
+                    return Color.MAGENTA;
+                case FICHAJE:
+                    return Color.CYAN;
+                case ABONO:
+                    return Color.YELLOW;
+                case SUPLEMENTO:
+                    return Color.PINK;
+                default:
+                    return Color.GRAY;
             }
         }
     }
+
+
+
 }

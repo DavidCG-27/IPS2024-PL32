@@ -7,14 +7,17 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import ips.model.Credenciales;
 import ips.model.Empleado;
+import ips.model.Jugador;
 import ips.service.CredencialesService;
 import ips.util.Database;
 import ips.util.LoggerUtil;
+import ips.util.Util;
 
 public class GestionEmpleados {
 
@@ -189,6 +192,17 @@ public class GestionEmpleados {
 		}
 		return null;
 	}
+	
+	public List<Empleado> getEmpleadosLista() {
+		try (Connection con = db.getConnection(); Statement st = con.createStatement();) {
+			ResultSet rs = st.executeQuery(SELECT_EMPLEADOS);
+            LoggerUtil.getInstance().logLectura("Empleados", "Recupera todos los empleados");
+			return toListEmpleadosObj(rs);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
 
 	private List<String[]> toListEmpleados(ResultSet rs) throws SQLException {
 		List<String[]> result = new ArrayList<>();
@@ -205,6 +219,24 @@ public class GestionEmpleados {
 			result.add(
 					new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo)
 							.formateaEmpleado());
+		}
+		return result;
+	}
+	
+	private List<Empleado> toListEmpleadosObj(ResultSet rs) throws SQLException {
+		
+		List<Empleado> result = new ArrayList<>();
+		while (rs.next()) {
+			String id = rs.getString("id");
+			String dni = rs.getString("dni");
+			String nombre = rs.getString("nombre");
+			String apellido = rs.getString("apellido");
+			String telefono = rs.getString("telefono");
+			String fecha_nacimiento = (rs.getString("fecha_nacimiento"));
+			String posicion = rs.getString("posicion");
+			int salario = rs.getInt("salario");
+			boolean esDeportivo = rs.getBoolean("es_deportivo");
+			result.add(new Empleado(id, dni, nombre, apellido, telefono, fecha_nacimiento, posicion, salario, esDeportivo));
 		}
 		return result;
 	}
@@ -807,4 +839,63 @@ public class GestionEmpleados {
 		}
 		return jugadores;
 	}
+
+
+	public List<Jugador> getAllPlayers() {
+	    String sentencia = "SELECT u.id, u.dni, u.nombre, u.apellido, u.telefono "
+	                       + "FROM Usuarios u "
+	                       + "INNER JOIN Empleados e ON e.id = u.id "
+	                       + "WHERE e.posicion = 'Jugador';";
+	    try (Connection con = db.getConnection(); PreparedStatement pst = con.prepareStatement(sentencia);) {
+	        ResultSet rs = pst.executeQuery();
+	        List<Jugador> jugadores = new ArrayList<>();
+	        while (rs.next()) {
+	            int id = rs.getInt(1);
+	            String dni = rs.getString(2);
+	            String nombre = rs.getString(3);
+	            String apellido = rs.getString(4);
+	            String telefono = rs.getString(5);
+
+	            Jugador jugador = new Jugador(id, dni, nombre, apellido, telefono);
+
+	            obtenerEstadisticasJugador(jugador, con);
+
+	            jugadores.add(jugador);
+	        }
+	        LoggerUtil.getInstance().logLectura("Usuarios", "Recupera todos los jugadores con estadísticas.");
+	        return jugadores;
+	    } catch (SQLException e) {
+	        System.out.println("ERROR al acceder a la base de datos");
+	        e.printStackTrace();
+	    }
+	    return null;
+	}
+
+	private void obtenerEstadisticasJugador(Jugador jugador, Connection con) throws SQLException {
+	    String sentenciaEstadisticas = "SELECT j.minutos, SUM(je.evento = 'Gol') AS goles, "
+	                                  + "SUM(je.evento = 'Asistencia') AS asistencias, "
+	                                  + "SUM(je.evento = 'Amarilla') AS amarillas, "
+	                                  + "SUM(je.evento = 'Roja') AS rojas, "
+	                                  + "SUM(je.evento = 'Falta Recibida') AS faltasRecibidas, "
+	                                  + "SUM(je.evento = 'Falta Provocada') AS faltasProvocadas "
+	                                  + "FROM jugador_estadisticas_partido j "
+	                                  + "LEFT JOIN jugador_evento je ON j.id = je.id "
+	                                  + "WHERE j.jugador_id = ? "
+	                                  + "GROUP BY j.jugador_id;";
+	    try (PreparedStatement pstEstadisticas = con.prepareStatement(sentenciaEstadisticas)) {
+	        pstEstadisticas.setInt(1, jugador.getId());
+	        ResultSet rsEstadisticas = pstEstadisticas.executeQuery();
+
+	        if (rsEstadisticas.next()) {
+	            jugador.setMinutos(rsEstadisticas.getInt("minutos"));
+	            jugador.setGoles(rsEstadisticas.getInt("goles"));
+	            jugador.setAsistencias(rsEstadisticas.getInt("asistencias"));
+	            jugador.setAmarillas(rsEstadisticas.getInt("amarillas"));
+	            jugador.setRojas(rsEstadisticas.getInt("rojas"));
+	            jugador.setFaltasRecibidas(rsEstadisticas.getInt("faltasRecibidas"));
+	            jugador.setFaltasProvocadas(rsEstadisticas.getInt("faltasProvocadas"));
+	        }
+	    }
+	}
+
 }

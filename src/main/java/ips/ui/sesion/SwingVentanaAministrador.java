@@ -21,6 +21,7 @@ import javax.swing.border.LineBorder;
 import ips.service.AccionesService;
 import ips.service.CampañaService;
 import ips.service.CredencialesService;
+import ips.service.EconomiaService;
 import ips.service.EmpleadosService;
 import ips.service.EntradasService;
 import ips.service.FacturaService;
@@ -36,10 +37,12 @@ import ips.ui.acciones.SwingComprarCampaña;
 import ips.ui.acciones.SwingLanzarCampañas;
 import ips.ui.director_deportivo.SwingComprarJugadores;
 import ips.ui.director_deportivo.SwingVenderJugadores;
+import ips.ui.economia.SwingSelectorGrafica;
 import ips.ui.entradas.SwingCompraAbonos;
 import ips.ui.entradas.SwingCompraEntradas;
 import ips.ui.equipos.SwingAnadirEquipos;
 import ips.ui.equipos.SwingGestionarEntrenamientos;
+import ips.ui.estadisticas.SwingMostrarEstadisticas;
 import ips.ui.horarios.SwingAsignaFranjas;
 import ips.ui.horarios.SwingCreacionFranjas;
 import ips.ui.horarios.SwingHorarioEmpleados;
@@ -76,6 +79,7 @@ public class SwingVentanaAministrador extends JFrame {
     private JLabel lblSubTitulo;
     private JPanel panelBotonesGeneral;
 	private SwingInicio swingInicio;
+	private EconomiaService economiaService;
 
     /**
      * Create the frame.
@@ -84,7 +88,7 @@ public class SwingVentanaAministrador extends JFrame {
      * @param service 
      */
     public SwingVentanaAministrador(PartidosService partidosService, SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
-    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user) {
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user, EconomiaService economia) {
     	empleadosService = empleados;
         tiendaService = tienda;
         facturaService = factura;
@@ -92,6 +96,7 @@ public class SwingVentanaAministrador extends JFrame {
         noticiasService = noticias;
         entradasService = entradas;
         accionesService = acciones;
+        economiaService = economia;
         this.partidosService = partidosService;
         userService = user;
         this.service = service;
@@ -184,6 +189,8 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion.add(createButton("Mis acciones", e -> new SwingComprarAcciones(accionesService, service).setVisible(true), Color.orange));
             panelBotonesGestion.add(createButton("Crónica partidos", e -> new SwingCronicaPartidos(partidosService, noticiasService).setVisible(true),Color.orange ));
             panelBotonesGestion.add(createButton("Visualizar y Actualizar Lesiones", e -> new SwingVisActMedico(userService, empleadosService, service).setVisible(true),Color.orange ));
+            panelBotonesGestion.add(createButton("Visualizar Evolución Económica", e -> new SwingSelectorGrafica(economiaService,empleadosService).setVisible(true), Color.red));
+            panelBotonesGestion.add(createButton("Ver Estadisticas Jugador", e -> new SwingMostrarEstadisticas(empleadosService).setVisible(true), Color.red));
         }
         return panelBotonesGestion;
     }

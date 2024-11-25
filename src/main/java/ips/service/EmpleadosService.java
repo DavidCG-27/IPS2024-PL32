@@ -9,6 +9,7 @@ import java.util.UUID;
 import ips.model.Credenciales;
 import ips.model.Empleado;
 import ips.model.Equipo;
+import ips.model.Jugador;
 import ips.model.Merchandising;
 import ips.repository.GestionEmpleados;
 import ips.repository.GestionEntrenamientos;
@@ -645,4 +646,14 @@ public class EmpleadosService {
 	public void removeLesion(int index) {
 		gestLesiones.removeLesion(lesionados.get(index));
 	}
+
+	public List<Empleado> getEmpleadosObj() {
+		return gestEmpl.getEmpleadosLista();
+	}
+
+	public List<Jugador> getJugadores() {
+		return gestEmpl.getAllPlayers();
+	}
+
+	
 }

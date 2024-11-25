@@ -15,6 +15,10 @@ public class Jugador extends Usuario {
 		super(id, dni, nombre, apellido, telefono, fechaNacimiento);
 	}
 	
+	public Jugador(int id, String dni, String nombre, String apellido, String telefono) {
+		this(id, dni, nombre, apellido, telefono, null);
+	}
+
 	public int getMinutos() {
 		return minutos;
 	}
@@ -69,7 +73,8 @@ public class Jugador extends Usuario {
 
 	public void setAsistencias(int asistencias) {
 		this.asistencias = asistencias;
-	}	
+	}
+
 	
 
 }

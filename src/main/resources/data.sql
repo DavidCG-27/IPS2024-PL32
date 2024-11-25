@@ -135,7 +135,47 @@ INSERT INTO Partidos (nombre_equipo_visitante, id_equipo_local, id_horario, es_i
 -- Insertar en la tabla Facturas
 INSERT INTO Facturas (importe, fecha_venta, concepto) VALUES 
 (150.00, '2024-02-15', 'MERCHANDISING'),
-(200.00, '2024-03-10', 'ENTRADA');
+(200.00, '2024-03-10', 'ENTRADA'),
+(35.00, '2024-10-03', 'ENTRADA'),
+(200.00, '2024-10-04', 'INSTALACION'),
+(60.00, '2024-10-05', 'ENTRADA'),
+(150.00, '2024-10-06', 'INSTALACION'),
+(45.00, '2024-10-07', 'ENTRADA');
+
+-- Insertar en la tabla Facturas
+INSERT INTO Facturas (importe, fecha_venta, concepto) VALUES 
+(100.00, '2024-01-01', 'ENTRADA'),
+(150.00, '2024-01-01', 'INSTALACION'),
+(120.00, '2024-01-02', 'ENTRADA'),
+(200.00, '2024-01-03', 'MERCHANDISING'),
+(50.00, '2024-01-04', 'ENTRADA'),
+(180.00, '2024-01-05', 'INSTALACION'),
+(130.00, '2024-01-06', 'ENTRADA'),
+(9000.00, '2024-01-06', 'FICHAJE'),
+(200.00, '2024-01-07', 'MERCHANDISING'),
+(250.00, '2024-01-08', 'SUPLEMENTO'),
+(100.00, '2024-01-09', 'ENTRADA'),
+(150.00, '2024-01-10', 'INSTALACION'),
+(75.00, '2024-01-11', 'ENTRADA'),
+(1800.00, '2024-01-12', 'TRASPASO'),
+(120.00, '2024-01-13', 'ENTRADA'),
+(160.00, '2024-01-14', 'ACCIONES'),
+(200.00, '2024-01-15', 'ENTRADA'),
+(90.00, '2024-01-16', 'SUPLEMENTO'),
+(80.00, '2024-01-17', 'INSTALACION'),
+(150.00, '2024-01-18', 'ENTRADA'),
+(1700.00, '2024-01-19', 'FICHAJE'),
+(140.00, '2024-01-20', 'MERCHANDISING'),
+(60.00, '2024-01-21', 'INSTALACION'),
+(210.00, '2024-01-22', 'ENTRADA'),
+(100.00, '2024-01-23', 'SUPLEMENTO'),
+(150.00, '2024-01-24', 'ENTRADA'),
+(200.00, '2024-01-25', 'ACCIONES'),
+(120.00, '2024-01-26', 'ENTRADA'),
+(90.00, '2024-01-27', 'INSTALACION'),
+(130.00, '2024-01-28', 'ENTRADA'),
+(1600.00, '2024-01-29', 'TRASPASO'),
+(180.00, '2024-01-30', 'INSTALACION');
 
 -- Insertar en la tabla Entradas (asumiendo el partido con id 1)
 INSERT INTO Entradas (tribuna, seccion, fila, asientos, asientoInicial, asientoFinal, precio, id_partido) VALUES 

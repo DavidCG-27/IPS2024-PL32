@@ -36,6 +36,7 @@ import ips.ui.economia.SwingSelectorGrafica;
 import ips.ui.entradas.SwingCompraAbonos;
 import ips.ui.entradas.SwingCompraEntradas;
 import ips.ui.equipos.SwingAnadirEquipos;
+import ips.ui.estadisticas.SwingMostrarEstadisticas;
 import ips.ui.horarios.SwingHorarioEmpleados;
 import ips.ui.horarios.SwingJardineros;
 import ips.ui.noticias.SwingMostrarNoticias;
@@ -162,7 +163,8 @@ public class SwingVentanaGerente extends JFrame {
             panelBotonesGestion.add(createButton("Tareas Jardineros", e -> new SwingJardineros(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
-            panelBotonesGestion.add(createButton("Visualizar Evolución Económica", e -> new SwingSelectorGrafica(economiaService).setVisible(true), Color.red));
+            panelBotonesGestion.add(createButton("Visualizar Evolución Económica", e -> new SwingSelectorGrafica(economiaService,empleadosService).setVisible(true), Color.red));
+            panelBotonesGestion.add(createButton("Ver Estadisticas Jugador", e -> new SwingMostrarEstadisticas(empleadosService).setVisible(true), Color.red));
         }
         return panelBotonesGestion;
     }

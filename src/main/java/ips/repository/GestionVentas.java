@@ -29,8 +29,6 @@ public class GestionVentas {
 			+ " where id = ?";
 	private static Database db = new Database();
 	
- 
-
 	public int insertFactura(double precioTotal, String fechaFormateada, String concepto) {
 		Connection con = null;
 		PreparedStatement pstFactura = null;
@@ -160,5 +158,7 @@ public class GestionVentas {
 		} 
         return fechaFormateada;
 	}
+	
+
 	
 }

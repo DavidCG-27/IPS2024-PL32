@@ -124,7 +124,7 @@ public class SwingInicio extends JFrame {
     private void procesar(String rol) {
         switch (rol) {
             case "Administrador":
-                new SwingVentanaAministrador(this.partidosService,this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService).run();
+                new SwingVentanaAministrador(this.partidosService,this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService,economiaService).run();
                 this.setVisible(false);
                 break;
             case "Gerente":

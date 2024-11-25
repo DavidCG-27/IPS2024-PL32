@@ -385,4 +385,7 @@ public class Util {
             return (h1.equals("Sin horario") || h2.equals("Sin horario")) || (vacioOBlanco(h1) || vacioOBlanco(h2)) ;
         }
     }
+
+
+
 }
