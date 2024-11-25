@@ -59,7 +59,7 @@ public class GestionLesion {
 			con = DriverManager.getConnection(db.getUrl());
 			pst = con.prepareStatement(SQL_GET_LESIONADOS);
 			rs = pst.executeQuery();
-			LoggerUtil.getInstance().logEscritura("Lesion", "Buscar los lesionados");
+			LoggerUtil.getInstance().logLectura("Lesion", "Buscar los lesionados");
 			while(rs.next()) {
 				ids.add(rs.getInt(1));
 			}
@@ -91,7 +91,7 @@ public class GestionLesion {
 				lesionado[4] = String.valueOf(rs.getInt(4)) + " semanas";
 				lesionado[5] = rs.getString(5);
 			}
-			LoggerUtil.getInstance().logEscritura("Lesion", "Obtener la información de las lesiones del jugador: "+jugador_id);
+			LoggerUtil.getInstance().logLectura("Lesion", "Obtener la información de las lesiones del jugador: "+jugador_id);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {
@@ -120,7 +120,7 @@ public class GestionLesion {
 				lesionado[3] = rs.getString(4);
 				evolucion.add(lesionado);
 			}
-			LoggerUtil.getInstance().logEscritura("Lesion", "Obtener la información de la evolución de una lesión: "+lesion_id);
+			LoggerUtil.getInstance().logLectura("Lesion", "Obtener la información de la evolución de una lesión: "+lesion_id);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		} finally {

@@ -19,6 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import ips.model.Merchandising;
@@ -67,7 +68,7 @@ public class SwingFactura extends JDialog {
 		setTitle("Innovazione Progretti Sportiva - Generar facturas");
 		this.listMerch = listaMerch;
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 683, 409);
+		setBounds(100, 100, 590, 267);
 		contentPane = new JPanel();
 		contentPane.setBackground(SystemColor.control);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -84,14 +85,14 @@ public class SwingFactura extends JDialog {
 			lbDatos = new JLabel("Datos");
 			lbDatos.setBackground(Color.WHITE);
 			lbDatos.setHorizontalAlignment(SwingConstants.CENTER);
-			lbDatos.setFont(new Font("Arial", Font.BOLD, 28));
+			lbDatos.setFont(new Font("Arial Black", Font.BOLD, 15));
 		}
 		return lbDatos;
 	}
 	private JPanel getPnBotonera() {
 		if (pnBotonera == null) {
 			pnBotonera = new JPanel();
-			pnBotonera.setBackground(Color.LIGHT_GRAY);
+			pnBotonera.setBackground(Color.WHITE);
 			FlowLayout flowLayout = (FlowLayout) pnBotonera.getLayout();
 			flowLayout.setHgap(30);
 			pnBotonera.add(getBtConfirmar());
@@ -103,7 +104,7 @@ public class SwingFactura extends JDialog {
 		if (btConfirmar == null) {
 			btConfirmar = new JButton("Confirmar");
 			btConfirmar.setBackground(new Color(30, 217, 53));
-			btConfirmar.setFont(new Font("Arial", Font.BOLD, 12));
+			btConfirmar.setFont(new Font("Tahoma", Font.PLAIN, 10));
 			btConfirmar.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
@@ -167,7 +168,7 @@ public class SwingFactura extends JDialog {
 			btCancelar = new JButton("Cancelar");
 			btCancelar.setForeground(new Color(255, 255, 255));
 			btCancelar.setBackground(new Color(251, 65, 60));
-			btCancelar.setFont(new Font("Arial", Font.BOLD, 12));
+			btCancelar.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		}
 		return btCancelar;
 	}
@@ -190,7 +191,7 @@ public class SwingFactura extends JDialog {
 	private JPanel getPnNombreLabel() {
 		if (pnNombreLabel == null) {
 			pnNombreLabel = new JPanel();
-			pnNombreLabel.setBackground(Color.LIGHT_GRAY);
+			pnNombreLabel.setBackground(Color.WHITE);
 			pnNombreLabel.setLayout(new BorderLayout(0, 0));
 			pnNombreLabel.add(getLbNombre(), BorderLayout.CENTER);
 		}
@@ -208,7 +209,7 @@ public class SwingFactura extends JDialog {
 	private JPanel getPnDireccionLabel() {
 		if (pnDireccionLabel == null) {
 			pnDireccionLabel = new JPanel();
-			pnDireccionLabel.setBackground(Color.LIGHT_GRAY);
+			pnDireccionLabel.setBackground(Color.WHITE);
 			pnDireccionLabel.setLayout(new BorderLayout(0, 0));
 			pnDireccionLabel.add(getLbDireccion(), BorderLayout.CENTER);
 		}
@@ -226,7 +227,7 @@ public class SwingFactura extends JDialog {
 	private JPanel getPnNifLabel() {
 		if (pnNifLabel == null) {
 			pnNifLabel = new JPanel();
-			pnNifLabel.setBackground(Color.LIGHT_GRAY);
+			pnNifLabel.setBackground(Color.WHITE);
 			pnNifLabel.setLayout(new BorderLayout(0, 0));
 			pnNifLabel.add(getLbNif(), BorderLayout.CENTER);
 		}
@@ -244,7 +245,7 @@ public class SwingFactura extends JDialog {
 	private JPanel getPnTlfLabel() {
 		if (pnTlfLabel == null) {
 			pnTlfLabel = new JPanel();
-			pnTlfLabel.setBackground(Color.LIGHT_GRAY);
+			pnTlfLabel.setBackground(Color.WHITE);
 			pnTlfLabel.setLayout(new BorderLayout(0, 0));
 			pnTlfLabel.add(getLbTlf(), BorderLayout.CENTER);
 		}
@@ -261,16 +262,16 @@ public class SwingFactura extends JDialog {
 	private JLabel getLbNombre() {
 		if (lbNombre == null) {
 			lbNombre = new JLabel("Nombre completo o razón social:");
-			lbNombre.setBackground(Color.LIGHT_GRAY);
+			lbNombre.setBackground(Color.WHITE);
 			lbNombre.setHorizontalAlignment(SwingConstants.CENTER);
-			lbNombre.setFont(new Font("Arial", Font.PLAIN, 15));
+			lbNombre.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		}
 		return lbNombre;
 	}
 	private JTextField getTxNombre() {
 		if (txNombre == null) {
 			txNombre = new JTextField();
-			txNombre.setBackground(Color.LIGHT_GRAY);
+			txNombre.setBackground(UIManager.getColor("window"));
 			txNombre.setHorizontalAlignment(SwingConstants.CENTER);
 			txNombre.setColumns(10);
 		}
@@ -279,34 +280,34 @@ public class SwingFactura extends JDialog {
 	private JLabel getLbDireccion() {
 		if (lbDireccion == null) {
 			lbDireccion = new JLabel("Dirección de facturación");
-			lbDireccion.setBackground(Color.LIGHT_GRAY);
+			lbDireccion.setBackground(Color.WHITE);
 			lbDireccion.setHorizontalAlignment(SwingConstants.CENTER);
-			lbDireccion.setFont(new Font("Arial", Font.PLAIN, 15));
+			lbDireccion.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		}
 		return lbDireccion;
 	}
 	private JLabel getLbNif() {
 		if (lbNif == null) {
 			lbNif = new JLabel("DNI o NIF de empresa");
-			lbNif.setBackground(Color.LIGHT_GRAY);
+			lbNif.setBackground(Color.WHITE);
 			lbNif.setHorizontalAlignment(SwingConstants.CENTER);
-			lbNif.setFont(new Font("Arial", Font.PLAIN, 15));
+			lbNif.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		}
 		return lbNif;
 	}
 	private JLabel getLbTlf() {
 		if (lbTlf == null) {
 			lbTlf = new JLabel("Teléfono de contacto:");
-			lbTlf.setBackground(Color.LIGHT_GRAY);
+			lbTlf.setBackground(Color.WHITE);
 			lbTlf.setHorizontalAlignment(SwingConstants.CENTER);
-			lbTlf.setFont(new Font("Arial", Font.PLAIN, 15));
+			lbTlf.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		}
 		return lbTlf;
 	}
 	private JTextField getTxDireccion() {
 		if (txDireccion == null) {
 			txDireccion = new JTextField();
-			txDireccion.setBackground(Color.LIGHT_GRAY);
+			txDireccion.setBackground(UIManager.getColor("window"));
 			txDireccion.setHorizontalAlignment(SwingConstants.CENTER);
 			txDireccion.setColumns(10);
 		}
@@ -315,7 +316,7 @@ public class SwingFactura extends JDialog {
 	private JTextField getTxNif() {
 		if (txNif == null) {
 			txNif = new JTextField();
-			txNif.setBackground(Color.LIGHT_GRAY);
+			txNif.setBackground(UIManager.getColor("window"));
 			txNif.setHorizontalAlignment(SwingConstants.CENTER);
 			txNif.setColumns(10);
 		}
@@ -324,7 +325,7 @@ public class SwingFactura extends JDialog {
 	private JTextField getTxTlf() {
 		if (txTlf == null) {
 			txTlf = new JTextField();
-			txTlf.setBackground(Color.LIGHT_GRAY);
+			txTlf.setBackground(UIManager.getColor("window"));
 			txTlf.setHorizontalAlignment(SwingConstants.CENTER);
 			txTlf.setColumns(10);
 		}

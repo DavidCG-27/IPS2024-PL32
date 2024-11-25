@@ -306,9 +306,10 @@ public class SwingComprarJugadores extends JDialog {
 					if (!event.getValueIsAdjusting()) {
 						int selectedRow = tableJugadoresVenta.getSelectedRow();
 						if (selectedRow != -1) {
-							String nombreEquipo = (String) tableJugadoresVenta.getValueAt(selectedRow, 1);
+							String nombreJugador = (String) tableJugadoresVenta.getValueAt(selectedRow, 1);
+							String apellidoJugador = (String) tableJugadoresVenta.getValueAt(selectedRow, 2);
 							String precio = (String) tableJugadoresVenta.getValueAt(selectedRow, 6);
-							getTxtJugadorElegido().setText(nombreEquipo);
+							getTxtJugadorElegido().setText(nombreJugador+" "+apellidoJugador);
 							getTxtPrecioFinal().setText(precio+"€");
 							rellenarEquipos();							
 
