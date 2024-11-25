@@ -25,6 +25,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
@@ -203,6 +204,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JTable getTablePartidos() {
 		if (partidos == null) {
 			partidos = new JTable();
+			partidos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			partidos.getTableHeader().setReorderingAllowed(false);
 			partidos.setPreferredScrollableViewportSize(new Dimension(600, 400));
 			partidos.setModel(new DefaultTableModel(
@@ -327,6 +329,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JTable getTableJugadores() {
 		if (tableJugadores == null) {
 			tableJugadores = new JTable();
+			tableJugadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			tableJugadores.getTableHeader().setReorderingAllowed(false);
 			tableJugadores.setModel(new DefaultTableModel(
 				new Object[][] {
@@ -454,6 +457,7 @@ public class SwingCronicaPartidos extends JDialog {
 	private JTable getTableEventos() {
 		if (tableEventos == null) {
 			tableEventos = new JTable();
+			tableEventos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 			tableEventos.getTableHeader().setReorderingAllowed(false);
 			tableEventos.setModel(new DefaultTableModel(
 				new Object[][] {

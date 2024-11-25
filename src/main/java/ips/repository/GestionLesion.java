@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,11 +35,13 @@ public class GestionLesion {
 		try {
 			con = DriverManager.getConnection(db.getUrl());
 			pst = con.prepareStatement(SQL_INSERT_LESION);
+			SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+		    String formattedDate = formatter.format(java.sql.Date.valueOf(LocalDate.now()));
 			pst.setInt(1,jugador_id);
 			pst.setString(2, lugar);
 			pst.setString(3, tipo);
 			pst.setInt(4, tiempo);
-			pst.setDate(5, java.sql.Date.valueOf(LocalDate.now()));
+			pst.setString(5, formattedDate);
 			pst.executeUpdate();
 			LoggerUtil.getInstance().logEscritura("Lesion", "Añade la lesion de tipo "+tipo+" al jugador con id "+jugador_id);
 		} catch (SQLException e) {
