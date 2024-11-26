@@ -1,6 +1,0 @@
-[2024-11-26 03:41:49] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo escritura a la tabla Jugador_evento. Inserta el evento Gol
-[2024-11-26 03:41:49] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo escritura a la tabla Jugador_evento. Inserta el evento Asistencia
-[2024-11-26 03:41:49] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo escritura a la tabla Jugador_evento. Inserta el evento Amarilla
-[2024-11-26 03:41:49] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Usuarios. Recupera todos los usuarios
-[2024-11-26 03:41:49] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Abonos. Recupera todos los abonos
-[2024-11-26 03:41:49] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Usuarios. Recupera todos los jugadores con estadísticas.

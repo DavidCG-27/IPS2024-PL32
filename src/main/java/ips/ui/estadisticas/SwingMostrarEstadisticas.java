@@ -1,7 +1,22 @@
 package ips.ui.estadisticas;
 
+import java.awt.BorderLayout;
+import java.awt.Dialog.ModalExclusionType;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
@@ -14,21 +29,6 @@ import org.jfree.data.category.DefaultCategoryDataset;
 import ips.model.Jugador;
 import ips.service.EmpleadosService;
 import ips.service.EstadisticasService;
-import java.awt.Dialog.ModalExclusionType;
-import java.awt.BorderLayout;
-
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
-import java.awt.Font;
-import javax.swing.JButton;
-import java.awt.GridLayout;
-import javax.swing.JTextField;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
 
 
 public class SwingMostrarEstadisticas extends JFrame {
@@ -65,7 +65,7 @@ public class SwingMostrarEstadisticas extends JFrame {
 
         setTitle("Estadísticas de Jugadores");
         setModalExclusionType(ModalExclusionType.APPLICATION_EXCLUDE);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 1200, 700); 
 
         contentPane = new JPanel();
@@ -95,7 +95,8 @@ public class SwingMostrarEstadisticas extends JFrame {
         if (btnCerrar == null) {
             btnCerrar = new JButton("Cancelar");
             btnCerrar.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
+                @Override
+				public void actionPerformed(ActionEvent e) {
                     updateSelectedJugador(null, null, null);
                     dispose();
                 }
