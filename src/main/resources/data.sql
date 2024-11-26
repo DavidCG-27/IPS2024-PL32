@@ -171,6 +171,20 @@ INSERT INTO Partidos (nombre_equipo_visitante, id_equipo_local, id_horario, es_i
 ('Barcelona',1, 7, 1),
 ('Madrid',1, 8, 1);
 
+
+
+INSERT INTO jugador_estadisticas_partido (jugador_id, partido_id, minutos) 
+VALUES 
+(14, 1, 85); -- Dubasin
+
+-- Insertar eventos para "Dubasin"
+INSERT INTO jugador_evento (id, evento, minuto) 
+VALUES 
+(1, 'Gol', 12),
+(1, 'Asistencia', 50),
+(1, 'Amarilla', 70),
+(1, 'Roja', 83);
+
 -- Insertar en la tabla Facturas
 INSERT INTO Facturas (importe, fecha_venta, concepto) VALUES 
 (150.00, '2024-02-15', 'MERCHANDISING'),

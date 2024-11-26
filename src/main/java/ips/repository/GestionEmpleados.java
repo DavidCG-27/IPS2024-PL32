@@ -16,6 +16,7 @@ import ips.model.Jugador;
 import ips.service.CredencialesService;
 import ips.util.Database;
 import ips.util.LoggerUtil;
+import ips.util.Util;
 
 public class GestionEmpleados {
 
@@ -103,6 +104,9 @@ public class GestionEmpleados {
 	private static final String INSERT_EMPLEADO = "INSERT INTO Empleados (id, posicion, salario, es_deportivo) "
 			+ "VALUES (?, ?, ?, ?)";
 	
+	private static final String TABLA_MOSTRAR = "SELECT * FROM jugador_evento";
+
+	private static final String TABLA_MOSTRAR2 = "SELECT * FROM jugador_estadisticas_partido";
 
 	
 	/**
@@ -840,6 +844,8 @@ public class GestionEmpleados {
 
 
 	public List<Jugador> getAllPlayers() {
+		System.out.println("Mostrar");
+	    mostrarTabla();
 	    String sentencia = "SELECT u.id, u.dni, u.nombre, u.apellido, u.telefono "
 	                       + "FROM Usuarios u "
 	                       + "INNER JOIN Empleados e ON e.id = u.id "
@@ -866,6 +872,7 @@ public class GestionEmpleados {
 	        System.out.println("ERROR al acceder a la base de datos");
 	        e.printStackTrace();
 	    }
+	    
 	    return null;
 	}
 
@@ -894,6 +901,30 @@ public class GestionEmpleados {
 	            jugador.setFaltasProvocadas(rsEstadisticas.getInt("faltasProvocadas"));
 	        }
 	    }
+	}
+	
+	public void mostrarTabla() {
+		try(Connection con = db.getConnection()){
+			Statement st = con.createStatement();
+			ResultSet rs = st.executeQuery(TABLA_MOSTRAR);
+	        LoggerUtil.getInstance().logLectura("Usuarios", "Recupera todos los usuarios");
+			Util.printResultSet(rs);
+
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		try(Connection con = db.getConnection()){
+			Statement st = con.createStatement();
+			ResultSet rs = st.executeQuery(TABLA_MOSTRAR2);
+	        LoggerUtil.getInstance().logLectura("Abonos", "Recupera todos los abonos");
+			Util.printResultSet(rs);
+
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 	}
 
 }

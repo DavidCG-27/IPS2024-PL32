@@ -24,6 +24,7 @@ import ips.service.CredencialesService;
 import ips.service.EconomiaService;
 import ips.service.EmpleadosService;
 import ips.service.EntradasService;
+import ips.service.EstadisticasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.PartidosService;
@@ -81,6 +82,7 @@ public class SwingVentanaAministrador extends JFrame {
     private JPanel panelBotonesGeneral;
 	private SwingInicio swingInicio;
 	private EconomiaService economiaService;
+	private EstadisticasService estadisticasService;
 
     /**
      * Create the frame.
@@ -89,7 +91,7 @@ public class SwingVentanaAministrador extends JFrame {
      * @param service 
      */
     public SwingVentanaAministrador(PartidosService partidosService, SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
-    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user, EconomiaService economia) {
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user, EconomiaService economia,EstadisticasService estadisticasService) {
     	empleadosService = empleados;
         tiendaService = tienda;
         facturaService = factura;
@@ -98,6 +100,7 @@ public class SwingVentanaAministrador extends JFrame {
         entradasService = entradas;
         accionesService = acciones;
         economiaService = economia;
+        this.estadisticasService = estadisticasService;
         this.partidosService = partidosService;
         userService = user;
         this.service = service;
@@ -191,7 +194,7 @@ public class SwingVentanaAministrador extends JFrame {
             panelBotonesGestion.add(createButton("Crónica partidos", e -> new SwingCronicaPartidos(partidosService, noticiasService).setVisible(true),Color.orange ));
             panelBotonesGestion.add(createButton("Visualizar y Actualizar Lesiones", e -> new SwingVisActMedico(userService, empleadosService, service).setVisible(true),Color.orange ));
             panelBotonesGestion.add(createButton("Visualizar Evolución Económica", e -> new SwingSelectorGrafica(economiaService,empleadosService).setVisible(true), Color.red));
-            panelBotonesGestion.add(createButton("Ver Estadisticas Jugador", e -> new SwingMostrarEstadisticas(empleadosService).setVisible(true), Color.red));
+            panelBotonesGestion.add(createButton("Ver Estadisticas Jugador", e -> new SwingMostrarEstadisticas(empleadosService, estadisticasService).setVisible(true), Color.red));
 
             panelBotonesGestion.add(createButton("Visualizar y Actualizar Lesiones", e -> new SwingVisActMedico(userService,empleadosService, service).setVisible(true),Color.orange ));
             panelBotonesGestion.add(createButton("Registrar Lesiones", e -> new SwingRegistrarLesion(partidosService).setVisible(true),Color.orange ));

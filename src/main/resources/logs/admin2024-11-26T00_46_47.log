@@ -1,0 +1,12 @@
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Partido. Recupera los partidos disputados
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Equipos. Recupera equipo local a partir de un partido con id 2
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Equipos. Recupera equipo visitante a partir de un partido con id 2
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Es_jugador. Recupera jugadores a partir de su equipo con la id 1
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Partido. Recupera los partidos que se jugaran en el horario con id 2
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Equipos. Recupera equipo local a partir de un partido con id 3
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Equipos. Recupera equipo visitante a partir de un partido con id 3
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Es_jugador. Recupera jugadores a partir de su equipo con la id 1
+[2024-11-26 00:47:32] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Partido. Recupera los partidos que se jugaran en el horario con id 3
+[2024-11-26 00:48:02] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Jugador_evento. Recupera los minutos jugados del jugador con id 20 en el partido con id 2
+[2024-11-26 00:48:13] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo escritura a la tabla Jugador_estadisticas_partido. Inserta las estadisticas del partido con id 2 al jugador con id 20
+[2024-11-26 00:48:22] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo escritura a la tabla Noticias. Inserta nueva noticia

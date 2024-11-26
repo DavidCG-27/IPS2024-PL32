@@ -1,0 +1,3 @@
+[2024-11-26 03:31:42] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Usuarios. Recupera todos los usuarios
+[2024-11-26 03:31:42] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Abonos. Recupera todos los abonos
+[2024-11-26 03:31:42] [AWT-EventQueue-0] [INFO] - [admin] Acceso de tipo lectura a la tabla Usuarios. Recupera todos los jugadores con estadísticas.

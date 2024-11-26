@@ -24,6 +24,7 @@ import ips.service.CredencialesService;
 import ips.service.EconomiaService;
 import ips.service.EmpleadosService;
 import ips.service.EntradasService;
+import ips.service.EstadisticasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.PartidosService;
@@ -71,14 +72,16 @@ public class SwingVentanaGerente extends JFrame {
     private JPanel panelBotonesGeneral;
 	private SwingInicio swingInicio;
 	private EconomiaService economiaService;
+	private EstadisticasService estadisticasService;
 
     /**
      * Create the frame.
      * @param swingInicio 
      * @param service 
+     * @param estadisticasService 
      */
     public SwingVentanaGerente(SwingInicio swingInicio, CredencialesService service, EmpleadosService empleados, TiendaService tienda, FacturaService factura,
-    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user,EconomiaService economia,PartidosService partidosService) {
+    		CampañaService campaña, NoticiasService noticias, EntradasService entradas, AccionesService acciones, UsuariosService user,EconomiaService economia,PartidosService partidosService, EstadisticasService estadisticasService) {
     	empleadosService = empleados;
         tiendaService = tienda;
         facturaService = factura;
@@ -87,6 +90,7 @@ public class SwingVentanaGerente extends JFrame {
         entradasService = entradas;
         accionesService = acciones;
         this.partidosService = partidosService;
+        this.estadisticasService = estadisticasService;
         userService = user;
         economiaService = economia;
         this.service = service;
@@ -168,7 +172,7 @@ public class SwingVentanaGerente extends JFrame {
             panelBotonesGestion.add(createButton("Modificar Empleados", e -> new SwingEditarEmpleados(empleadosService).setVisible(true), Color.green));
             panelBotonesGestion.add(createButton("Lanzar Campañas", e -> new SwingLanzarCampañas(campañaService).setVisible(true), Color.orange));
             panelBotonesGestion.add(createButton("Visualizar Evolución Económica", e -> new SwingSelectorGrafica(economiaService,empleadosService).setVisible(true), Color.red));
-            panelBotonesGestion.add(createButton("Ver Estadisticas Jugador", e -> new SwingMostrarEstadisticas(empleadosService).setVisible(true), Color.red));
+            panelBotonesGestion.add(createButton("Ver Estadisticas Jugador", e -> new SwingMostrarEstadisticas(empleadosService,estadisticasService).setVisible(true), Color.red));
             panelBotonesGestion.add(createButton("Visualizar Evolución Económica", e -> new SwingSelectorGrafica(economiaService,empleadosService).setVisible(true), Color.red));
             panelBotonesGestion.add(createButton("Crónica partidos", e -> new SwingCronicaPartidos(partidosService, noticiasService).setVisible(true),Color.orange ));
         }

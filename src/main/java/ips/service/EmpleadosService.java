@@ -652,7 +652,15 @@ public class EmpleadosService {
 	}
 
 	public List<Jugador> getJugadores() {
+		insertarDatos();
 		return gestEmpl.getAllPlayers();
+	}
+
+	private void insertarDatos() {
+		gestPartidos.insertarEvento(1, "Gol", 10);
+		gestPartidos.insertarEvento(1, "Asistencia", 13);
+		gestPartidos.insertarEvento(1, "Amarilla", 34);
+		
 	}
 
 	

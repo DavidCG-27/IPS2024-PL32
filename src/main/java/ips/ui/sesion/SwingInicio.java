@@ -32,6 +32,7 @@ import ips.service.CredencialesService;
 import ips.service.EconomiaService;
 import ips.service.EmpleadosService;
 import ips.service.EntradasService;
+import ips.service.EstadisticasService;
 import ips.service.FacturaService;
 import ips.service.NoticiasService;
 import ips.service.PartidosService;
@@ -69,7 +70,7 @@ public class SwingInicio extends JFrame {
 	private AccionesService accionesService;
 	private PartidosService partidosService;
 	private EconomiaService economiaService;
-
+	private EstadisticasService estadisticasService;
     public void run() {
         setVisible(true);
     }
@@ -101,6 +102,8 @@ public class SwingInicio extends JFrame {
         partidosService = new PartidosService();
         service = new CredencialesService();
         economiaService = new EconomiaService();
+        estadisticasService = new EstadisticasService();
+       
     }
 
     /////////////////////////////////////////////////////////////////
@@ -124,11 +127,11 @@ public class SwingInicio extends JFrame {
     private void procesar(String rol) {
         switch (rol) {
             case "Administrador":
-                new SwingVentanaAministrador(this.partidosService,this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService,economiaService).run();
+                new SwingVentanaAministrador(this.partidosService,this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService,economiaService, estadisticasService).run();
                 this.setVisible(false);
                 break;
             case "Gerente":
-            	new SwingVentanaGerente(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService,economiaService, partidosService).run();
+            	new SwingVentanaGerente(this,service, empleadosService, tiendaService, facturaService, campañaService, noticiasService, entradasService, accionesService, userService,economiaService, partidosService,estadisticasService).run();
                 this.setVisible(false);
                 break;
             case "Director deportivo":
